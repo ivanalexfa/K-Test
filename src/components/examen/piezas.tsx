@@ -19,8 +19,13 @@ export const BarraPregunta: React.FC<{
   onMarcar: () => void;
 }> = ({ pregunta, total, posicion, marcada, onMarcar }) => (
   <div className="flex items-center justify-between gap-4">
-    <div className="flex items-center gap-3 min-w-0">
-      <span className="w-10 h-10 shrink-0 bg-key-tinta text-key-blanco flex items-center justify-center font-mono-num font-semibold">
+    <div
+      data-titulo-pregunta
+      tabIndex={-1}
+      className="flex items-center gap-3 min-w-0 focus:outline-none"
+      aria-label={`Pregunta ${pregunta.numero}`}
+    >
+      <span data-numero-pregunta={pregunta.id} className="w-10 h-10 shrink-0 bg-key-tinta text-key-blanco flex items-center justify-center font-mono-num font-semibold">
         {pregunta.numero}
       </span>
       <span className="text-sm text-key-texto-suave max-sm:hidden">

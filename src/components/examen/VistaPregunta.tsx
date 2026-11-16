@@ -1,4 +1,4 @@
-import React, { useId, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import type { GrupoPaa, PreguntaPaa } from '../../types/exam';
 import { grupoDe } from '../../estado/banco';
 import { respuestaAbiertaValida } from '../../estado/banco';
@@ -110,6 +110,11 @@ export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, resp
   const conTexto = tieneTexto(grupo);
   const { tachadas, tachar } = useEstadoPregunta(pregunta.id);
   const [vista, setVista] = useState<'texto' | 'pregunta'>('pregunta');
+  const raiz = useRef<HTMLDivElement>(null);
+  // Al llegar a una pregunta (por avance automático, teclado o «Siguiente»), el foco va a ella.
+  useEffect(() => {
+    raiz.current?.querySelector<HTMLElement>('[data-titulo-pregunta]')?.focus({ preventScroll: true });
+  }, []);
 
   const columnaPregunta = (
     <div className="space-y-5">
@@ -142,7 +147,7 @@ export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, resp
 
   if (!conTexto || !grupo) {
     return (
-      <div className="h-full overflow-y-auto custom-scrollbar">
+      <div ref={raiz} className="h-full overflow-y-auto custom-scrollbar">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 py-6">{columnaPregunta}</div>
       </div>
     );
@@ -155,7 +160,7 @@ export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, resp
   const etiquetaTexto = pregunta.parte === 'redaccion' ? 'Texto' : 'Lectura';
 
   return (
-    <div className="h-full flex flex-col max-w-7xl mx-auto w-full lg:px-6 lg:py-5">
+    <div ref={raiz} className="h-full flex flex-col max-w-7xl mx-auto w-full lg:px-6 lg:py-5">
       <div role="group" aria-label="Ver" className="lg:hidden grid grid-cols-2 px-5 py-3 shrink-0">
         <button type="button" aria-pressed={vista === 'texto'} onClick={() => setVista('texto')} className={celda(vista === 'texto')}>
           {etiquetaTexto}

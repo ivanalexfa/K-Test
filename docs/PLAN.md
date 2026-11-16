@@ -95,6 +95,7 @@ Con tiempo antes del jueves, se rehicieron las pantallas que solo tenían el est
 - Ocho sprints de 15 minutos por tema con los mismos ejercicios.
 - Puntaje estimado de 400 a 1600 y niveles Emergente, En desarrollo, Satisfactorio y Competente en lugar de porcentajes; el progreso es el último simulacro (ADR [examen/0004](examen/decisiones/0004-niveles-por-competencias.md)).
 - CI: el paso que instala el navegador reintenta si falla la red del runner.
+- Menos clics: avance automático al responder, teclado y foco en la pregunta; el simulacro baja de 257 a 142 clics (ADR [examen/0005](examen/decisiones/0005-menos-clics-al-responder.md)).
 
 ## Análisis de marca (resumen)
 

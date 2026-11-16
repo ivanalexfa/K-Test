@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { ChevronLeft, ChevronRight, LayoutGrid, CheckCircle2 } from 'lucide-react';
 import { Header } from '../components/Header';
@@ -135,6 +135,85 @@ const ExamenEnCurso: React.FC = () => {
   const [cierreParte, setCierreParte] = useState(false);
   const [terminarAbierto, setTerminarAbierto] = useState(false);
 
+  /*
+   * Avance automático (ADR examen/0005): al responder por primera vez una pregunta de opción
+   * múltiple, pasa sola a la siguiente; en la última, abre la confirmación de cerrar la parte.
+   * Si se vuelve a una pregunta para cambiar la respuesta, se queda ahí. Se apaga en el mapa.
+   */
+  const [autoAvance, setAutoAvance] = useState(() => {
+    try {
+      return localStorage.getItem('ktest_avance') !== 'no';
+    } catch {
+      return true;
+    }
+  });
+  const cambiarAutoAvance = (valor: boolean) => {
+    setAutoAvance(valor);
+    try {
+      localStorage.setItem('ktest_avance', valor ? 'si' : 'no');
+    } catch {
+      /* sin almacenamiento: solo dura esta sesión */
+    }
+  };
+  // ¿La pregunta en pantalla llegó sin respuesta? (ajuste durante el render, no en un efecto)
+  const [mostrada, setMostrada] = useState({ id: pregunta.id, vacia: !respuestas[pregunta.id] });
+  if (mostrada.id !== pregunta.id) setMostrada({ id: pregunta.id, vacia: !respuestas[pregunta.id] });
+  const temporizador = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (temporizador.current) window.clearTimeout(temporizador.current);
+      temporizador.current = null;
+    },
+    [pregunta.id],
+  );
+
+  const avanzar = useCallback(() => {
+    if (indice < preguntas.length - 1) irAPregunta(indice + 1);
+    else setCierreParte(true);
+  }, [indice, preguntas.length, irAPregunta]);
+
+  const responderYAvanzar = useCallback(
+    (respuesta: string) => {
+      responder(respuesta);
+      if (!autoAvance || pregunta.tipo !== 'opcion' || !mostrada.vacia) return;
+      if (temporizador.current) window.clearTimeout(temporizador.current);
+      temporizador.current = window.setTimeout(() => {
+        temporizador.current = null;
+        avanzar();
+      }, 350);
+    },
+    [responder, autoAvance, pregunta.tipo, mostrada.vacia, avanzar],
+  );
+
+  // Teclado: A–D (o 1–4) responde, ← y → cambian de pregunta, Enter en la respuesta abierta sigue.
+  useEffect(() => {
+    const LETRAS: Record<string, string> = { a: 'A', b: 'B', c: 'C', d: 'D', '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+    const alPresionar = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+      const destino = e.target as HTMLElement;
+      if (destino.closest('input, textarea, select, [contenteditable="true"]')) {
+        if (e.key === 'Enter' && destino.tagName === 'INPUT') {
+          e.preventDefault();
+          avanzar();
+        }
+        return;
+      }
+      const letra = LETRAS[e.key.toLowerCase()];
+      if (letra && pregunta.tipo === 'opcion') {
+        e.preventDefault();
+        responderYAvanzar(letra);
+      } else if (e.key === 'ArrowRight' && indice < preguntas.length - 1) {
+        e.preventDefault();
+        irAPregunta(indice + 1);
+      } else if (e.key === 'ArrowLeft' && indice > 0) {
+        e.preventDefault();
+        irAPregunta(indice - 1);
+      }
+    };
+    window.addEventListener('keydown', alPresionar);
+    return () => window.removeEventListener('keydown', alPresionar);
+  }, [pregunta.tipo, indice, preguntas.length, irAPregunta, responderYAvanzar, avanzar]);
+
   const respondidas = preguntas.filter((q) => Boolean(respuestas[q.id])).length;
   const marcadasCount = preguntas.filter((q) => Boolean(marcadas[q.id])).length;
   const esUltima = indice === preguntas.length - 1;
@@ -172,7 +251,7 @@ const ExamenEnCurso: React.FC = () => {
           total={preguntas.length}
           respuesta={respuestas[pregunta.id]}
           marcada={Boolean(marcadas[pregunta.id])}
-          onResponder={responder}
+          onResponder={responderYAvanzar}
           onMarcar={alternarMarca}
         />
       </main>
@@ -195,7 +274,7 @@ const ExamenEnCurso: React.FC = () => {
             className="inline-flex items-center gap-2 h-11 px-2 sm:px-4 text-sm text-key-tinta hover:underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
           >
             <LayoutGrid aria-hidden="true" className="w-4 h-4 text-key-azul" />
-            <span>
+            <span aria-live="polite">
               <span className="max-[379px]:hidden">Pregunta </span>
               <strong className="font-mono-num">{indice + 1}</strong> de{' '}
               <strong className="font-mono-num">{preguntas.length}</strong>
@@ -236,6 +315,8 @@ const ExamenEnCurso: React.FC = () => {
         flaggedQuestions={marcadas}
         onSelectQuestionIndex={irAPregunta}
         onRequestFinishSection={() => setCierreParte(true)}
+        autoAvance={autoAvance}
+        onCambiarAutoAvance={cambiarAutoAvance}
       />
 
       <SectionTransitionModal

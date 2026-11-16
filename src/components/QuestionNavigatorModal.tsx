@@ -12,6 +12,8 @@ interface QuestionNavigatorModalProps {
   flaggedQuestions: Record<string, boolean>;
   onSelectQuestionIndex: (index: number) => void;
   onRequestFinishSection: () => void;
+  autoAvance: boolean;
+  onCambiarAutoAvance: (valor: boolean) => void;
 }
 
 export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
@@ -24,6 +26,8 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
   flaggedQuestions,
   onSelectQuestionIndex,
   onRequestFinishSection,
+  autoAvance,
+  onCambiarAutoAvance,
 }) => {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleId = useId();
@@ -101,6 +105,34 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
           )}
         </p>
 
+        <div className="px-5 py-3 border-b-[0.8px] border-key-negro flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={autoAvance}
+            onClick={() => onCambiarAutoAvance(!autoAvance)}
+            className="inline-flex items-center gap-3 text-sm text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          >
+            <span
+              aria-hidden="true"
+              className={`relative w-10 h-6 rounded-full border-[0.8px] transition-colors ${
+                autoAvance ? 'bg-key-azul border-key-azul' : 'bg-key-blanco border-key-negro'
+              }`}
+            >
+              <span
+                className={`absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full transition-[left] ${
+                  autoAvance ? 'left-[20px] bg-key-blanco' : 'left-[3px] bg-key-tinta'
+                }`}
+              />
+            </span>
+            Avanzar al responder
+          </button>
+          <p className="text-xs text-key-texto-suave max-sm:hidden">
+            Teclado: <kbd className="font-mono">A</kbd>–<kbd className="font-mono">D</kbd> responde ·{' '}
+            <kbd className="font-mono">←</kbd> <kbd className="font-mono">→</kbd> cambia de pregunta
+          </p>
+        </div>
+
         {/* Grid of Questions */}
         <div className="p-5">
           <div className="grid grid-cols-5 pt-[0.8px] pl-[0.8px]">
@@ -127,7 +159,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
                 >
                   {isFlagged && (
                     <Flag
-                      aria-label="Marcada"
+                      aria-hidden="true"
                       className={`absolute top-1.5 right-1.5 w-3.5 h-3.5 ${isCurrent ? 'fill-key-blanco text-key-blanco' : 'fill-estado-alerta text-estado-alerta'}`}
                     />
                   )}
@@ -135,6 +167,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
                   <span className={`text-xs ${isCurrent ? 'text-key-blanco' : 'text-key-texto-suave'}`}>
                     {selectedOpt ?? 'Sin responder'}
                   </span>
+                  {isFlagged && <span className="sr-only">, marcada</span>}
                 </button>
               );
             })}

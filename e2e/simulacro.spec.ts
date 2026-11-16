@@ -93,3 +93,50 @@ test.describe('Simulacro de la PAA', () => {
     );
   });
 });
+
+test.describe('Menos clics al responder (ADR examen/0005)', () => {
+  test.beforeEach(async ({ page }) => {
+    await entrarComoEstudiante(page);
+    await page.goto('/examen/sprint-m1');
+    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await empezarParte(page);
+  });
+
+  const numero = (page: Page) => page.locator('[data-numero-pregunta]').getAttribute('data-numero-pregunta');
+
+  test('al responder pasa sola a la siguiente; al cambiar una respuesta se queda', async ({ page }) => {
+    await page.getByRole('radio').nth(1).click();
+    await expect.poll(() => numero(page)).toBe('matematicas-2');
+
+    await page.getByRole('button', { name: /Anterior/ }).click();
+    await expect.poll(() => numero(page)).toBe('matematicas-1');
+    await expect(page.getByRole('radio').nth(1)).toHaveAttribute('aria-checked', 'true');
+    await page.getByRole('radio').nth(2).click();
+    await page.waitForTimeout(600);
+    expect(await numero(page)).toBe('matematicas-1');
+  });
+
+  test('con el teclado: A–D responde y las flechas cambian de pregunta', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'El teclado se prueba en escritorio');
+    await page.keyboard.press('c');
+    await expect.poll(() => numero(page)).toBe('matematicas-2');
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => numero(page)).toBe('matematicas-1');
+    await expect(page.getByRole('radio').nth(2)).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => numero(page)).toBe('matematicas-2');
+  });
+
+  test('el avance automático se puede apagar desde el mapa', async ({ page }) => {
+    await page.getByRole('button', { name: /Mapa de preguntas/ }).click();
+    const interruptor = page.getByRole('switch', { name: 'Avanzar al responder' });
+    await expect(interruptor).toHaveAttribute('aria-checked', 'true');
+    await interruptor.click();
+    await expect(interruptor).toHaveAttribute('aria-checked', 'false');
+    await page.keyboard.press('Escape');
+
+    await page.getByRole('radio').first().click();
+    await page.waitForTimeout(600);
+    expect(await numero(page)).toBe('matematicas-1');
+  });
+});
