@@ -75,12 +75,12 @@ export const PaginaInicioEstudiante: React.FC = () => {
               <p className="mt-2 text-sm text-key-texto">
                 {simulacro
                   ? textoMeta(simulacro.scaledScore)
-                  : 'Haz el simulacro completo para conocer tu nivel. Tu meta: llegar a Competente.'}
+                  : 'Haz el simulacro para conocer tu nivel.'}
               </p>
             </div>
             {mios.length === 0 ? (
               <div className="mt-4">
-                <Vacio texto="Todavía no tienes resultados. Empieza con un sprint de pocos minutos." />
+                <Vacio texto="Todavía no tienes resultados." />
               </div>
             ) : (
               <ul className="mt-2">

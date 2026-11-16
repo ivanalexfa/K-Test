@@ -30,7 +30,7 @@ export const PaginaMisResultados: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
-      <TituloPagina titulo="Mis resultados" apoyo="Cada intento guarda tus respuestas y su solucionario." />
+      <TituloPagina titulo="Mis resultados" />
 
       <div className="mt-6 max-w-[720px]">
         <DatosEstudiante pruebas={mios.length} ultimoSimulacro={ultimoSimulacro(mios)} />
@@ -42,7 +42,7 @@ export const PaginaMisResultados: React.FC = () => {
       {mios.length === 0 ? (
         <div className="mt-6 max-w-[720px]">
           <Vacio
-            texto="Todavía no tienes resultados. Haz un sprint de pocos minutos para ver cómo vas."
+            texto="Todavía no tienes resultados."
             accion={<BotonPastilla to={rutas.pruebas}>Ir a pruebas</BotonPastilla>}
           />
         </div>

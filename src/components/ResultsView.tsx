@@ -78,8 +78,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
           <div className="bg-key-azul text-key-blanco px-6 sm:px-9 py-7 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="min-w-0">
               <p className="text-sm font-medium">
-                {esSimulacro ? 'Simulacro completo PAA' : 'Sprint'}
-                {fecha ? ` · ${attemptRecord?.userName} · ${fecha}` : ''}
+                {fecha ? `${attemptRecord?.userName} · ${fecha}` : esSimulacro ? 'Simulacro completo' : 'Sprint'}
               </p>
               <h1 id="resultado-titulo" className="font-display text-2xl sm:text-3xl font-bold mt-2 text-balance">
                 {attemptRecord ? attemptRecord.modeTitle : 'Resultados'}
@@ -87,7 +86,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               <p className="mt-2 text-sm">
                 {esSimulacro
                   ? textoMeta(puntaje)
-                  : 'Los sprints no cuentan para tu progreso: tu nivel se mide con el simulacro completo.'}
+                  : 'No cuenta para tu progreso.'}
               </p>
             </div>
             <div className="shrink-0 md:text-right">
@@ -129,16 +128,11 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
                   </div>
                   <div className="text-right">
                     <div className="font-mono-num text-2xl font-bold">{escala}</div>
-                    <div className="text-xs text-key-texto-suave">de 200 a 800</div>
                   </div>
                 </div>
               ))}
             </div>
           )}
-          <p className="px-6 sm:px-9 py-3 border-t-[0.8px] border-key-negro text-xs text-key-texto-suave">
-            Puntaje estimado: cada área va de 200 a 800 según tus aciertos. La PAA ajusta cada versión con una equiparación
-            del College Board, así que tu puntaje real puede variar un poco.
-          </p>
         </section>
 
         <section aria-labelledby="solucionario" className="space-y-4">
@@ -175,7 +169,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
 
           {!preguntas ? (
             <p className="bg-key-gris-claro p-5 text-key-texto">
-              Este intento es de la versión anterior del simulacro y no tiene solucionario.
+              Este intento es de la versión anterior del simulacro: no tiene solucionario.
             </p>
           ) : visibles.length === 0 ? (
             <p className="bg-key-gris-claro p-5 text-key-texto">No hay preguntas por reforzar en este filtro.</p>

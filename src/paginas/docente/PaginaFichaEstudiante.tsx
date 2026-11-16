@@ -53,7 +53,6 @@ export const PaginaFichaEstudiante: React.FC = () => {
             {iniciales(estudiante.name)}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm">Ficha del estudiante</p>
             <h1 id="ficha-nombre" className="text-[28px] leading-9 sm:text-[32px] sm:leading-10 font-semibold text-balance">
               {estudiante.name}
             </h1>
@@ -90,7 +89,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
             ['Lectura y Redacción', r.lectura === null ? '—' : String(r.lectura), 'Último simulacro, de 200 a 800'],
             ['Matemáticas', r.matematicas === null ? '—' : String(r.matematicas), 'Último simulacro, de 200 a 800'],
             ['Mejor simulacro', r.mejorSimulacro ? `${r.mejorSimulacro}` : '—', 'Puntaje de 400 a 1600'],
-          ].map(([termino, valor, apoyo], i) => (
+          ].map(([termino, valor], i) => (
             <div
               key={termino}
               className={`px-6 py-4 border-t-[0.8px] border-key-negro ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
@@ -99,7 +98,6 @@ export const PaginaFichaEstudiante: React.FC = () => {
             >
               <dt className="text-sm text-key-texto-suave">{termino}</dt>
               <dd className="mt-1 text-2xl font-semibold text-key-tinta font-mono-num">{valor}</dd>
-              <dd className="text-xs text-key-texto-suave">{apoyo}</dd>
             </div>
           ))}
         </dl>

@@ -45,7 +45,7 @@ export const PaginaIntentosDocente: React.FC = () => {
 
   return (
     <>
-      <TituloPagina titulo="Intentos" apoyo="Cada prueba entregada, con su solucionario." />
+      <TituloPagina titulo="Intentos" />
 
       <section role="search" aria-label="Filtrar intentos" className="mt-8">
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1fr)_auto] gap-3 items-end">
@@ -116,7 +116,7 @@ export const PaginaIntentosDocente: React.FC = () => {
       </p>
 
       {visibles.length === 0 ? (
-        <Vacio texto="Ningún intento coincide con los filtros. Prueba con otra prueba o quita los filtros." />
+        <Vacio texto="Ningún intento coincide con los filtros." />
       ) : (
         <div className="border-[0.8px] border-key-negro">
           <table className="w-full text-left text-base">

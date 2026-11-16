@@ -32,7 +32,6 @@ export const FormulaModal: React.FC<FormulaModalProps> = ({ isOpen, onClose }) =
             <h2 id={titleId} className="text-xl font-semibold text-key-tinta">
               Información de referencia
             </h2>
-            <p className="text-sm text-key-texto-suave">La misma que trae la parte de Matemáticas de la prueba.</p>
           </div>
           <button
             type="button"

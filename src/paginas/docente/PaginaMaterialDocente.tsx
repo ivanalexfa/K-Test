@@ -23,7 +23,6 @@ export const PaginaMaterialDocente: React.FC = () => {
     <>
       <TituloPagina
         titulo="Material"
-        apoyo="Guías con fórmulas y archivos para tus estudiantes."
         accion={
           <BotonPastilla to={rutas.materialNuevo}>
             <Plus aria-hidden="true" className="w-5 h-5 mr-1.5" />
@@ -41,7 +40,7 @@ export const PaginaMaterialDocente: React.FC = () => {
       <div className="mt-8">
         {materiales.length === 0 ? (
           <Vacio
-            texto="Todavía no has publicado material. Empieza con una guía corta de un tema."
+            texto="Todavía no has publicado material."
             accion={<BotonPastilla to={rutas.materialNuevo}>Publicar material</BotonPastilla>}
           />
         ) : (

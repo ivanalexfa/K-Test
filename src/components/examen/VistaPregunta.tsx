@@ -70,9 +70,6 @@ const RespuestaAbierta: React.FC<{
       <label htmlFor={id} className="block font-semibold text-key-tinta">
         Tu respuesta a la pregunta {pregunta.numero}
       </label>
-      <p id={`${id}-ayuda`} className="mt-1 text-sm text-key-texto-suave">
-        Escribe un número entero, decimal (2.5) o una fracción (7/12). Hasta cuatro caracteres, como en la hoja de respuestas.
-      </p>
       <input
         id={id}
         value={respuesta}
@@ -80,14 +77,15 @@ const RespuestaAbierta: React.FC<{
         inputMode="decimal"
         autoComplete="off"
         aria-invalid={invalida}
-        aria-describedby={`${id}-ayuda${invalida ? ` ${id}-error` : ''}`}
+        placeholder="7/12"
+        aria-describedby={invalida ? `${id}-error` : undefined}
         className={`mt-3 w-40 h-14 px-4 border-[0.8px] font-mono-num text-2xl text-key-tinta text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
           invalida ? 'border-estado-error' : 'border-key-negro'
         }`}
       />
       {invalida && (
         <p id={`${id}-error`} className="mt-2 text-sm text-estado-error">
-          Así no se puede calificar. Revisa que sea un número o una fracción, por ejemplo 2.5 o 7/12.
+          Escribe un número o una fracción, por ejemplo 2.5 o 7/12.
         </p>
       )}
       {instrucciones && (

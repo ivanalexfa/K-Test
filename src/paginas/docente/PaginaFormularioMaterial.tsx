@@ -374,13 +374,9 @@ export const PaginaFormularioMaterial: React.FC = () => {
               onChange={(e) => marcar(setContenido)(e.target.value)}
               placeholder={'Explica el tema paso a paso. Las fórmulas van entre signos de dólar: $A = \\pi r^2$'}
               aria-invalid={Boolean(errores.contenido)}
-              aria-describedby={`ayuda-contenido${errores.contenido ? ' error-contenido' : ''}`}
+              aria-describedby={errores.contenido ? 'error-contenido' : undefined}
               className={`${campo('contenido')} h-auto py-3 font-mono text-sm leading-relaxed`}
             />
-            <p id="ayuda-contenido" className="mt-1.5 text-sm text-key-texto-suave">
-              Una fórmula en la línea va entre <code className="font-mono">$…$</code>; una fórmula sola, entre{' '}
-              <code className="font-mono">$$…$$</code>.
-            </p>
             {errorDe('contenido')}
           </fieldset>
 

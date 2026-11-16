@@ -86,7 +86,7 @@ export const Opciones: React.FC<{
             </span>
             <span
               className={`flex-1 min-w-0 overflow-x-auto text-base leading-relaxed ${
-                tachada ? 'line-through text-key-texto-suave' : 'text-key-tinta'
+                tachada ? 'opcion-tachada line-through text-key-texto-suave' : 'text-key-tinta'
               } ${elegida ? 'font-semibold' : ''}`}
             >
               <TextoPaa texto={opcion.texto} enLinea />

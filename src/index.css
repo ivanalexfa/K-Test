@@ -144,3 +144,23 @@ dialog.paa-dialog::backdrop {
   vertical-align: 0.15em;
   user-select: none;
 }
+
+/* Opción descartada: el texto se tacha con line-through; las fórmulas (KaTeX) no lo heredan,
+   así que se les dibuja una diagonal encima. Ver src/components/examen/piezas.tsx. */
+.opcion-tachada .katex {
+  position: relative;
+}
+.opcion-tachada .katex::after {
+  content: '';
+  position: absolute;
+  inset: -0.1em -0.15em;
+  /* Diagonal de esquina a esquina: siempre se distingue de la raya de una fracción. */
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.8px),
+    currentColor calc(50% - 0.8px),
+    currentColor calc(50% + 0.8px),
+    transparent calc(50% + 0.8px)
+  );
+  pointer-events: none;
+}

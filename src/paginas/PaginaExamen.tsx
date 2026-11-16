@@ -37,8 +37,7 @@ const EmpezarExamen: React.FC<{ titulo: string; onEmpezar: () => void }> = ({ ti
     <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-negro p-8 space-y-6 text-center">
       <h1 className="text-2xl font-semibold text-key-tinta text-balance">{titulo}</h1>
       <p className="text-key-texto">
-        Este examen no está en curso. Si recargaste la página a mitad del examen, tus respuestas
-        no se guardaron: puedes empezarlo de nuevo.
+        Si recargas la página durante el examen, se pierden tus respuestas.
       </p>
       <div className="flex flex-col gap-3">
         <button
@@ -96,11 +95,6 @@ const InstruccionesParte: React.FC = () => {
               </h2>
               <TextoPaa texto={parte.instrucciones} marcadores={parte.id === 'redaccion' ? 'enunciados' : undefined} className="text-key-texto leading-relaxed [&_strong]:text-key-tinta" />
             </section>
-          )}
-          {parte.id === 'matematicas' && (
-            <p className="mt-6 bg-key-gris-claro border-l-2 border-key-azul px-4 py-3 text-key-texto">
-              Durante esta parte puedes abrir la información de referencia con el botón «Fórmulas».
-            </p>
           )}
           <button
             type="button"
@@ -250,8 +244,8 @@ const ExamenEnCurso: React.FC = () => {
         titulo={siguiente ? `¿Terminar ${parte.titulo}?` : '¿Entregar y guardar tus resultados?'}
         mensaje={
           siguiente
-            ? `Como en la PAA, al pasar a ${siguiente.titulo} ya no podrás volver a cambiar tus respuestas de ${parte.titulo}.`
-            : 'Tus respuestas y tu puntaje se guardan en tu historial para que veas el solucionario.'
+            ? `Después ya no podrás volver a ${parte.titulo}.`
+            : 'Verás tu puntaje y el solucionario.'
         }
         accion={siguiente ? `Pasar a ${siguiente.titulo}` : 'Guardar y Ver Resultados'}
         respondidas={respondidas}
@@ -266,8 +260,8 @@ const ExamenEnCurso: React.FC = () => {
         titulo="¿Terminar el examen ahora?"
         mensaje={
           esUltimaParte
-            ? 'Se califica lo que respondiste hasta ahora y verás tus resultados.'
-            : 'Se califica lo que respondiste hasta ahora; las partes que faltan cuentan como sin responder.'
+            ? 'Las preguntas sin responder cuentan como incorrectas.'
+            : 'Las preguntas y partes sin responder cuentan como incorrectas.'
         }
         accion="Terminar y ver resultados"
         respondidas={respondidasExamen}

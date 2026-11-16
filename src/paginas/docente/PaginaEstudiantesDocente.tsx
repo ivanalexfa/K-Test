@@ -77,7 +77,6 @@ export const PaginaEstudiantesDocente: React.FC = () => {
     <>
       <TituloPagina
         titulo={`Hola, ${saludo(usuario?.name ?? '')}`}
-        apoyo="Así van tus estudiantes en simulacros y sprints."
       />
 
       <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 border-[0.8px] border-key-negro">
@@ -166,7 +165,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
       </p>
 
       {visibles.length === 0 ? (
-        <Vacio texto="Ningún estudiante coincide con la búsqueda. Prueba con otro nombre o quita los filtros." />
+        <Vacio texto="Ningún estudiante coincide con la búsqueda." />
       ) : (
         <div className="border-[0.8px] border-key-negro">
           <table className="w-full text-left text-base">

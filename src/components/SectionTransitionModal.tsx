@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef } from 'react';
-import { AlertTriangle, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 /**
  * Confirmación antes de cerrar una parte o terminar el examen (ADR examen/0003). Dice cuántas
@@ -65,12 +65,6 @@ export const SectionTransitionModal: React.FC<Props> = ({
             </div>
           ))}
         </dl>
-        {sinResponder > 0 && (
-          <p className="mt-3 flex items-start gap-2 text-sm text-estado-alerta">
-            <AlertTriangle aria-hidden="true" className="w-4 h-4 mt-0.5 shrink-0" />
-            Las preguntas sin responder cuentan como incorrectas.
-          </p>
-        )}
 
         <div className="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5">
           <button

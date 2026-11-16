@@ -14,7 +14,7 @@ export const PaginaPruebas: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
-      <TituloPagina titulo="Pruebas" apoyo="El simulacro completo mide tu nivel. Los sprints de 15 minutos te ayudan a practicar un tema." />
+      <TituloPagina titulo="Pruebas" />
 
       <div className="mt-6 border-[0.8px] border-key-negro">
         <BloqueSimulacro onEmpezar={() => empezar('simulacro')} />
