@@ -6,9 +6,11 @@ import { rutas } from '../../rutas';
 import { BotonPastilla } from '../../components/landing/BotonPastilla';
 import { DatosEstudiante, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
+import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
+import { nivelDe, puntajeDeIntento, ultimoSimulacro } from '../../estado/puntaje';
 
 /**
- * Mis resultados (/inicio/resultados): tres datos y el historial en una tabla de líneas
+ * Mis resultados (/inicio/resultados): tu nivel según el último simulacro y el historial en una tabla de líneas
  * finas (en celular, filas apiladas). Cada intento abre su resultado y solucionario.
  */
 function duracion(segundos: number): string {
@@ -31,11 +33,10 @@ export const PaginaMisResultados: React.FC = () => {
       <TituloPagina titulo="Mis resultados" apoyo="Cada intento guarda tus respuestas y su solucionario." />
 
       <div className="mt-6 max-w-[720px]">
-        <DatosEstudiante
-          pruebas={mios.length}
-          precision={estudiante.getAverageAccuracy(intentos)}
-          mejorSimulacro={estudiante.getBestSimulacroScore(intentos)}
-        />
+        <DatosEstudiante pruebas={mios.length} ultimoSimulacro={ultimoSimulacro(mios)} />
+        <div className="mt-3">
+          <EscalaNiveles puntaje={ultimoSimulacro(mios)?.scaledScore ?? null} compacta />
+        </div>
       </div>
 
       {mios.length === 0 ? (
@@ -54,8 +55,8 @@ export const PaginaMisResultados: React.FC = () => {
                 <th scope="col" className="px-6 py-3 font-medium">Prueba</th>
                 <th scope="col" className="px-4 py-3 font-medium">Fecha</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Correctas</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Precisión</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Puntaje</th>
+                <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Tiempo</th>
                 <th scope="col" className="px-6 py-3"><span className="sr-only">Solucionario</span></th>
               </tr>
@@ -76,13 +77,14 @@ export const PaginaMisResultados: React.FC = () => {
                     <span className="md:hidden text-key-texto-suave font-sans">Correctas </span>
                     {a.totalCorrect}/{a.totalQuestions}
                   </td>
-                  <td className="md:px-4 md:py-4 md:text-right font-mono-num font-semibold max-md:text-sm">
-                    <span className="md:hidden text-key-texto-suave font-sans font-normal">Precisión </span>
-                    {a.percentage}%
-                  </td>
                   <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
-                    {a.scaledScore}
+                    {a.mode === 'simulacro' ? a.scaledScore : '—'}
+                  </td>
+                  <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
+                    <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
+                    {nivelDe(puntajeDeIntento(a).puntaje).nombre}
+                    {a.mode !== 'simulacro' && <span className="block text-xs font-normal text-key-texto-suave">estimado del tema</span>}
                   </td>
                   <td className="md:px-4 md:py-4 md:text-right font-mono-num text-key-texto max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-sans">Tiempo </span>

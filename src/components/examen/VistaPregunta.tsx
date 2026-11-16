@@ -1,0 +1,190 @@
+import React, { useId, useState } from 'react';
+import type { GrupoPaa, PreguntaPaa } from '../../types/exam';
+import { grupoDe } from '../../estado/banco';
+import { respuestaAbiertaValida } from '../../estado/banco';
+import { BarraPregunta, Opciones } from './piezas';
+import { TextoPaa } from './TextoPaa';
+import { useEstadoPregunta } from './useEstadoPregunta';
+
+interface Props {
+  pregunta: PreguntaPaa;
+  posicion: number;
+  total: number;
+  respuesta?: string;
+  marcada: boolean;
+  onResponder: (respuesta: string) => void;
+  onMarcar: () => void;
+}
+
+const tieneTexto = (g?: GrupoPaa) => Boolean(g && (g.cuerpo || g.textos.length));
+
+/** Una figura del folleto, con su descripción como texto alternativo. */
+const Figura: React.FC<{ src: string; descripcion?: string }> = ({ src, descripcion }) => (
+  <figure className="my-2 flex justify-center">
+    <img
+      src={src}
+      alt={descripcion ?? 'Figura del ejercicio'}
+      className="max-h-[38vh] w-auto max-w-full object-contain"
+      loading="lazy"
+    />
+  </figure>
+);
+
+/** El texto de un grupo: la lectura (o las lecturas A y B), el segmento de Redacción o la gráfica. */
+const TextoGrupo: React.FC<{ grupo: GrupoPaa; parte: PreguntaPaa['parte'] }> = ({ grupo, parte }) => {
+  const marcadores = parte === 'redaccion' ? 'enunciados' : parte === 'lectura' ? 'lineas' : undefined;
+  return (
+    <div className="text-[16px] leading-[1.8] text-key-texto">
+      {grupo.encabezado && <p className="text-sm font-semibold text-key-tinta mb-2">{grupo.encabezado}</p>}
+      {grupo.introduccion && <p className="italic text-key-texto-suave mb-5">{grupo.introduccion}</p>}
+      {grupo.cuerpo && <TextoPaa texto={grupo.cuerpo} marcadores={marcadores} />}
+      {grupo.textos.map((t) => (
+        <section key={t.titulo} className="mt-6 first:mt-0">
+          <h3 className="text-base font-semibold text-key-tinta mb-2">{t.titulo}</h3>
+          <TextoPaa texto={t.cuerpo} marcadores={marcadores} />
+        </section>
+      ))}
+      {grupo.figura && <Figura src={grupo.figura} descripcion={grupo.descripcionFigura} />}
+      {grupo.notas.length > 0 && (
+        <div className="mt-6 pt-3 border-t-[0.8px] border-key-gris text-sm text-key-texto-suave space-y-1">
+          {grupo.notas.map((n) => (
+            <TextoPaa key={n} texto={n} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+/** Respuesta abierta (ejercicios 46 al 55): un campo y las reglas para escribir el número. */
+const RespuestaAbierta: React.FC<{
+  pregunta: PreguntaPaa;
+  respuesta?: string;
+  instrucciones?: string;
+  onResponder: (r: string) => void;
+}> = ({ pregunta, respuesta = '', instrucciones, onResponder }) => {
+  const id = useId();
+  const invalida = respuesta !== '' && !respuestaAbiertaValida(respuesta);
+  return (
+    <div className="border-[0.8px] border-key-negro p-5">
+      <label htmlFor={id} className="block font-semibold text-key-tinta">
+        Tu respuesta a la pregunta {pregunta.numero}
+      </label>
+      <p id={`${id}-ayuda`} className="mt-1 text-sm text-key-texto-suave">
+        Escribe un número entero, decimal (2.5) o una fracción (7/12). Hasta cuatro caracteres, como en la hoja de respuestas.
+      </p>
+      <input
+        id={id}
+        value={respuesta}
+        onChange={(e) => onResponder(e.target.value.replace(/[^0-9./,]/g, '').slice(0, 4))}
+        inputMode="decimal"
+        autoComplete="off"
+        aria-invalid={invalida}
+        aria-describedby={`${id}-ayuda${invalida ? ` ${id}-error` : ''}`}
+        className={`mt-3 w-40 h-14 px-4 border-[0.8px] font-mono-num text-2xl text-key-tinta text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
+          invalida ? 'border-estado-error' : 'border-key-negro'
+        }`}
+      />
+      {invalida && (
+        <p id={`${id}-error`} className="mt-2 text-sm text-estado-error">
+          Así no se puede calificar. Revisa que sea un número o una fracción, por ejemplo 2.5 o 7/12.
+        </p>
+      )}
+      {instrucciones && (
+        <details className="mt-4 text-sm text-key-texto">
+          <summary className="cursor-pointer font-semibold text-key-tinta">Reglas para escribir la respuesta</summary>
+          <div className="mt-3">
+            <TextoPaa texto={instrucciones} />
+          </div>
+        </details>
+      )}
+    </div>
+  );
+};
+
+/**
+ * Una pregunta de la Prueba de práctica (ADR examen/0003). Con lectura o segmento, el texto y la
+ * pregunta van lado a lado en un marco (en celular, «Texto · Pregunta» en dos celdas). En
+ * Matemáticas, una columna. Cada panel se desplaza por dentro: la pantalla no hace scroll.
+ */
+export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, respuesta, marcada, onResponder, onMarcar }) => {
+  const grupo = grupoDe(pregunta.grupo);
+  const conTexto = tieneTexto(grupo);
+  const { tachadas, tachar } = useEstadoPregunta(pregunta.id);
+  const [vista, setVista] = useState<'texto' | 'pregunta'>('pregunta');
+
+  const columnaPregunta = (
+    <div className="space-y-5">
+      <BarraPregunta pregunta={pregunta} posicion={posicion} total={total} marcada={marcada} onMarcar={onMarcar} />
+      {!conTexto && grupo?.encabezado && !grupo.instrucciones && (
+        <p className="text-sm font-semibold text-key-tinta">{grupo.encabezado}</p>
+      )}
+      {!conTexto && grupo?.figura && <Figura src={grupo.figura} descripcion={grupo.descripcionFigura} />}
+      {pregunta.figura && <Figura src={pregunta.figura} descripcion={pregunta.descripcionFigura} />}
+      <TextoPaa texto={pregunta.enunciado} className="text-lg leading-relaxed text-key-tinta" />
+      {pregunta.tipo === 'opcion' ? (
+        <Opciones
+          pregunta={pregunta}
+          seleccion={respuesta}
+          tachadas={tachadas}
+          onSeleccionar={onResponder}
+          onTachar={tachar}
+          columnas={pregunta.parte === 'matematicas' ? 2 : 1}
+        />
+      ) : (
+        <RespuestaAbierta
+          pregunta={pregunta}
+          respuesta={respuesta}
+          instrucciones={grupo?.instrucciones}
+          onResponder={onResponder}
+        />
+      )}
+    </div>
+  );
+
+  if (!conTexto || !grupo) {
+    return (
+      <div className="h-full overflow-y-auto custom-scrollbar">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-6">{columnaPregunta}</div>
+      </div>
+    );
+  }
+
+  const celda = (activa: boolean) =>
+    `h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+      activa ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
+    }`;
+  const etiquetaTexto = pregunta.parte === 'redaccion' ? 'Texto' : 'Lectura';
+
+  return (
+    <div className="h-full flex flex-col max-w-7xl mx-auto w-full lg:px-6 lg:py-5">
+      <div role="group" aria-label="Ver" className="lg:hidden grid grid-cols-2 px-5 py-3 shrink-0">
+        <button type="button" aria-pressed={vista === 'texto'} onClick={() => setVista('texto')} className={celda(vista === 'texto')}>
+          {etiquetaTexto}
+        </button>
+        <button type="button" aria-pressed={vista === 'pregunta'} onClick={() => setVista('pregunta')} className={celda(vista === 'pregunta')}>
+          Pregunta {pregunta.numero}
+        </button>
+      </div>
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:border-[0.8px] border-key-negro">
+        <section
+          // El texto se desplaza: con Tab se puede recorrer con el teclado (axe).
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={0}
+          aria-label={etiquetaTexto}
+          className={`min-h-0 overflow-y-auto custom-scrollbar px-5 sm:px-7 py-6 lg:border-r-[0.8px] border-key-negro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
+            vista === 'texto' ? 'block' : 'hidden lg:block'
+          }`}
+        >
+          <TextoGrupo grupo={grupo} parte={pregunta.parte} />
+        </section>
+        <section
+          aria-label={`Pregunta ${pregunta.numero}`}
+          className={`min-h-0 overflow-y-auto custom-scrollbar px-5 sm:px-7 py-6 ${vista === 'pregunta' ? 'block' : 'hidden lg:block'}`}
+        >
+          {columnaPregunta}
+        </section>
+      </div>
+    </div>
+  );
+};

@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';
-import { test, expect } from './ayudantes';
+import { test, expect, empezarParte, terminarAhora } from './ayudantes';
 
 /**
  * Revisión automática de accesibilidad (WCAG 2.1 A y AA) con axe-core en cada pantalla.
@@ -60,9 +60,9 @@ test.describe('Teclado: todo lo que recibe foco lo muestra', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     expect(await focoSinIndicador(page), '/inicio').toEqual([]);
 
-    await page.goto('/examen/sprint-math-1');
+    await page.goto('/examen/sprint-m1');
     await page.getByRole('button', { name: 'Empezar examen' }).click();
-    await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible();
+    await empezarParte(page);
     expect(await focoSinIndicador(page, 25), 'examen').toEqual([]);
   });
 
@@ -98,17 +98,15 @@ test.describe('Accesibilidad (axe, WCAG AA)', () => {
 
   test('examen y solucionario', async ({ page }) => {
     await entrarComo(page, 'stu-1');
-    await page.goto('/examen/sprint-read-2');
+    await page.goto('/examen/sprint-r1');
     expect(await revisar(page), 'empezar examen').toEqual([]);
     await page.getByRole('button', { name: 'Empezar examen' }).click();
-    await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible();
+    expect(await revisar(page), 'instrucciones').toEqual([]);
+    await empezarParte(page);
     expect(await revisar(page), 'examen').toEqual([]);
 
     await page.getByRole('radio').first().click();
-    await page.getByRole('button', { name: /Siguiente/ }).click();
-    await page.getByRole('radio').first().click();
-    await page.getByRole('button', { name: /Entregar y Guardar/ }).click();
-    await page.getByRole('button', { name: /Guardar y Ver Resultados/ }).click();
+    await terminarAhora(page);
     await expect(page).toHaveURL(/\/resultados\//);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     expect(await revisar(page), 'solucionario').toEqual([]);

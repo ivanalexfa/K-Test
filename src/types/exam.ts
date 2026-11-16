@@ -4,74 +4,83 @@ export type UserRole = 'student' | 'teacher';
 
 export type TestMode = 'simulacro' | 'sprint_reading' | 'sprint_math';
 
+/** Área que puntúa de 200 a 800: Lectura y Redacción juntas, y Matemáticas. */
+export type SectionType = 'reading' | 'math';
+
+/** Partes de la Prueba de práctica de la PAA, en el orden de la prueba. */
+export type ParteId = 'lectura' | 'redaccion' | 'matematicas';
+
+/** Una respuesta: la letra (A–D) o, en respuesta abierta, lo que escribió el estudiante. */
+export type Respuesta = string;
+
 export interface SprintConfig {
   id: string;
   code: string;
   title: string;
-  section: SectionType;
+  parte: ParteId;
   mode: TestMode;
   durationMinutes: number;
-  difficulty: 'Básico' | 'Intermedio' | 'Avanzado';
   description: string;
   topics: string[];
   questionIds: string[];
 }
 
-export interface QuestionOption {
+export interface OpcionPaa {
   id: OptionId;
-  text: string;
+  texto: string;
 }
 
-export interface PassageLine {
-  lineNumber: number;
-  text: string;
-  isParagraphStart?: boolean;
-}
-
-export interface ReadingPassage {
+export interface PreguntaPaa {
   id: string;
-  title: string;
-  authorOrSource: string;
-  preamble: string;
-  tag: string;
-  lines: PassageLine[];
+  parte: ParteId;
+  /** Número de la pregunta en su parte, como en el folleto. */
+  numero: number;
+  grupo: string;
+  tipo: 'opcion' | 'abierta';
+  enunciado: string;
+  opciones: OpcionPaa[];
+  /** Imagen recortada del folleto y su descripción (texto alternativo). */
+  figura?: string;
+  descripcionFigura?: string;
+  /** Letra correcta, o la primera respuesta aceptada en las abiertas. */
+  clave: string;
+  /** Respuestas abiertas aceptadas (por ejemplo, «1/9» y «.111»). */
+  aceptadas?: string[];
 }
 
-export type SectionType = 'reading' | 'math';
-
-export interface ExamQuestion {
+/** Un bloque de la prueba: una lectura, un segmento de redacción o un grupo de ejercicios. */
+export interface GrupoPaa {
   id: string;
-  numberInSection: number;
-  section: SectionType;
-  category: string;
-  passageId?: string;
-  referencedLines?: number[];
-  referencedLinesLabel?: string;
-  prompt: string;
-  mathEquationBlock?: string;
-  options: QuestionOption[];
-  correctOption: OptionId;
-  explanation: string;
+  encabezado?: string;
+  introduccion?: string;
+  instrucciones?: string;
+  cuerpo?: string;
+  figura?: string;
+  descripcionFigura?: string;
+  notas: string[];
+  /** Lecturas dobles (Lectura A y Lectura B). */
+  textos: { titulo: string; cuerpo: string }[];
+  preguntas: string[];
 }
 
-export interface ExamSectionConfig {
-  id: SectionType;
-  title: string;
-  subtitle: string;
-  durationMinutes: number;
-  description: string;
-  questions: ExamQuestion[];
+export interface PartePaa {
+  id: ParteId;
+  numero: number;
+  titulo: string;
+  area: SectionType;
+  minutos: number;
+  ejercicios: number;
+  instrucciones: string;
+  referencia?: string;
+  figuraReferencia?: string;
+  grupos: GrupoPaa[];
 }
 
-export interface MockPaaExamData {
-  examTitle: string;
-  institution: string;
-  tagline: string;
-  passages: Record<string, ReadingPassage>;
-  sections: {
-    reading: ExamSectionConfig;
-    math: ExamSectionConfig;
-  };
+export interface SimulacroPaa {
+  titulo: string;
+  fuente: string;
+  partes: PartePaa[];
+  preguntas: Record<string, PreguntaPaa>;
 }
 
 export interface UserRecord {
@@ -82,6 +91,7 @@ export interface UserRecord {
   cohort: string;
   createdAt: string;
 }
+
 
 export interface StudyMaterial {
   id: string;
@@ -117,6 +127,6 @@ export interface TestAttemptRecord {
   percentage: number;
   scaledScore: number;
   durationSeconds: number;
-  answers: Record<string, OptionId>;
+  answers: Record<string, Respuesta>;
   completedAt: string;
 }

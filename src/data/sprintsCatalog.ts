@@ -1,85 +1,101 @@
-import { SprintConfig } from '../types/exam';
+import type { ParteId, SprintConfig } from '../types/exam';
+
+/**
+ * Sprints por tema con los ejercicios de la Prueba de práctica (ADR examen/0003).
+ * Todos duran 15 minutos y llevan una cantidad de preguntas proporcional a ese tiempo: la PAA da
+ * cerca de un minuto por pregunta (Lectura 50/45, Redacción 30/25, Matemáticas 60/55). Las lecturas
+ * y los segmentos de Redacción no se parten: cada sprint toma bloques completos.
+ */
+const ids = (parte: ParteId, numeros: number[]) => numeros.map((n) => `${parte}-${n}`);
+const rango = (desde: number, hasta: number) => Array.from({ length: hasta - desde + 1 }, (_, i) => desde + i);
 
 export const SPRINTS_CATALOG: SprintConfig[] = [
-  // ================= SPRINTS DE LECTURA Y REDACCIÓN =================
   {
-    id: 'sprint-read-1',
-    code: 'SPRINT L-01',
-    title: 'Comprensión Científica: Vocabulario en Contexto e Inferencia',
-    section: 'reading',
-    mode: 'sprint_reading',
-    durationMinutes: 4,
-    difficulty: 'Intermedio',
-    description:
-      'Analiza el pasaje sobre arquitectura de nanosatélites CubeSat, identificando sentido contextual y estructura argumentativa por líneas citadas.',
-    topics: ['Vocabulario en Contexto', 'Inferencia Científica', 'Estructura Textual'],
-    questionIds: ['read-1', 'read-2', 'read-3'],
-  },
-  {
-    id: 'sprint-read-2',
-    code: 'SPRINT L-02',
-    title: 'Redacción Indirecta: Concisión, Normativa y Conectores',
-    section: 'reading',
-    mode: 'sprint_reading',
-    durationMinutes: 3,
-    difficulty: 'Intermedio',
-    description:
-      'Evalúa la economía verbal, eliminación de giros perifrásticos redundantes y el uso preciso de conectores adversativos en textos de ingeniería.',
-    topics: ['Economía Verbal', 'Corrección Normativa', 'Cohesión y Conectores'],
-    questionIds: ['read-4', 'read-5'],
-  },
-  {
-    id: 'sprint-read-3',
-    code: 'SPRINT L-03',
-    title: 'Sprint Integral de Lectura y Redacción PAA',
-    section: 'reading',
-    mode: 'sprint_reading',
-    durationMinutes: 6,
-    difficulty: 'Avanzado',
-    description:
-      'Entrenamiento cronometrado que combina los dos pasajes completos (comprensión lectora y redacción indirecta) bajo presión de tiempo real.',
-    topics: ['Lectura Crítica', 'Redacción Indirecta', 'Citas de Líneas'],
-    questionIds: ['read-1', 'read-2', 'read-3', 'read-4', 'read-5'],
-  },
-
-  // ================= SPRINTS DE MATEMÁTICAS =================
-  {
-    id: 'sprint-math-1',
-    code: 'SPRINT M-01',
-    title: 'Geometría Espacial, Volúmenes y Triángulos Especiales',
-    section: 'math',
+    id: 'sprint-m1',
+    code: 'M-01',
+    title: 'Números y operaciones',
+    parte: 'matematicas',
     mode: 'sprint_math',
-    durationMinutes: 4,
-    difficulty: 'Intermedio',
-    description:
-      'Problemas enfocados en cilindros, conos, triángulos notables 30°-60°-90° y figuras inscritas usando la hoja de fórmulas geométricas PAA.',
-    topics: ['Volúmenes 3D', 'Triángulos 30°-60°-90°', 'Áreas Sombreadas'],
-    questionIds: ['math-1', 'math-2', 'math-5'],
+    durationMinutes: 15,
+    description: 'Recta numérica, proporciones, primos y factores, porcentajes, radicales y exponentes.',
+    topics: ['Aritmética', 'Porcentajes', 'Exponentes y radicales'],
+    questionIds: ids('matematicas', [...rango(1, 11), 14, 46, 47]),
   },
   {
-    id: 'sprint-math-2',
-    code: 'SPRINT M-02',
-    title: 'Álgebra Estratégica: Sistemas y Modelos Cuadráticos',
-    section: 'math',
+    id: 'sprint-m2',
+    code: 'M-02',
+    title: 'Datos, estadística y probabilidad',
+    parte: 'matematicas',
     mode: 'sprint_math',
-    durationMinutes: 3,
-    difficulty: 'Básico',
-    description:
-      'Resolución ágil de sistemas lineales por diferencia de cuadrados y optimización de máximos/mínimos en funciones cuadráticas.',
-    topics: ['Diferencia de Cuadrados', 'Sistemas Lineales', 'Parábola y Vértice'],
-    questionIds: ['math-3', 'math-4'],
+    durationMinutes: 15,
+    description: 'Probabilidad, conteo, gráficas, moda, mediana, desviación estándar y tallo y hoja.',
+    topics: ['Probabilidad', 'Estadística', 'Gráficas'],
+    questionIds: ids('matematicas', [12, 13, ...rango(15, 20), 48, 49]),
   },
   {
-    id: 'sprint-math-3',
-    code: 'SPRINT M-03',
-    title: 'Sprint Integral de Razonamiento Matemático PAA',
-    section: 'math',
+    id: 'sprint-m3',
+    code: 'M-03',
+    title: 'Álgebra y funciones',
+    parte: 'matematicas',
     mode: 'sprint_math',
-    durationMinutes: 6,
-    difficulty: 'Avanzado',
-    description:
-      'Batería completa de los 5 problemas cuantitativos (geometría, álgebra y funciones) para medir velocidad y precisión matemática.',
-    topics: ['Geometría PAA', 'Álgebra', 'Funciones'],
-    questionIds: ['math-1', 'math-2', 'math-3', 'math-4', 'math-5'],
+    durationMinutes: 15,
+    description: 'Ecuaciones, lenguaje algebraico, dominio y evaluación de funciones, pendiente y variación.',
+    topics: ['Ecuaciones', 'Funciones', 'Modelos'],
+    questionIds: ids('matematicas', [...rango(21, 33), 50, 51, 52]),
+  },
+  {
+    id: 'sprint-m4',
+    code: 'M-04',
+    title: 'Geometría y medición',
+    parte: 'matematicas',
+    mode: 'sprint_math',
+    durationMinutes: 15,
+    description: 'Triángulos, ángulos, círculos, áreas y volúmenes de cuerpos geométricos.',
+    topics: ['Ángulos', 'Áreas', 'Volúmenes'],
+    questionIds: ids('matematicas', [...rango(34, 45), 53, 54, 55]),
+  },
+  {
+    id: 'sprint-r1',
+    code: 'R-01',
+    title: 'Redacción: segmentos I y II',
+    parte: 'redaccion',
+    mode: 'sprint_reading',
+    durationMinutes: 15,
+    description: 'Idea principal, enunciados que sobran, estilo y orden de un texto descriptivo.',
+    topics: ['Cohesión', 'Estilo', 'Orden de ideas'],
+    questionIds: ids('redaccion', rango(1, 14)),
+  },
+  {
+    id: 'sprint-r2',
+    code: 'R-02',
+    title: 'Redacción: segmentos III y IV',
+    parte: 'redaccion',
+    mode: 'sprint_reading',
+    durationMinutes: 15,
+    description: 'Conectores, concordancia, puntuación y precisión del vocabulario.',
+    topics: ['Conectores', 'Normativa', 'Vocabulario'],
+    questionIds: ids('redaccion', rango(15, 25)),
+  },
+  {
+    id: 'sprint-l1',
+    code: 'L-01',
+    title: 'Lectura: textos informativos',
+    parte: 'lectura',
+    mode: 'sprint_reading',
+    durationMinutes: 15,
+    description: 'Dos textos de ciencia y sociedad: idea principal, vocabulario en contexto e inferencias.',
+    topics: ['Idea principal', 'Vocabulario', 'Inferencia'],
+    questionIds: ids('lectura', rango(12, 25)),
+  },
+  {
+    id: 'sprint-l2',
+    code: 'L-02',
+    title: 'Lectura: lecturas comparadas',
+    parte: 'lectura',
+    mode: 'sprint_reading',
+    durationMinutes: 15,
+    description: 'Dos lecturas sobre matemáticas y arte, y la relación entre ellas.',
+    topics: ['Comparación', 'Propósito del autor', 'Argumentación'],
+    questionIds: ids('lectura', rango(33, 45)),
   },
 ];

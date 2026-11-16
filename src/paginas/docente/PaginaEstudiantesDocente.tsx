@@ -14,6 +14,7 @@ import {
   type Nivel,
 } from '../../components/docente/datos';
 import { KEY_ADMISSION_COHORTS } from '../../data/cohortsCatalog';
+import { nivelDe } from '../../estado/puntaje';
 
 /**
  * Estudiantes (/docente): una fila por estudiante, con sus cifras y «Ver ficha».
@@ -62,15 +63,15 @@ export const PaginaEstudiantesDocente: React.FC = () => {
         (ciclo === 'sin-ciclo'
           ? !r.estudiante.cohort || r.estudiante.cohort.trim() === ''
           : r.estudiante.cohort === ciclo)) &&
-      enNivel(r.precision, nivel),
+      enNivel(r.puntaje, nivel),
   );
   const hayFiltros = Boolean(texto) || ciclo !== 'all' || nivel !== 'all';
 
-  const conIntentos = resumenes.filter((r) => r.precision !== null);
-  const precisionGeneral = conIntentos.length
-    ? Math.round(conIntentos.reduce((s, r) => s + (r.precision ?? 0), 0) / conIntentos.length)
+  const conSimulacro = resumenes.filter((r) => r.puntaje !== null);
+  const promedio = conSimulacro.length
+    ? Math.round(conSimulacro.reduce((s, r) => s + (r.puntaje ?? 0), 0) / conSimulacro.length)
     : null;
-  const refuerzo = conIntentos.filter((r) => (r.precision ?? 100) < 60).length;
+  const emergentes = conSimulacro.filter((r) => nivelDe(r.puntaje ?? 0).id === 'emergente').length;
 
   return (
     <>
@@ -83,9 +84,9 @@ export const PaginaEstudiantesDocente: React.FC = () => {
         {[
           ['Estudiantes', String(resumenes.length)],
           ['Intentos', String(intentos.length)],
-          ['Precisión promedio', precisionGeneral === null ? '—' : `${precisionGeneral}%`],
-          ['Necesitan refuerzo', String(refuerzo)],
-        ].map(([termino, valor], i) => (
+          ['Puntaje promedio', promedio === null ? '—' : String(promedio), promedio === null ? 'Sin simulacros' : nivelDe(promedio).nombre],
+          ['En nivel Emergente', String(emergentes)],
+        ].map(([termino, valor, apoyo], i) => (
           <div
             key={termino}
             className={`px-5 py-4 border-key-negro ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
@@ -94,6 +95,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
           >
             <dt className="text-sm text-key-texto-suave">{termino}</dt>
             <dd className="mt-1 text-2xl font-semibold text-key-tinta font-mono-num">{valor}</dd>
+            {apoyo && <dd className="text-sm text-key-tinta">{apoyo}</dd>}
           </div>
         ))}
       </dl>
@@ -173,8 +175,9 @@ export const PaginaEstudiantesDocente: React.FC = () => {
               <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
                 <th scope="col" className="px-6 py-3 font-medium">Estudiante</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Pruebas</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Precisión</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Lectura</th>
+                <th scope="col" className="px-4 py-3 font-medium text-right">Simulacro</th>
+                <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
+                <th scope="col" className="px-4 py-3 font-medium text-right">Lectura y Redacción</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Matemáticas</th>
                 <th scope="col" className="px-4 py-3 font-medium">Última prueba</th>
                 <th scope="col" className="px-6 py-3"><span className="sr-only">Ficha</span></th>
@@ -182,7 +185,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
             </thead>
             <tbody>
               {visibles.map((r) => {
-                const pct = (v: number | null) => (v === null ? '—' : `${v}%`);
+                const cifra = (v: number | null) => (v === null ? '—' : String(v));
                 return (
                   <tr
                     key={r.estudiante.id}
@@ -205,22 +208,24 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                       {r.intentos.length}
                     </td>
                     <td className="md:px-4 md:py-4 md:text-right font-mono-num font-semibold max-md:text-sm">
-                      <span className="md:hidden text-key-texto-suave font-sans font-normal">Precisión </span>
-                      <span className={r.precision !== null && r.precision < 60 ? 'text-estado-error' : ''}>
-                        {pct(r.precision)}
-                      </span>
+                      <span className="md:hidden text-key-texto-suave font-sans font-normal">Simulacro </span>
+                      {cifra(r.puntaje)}
+                    </td>
+                    <td className="md:px-4 md:py-4 max-md:text-sm">
+                      <span className="md:hidden text-key-texto-suave">Nivel </span>
+                      {r.puntaje === null ? <span className="text-key-texto-suave whitespace-nowrap">Sin simulacro</span> : <span className="whitespace-nowrap">{nivelDe(r.puntaje).nombre}</span>}
                     </td>
                     <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
-                      <span className="md:hidden text-key-texto-suave font-sans">Lectura </span>
-                      {pct(r.lectura)}
+                      <span className="md:hidden text-key-texto-suave font-sans">Lectura y Redacción </span>
+                      {cifra(r.lectura)}
                     </td>
                     <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
                       <span className="md:hidden text-key-texto-suave font-sans">Matemáticas </span>
-                      {pct(r.matematicas)}
+                      {cifra(r.matematicas)}
                     </td>
                     <td className="md:px-4 md:py-4 text-key-texto max-md:text-sm max-md:col-span-2">
                       <span className="md:hidden text-key-texto-suave">Última prueba </span>
-                      {r.ultimo ? formatoFecha.format(new Date(r.ultimo)) : 'Sin pruebas'}
+                      <span className="whitespace-nowrap">{r.ultimo ? formatoFecha.format(new Date(r.ultimo)) : 'Sin pruebas'}</span>
                     </td>
                     <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                       <Link

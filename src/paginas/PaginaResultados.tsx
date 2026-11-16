@@ -3,14 +3,13 @@ import { Link, useNavigate, useParams, useLocation } from 'react-router';
 import { ResultsView } from '../components/ResultsView';
 import { useSesion } from '../estado/useSesion';
 import { useExamen } from '../estado/useExamen';
-import { examData } from '../estado/examenes';
+import { preguntasDeIntento, preguntasDelExamen } from '../estado/banco';
 import { rutas } from '../rutas';
-import type { ExamQuestion, TestAttemptRecord } from '../types/exam';
 
 /**
  * Resultados y solucionario de un intento: /resultados/<id>.
- * Justo después de entregar se usa lo que dejó el examen (incluye las preguntas del
- * sprint); al abrir un intento del historial se arma desde lo guardado, como antes.
+ * Justo después de entregar se usa lo que dejó el examen; al abrir un intento del historial
+ * se arma desde lo guardado (el simulacro o las preguntas de su sprint).
  * `/resultados/ultimo` muestra el examen recién entregado si no se pudo guardar.
  */
 export const PaginaResultados: React.FC = () => {
@@ -33,16 +32,10 @@ export const PaginaResultados: React.FC = () => {
     (intentoId === 'ultimo' || (ultimoResultado.intentoId && ultimoResultado.intentoId === intentoId));
 
   if (esElUltimo && ultimoResultado) {
-    const preguntasSprint = ultimoResultado.sprint
-      ? examData.sections[ultimoResultado.sprint.section].questions
-          .filter((q) => ultimoResultado.sprint!.questionIds.includes(q.id))
-          .map((q, i) => ({ ...q, numberInSection: i + 1 }))
-      : null;
     return (
       <ResultsView
-        examData={examData}
         testMode={ultimoResultado.modo}
-        customQuestions={preguntasSprint}
+        preguntas={preguntasDelExamen(ultimoResultado.modo, ultimoResultado.sprint)}
         answers={ultimoResultado.respuestas}
         attemptRecord={ultimoResultado.intento}
         onBackToPortal={volver}
@@ -73,23 +66,11 @@ export const PaginaResultados: React.FC = () => {
 
   return (
     <ResultsView
-      examData={examData}
       testMode={intento.mode}
-      customQuestions={preguntasDeIntento(intento)}
+      preguntas={preguntasDeIntento(intento)}
       answers={intento.answers || {}}
       attemptRecord={intento}
       onBackToPortal={volver}
     />
   );
 };
-
-/** Igual que App.tsx antes del router: los sprints se reconstruyen con lo que se respondió. */
-function preguntasDeIntento(intento: TestAttemptRecord): ExamQuestion[] | null {
-  if (intento.mode === 'simulacro') return null;
-  return [...examData.sections.reading.questions, ...examData.sections.math.questions].filter(
-    (q) =>
-      q.id in (intento.answers || {}) ||
-      (intento.mode === 'sprint_reading' && q.section === 'reading') ||
-      (intento.mode === 'sprint_math' && q.section === 'math'),
-  );
-}

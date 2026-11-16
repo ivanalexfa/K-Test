@@ -16,6 +16,8 @@ import {
   Vacio,
 } from '../../components/estudiante/piezas';
 import { MATERIA } from '../../components/estudiante/formato';
+import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
+import { textoMeta, ultimoSimulacro } from '../../estado/puntaje';
 
 /**
  * Inicio del estudiante (/inicio), versión A1 (ADR estudiante/0001):
@@ -33,6 +35,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
   const mios = [...estudiante.getMyAttempts(intentos)].sort((a, b) =>
     b.completedAt.localeCompare(a.completedAt),
   );
+  const simulacro = ultimoSimulacro(mios);
 
   return (
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:pt-7 lg:pb-6">
@@ -65,11 +68,15 @@ export const PaginaInicioEstudiante: React.FC = () => {
               enlace={{ texto: 'Ver historial', ruta: rutas.misResultados }}
             />
             <div className="mt-4">
-              <DatosEstudiante
-                pruebas={mios.length}
-                precision={estudiante.getAverageAccuracy(intentos)}
-                mejorSimulacro={estudiante.getBestSimulacroScore(intentos)}
-              />
+              <DatosEstudiante pruebas={mios.length} ultimoSimulacro={simulacro} />
+            </div>
+            <div className="mt-3">
+              <EscalaNiveles puntaje={simulacro ? simulacro.scaledScore : null} compacta />
+              <p className="mt-2 text-sm text-key-texto">
+                {simulacro
+                  ? textoMeta(simulacro.scaledScore)
+                  : 'Haz el simulacro completo para conocer tu nivel. Tu meta: llegar a Competente.'}
+              </p>
             </div>
             {mios.length === 0 ? (
               <div className="mt-4">
@@ -77,7 +84,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
               </div>
             ) : (
               <ul className="mt-2">
-                {mios.slice(0, 2).map((a) => (
+                {mios.slice(0, 1).map((a) => (
                   <FilaIntento key={a.id} intento={a} />
                 ))}
               </ul>

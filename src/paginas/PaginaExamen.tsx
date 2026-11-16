@@ -2,17 +2,19 @@ import React, { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { ChevronLeft, ChevronRight, LayoutGrid, CheckCircle2 } from 'lucide-react';
 import { Header } from '../components/Header';
-import { ReadingQuestionView } from '../components/ReadingQuestionView';
-import { MathQuestionView } from '../components/MathQuestionView';
+import { VistaPregunta } from '../components/examen/VistaPregunta';
+import { TextoPaa } from '../components/examen/TextoPaa';
 import { FormulaModal } from '../components/FormulaModal';
 import { QuestionNavigatorModal } from '../components/QuestionNavigatorModal';
 import { SectionTransitionModal } from '../components/SectionTransitionModal';
+import { LogoKey } from '../components/brand/LogoKey';
 import { useExamen } from '../estado/useExamen';
-import { examData, examenDeClave, tituloDeExamen } from '../estado/examenes';
+import { examenDeClave, tituloDeExamen } from '../estado/examenes';
+import { ORDEN_PARTES, parteDe, preguntasDelExamen } from '../estado/banco';
 import { rutas } from '../rutas';
 
 /**
- * Examen en curso: /examen/simulacro, /examen/lectura, /examen/matematicas o /examen/<id de sprint>.
+ * Examen en curso: /examen/simulacro o /examen/<id de sprint>. ADR examen/0003.
  *
  * Si se llega a la URL sin un examen en curso (enlace directo o recarga a mitad del examen),
  * se muestra una pantalla para empezarlo: nunca se reinicia solo ni se pierden respuestas
@@ -27,7 +29,7 @@ export const PaginaExamen: React.FC = () => {
   if (examen.enCurso !== clave) {
     return <EmpezarExamen titulo={tituloDeExamen(clave)} onEmpezar={() => examen.iniciar(definicion.modo, definicion.sprint)} />;
   }
-  return <ExamenEnCurso />;
+  return examen.enIntro ? <InstruccionesParte /> : <ExamenEnCurso />;
 };
 
 const EmpezarExamen: React.FC<{ titulo: string; onEmpezar: () => void }> = ({ titulo, onEmpezar }) => (
@@ -57,11 +59,69 @@ const EmpezarExamen: React.FC<{ titulo: string; onEmpezar: () => void }> = ({ ti
   </main>
 );
 
+/**
+ * Antes de cada parte: su nombre, tiempo, cantidad de ejercicios e instrucciones, como la portada
+ * de cada parte del folleto. El reloj empieza con «Empezar».
+ */
+const InstruccionesParte: React.FC = () => {
+  const { parte, numeroParte, totalPartes, preguntas, sprint, comenzarParte } = useExamen();
+  const minutos = sprint ? sprint.durationMinutes : parte.minutos;
+  return (
+    <div className="min-h-dvh flex flex-col bg-key-blanco">
+      <header className="h-16 px-5 sm:px-8 flex items-center border-b-[0.8px] border-key-negro">
+        <LogoKey theme="light" variant="full" />
+      </header>
+      <main className="flex-1 px-5 sm:px-8 py-8 lg:py-12">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-sm text-key-texto-suave">
+            {sprint ? `Sprint ${sprint.code}` : `Parte ${numeroParte} de ${totalPartes}`}
+          </p>
+          <h1 className="mt-1 text-[32px] leading-10 font-semibold text-key-tinta">
+            {sprint ? sprint.title : parte.titulo}
+          </h1>
+          <dl className="mt-6 grid grid-cols-2 max-w-sm border-[0.8px] border-key-negro">
+            <div className="px-5 py-3">
+              <dt className="text-sm text-key-texto-suave">Tiempo</dt>
+              <dd className="font-mono-num text-2xl font-semibold text-key-tinta">{minutos} min</dd>
+            </div>
+            <div className="px-5 py-3 border-l-[0.8px] border-key-negro">
+              <dt className="text-sm text-key-texto-suave">Ejercicios</dt>
+              <dd className="font-mono-num text-2xl font-semibold text-key-tinta">{preguntas.length}</dd>
+            </div>
+          </dl>
+          {parte.instrucciones && (
+            <section aria-labelledby="instrucciones" className="mt-8">
+              <h2 id="instrucciones" className="sr-only">
+                Instrucciones
+              </h2>
+              <TextoPaa texto={parte.instrucciones} marcadores={parte.id === 'redaccion' ? 'enunciados' : undefined} className="text-key-texto leading-relaxed [&_strong]:text-key-tinta" />
+            </section>
+          )}
+          {parte.id === 'matematicas' && (
+            <p className="mt-6 bg-key-gris-claro border-l-2 border-key-azul px-4 py-3 text-key-texto">
+              Durante esta parte puedes abrir la información de referencia con el botón «Fórmulas».
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={comenzarParte}
+            className="mt-8 h-[52px] px-8 rounded-full bg-key-azul hover:bg-key-azul-hover text-[17px] font-semibold text-key-blanco transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          >
+            Empezar {sprint ? 'sprint' : parte.titulo}
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+};
+
 const ExamenEnCurso: React.FC = () => {
   const {
     modo,
     sprint,
-    seccion,
+    parte,
+    numeroParte,
+    totalPartes,
     preguntas,
     indice,
     pregunta,
@@ -72,36 +132,31 @@ const ExamenEnCurso: React.FC = () => {
     responder,
     alternarMarca,
     avanzarSeccion,
+    terminar,
   } = useExamen();
 
   const [cronometroVisible, setCronometroVisible] = useState(true);
   const [formulasAbierto, setFormulasAbierto] = useState(false);
   const [navegadorAbierto, setNavegadorAbierto] = useState(false);
-  const [transicionAbierta, setTransicionAbierta] = useState(false);
+  const [cierreParte, setCierreParte] = useState(false);
+  const [terminarAbierto, setTerminarAbierto] = useState(false);
 
-  const configSeccion = examData.sections[seccion];
   const respondidas = preguntas.filter((q) => Boolean(respuestas[q.id])).length;
   const marcadasCount = preguntas.filter((q) => Boolean(marcadas[q.id])).length;
   const esUltima = indice === preguntas.length - 1;
-  const pasaje = pregunta.passageId ? examData.passages[pregunta.passageId] : undefined;
+  const esUltimaParte = numeroParte === totalPartes;
+  const siguiente = !esUltimaParte && !sprint ? parteDe(ORDEN_PARTES[numeroParte]) : null;
 
-  const titulo = sprint
-    ? `${sprint.code} · ${sprint.title}`
-    : modo === 'simulacro'
-      ? configSeccion.title
-      : modo === 'sprint_reading'
-        ? 'Sprint Corto · Lectura y Redacción'
-        : 'Sprint Corto · Matemáticas';
+  const todas = preguntasDelExamen(modo, sprint);
+  const respondidasExamen = todas.filter((q) => Boolean(respuestas[q.id])).length;
+  const marcadasExamen = todas.filter((q) => Boolean(marcadas[q.id])).length;
 
-  const confirmarAvance = async () => {
-    setTransicionAbierta(false);
-    await avanzarSeccion();
-  };
+  const titulo = sprint ? `Sprint ${sprint.code} · ${sprint.title}` : `Parte ${numeroParte} · ${parte.titulo}`;
 
   return (
-    <div className="min-h-dvh flex flex-col bg-key-blanco text-key-tinta">
+    <div className="h-dvh flex flex-col bg-key-blanco text-key-tinta overflow-hidden">
       <Header
-        currentSection={seccion}
+        esMatematicas={parte.id === 'matematicas'}
         sectionTitle={titulo}
         currentQuestionIndex={indice}
         totalQuestions={preguntas.length}
@@ -112,32 +167,23 @@ const ExamenEnCurso: React.FC = () => {
         onOpenNavigatorModal={() => setNavegadorAbierto(true)}
         answeredCount={respondidas}
         flaggedCount={marcadasCount}
+        onTerminar={() => setTerminarAbierto(true)}
       />
 
-      <main className="flex-1 flex flex-col">
-        {seccion === 'reading' && pasaje ? (
-          <ReadingQuestionView
-            question={pregunta}
-            passage={pasaje}
-            selectedOption={respuestas[pregunta.id]}
-            isFlagged={Boolean(marcadas[pregunta.id])}
-            onSelectOption={responder}
-            onToggleFlag={alternarMarca}
-            totalQuestionsInSection={preguntas.length}
-          />
-        ) : (
-          <MathQuestionView
-            question={pregunta}
-            selectedOption={respuestas[pregunta.id]}
-            isFlagged={Boolean(marcadas[pregunta.id])}
-            onSelectOption={responder}
-            onToggleFlag={alternarMarca}
-            onOpenFormulaModal={() => setFormulasAbierto(true)}
-          />
-        )}
+      <main className="flex-1 min-h-0">
+        <VistaPregunta
+          key={pregunta.id}
+          pregunta={pregunta}
+          posicion={indice + 1}
+          total={preguntas.length}
+          respuesta={respuestas[pregunta.id]}
+          marcada={Boolean(marcadas[pregunta.id])}
+          onResponder={responder}
+          onMarcar={alternarMarca}
+        />
       </main>
 
-      <footer className="sticky bottom-0 z-30 bg-key-blanco border-t-[0.8px] border-key-negro">
+      <footer className="shrink-0 bg-key-blanco border-t-[0.8px] border-key-negro">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-15 flex items-center justify-between gap-2">
           <button
             type="button"
@@ -174,13 +220,11 @@ const ExamenEnCurso: React.FC = () => {
           ) : (
             <button
               type="button"
-              onClick={() => setTransicionAbierta(true)}
+              onClick={() => setCierreParte(true)}
               className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
             >
               <CheckCircle2 aria-hidden="true" className="w-4 h-4" />
-              <span>
-                {modo === 'simulacro' && seccion === 'reading' ? 'Finalizar Sección 1' : 'Entregar y Guardar'}
-              </span>
+              <span>{siguiente ? `Terminar ${parte.titulo}` : 'Entregar y Guardar'}</span>
             </button>
           )}
         </div>
@@ -197,19 +241,39 @@ const ExamenEnCurso: React.FC = () => {
         answers={respuestas}
         flaggedQuestions={marcadas}
         onSelectQuestionIndex={irAPregunta}
-        onRequestFinishSection={() => setTransicionAbierta(true)}
+        onRequestFinishSection={() => setCierreParte(true)}
       />
 
       <SectionTransitionModal
-        isOpen={transicionAbierta}
-        onClose={() => setTransicionAbierta(false)}
-        testMode={modo}
-        currentSection={seccion}
-        sectionTitle={titulo}
-        totalQuestions={preguntas.length}
-        answeredCount={respondidas}
-        flaggedCount={marcadasCount}
-        onConfirmAdvance={confirmarAvance}
+        isOpen={cierreParte}
+        onClose={() => setCierreParte(false)}
+        titulo={siguiente ? `¿Terminar ${parte.titulo}?` : '¿Entregar y guardar tus resultados?'}
+        mensaje={
+          siguiente
+            ? `Como en la PAA, al pasar a ${siguiente.titulo} ya no podrás volver a cambiar tus respuestas de ${parte.titulo}.`
+            : 'Tus respuestas y tu puntaje se guardan en tu historial para que veas el solucionario.'
+        }
+        accion={siguiente ? `Pasar a ${siguiente.titulo}` : 'Guardar y Ver Resultados'}
+        respondidas={respondidas}
+        total={preguntas.length}
+        marcadas={marcadasCount}
+        onConfirmar={avanzarSeccion}
+      />
+
+      <SectionTransitionModal
+        isOpen={terminarAbierto}
+        onClose={() => setTerminarAbierto(false)}
+        titulo="¿Terminar el examen ahora?"
+        mensaje={
+          esUltimaParte
+            ? 'Se califica lo que respondiste hasta ahora y verás tus resultados.'
+            : 'Se califica lo que respondiste hasta ahora; las partes que faltan cuentan como sin responder.'
+        }
+        accion="Terminar y ver resultados"
+        respondidas={respondidasExamen}
+        total={todas.length}
+        marcadas={marcadasExamen}
+        onConfirmar={terminar}
       />
     </div>
   );

@@ -128,3 +128,19 @@ dialog.paa-dialog::backdrop {
     transform: none;
   }
 }
+
+/* Número de línea de las lecturas de la PAA (como el margen del folleto). Ver TextoPaa. */
+.marcador-linea {
+  display: inline-block;
+  min-width: 1.6em;
+  margin: 0 0.35em;
+  padding: 0 0.2em;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-key-texto-suave);
+  border: 0.8px solid var(--color-key-gris);
+  vertical-align: 0.15em;
+  user-select: none;
+}

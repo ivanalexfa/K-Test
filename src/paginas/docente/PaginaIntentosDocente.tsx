@@ -6,7 +6,8 @@ import { rutas } from '../../rutas';
 import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
 import { TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
-import { NIVELES, claseCampo, enNivel, type Nivel } from '../../components/docente/datos';
+import { NIVELES, claseCampo, enNivel, nivelDeIntento, type Nivel } from '../../components/docente/datos';
+import { puntajeDeIntento } from '../../estado/puntaje';
 
 /**
  * Intentos (/docente/intentos): todas las pruebas entregadas, la más reciente primero, con
@@ -38,7 +39,7 @@ export const PaginaIntentosDocente: React.FC = () => {
     if (prueba.startsWith('code:')) {
       if (!a.modeTitle.startsWith(prueba.slice(5))) return false;
     } else if (prueba !== 'all' && a.mode !== prueba) return false;
-    return enNivel(a.percentage, nivel);
+    return enNivel(puntajeDeIntento(a).puntaje, nivel);
   });
   const hayFiltros = Boolean(texto) || prueba !== 'all' || nivel !== 'all';
 
@@ -125,7 +126,7 @@ export const PaginaIntentosDocente: React.FC = () => {
                 <th scope="col" className="px-6 py-3 font-medium">Estudiante</th>
                 <th scope="col" className="px-4 py-3 font-medium">Prueba</th>
                 <th scope="col" className="px-4 py-3 font-medium">Fecha</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Precisión</th>
+                <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Puntaje</th>
                 <th scope="col" className="px-6 py-3"><span className="sr-only">Solucionario</span></th>
               </tr>
@@ -153,13 +154,14 @@ export const PaginaIntentosDocente: React.FC = () => {
                   <td className="md:px-4 md:py-4 text-key-texto max-md:text-sm max-md:col-span-2">
                     {formatoFecha.format(new Date(a.completedAt))}
                   </td>
-                  <td className="md:px-4 md:py-4 md:text-right font-mono-num font-semibold max-md:text-sm">
-                    <span className="md:hidden text-key-texto-suave font-sans font-normal">Precisión </span>
-                    <span className={a.percentage < 60 ? 'text-estado-error' : ''}>{a.percentage}%</span>
+                  <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
+                    <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
+                    {nivelDeIntento(a).nombre}
+                    {a.mode !== 'simulacro' && <span className="block text-xs font-normal text-key-texto-suave">estimado del tema</span>}
                   </td>
                   <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
-                    {a.scaledScore}
+                    {a.mode === 'simulacro' ? a.scaledScore : '—'}
                   </td>
                   <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                     <Link

@@ -76,3 +76,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | :--- | :--- | :--- |
 | [0001](examen/decisiones/0001-examen-y-solucionario-con-lineas-de-key.md) | Examen y solucionario con el estilo de líneas de Key | Aceptada, ampliada por 0002 |
 | [0002](examen/decisiones/0002-examen-sin-adornos.md) | Examen sin adornos: preguntas en celdas y sin íconos decorativos | Aceptada |
+| [0003](examen/decisiones/0003-simulacro-con-la-prueba-de-practica.md) | Simulacro con la Prueba de práctica de la PAA y sprints de 15 minutos | Aceptada |
+| [0004](examen/decisiones/0004-niveles-por-competencias.md) | Puntaje de la PAA y niveles por competencias en lugar de porcentajes | Aceptada |
+
+Guía: [cómo cargar o corregir el simulacro](examen/cargar-simulacro.md).

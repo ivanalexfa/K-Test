@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect } from './ayudantes';
+import { test, expect, empezarParte, terminarAhora } from './ayudantes';
 
 /**
  * Rutas de K-test (ADR general/0005). La sesión se simula con los usuarios demo de la
@@ -58,22 +58,23 @@ test.describe('Estudiante', () => {
     await page.goto('/inicio/pruebas');
     await page.getByRole('button', { name: 'Empezar simulacro' }).click();
     await expect(page).toHaveURL(/\/examen\/simulacro$/);
-    await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Lectura' })).toBeVisible();
+    await empezarParte(page);
 
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Simulacro completo PAA' })).toBeVisible();
     await page.getByRole('button', { name: 'Empezar examen' }).click();
-    await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible();
+    await empezarParte(page);
   });
 
   test('al entregar un sprint abre /resultados/<id> y vuelve a sus resultados', async ({ page }) => {
-    await page.goto('/examen/sprint-read-2');
+    await page.goto('/examen/sprint-r1');
     await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await empezarParte(page);
     await page.getByRole('radio').first().click();
     await page.getByRole('button', { name: /Siguiente/ }).click();
     await page.getByRole('radio').first().click();
-    await page.getByRole('button', { name: /Entregar y Guardar/ }).click();
-    await page.getByRole('button', { name: /Guardar y Ver Resultados/ }).click();
+    await terminarAhora(page);
 
     await expect(page).toHaveURL(/\/resultados\/att-[\w-]+$/);
     await page.getByRole('button', { name: /Volver al Portal/ }).click();

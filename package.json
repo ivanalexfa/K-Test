@@ -16,7 +16,8 @@
     "test:web:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "verificar": "npm run lint && npm run typecheck && npm run test:web && npm run test:api && npm run test:e2e"
+    "verificar": "npm run lint && npm run typecheck && npm run test:web && npm run test:api && npm run test:e2e",
+    "importar-simulacro": "node scripts/importar-simulacro.mjs"
   },
   "dependencies": {
     "@azure/msal-browser": "^5.27.0",

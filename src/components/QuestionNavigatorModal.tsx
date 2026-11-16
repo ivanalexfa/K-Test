@@ -1,14 +1,14 @@
 import React, { useEffect, useId, useRef } from 'react';
 import { Flag, X } from 'lucide-react';
-import { ExamQuestion, OptionId } from '../types/exam';
+import type { PreguntaPaa, Respuesta } from '../types/exam';
 
 interface QuestionNavigatorModalProps {
   isOpen: boolean;
   onClose: () => void;
   sectionTitle: string;
-  questions: ExamQuestion[];
+  questions: PreguntaPaa[];
   currentQuestionIndex: number;
-  answers: Record<string, OptionId>;
+  answers: Record<string, Respuesta>;
   flaggedQuestions: Record<string, boolean>;
   onSelectQuestionIndex: (index: number) => void;
   onRequestFinishSection: () => void;
@@ -131,7 +131,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
                       className={`absolute top-1.5 right-1.5 w-3.5 h-3.5 ${isCurrent ? 'fill-key-blanco text-key-blanco' : 'fill-estado-alerta text-estado-alerta'}`}
                     />
                   )}
-                  <span className="font-mono-num font-semibold">{q.numberInSection}</span>
+                  <span className="font-mono-num font-semibold">{q.numero}</span>
                   <span className={`text-xs ${isCurrent ? 'text-key-blanco' : 'text-key-texto-suave'}`}>
                     {selectedOpt ?? 'Sin responder'}
                   </span>
@@ -159,7 +159,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
             }}
             className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
-            Finalizar esta sección
+            Terminar esta parte
           </button>
         </div>
       </div>
