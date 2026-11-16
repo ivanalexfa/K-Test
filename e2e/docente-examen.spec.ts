@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect } from './ayudantes';
+import { test, expect, empezarParte, terminarAhora } from './ayudantes';
 
 /** Portal del docente, examen y resultados con el estilo de líneas de Key (ADR docente/0001 y 0002, examen/0001 y 0002). */
 async function entrarComo(page: Page, usuarioId: string) {
@@ -91,21 +91,19 @@ test.describe('Examen y resultados', () => {
 
   test('a 320 px el examen y el solucionario caben en la pantalla', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto('/examen/sprint-math-1');
+    await page.goto('/examen/sprint-m1');
     await page.getByRole('button', { name: 'Empezar examen' }).click();
-    await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible();
+    await empezarParte(page);
     expect(await nadaSeSale(page), 'examen').toEqual({ desborde: 0, fuera: 0 });
 
     for (let i = 0; i < 2; i++) {
       await page.getByRole('radio').first().click();
       await page.getByRole('button', { name: /Siguiente/ }).click();
     }
-    await page.getByRole('radio').first().click();
-    await page.getByRole('button', { name: /Entregar y Guardar/ }).click();
-    await page.getByRole('button', { name: /Guardar y Ver Resultados/ }).click();
+    await terminarAhora(page);
 
     await expect(page).toHaveURL(/\/resultados\/att-[\w-]+$/);
-    await expect(page.getByRole('heading', { level: 2, name: 'Solucionario paso a paso' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Solucionario' })).toBeVisible();
     expect(await nadaSeSale(page), 'resultados').toEqual({ desborde: 0, fuera: 0 });
   });
 });

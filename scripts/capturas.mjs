@@ -42,8 +42,13 @@ async function terminarSprint(page) {
     if (!(await siguiente.isVisible())) break;
     await siguiente.click();
   }
-  await page.getByRole('button', { name: /Entregar y Guardar/ }).click();
-  await page.getByRole('button', { name: /Guardar y Ver Resultados/ }).click();
+  if (await page.getByRole('button', { name: /Terminar y ver resultados/ }).count() === 0 && await page.getByRole('button', { name: /^Terminar/ }).count()) {
+    await page.getByRole('button', { name: /^Terminar( examen)?$/ }).click();
+    await page.getByRole('button', { name: /Terminar y ver resultados/ }).click();
+  } else {
+    await page.getByRole('button', { name: /Entregar y Guardar/ }).click();
+    await page.getByRole('button', { name: /Guardar y Ver Resultados/ }).click();
+  }
   await page.getByRole('button', { name: /Volver al Portal/ }).waitFor();
 }
 
@@ -58,8 +63,9 @@ async function despues(tamano) {
   await p.goto(`${base}/inicio`);
   await p.getByRole('heading', { level: 1 }).waitFor();
   await foto(p, '3-estudiante', tamano);
-  await p.goto(`${base}/examen/sprint-math-1`);
+  await p.goto(`${base}/examen/simulacro`);
   await p.getByRole('button', { name: 'Empezar examen' }).click();
+  await p.getByRole('button', { name: /^Empezar Lectura$/ }).click();
   await p.getByRole('button', { name: /Siguiente/ }).waitFor();
   await foto(p, '4-examen', tamano);
   await terminarSprint(p);

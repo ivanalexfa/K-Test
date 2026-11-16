@@ -1,5 +1,4 @@
 import {
-  OptionId,
   SectionType,
   StudyMaterial,
   TestAttemptRecord,
@@ -249,7 +248,7 @@ export async function apiSaveTestAttempt(payload: {
   percentage: number;
   scaledScore: number;
   durationSeconds: number;
-  answers: Record<string, OptionId>;
+  answers: Record<string, string>;
 }): Promise<{ attempt: TestAttemptRecord; attempts: TestAttemptRecord[] }> {
   return safeFetchJson(
     '/api/attempts',

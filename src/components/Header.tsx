@@ -6,11 +6,11 @@ import {
   Sigma,
   LayoutGrid,
 } from 'lucide-react';
-import { SectionType } from '../types/exam';
 import { LogoKey } from './brand/LogoKey';
 
 interface HeaderProps {
-  currentSection: SectionType;
+  /** En Matemáticas aparece «Fórmulas» (la hoja de referencia de la prueba). */
+  esMatematicas: boolean;
   sectionTitle: string;
   currentQuestionIndex: number;
   totalQuestions: number;
@@ -21,10 +21,12 @@ interface HeaderProps {
   onOpenNavigatorModal: () => void;
   answeredCount: number;
   flaggedCount: number;
+  /** Abre la confirmación para entregar ya, aunque falten preguntas. */
+  onTerminar: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  currentSection,
+  esMatematicas,
   sectionTitle,
   currentQuestionIndex,
   totalQuestions,
@@ -35,6 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenNavigatorModal,
   answeredCount: _answeredCount,
   flaggedCount,
+  onTerminar,
 }) => {
   const minutes = Math.floor(secondsRemaining / 60);
   const seconds = secondsRemaining % 60;
@@ -43,11 +46,11 @@ export const Header: React.FC<HeaderProps> = ({
   const progressPercentage = ((currentQuestionIndex + 1) / totalQuestions) * 100;
 
   return (
-    <header className="sticky top-0 z-30 bg-key-blanco text-key-tinta border-b-[0.8px] border-key-negro">
+    <header className="shrink-0 z-30 bg-key-blanco text-key-tinta border-b-[0.8px] border-key-negro">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
         {/* Logo y sección activa */}
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="shrink-0">
+          <div className="shrink-0 max-sm:hidden">
             <div className="hidden lg:block">
               <LogoKey theme="light" variant="full" />
             </div>
@@ -86,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Fórmulas y mapa de preguntas */}
         <div className="flex items-center gap-2 shrink-0">
-          {currentSection === 'math' && (
+          {esMatematicas && (
             <button
               type="button"
               onClick={onOpenFormulaModal}
@@ -114,6 +117,14 @@ export const Header: React.FC<HeaderProps> = ({
                 {flaggedCount}
               </span>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onTerminar}
+            className="inline-flex items-center h-10 px-3 sm:px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          >
+            Terminar<span className="hidden md:inline">&nbsp;examen</span>
           </button>
         </div>
       </div>

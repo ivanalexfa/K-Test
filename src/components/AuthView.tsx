@@ -281,8 +281,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               Te damos la bienvenida
             </h1>
             <p className="mt-3 text-key-texto text-base leading-[26px]">
-              Entra con tu cuenta de Google o de Microsoft. Si es tu primera vez, tu cuenta se crea
-              al entrar.
+              Entra con tu cuenta de Google o de Microsoft.
             </p>
 
             {error && (

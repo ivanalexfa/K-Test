@@ -43,8 +43,16 @@ jobs:
       - name: Build
         run: npm run build
 
+      # A veces el runner no resuelve los espejos de Ubuntu al instalar las fuentes del
+      # navegador (apt sale con código 100). Se reintenta hasta tres veces antes de fallar.
       - name: Navegador para e2e
-        run: npx playwright install --with-deps chromium
+        run: |
+          for intento in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "Intento $intento falló; se reintenta en 20 s"
+            sleep 20
+          done
+          exit 1
 
       - name: Pruebas de punta a punta
         run: npm run test:e2e

@@ -2,8 +2,9 @@ import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Clock } from 'lucide-react';
 import type { SprintConfig, TestAttemptRecord } from '../../types/exam';
-import { formatoFecha, MATERIA } from './formato';
-import { examData } from '../../estado/examenes';
+import { formatoFecha } from './formato';
+import { parteDe, simulacro } from '../../estado/banco';
+import { nivelDe, puntajeDeIntento } from '../../estado/puntaje';
 import { rutas } from '../../rutas';
 
 /**
@@ -89,9 +90,8 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
   onEmpezar,
   titulo = 'h2',
 }) => {
-  const { reading, math } = examData.sections;
-  const minutos = reading.durationMinutes + math.durationMinutes;
-  const preguntas = reading.questions.length + math.questions.length;
+  const minutos = simulacro.partes.reduce((s, p) => s + p.minutos, 0);
+  const preguntas = Object.keys(simulacro.preguntas).length;
   const Titulo = titulo;
   return (
     <section aria-labelledby="bloque-simulacro" className="bg-key-azul text-key-blanco px-6 py-8 sm:px-9 sm:py-9">
@@ -103,7 +103,7 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
         Haz la prueba como el día del examen
       </Titulo>
       <p className="mt-3 text-base">
-        {MATERIA.reading} y {MATERIA.math} ·{' '}
+        Lectura, Redacción y Matemáticas ·{' '}
         <span className="font-mono-num">
           {minutos} min · {preguntas} preguntas
         </span>
@@ -133,8 +133,7 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
           <span className="mt-1 block text-sm text-key-texto line-clamp-2">{sprint.description}</span>
         )}
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-key-texto-suave">
-          {!detalle && <span>{MATERIA[sprint.section]}</span>}
-          {detalle && <span>{sprint.difficulty}</span>}
+          <span>{detalle ? `Sprint ${sprint.code}` : parteDe(sprint.parte).titulo}</span>
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1">
             <Clock aria-hidden="true" className="h-3.5 w-3.5" />
@@ -153,21 +152,25 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
   </li>
 );
 
-/** Tres datos del estudiante en celdas con borde (Pruebas · Precisión · Mejor simulacro). */
-export const DatosEstudiante: React.FC<{ pruebas: number; precision: number; mejorSimulacro: number | null }> = ({
+/**
+ * Tres datos del estudiante en celdas con borde: pruebas hechas, puntaje del último simulacro y su
+ * nivel. El progreso se mide solo con el simulacro (ADR examen/0004).
+ */
+export const DatosEstudiante: React.FC<{ pruebas: number; ultimoSimulacro: TestAttemptRecord | null }> = ({
   pruebas,
-  precision,
-  mejorSimulacro,
+  ultimoSimulacro,
 }) => (
   <dl className="grid grid-cols-3 border-[0.8px] border-key-negro">
     {[
       ['Pruebas', String(pruebas)],
-      ['Precisión', pruebas ? `${precision}%` : '—'],
-      ['Mejor simulacro', mejorSimulacro ? String(mejorSimulacro) : '—'],
+      ['Simulacro', ultimoSimulacro ? String(ultimoSimulacro.scaledScore) : '—'],
+      ['Nivel', ultimoSimulacro ? nivelDe(ultimoSimulacro.scaledScore).nombre : '—'],
     ].map(([termino, valor]) => (
       <div key={termino} className="p-3 sm:p-4 border-l-[0.8px] border-key-negro first:border-l-0 min-w-0">
         <dt className="text-xs sm:text-sm text-key-texto-suave truncate">{termino}</dt>
-        <dd className="mt-0.5 text-xl sm:text-2xl font-semibold text-key-tinta font-mono-num">{valor}</dd>
+        <dd className={`mt-0.5 font-semibold text-key-tinta ${termino === 'Nivel' ? 'text-base sm:text-lg leading-7 sm:leading-8' : 'text-xl sm:text-2xl font-mono-num'}`}>
+          {valor}
+        </dd>
       </div>
     ))}
   </dl>
@@ -192,7 +195,7 @@ export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento 
           correctas
         </span>
       </span>
-      <span className="shrink-0 text-lg font-semibold text-key-tinta font-mono-num">{intento.percentage}%</span>
+      <NivelDeIntento intento={intento} />
     </Link>
   </li>
 );
@@ -204,3 +207,17 @@ export const Vacio: React.FC<{ texto: string; accion?: React.ReactNode }> = ({ t
     {accion && <div className="mt-4">{accion}</div>}
   </div>
 );
+
+/** Puntaje y nivel de un intento; en un sprint, el nivel es un estimado del tema. */
+export const NivelDeIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento }) => {
+  const { puntaje, estimado } = puntajeDeIntento(intento);
+  return (
+    <span className="shrink-0 text-right">
+      {!estimado && <span className="block text-lg font-semibold text-key-tinta font-mono-num">{puntaje}</span>}
+      <span className={`block text-sm ${estimado ? 'font-semibold text-key-tinta' : 'text-key-texto-suave'}`}>
+        {nivelDe(puntaje).nombre}
+      </span>
+      {estimado && <span className="block text-xs text-key-texto-suave">estimado del tema</span>}
+    </span>
+  );
+};

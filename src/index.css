@@ -128,3 +128,39 @@ dialog.paa-dialog::backdrop {
     transform: none;
   }
 }
+
+/* Número de línea de las lecturas de la PAA (como el margen del folleto). Ver TextoPaa. */
+.marcador-linea {
+  display: inline-block;
+  min-width: 1.6em;
+  margin: 0 0.35em;
+  padding: 0 0.2em;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-key-texto-suave);
+  border: 0.8px solid var(--color-key-gris);
+  vertical-align: 0.15em;
+  user-select: none;
+}
+
+/* Opción descartada: el texto se tacha con line-through; las fórmulas (KaTeX) no lo heredan,
+   así que se les dibuja una diagonal encima. Ver src/components/examen/piezas.tsx. */
+.opcion-tachada .katex {
+  position: relative;
+}
+.opcion-tachada .katex::after {
+  content: '';
+  position: absolute;
+  inset: -0.1em -0.15em;
+  /* Diagonal de esquina a esquina: siempre se distingue de la raya de una fracción. */
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.8px),
+    currentColor calc(50% - 0.8px),
+    currentColor calc(50% + 0.8px),
+    transparent calc(50% + 0.8px)
+  );
+  pointer-events: none;
+}

@@ -1,15 +1,10 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import type {
-  ExamQuestion,
-  OptionId,
-  SectionType,
+  ParteId,
+  PartePaa,
+  PreguntaPaa,
+  Respuesta,
   SprintConfig,
   TestAttemptRecord,
   TestMode,
@@ -18,13 +13,15 @@ import { apiSaveTestAttempt } from '../services/api';
 import { useSesion } from './useSesion';
 import { ExamenContexto } from './contextos';
 import { rutas } from '../rutas';
-import { claveDeExamen, examData, type ClaveExamen } from './examenes';
+import { claveDeExamen, type ClaveExamen } from './examenes';
+import { ORDEN_PARTES, esCorrecta, parteDe, preguntasDelExamen, preguntasDeParte } from './banco';
+import { escalaArea } from './puntaje';
 
 export interface UltimoResultado {
   intentoId: string | null;
   modo: TestMode;
   sprint: SprintConfig | null;
-  respuestas: Record<string, OptionId>;
+  respuestas: Record<string, Respuesta>;
   intento: TestAttemptRecord | null;
 }
 
@@ -33,28 +30,42 @@ export interface ExamenValor {
   enCurso: ClaveExamen | null;
   modo: TestMode;
   sprint: SprintConfig | null;
-  seccion: SectionType;
-  preguntas: ExamQuestion[];
+  /** Parte en curso (Lectura, Redacción o Matemáticas) y su lugar en el examen. */
+  parte: PartePaa;
+  numeroParte: number;
+  totalPartes: number;
+  /** Antes de cada parte se muestran sus instrucciones; el reloj corre al empezarla. */
+  enIntro: boolean;
+  preguntas: PreguntaPaa[];
   indice: number;
-  pregunta: ExamQuestion;
-  respuestas: Record<string, OptionId>;
+  pregunta: PreguntaPaa;
+  respuestas: Record<string, Respuesta>;
   marcadas: Record<string, boolean>;
   segundosRestantes: number;
-  /** Lo que ve ResultsView justo después de entregar. */
+  /** Lo que ve el solucionario justo después de entregar. */
   ultimoResultado: UltimoResultado | null;
   iniciar: (modo: TestMode, sprint?: SprintConfig | null) => void;
+  comenzarParte: () => void;
   irAPregunta: (indice: number) => void;
-  responder: (opcion: OptionId) => void;
+  responder: (respuesta: Respuesta) => void;
   alternarMarca: () => void;
-  /** Pasa a Matemáticas (simulacro) o entrega y abre los resultados. */
+  /** Pasa a la parte siguiente o, en la última, entrega y abre los resultados. */
   avanzarSeccion: () => Promise<void>;
+  /** Entrega ya, aunque falten preguntas o partes (con confirmación en la pantalla). */
+  terminar: () => Promise<void>;
 }
 
+/** Preguntas de una parte para el examen en curso: todas en el simulacro, las del sprint en un sprint. */
+function preguntasPara(parte: ParteId, sprint: SprintConfig | null): PreguntaPaa[] {
+  const todas = preguntasDeParte(parte);
+  if (!sprint) return todas;
+  const ids = new Set(sprint.questionIds);
+  return todas.filter((q) => ids.has(q.id));
+}
 
 /**
- * Estado del examen en curso (simulacro o sprint): sección, pregunta, respuestas,
- * marcas, cronómetro y cierre. La lógica de puntaje y tiempos es la que tenía App.tsx;
- * ver docs/general/decisiones/0005-react-router-y-estado.md.
+ * Estado del examen en curso (simulacro o sprint): parte, pregunta, respuestas, marcas,
+ * cronómetro por parte y entrega. ADR examen/0003 y general/0005.
  */
 export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const navigate = useNavigate();
@@ -63,99 +74,51 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [enCurso, setEnCurso] = useState<ClaveExamen | null>(null);
   const [modo, setModo] = useState<TestMode>('simulacro');
   const [sprint, setSprint] = useState<SprintConfig | null>(null);
-  const [seccion, setSeccion] = useState<SectionType>('reading');
+  const [partes, setPartes] = useState<ParteId[]>(ORDEN_PARTES);
+  const [parteIdx, setParteIdx] = useState(0);
+  const [enIntro, setEnIntro] = useState(true);
   const [indice, setIndice] = useState(0);
-  const [respuestas, setRespuestas] = useState<Record<string, OptionId>>({});
+  const [respuestas, setRespuestas] = useState<Record<string, Respuesta>>({});
   const [marcadas, setMarcadas] = useState<Record<string, boolean>>({});
-  const [segundosRestantes, setSegundosRestantes] = useState(600);
+  const [segundosRestantes, setSegundosRestantes] = useState(0);
   const [ultimoResultado, setUltimoResultado] = useState<UltimoResultado | null>(null);
   // Se fija al iniciar; Date.now() no se llama durante el render.
   const inicioRef = useRef(0);
 
-  const configSeccion = examData.sections[seccion];
-
-  const preguntas: ExamQuestion[] = useMemo(() => {
-    const base = configSeccion.questions;
-    if (!sprint) return base;
-    const ids = new Set(sprint.questionIds);
-    const filtradas = base.filter((q) => ids.has(q.id));
-    if (filtradas.length === 0) return base;
-    return filtradas.map((q, i) => ({ ...q, numberInSection: i + 1 }));
-  }, [configSeccion.questions, sprint]);
-
-  const pregunta = preguntas[indice] || preguntas[0];
+  const parteId = partes[parteIdx] ?? 'lectura';
+  const parte = parteDe(parteId);
+  const preguntas = useMemo(() => preguntasPara(parteId, sprint), [parteId, sprint]);
+  const pregunta = preguntas[indice] ?? preguntas[0];
 
   const iniciar = useCallback((nuevoModo: TestMode, nuevoSprint: SprintConfig | null = null) => {
+    const lista = nuevoSprint ? [nuevoSprint.parte] : ORDEN_PARTES;
     setModo(nuevoModo);
     setSprint(nuevoSprint);
+    setPartes(lista);
+    setParteIdx(0);
+    setEnIntro(true);
     setRespuestas({});
     setMarcadas({});
     setIndice(0);
+    setSegundosRestantes(nuevoSprint ? nuevoSprint.durationMinutes * 60 : parteDe(lista[0]).minutos * 60);
     inicioRef.current = Date.now();
-
-    if (nuevoSprint) {
-      setSeccion(nuevoSprint.section);
-      setSegundosRestantes(nuevoSprint.durationMinutes * 60);
-    } else if (nuevoModo === 'simulacro') {
-      setSeccion('reading');
-      setSegundosRestantes(examData.sections.reading.durationMinutes * 60);
-    } else if (nuevoModo === 'sprint_reading') {
-      setSeccion('reading');
-      setSegundosRestantes(5 * 60);
-    } else {
-      setSeccion('math');
-      setSegundosRestantes(6 * 60);
-    }
     setEnCurso(claveDeExamen(nuevoModo, nuevoSprint));
   }, []);
 
   const guardarIntento = useCallback(
-    async (finales: Record<string, OptionId>): Promise<TestAttemptRecord | null> => {
+    async (finales: Record<string, Respuesta>): Promise<TestAttemptRecord | null> => {
       if (!usuario) return null;
-
-      const todasLectura = examData.sections.reading.questions;
-      const todasMate = examData.sections.math.questions;
-
-      const lectura = sprint
-        ? sprint.section === 'reading'
-          ? todasLectura.filter((q) => sprint.questionIds.includes(q.id))
-          : []
-        : modo === 'sprint_math'
-          ? []
-          : todasLectura;
-
-      const mate = sprint
-        ? sprint.section === 'math'
-          ? todasMate.filter((q) => sprint.questionIds.includes(q.id))
-          : []
-        : modo === 'sprint_reading'
-          ? []
-          : todasMate;
-
-      const readingCorrect = lectura.filter((q) => finales[q.id] === q.correctOption).length;
-      const mathCorrect = mate.filter((q) => finales[q.id] === q.correctOption).length;
+      const todas = preguntasDelExamen(modo, sprint);
+      const lectura = todas.filter((q) => q.parte !== 'matematicas');
+      const mate = todas.filter((q) => q.parte === 'matematicas');
+      const readingCorrect = lectura.filter((q) => esCorrecta(q, finales[q.id])).length;
+      const mathCorrect = mate.filter((q) => esCorrecta(q, finales[q.id])).length;
       const totalCorrect = readingCorrect + mathCorrect;
-      const totalQuestions = lectura.length + mate.length;
-      const percentage = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
-
-      const readingScaled =
-        lectura.length > 0 ? Math.round(200 + (readingCorrect / lectura.length) * 600) : 0;
-      const mathScaled = mate.length > 0 ? Math.round(200 + (mathCorrect / mate.length) * 600) : 0;
-      const scaledScore =
-        modo === 'simulacro'
-          ? readingScaled + mathScaled
-          : modo === 'sprint_reading'
-            ? readingScaled
-            : mathScaled;
-
-      const modeTitle = sprint
-        ? `${sprint.code}: ${sprint.title}`
-        : modo === 'simulacro'
-          ? 'Simulacro Oficial PAA (Test Completo)'
-          : modo === 'sprint_reading'
-            ? 'Sprint de Lectura y Redacción (Test Corto)'
-            : 'Sprint de Matemáticas (Test Corto)';
-
+      const totalQuestions = todas.length;
+      const lecturaEscala = lectura.length ? escalaArea(readingCorrect, lectura.length) : 0;
+      const mateEscala = mate.length ? escalaArea(mathCorrect, mate.length) : 0;
+      const scaledScore = modo === 'simulacro' ? lecturaEscala + mateEscala : lecturaEscala || mateEscala;
+      const modeTitle = sprint ? `Sprint ${sprint.code}: ${sprint.title}` : 'Simulacro PAA (Prueba de práctica)';
       const durationSeconds = Math.max(10, Math.round((Date.now() - inicioRef.current) / 1000));
 
       try {
@@ -169,7 +132,7 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           mathTotal: mate.length,
           totalCorrect,
           totalQuestions,
-          percentage,
+          percentage: totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0,
           scaledScore,
           durationSeconds,
           answers: finales,
@@ -184,24 +147,29 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     [usuario, sprint, modo, actualizarIntentos],
   );
 
-  const avanzarSeccion = useCallback(async () => {
-    if (modo === 'simulacro' && seccion === 'reading') {
-      setSeccion('math');
-      setIndice(0);
-      setSegundosRestantes(examData.sections.math.durationMinutes * 60);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
+  const entregar = useCallback(async () => {
     const intento = await guardarIntento(respuestas);
     setUltimoResultado({ intentoId: intento?.id ?? null, modo, sprint, respuestas, intento });
     setEnCurso(null);
     navigate(rutas.resultados(intento?.id ?? 'ultimo'), { replace: true });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [modo, seccion, sprint, respuestas, guardarIntento, navigate]);
+    window.scrollTo({ top: 0 });
+  }, [guardarIntento, respuestas, modo, sprint, navigate]);
 
-  // Cronómetro de la sección mientras hay un examen en curso.
+  const avanzarSeccion = useCallback(async () => {
+    if (parteIdx < partes.length - 1) {
+      const siguiente = parteIdx + 1;
+      setParteIdx(siguiente);
+      setIndice(0);
+      setEnIntro(true);
+      setSegundosRestantes(parteDe(partes[siguiente]).minutos * 60);
+      return;
+    }
+    await entregar();
+  }, [parteIdx, partes, entregar]);
+
+  // Cronómetro de la parte mientras se responde (no corre en la pantalla de instrucciones).
   useEffect(() => {
-    if (!enCurso) return;
+    if (!enCurso || enIntro) return;
     const intervalo = setInterval(() => {
       setSegundosRestantes((prev) => {
         if (prev <= 1) {
@@ -213,13 +181,16 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       });
     }, 1000);
     return () => clearInterval(intervalo);
-  }, [enCurso, seccion, avanzarSeccion]);
+  }, [enCurso, enIntro, parteIdx, avanzarSeccion]);
 
   const valor: ExamenValor = {
     enCurso,
     modo,
     sprint,
-    seccion,
+    parte,
+    numeroParte: parteIdx + 1,
+    totalPartes: partes.length,
+    enIntro,
     preguntas,
     indice,
     pregunta,
@@ -228,16 +199,23 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     segundosRestantes,
     ultimoResultado,
     iniciar,
+    comenzarParte: () => setEnIntro(false),
     irAPregunta: setIndice,
-    responder: (opcion) => {
+    responder: (respuesta) => {
       if (!pregunta) return;
-      setRespuestas((prev) => ({ ...prev, [pregunta.id]: opcion }));
+      setRespuestas((prev) => {
+        const nuevas = { ...prev };
+        if (respuesta) nuevas[pregunta.id] = respuesta;
+        else delete nuevas[pregunta.id];
+        return nuevas;
+      });
     },
     alternarMarca: () => {
       if (!pregunta) return;
       setMarcadas((prev) => ({ ...prev, [pregunta.id]: !prev[pregunta.id] }));
     },
     avanzarSeccion,
+    terminar: entregar,
   };
 
   return <ExamenContexto.Provider value={valor}>{children}</ExamenContexto.Provider>;

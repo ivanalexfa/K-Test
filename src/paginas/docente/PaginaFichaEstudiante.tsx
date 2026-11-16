@@ -5,7 +5,9 @@ import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
 import { Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
-import { iniciales, resumirEstudiante } from '../../components/docente/datos';
+import { iniciales, nivelDeIntento, resumirEstudiante } from '../../components/docente/datos';
+import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
+import { nivelDe } from '../../estado/puntaje';
 import { ModalEditarEstudiante } from '../../components/docente/ModalEditarEstudiante';
 
 /**
@@ -24,7 +26,6 @@ export const PaginaFichaEstudiante: React.FC = () => {
   if (!estudiante) return <Navigate to={rutas.docente} replace />;
 
   const r = resumirEstudiante(estudiante, intentos);
-  const pct = (v: number | null) => (v === null ? '—' : `${v}%`);
   const simulacros = r.intentos.filter((a) => a.mode === 'simulacro').length;
 
   const handleGuardar = async (datos: { cohort: string; name?: string }) => {
@@ -52,7 +53,6 @@ export const PaginaFichaEstudiante: React.FC = () => {
             {iniciales(estudiante.name)}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm">Ficha del estudiante</p>
             <h1 id="ficha-nombre" className="text-[28px] leading-9 sm:text-[32px] sm:leading-10 font-semibold text-balance">
               {estudiante.name}
             </h1>
@@ -77,18 +77,19 @@ export const PaginaFichaEstudiante: React.FC = () => {
             </div>
           </div>
           <div className="shrink-0 sm:text-right">
-            <p className="text-sm">Precisión general</p>
-            <p className="font-mono-num text-5xl font-bold leading-none mt-1">{pct(r.precision)}</p>
+            <p className="text-sm">Último simulacro</p>
+            <p className="font-mono-num text-5xl font-bold leading-none mt-1">{r.puntaje ?? '—'}</p>
+            <p className="mt-1 font-semibold">{r.puntaje === null ? 'Sin simulacro' : nivelDe(r.puntaje).nombre}</p>
           </div>
         </div>
 
         <dl className="grid grid-cols-2 lg:grid-cols-4">
           {[
             ['Pruebas', `${r.intentos.length}`, `${simulacros} ${simulacros === 1 ? 'simulacro' : 'simulacros'} · ${r.intentos.length - simulacros} ${r.intentos.length - simulacros === 1 ? 'sprint' : 'sprints'}`],
-            ['Lectura y Redacción', pct(r.lectura), 'Promedio de aciertos'],
-            ['Matemáticas', pct(r.matematicas), 'Promedio de aciertos'],
+            ['Lectura y Redacción', r.lectura === null ? '—' : String(r.lectura), 'Último simulacro, de 200 a 800'],
+            ['Matemáticas', r.matematicas === null ? '—' : String(r.matematicas), 'Último simulacro, de 200 a 800'],
             ['Mejor simulacro', r.mejorSimulacro ? `${r.mejorSimulacro}` : '—', 'Puntaje de 400 a 1600'],
-          ].map(([termino, valor, apoyo], i) => (
+          ].map(([termino, valor], i) => (
             <div
               key={termino}
               className={`px-6 py-4 border-t-[0.8px] border-key-negro ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
@@ -97,10 +98,12 @@ export const PaginaFichaEstudiante: React.FC = () => {
             >
               <dt className="text-sm text-key-texto-suave">{termino}</dt>
               <dd className="mt-1 text-2xl font-semibold text-key-tinta font-mono-num">{valor}</dd>
-              <dd className="text-xs text-key-texto-suave">{apoyo}</dd>
             </div>
           ))}
         </dl>
+        <div className="px-6 py-4 border-t-[0.8px] border-key-negro">
+          <EscalaNiveles puntaje={r.puntaje} compacta />
+        </div>
       </section>
 
       <section aria-labelledby="ficha-intentos" className="mt-10">
@@ -120,8 +123,8 @@ export const PaginaFichaEstudiante: React.FC = () => {
                     <th scope="col" className="px-4 py-3 font-medium">Fecha</th>
                     <th scope="col" className="px-4 py-3 font-medium text-right">Lectura</th>
                     <th scope="col" className="px-4 py-3 font-medium text-right">Matemáticas</th>
-                    <th scope="col" className="px-4 py-3 font-medium text-right">Precisión</th>
                     <th scope="col" className="px-4 py-3 font-medium text-right">Puntaje</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
                     <th scope="col" className="px-6 py-3"><span className="sr-only">Solucionario</span></th>
                   </tr>
                 </thead>
@@ -146,12 +149,13 @@ export const PaginaFichaEstudiante: React.FC = () => {
                         {a.mathTotal ? `${a.mathCorrect}/${a.mathTotal}` : '—'}
                       </td>
                       <td className="md:px-4 md:py-4 md:text-right font-mono-num font-semibold max-md:text-sm">
-                        <span className="md:hidden text-key-texto-suave font-sans font-normal">Precisión </span>
-                        {a.percentage}%
+                        <span className="md:hidden text-key-texto-suave font-sans font-normal">Puntaje </span>
+                        {a.mode === 'simulacro' ? a.scaledScore : '—'}
                       </td>
-                      <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
-                        <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
-                        {a.scaledScore}
+                      <td className="md:px-4 md:py-4 max-md:text-sm">
+                        <span className="md:hidden text-key-texto-suave">Nivel </span>
+                        {nivelDeIntento(a).nombre}
+                        {a.mode !== 'simulacro' && <span className="block text-xs text-key-texto-suave">estimado del tema</span>}
                       </td>
                       <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                         <Link

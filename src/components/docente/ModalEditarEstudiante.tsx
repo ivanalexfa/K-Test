@@ -59,9 +59,6 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
         <h2 id={titleId} className="text-xl sm:text-2xl font-semibold text-key-tinta">
           Editar información del estudiante
         </h2>
-        <p className="mt-1 text-sm text-key-texto-suave">
-          Actualiza el ciclo de admisión asignado o el nombre del alumno.
-        </p>
       </div>
 
       {error && (
@@ -101,9 +98,6 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
             </option>
           ))}
         </select>
-        <p className="mt-1 text-xs text-key-texto-suave">
-          Selecciona el ciclo al que pertenece el estudiante o déjalo en «Sin ciclo asignado».
-        </p>
       </div>
 
       <div>

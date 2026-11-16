@@ -51,7 +51,7 @@ export const PaginaMaterial: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
-      <TituloPagina titulo="Material" apoyo="Guías y explicaciones de tus docentes para cada materia." />
+      <TituloPagina titulo="Material" />
 
       <div role="group" aria-label="Filtrar por materia" className="mt-6 flex flex-wrap">
         {FILTROS.map((f) => {

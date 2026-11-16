@@ -29,3 +29,15 @@ export const test = base.extend<{ vigilancia: void }>({
 });
 
 export { expect };
+
+/** Pasa la pantalla de instrucciones de la parte (o del sprint) y espera la primera pregunta. */
+export async function empezarParte(page: import('@playwright/test').Page) {
+  await page.getByRole('button', { name: /^Empezar (sprint|Lectura|Redacción|Matemáticas)$/ }).click();
+  await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible();
+}
+
+/** «Terminar examen» con su confirmación: entrega ya, aunque falten preguntas. */
+export async function terminarAhora(page: import('@playwright/test').Page) {
+  await page.getByRole('button', { name: /^Terminar( examen)?$/ }).click();
+  await page.getByRole('button', { name: /Terminar y ver resultados/ }).click();
+}

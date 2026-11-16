@@ -34,7 +34,8 @@ K-test es la plataforma de práctica de la PAA para los admitidos de Key Institu
 | 5 · Portal del estudiante (inicio, pruebas, material, resultados) | `feat/dashboard-estudiante` | ~8 | Fusionada en `rediseno/estudiante` (PR #15) |
 | 6 · Docente, examen y solucionario con el estilo de líneas de Key | `feat/estilo-docente-examen` | ~3 | Fusionada en `rediseno/estudiante` (PR #16) |
 | 7 · Revisión y entrega del jueves | `chore/revision-final`, luego `rediseno/estudiante` → `main` | ~4 | Hecha (PR #17); la entrega a `main` es el PR #18 |
-| 8 · Rediseño del docente y del examen | `feat/rediseno-docente-examen` | ~5 | En revisión |
+| 8 · Rediseño del docente y del examen | `feat/rediseno-docente-examen` | ~5 | En `main` (PR #18) |
+| 9 · Simulacro real y niveles por competencias | `feat/simulacro-real` | ~8 | En revisión |
 
 Total: unas 31 horas. Si algo se atrasa, la Fase 6 es la primera que se recorta.
 
@@ -87,6 +88,14 @@ Revisión con las skills (contraste AA, teclado, de 320 a 1440 px, e2e) y un PR 
 Con tiempo antes del jueves, se rehicieron las pantallas que solo tenían el estilo nuevo encima:
 - Docente por páginas: Estudiantes, la ficha de cada estudiante como pantalla propia, Intentos, Material y el formulario de material con vista previa (ADR [docente/0002](docente/decisiones/0002-portal-docente-por-paginas.md)).
 - Examen sin adornos: sin íconos propios ni etiquetas repetidas, opciones en celdas, fórmulas y mapa de preguntas en cuadrículas de líneas (ADR [examen/0002](examen/decisiones/0002-examen-sin-adornos.md)).
+
+### 9 · Simulacro real y niveles por competencias
+- El simulacro es la Prueba de práctica de la PAA: Lectura (45, 50 min), Redacción (25, 30 min) y Matemáticas (55, 60 min), importada de la transcripción con sus figuras y claves (ADR [examen/0003](examen/decisiones/0003-simulacro-con-la-prueba-de-practica.md)).
+- Instrucciones al empezar cada parte, «Terminar examen» con confirmación, Matemáticas sin scroll de la página y con «Marcar» siempre a la vista, y respuesta abierta.
+- Ocho sprints de 15 minutos por tema con los mismos ejercicios.
+- Puntaje estimado de 400 a 1600 y niveles Emergente, En desarrollo, Satisfactorio y Competente en lugar de porcentajes; el progreso es el último simulacro (ADR [examen/0004](examen/decisiones/0004-niveles-por-competencias.md)).
+- CI: el paso que instala el navegador reintenta si falla la red del runner.
+- Menos clics: avance automático al responder, teclado y foco en la pregunta; el simulacro baja de 257 a 142 clics (ADR [examen/0005](examen/decisiones/0005-menos-clics-al-responder.md)).
 
 ## Análisis de marca (resumen)
 

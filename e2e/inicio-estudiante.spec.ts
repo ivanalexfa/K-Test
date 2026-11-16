@@ -37,10 +37,10 @@ test.describe('Inicio del estudiante', () => {
   test('un sprint empieza con un solo clic', async ({ page }) => {
     await page.goto('/inicio');
     await page
-      .getByRole('button', { name: /Redacción Indirecta: Concisión/ })
+      .getByRole('button', { name: /Números y operaciones/ })
       .click();
-    await expect(page).toHaveURL(/\/examen\/sprint-read-2$/);
-    await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible();
+    await expect(page).toHaveURL(/\/examen\/sprint-m1$/);
+    await expect(page.getByRole('button', { name: 'Empezar sprint' })).toBeVisible();
   });
 
   test('un material se abre directo desde el inicio', async ({ page }) => {
@@ -77,8 +77,9 @@ test.describe('Pruebas, Material y Mis resultados', () => {
 
   test('Pruebas agrupa los sprints por materia y el simulacro empieza con un clic', async ({ page }) => {
     await page.goto('/inicio/pruebas');
-    await expect(page.getByRole('heading', { level: 2, name: 'Sprints de Lectura y Redacción' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Sprints de Matemáticas' })).toBeVisible();
+    for (const parte of ['Lectura', 'Redacción', 'Matemáticas']) {
+      await expect(page.getByRole('heading', { level: 2, name: `Sprints de ${parte}` })).toBeVisible();
+    }
     await page.getByRole('button', { name: 'Empezar simulacro' }).click();
     await expect(page).toHaveURL(/\/examen\/simulacro$/);
   });
