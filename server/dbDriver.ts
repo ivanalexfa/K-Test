@@ -1,10 +1,28 @@
-// @ts-nocheck
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
+export type SqlArg = string | number | boolean | null | undefined;
+
+export interface SqlStatement {
+  sql: string;
+  args?: SqlArg[];
+}
+
+export interface HttpError extends Error {
+  statusCode?: number;
+  code?: string;
+}
+
+function createHttpError(message: string, statusCode: number, code?: string): HttpError {
+  const err: HttpError = new Error(message);
+  err.statusCode = statusCode;
+  if (code) err.code = code;
+  return err;
+}
+
 // Load .env variables into process.env if present (for local dev)
-export function loadEnvFile() {
+export function loadEnvFile(): void {
   try {
     const envPath = path.resolve(process.cwd(), '.env');
     if (!fs.existsSync(envPath)) return;
@@ -28,29 +46,11 @@ export function loadEnvFile() {
 loadEnvFile();
 
 /**
- * Returns true when Turso Cloud credentials (TURSO_DATABASE_URL & TURSO_AUTH_TOKEN) are configured.
- */
-/**
- * Retrieves and sanitizes Turso credentials from environment variables.
- * Handles uppercase/lowercase variants, accidental quotes, and whitespace.
+ * Retrieves and sanitizes Turso credentials from canonical environment variables.
  */
 export function getTursoConfig(): { url: string; token: string } {
-  const rawUrl =
-    process.env.TURSO_DATABASE_URL ||
-    process.env.turso_database_url ||
-    process.env.TURSO_URL ||
-    process.env.turso_url ||
-    process.env.URL_TURSO ||
-    process.env.url_turso ||
-    '';
-  const rawToken =
-    process.env.TURSO_AUTH_TOKEN ||
-    process.env.turso_auth_token ||
-    process.env.TURSO_TOKEN ||
-    process.env.turso_token ||
-    process.env.TOKEN_TURSO ||
-    process.env.token_turso ||
-    '';
+  const rawUrl = process.env.TURSO_DATABASE_URL || '';
+  const rawToken = process.env.TURSO_AUTH_TOKEN || '';
 
   const url = rawUrl.replace(/^['"]|['"]$/g, '').trim();
   const token = rawToken.replace(/^['"]|['"]$/g, '').trim();
@@ -61,6 +61,12 @@ export function getTursoConfig(): { url: string; token: string } {
  * Returns true when Turso Cloud credentials (TURSO_DATABASE_URL & TURSO_AUTH_TOKEN) are configured.
  */
 export function isTursoConfigured(): boolean {
+  if (
+    (process.env.SQLITE_DB_PATH && process.env.SQLITE_DB_PATH.trim() !== '') ||
+    process.env.FORCE_LOCAL_SQLITE === 'true'
+  ) {
+    return false;
+  }
   const { url, token } = getTursoConfig();
   return Boolean(url && token && !url.includes('xxxx'));
 }
@@ -74,7 +80,41 @@ function getTursoPipelineUrl(): string {
   return `${httpsUrl}/v2/pipeline`;
 }
 
-function toHranaArg(val: any) {
+type HranaArg =
+  | { type: 'null' }
+  | { type: 'integer'; value: string }
+  | { type: 'float'; value: number }
+  | { type: 'text'; value: string };
+
+interface HranaCol {
+  name: string;
+}
+
+interface HranaCell {
+  type: 'null' | 'integer' | 'float' | 'text' | 'blob';
+  value?: string | number | null;
+}
+
+interface HranaExecuteResult {
+  cols?: HranaCol[];
+  rows?: HranaCell[][];
+  affected_row_count?: number;
+}
+
+interface HranaPipelineEntry {
+  type: 'ok' | 'error';
+  error?: { message?: string };
+  response?: {
+    type?: string;
+    result?: HranaExecuteResult;
+  };
+}
+
+interface HranaPipelineResponse {
+  results?: HranaPipelineEntry[];
+}
+
+function toHranaArg(val: SqlArg): HranaArg {
   if (val === null || val === undefined) {
     return { type: 'null' };
   }
@@ -90,36 +130,32 @@ function toHranaArg(val: any) {
   return { type: 'text', value: String(val) };
 }
 
-function parseHranaResult(result: any): Record<string, any>[] {
+function parseHranaResult(result?: HranaExecuteResult): Record<string, unknown>[] {
   if (!result || !Array.isArray(result.cols) || !Array.isArray(result.rows)) {
     return [];
   }
-  const colNames = result.cols.map((c: any) => c.name);
-  return result.rows.map((row: any[]) => {
-    const obj: Record<string, any> = {};
-    row.forEach((cell: any, idx: number) => {
+  const colNames = result.cols.map((c) => c.name);
+  return result.rows.map((row) => {
+    const obj: Record<string, unknown> = {};
+    row.forEach((cell, idx) => {
       const key = colNames[idx];
       if (!cell || cell.type === 'null') {
         obj[key] = null;
-      } else if (cell.type === 'integer') {
-        obj[key] = Number(cell.value);
-      } else if (cell.type === 'float') {
+      } else if (cell.type === 'integer' || cell.type === 'float') {
         obj[key] = Number(cell.value);
       } else {
-        obj[key] = cell.value;
+        obj[key] = cell.value ?? null;
       }
     });
     return obj;
   });
 }
 
-async function executeTursoPipeline(
-  statements: { sql: string; args?: any[] }[]
-): Promise<any[]> {
+async function executeTursoPipeline(statements: SqlStatement[]): Promise<HranaExecuteResult[]> {
   const pipelineUrl = getTursoPipelineUrl();
   const { token } = getTursoConfig();
 
-  const requests: any[] = statements.map((s) => ({
+  const requests: Record<string, unknown>[] = statements.map((s) => ({
     type: 'execute',
     stmt: {
       sql: s.sql,
@@ -144,9 +180,9 @@ async function executeTursoPipeline(
     );
   }
 
-  const data: any = await response.json();
+  const data = (await response.json()) as HranaPipelineResponse;
   const results = data.results || [];
-  const parsedResults: any[] = [];
+  const parsedResults: HranaExecuteResult[] = [];
 
   for (const res of results) {
     if (res.type === 'error') {
@@ -154,7 +190,7 @@ async function executeTursoPipeline(
         `Turso SQL Error: ${res.error?.message || JSON.stringify(res.error)}`
       );
     }
-    if (res.type === 'ok' && res.response?.type === 'execute') {
+    if (res.type === 'ok' && res.response?.type === 'execute' && res.response.result) {
       parsedResults.push(res.response.result);
     }
   }
@@ -166,7 +202,21 @@ async function executeTursoPipeline(
 // Local SQLite Fallback (for local development or preview without Turso)
 // ============================================================================
 
-let localDbInstance: any = null;
+interface LocalSqliteStatement {
+  all(...args: SqlArg[]): Record<string, unknown>[];
+  get(...args: SqlArg[]): Record<string, unknown> | undefined;
+  run(...args: SqlArg[]): { changes?: number | bigint };
+}
+
+interface LocalSqliteDatabase {
+  prepare(sql: string): LocalSqliteStatement;
+  exec(sql: string): void;
+  close(): void;
+}
+
+type DatabaseSyncConstructor = new (path: string) => LocalSqliteDatabase;
+
+let localDbInstance: LocalSqliteDatabase | null = null;
 let writableUploadsDir: string | null = null;
 
 export function getUploadsDir(): string {
@@ -190,45 +240,51 @@ export function getUploadsDir(): string {
       if (!fs.existsSync(fallbackUploads)) {
         fs.mkdirSync(fallbackUploads, { recursive: true });
       }
-    } catch {}
+    } catch {
+      // Ignore directory fallback creation failures in read-only environments
+    }
     writableUploadsDir = fallbackUploads;
     return fallbackUploads;
   }
 }
 
-export function resetLocalDbInstance() {
+export function resetLocalDbInstance(): void {
   if (localDbInstance && typeof localDbInstance.close === 'function') {
     try {
       localDbInstance.close();
-    } catch {}
+    } catch {
+      // Ignore close failures during cleanup
+    }
   }
   localDbInstance = null;
 }
 
-function getLocalSqliteDb(): any {
+function getLocalSqliteDb(): LocalSqliteDatabase {
   if (localDbInstance) return localDbInstance;
 
   const isVercel = Boolean(process.env.VERCEL);
   if (isVercel && !isTursoConfigured()) {
-    const err: any = new Error(
-      'Faltan las variables de entorno de Turso (TURSO_DATABASE_URL y TURSO_AUTH_TOKEN) en la configuración de Vercel. Agrégalas en Vercel -> Settings -> Environment Variables.'
+    throw createHttpError(
+      'Faltan las variables de entorno de Turso (TURSO_DATABASE_URL y TURSO_AUTH_TOKEN) en la configuración de Vercel. Agrégalas en Vercel -> Settings -> Environment Variables.',
+      500,
+      'TURSO_CREDENTIALS_MISSING'
     );
-    err.statusCode = 500;
-    err.code = 'TURSO_CREDENTIALS_MISSING';
-    throw err;
   }
 
-  let DatabaseSync: any;
+  let DatabaseSync: DatabaseSyncConstructor;
   try {
     const requireFn = createRequire(import.meta.url);
-    const sqliteMod = requireFn('node:sqlite');
+    const sqliteMod = requireFn('node:sqlite') as { DatabaseSync?: DatabaseSyncConstructor };
+    if (!sqliteMod.DatabaseSync) {
+      throw new Error('DatabaseSync export missing');
+    }
     DatabaseSync = sqliteMod.DatabaseSync;
   } catch {
-    const err: any = new Error(
-      'El motor node:sqlite no está disponible en este entorno Node.js. En producción sobre Vercel debes configurar TURSO_DATABASE_URL y TURSO_AUTH_TOKEN.'
+    throw createHttpError(
+      'El motor node:sqlite no está disponible en este entorno Node.js. En producción sobre Vercel debes configurar TURSO_DATABASE_URL y TURSO_AUTH_TOKEN.',
+      500,
+      'SQLITE_NOT_AVAILABLE'
     );
-    err.statusCode = 500;
-    err.code = 'SQLITE_NOT_AVAILABLE';
   }
 
   const repoDbPath =
@@ -245,7 +301,9 @@ function getLocalSqliteDb(): any {
     if (!fs.existsSync(tmpDbPath) && fs.existsSync(repoDbPath)) {
       try {
         fs.copyFileSync(repoDbPath, tmpDbPath);
-      } catch {}
+      } catch {
+        // Ignore copy failure if repo DB is missing
+      }
     }
     activeDbPath = tmpDbPath;
   } else {
@@ -263,31 +321,34 @@ function getLocalSqliteDb(): any {
 // Unified Async Database Operations (Turso Cloud OR Local SQLite)
 // ============================================================================
 
-export async function dbAll(sql: string, args: any[] = []): Promise<any[]> {
+export async function dbAll<T = Record<string, unknown>>(
+  sql: string,
+  args: SqlArg[] = []
+): Promise<T[]> {
   if (isTursoConfigured()) {
     const [result] = await executeTursoPipeline([{ sql, args }]);
-    return parseHranaResult(result);
+    return parseHranaResult(result) as T[];
   }
   const db = getLocalSqliteDb();
-  return db.prepare(sql).all(...args);
+  return db.prepare(sql).all(...args) as T[];
 }
 
-export async function dbGet(
+export async function dbGet<T = Record<string, unknown>>(
   sql: string,
-  args: any[] = []
-): Promise<any | undefined> {
+  args: SqlArg[] = []
+): Promise<T | undefined> {
   if (isTursoConfigured()) {
     const [result] = await executeTursoPipeline([{ sql, args }]);
     const rows = parseHranaResult(result);
-    return rows[0];
+    return rows[0] as T | undefined;
   }
   const db = getLocalSqliteDb();
-  return db.prepare(sql).get(...args);
+  return db.prepare(sql).get(...args) as T | undefined;
 }
 
 export async function dbRun(
   sql: string,
-  args: any[] = []
+  args: SqlArg[] = []
 ): Promise<{ changes: number }> {
   if (isTursoConfigured()) {
     const [result] = await executeTursoPipeline([{ sql, args }]);
@@ -298,16 +359,25 @@ export async function dbRun(
   return { changes: Number(info?.changes ?? 0) };
 }
 
-export async function dbBatch(
-  statements: { sql: string; args?: any[] }[]
-): Promise<void> {
+export async function dbBatch(statements: SqlStatement[]): Promise<void> {
   if (statements.length === 0) return;
   if (isTursoConfigured()) {
     await executeTursoPipeline(statements);
     return;
   }
   const db = getLocalSqliteDb();
-  for (const stmt of statements) {
-    db.prepare(stmt.sql).run(...(stmt.args || []));
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const stmt of statements) {
+      db.prepare(stmt.sql).run(...(stmt.args || []));
+    }
+    db.exec('COMMIT');
+  } catch (err) {
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // Ignore rollback error if transaction was already aborted
+    }
+    throw err;
   }
 }

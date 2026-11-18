@@ -27,6 +27,12 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+function createHttpError(message, statusCode, code) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  if (code) err.code = code;
+  return err;
+}
 function loadEnvFile() {
   try {
     const envPath = path.resolve(process.cwd(), ".env");
@@ -48,13 +54,16 @@ function loadEnvFile() {
 }
 loadEnvFile();
 function getTursoConfig() {
-  const rawUrl = process.env.TURSO_DATABASE_URL || process.env.turso_database_url || process.env.TURSO_URL || process.env.turso_url || process.env.URL_TURSO || process.env.url_turso || "";
-  const rawToken = process.env.TURSO_AUTH_TOKEN || process.env.turso_auth_token || process.env.TURSO_TOKEN || process.env.turso_token || process.env.TOKEN_TURSO || process.env.token_turso || "";
+  const rawUrl = process.env.TURSO_DATABASE_URL || "";
+  const rawToken = process.env.TURSO_AUTH_TOKEN || "";
   const url = rawUrl.replace(/^['"]|['"]$/g, "").trim();
   const token = rawToken.replace(/^['"]|['"]$/g, "").trim();
   return { url, token };
 }
 function isTursoConfigured() {
+  if (process.env.SQLITE_DB_PATH && process.env.SQLITE_DB_PATH.trim() !== "" || process.env.FORCE_LOCAL_SQLITE === "true") {
+    return false;
+  }
   const { url, token } = getTursoConfig();
   return Boolean(url && token && !url.includes("xxxx"));
 }
@@ -89,12 +98,10 @@ function parseHranaResult(result) {
       const key = colNames[idx];
       if (!cell || cell.type === "null") {
         obj[key] = null;
-      } else if (cell.type === "integer") {
-        obj[key] = Number(cell.value);
-      } else if (cell.type === "float") {
+      } else if (cell.type === "integer" || cell.type === "float") {
         obj[key] = Number(cell.value);
       } else {
-        obj[key] = cell.value;
+        obj[key] = cell.value ?? null;
       }
     });
     return obj;
@@ -134,7 +141,7 @@ async function executeTursoPipeline(statements) {
         `Turso SQL Error: ${res.error?.message || JSON.stringify(res.error)}`
       );
     }
-    if (res.type === "ok" && res.response?.type === "execute") {
+    if (res.type === "ok" && res.response?.type === "execute" && res.response.result) {
       parsedResults.push(res.response.result);
     }
   }
@@ -169,24 +176,26 @@ function getLocalSqliteDb() {
   if (localDbInstance) return localDbInstance;
   const isVercel = Boolean(process.env.VERCEL);
   if (isVercel && !isTursoConfigured()) {
-    const err = new Error(
-      "Faltan las variables de entorno de Turso (TURSO_DATABASE_URL y TURSO_AUTH_TOKEN) en la configuraci\xF3n de Vercel. Agr\xE9galas en Vercel -> Settings -> Environment Variables."
+    throw createHttpError(
+      "Faltan las variables de entorno de Turso (TURSO_DATABASE_URL y TURSO_AUTH_TOKEN) en la configuraci\xF3n de Vercel. Agr\xE9galas en Vercel -> Settings -> Environment Variables.",
+      500,
+      "TURSO_CREDENTIALS_MISSING"
     );
-    err.statusCode = 500;
-    err.code = "TURSO_CREDENTIALS_MISSING";
-    throw err;
   }
   let DatabaseSync;
   try {
     const requireFn = createRequire(import.meta.url);
     const sqliteMod = requireFn("node:sqlite");
+    if (!sqliteMod.DatabaseSync) {
+      throw new Error("DatabaseSync export missing");
+    }
     DatabaseSync = sqliteMod.DatabaseSync;
   } catch {
-    const err = new Error(
-      "El motor node:sqlite no est\xE1 disponible en este entorno Node.js. En producci\xF3n sobre Vercel debes configurar TURSO_DATABASE_URL y TURSO_AUTH_TOKEN."
+    throw createHttpError(
+      "El motor node:sqlite no est\xE1 disponible en este entorno Node.js. En producci\xF3n sobre Vercel debes configurar TURSO_DATABASE_URL y TURSO_AUTH_TOKEN.",
+      500,
+      "SQLITE_NOT_AVAILABLE"
     );
-    err.statusCode = 500;
-    err.code = "SQLITE_NOT_AVAILABLE";
   }
   const repoDbPath = process.env.SQLITE_DB_PATH || path.resolve(process.cwd(), "data", "paa_platform.sqlite");
   let activeDbPath = repoDbPath;
@@ -245,14 +254,30 @@ async function dbBatch(statements) {
     return;
   }
   const db = getLocalSqliteDb();
-  for (const stmt of statements) {
-    db.prepare(stmt.sql).run(...stmt.args || []);
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const stmt of statements) {
+      db.prepare(stmt.sql).run(...stmt.args || []);
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    try {
+      db.exec("ROLLBACK");
+    } catch {
+    }
+    throw err;
   }
 }
 
 // server/database.ts
 var UPLOADS_DIR = getUploadsDir();
 var dbInitPromise = null;
+function createDbHttpError(message, statusCode, code) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  if (code) err.code = code;
+  return err;
+}
 async function ensureDbReady() {
   if (!dbInitPromise) {
     dbInitPromise = initializeSchemaAndSeed().catch((err) => {
@@ -325,109 +350,88 @@ async function initializeSchemaAndSeed() {
         data_base64 TEXT NOT NULL,
         created_at TEXT NOT NULL
       )`
+    },
+    {
+      sql: `CREATE TABLE IF NOT EXISTS schema_migrations (
+        version TEXT PRIMARY KEY,
+        applied_at TEXT NOT NULL
+      )`
+    },
+    {
+      sql: `CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)`
+    },
+    {
+      sql: `CREATE INDEX IF NOT EXISTS idx_attempts_user_completed ON test_attempts(user_id, completed_at DESC)`
+    },
+    {
+      sql: `CREATE INDEX IF NOT EXISTS idx_materials_section_created ON study_materials(section, created_at DESC)`
     }
   ]);
-  const migrationCols = [
-    `ALTER TABLE users ADD COLUMN microsoft_oid TEXT`,
-    `ALTER TABLE users ADD COLUMN auth_provider TEXT DEFAULT 'local'`,
-    `ALTER TABLE users ADD COLUMN google_id TEXT`,
-    `ALTER TABLE study_materials ADD COLUMN attachment_name TEXT`,
-    `ALTER TABLE study_materials ADD COLUMN attachment_mime TEXT`,
-    `ALTER TABLE study_materials ADD COLUMN attachment_size INTEGER`,
-    `ALTER TABLE study_materials ADD COLUMN attachment_url TEXT`
-  ];
-  for (const sql of migrationCols) {
-    try {
-      await dbRun(sql);
-    } catch {
+  const mig = await dbGet(
+    `SELECT version FROM schema_migrations WHERE version = 'v1_columns'`
+  );
+  if (!mig) {
+    const migrationCols = [
+      `ALTER TABLE users ADD COLUMN microsoft_oid TEXT`,
+      `ALTER TABLE users ADD COLUMN auth_provider TEXT DEFAULT 'local'`,
+      `ALTER TABLE users ADD COLUMN google_id TEXT`,
+      `ALTER TABLE study_materials ADD COLUMN attachment_name TEXT`,
+      `ALTER TABLE study_materials ADD COLUMN attachment_mime TEXT`,
+      `ALTER TABLE study_materials ADD COLUMN attachment_size INTEGER`,
+      `ALTER TABLE study_materials ADD COLUMN attachment_url TEXT`
+    ];
+    for (const sql of migrationCols) {
+      try {
+        await dbRun(sql);
+      } catch {
+      }
     }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v1_columns', ?)`,
+      [(/* @__PURE__ */ new Date()).toISOString()]
+    );
+  }
+  if (isTursoConfigured()) {
+    return;
   }
   await seedDatabaseIfEmpty();
-  const isCleanProductionSeed = isTursoConfigured() || (process.env.VITE_ENABLE_DEMO_ACCOUNTS || "true").trim().toLowerCase() === "false";
-  if (!isCleanProductionSeed) {
+  const isCleanLocalSeed = (process.env.VITE_ENABLE_DEMO_ACCOUNTS || "true").trim().toLowerCase() === "false";
+  if (!isCleanLocalSeed) {
     await ensureScaleSampleData();
   }
 }
-async function seedDatabaseIfEmpty() {
-  const countRow = await dbGet("SELECT COUNT(*) as total FROM users");
-  if (countRow && Number(countRow.total) > 0) return;
-  const isCleanProductionSeed = isTursoConfigured() || (process.env.VITE_ENABLE_DEMO_ACCOUNTS || "true").trim().toLowerCase() === "false";
-  const facultyTeachers = [
-    [
-      "tch-1",
-      "Dr. Roberto M\xE9ndez",
-      "roberto.mendez@keyinstitute.edu.sv",
-      "docente2026",
-      "teacher",
-      "Departamento de Matem\xE1ticas y F\xEDsica Aplicada",
-      "ms-oid-roberto-101",
-      "microsoft",
-      "2026-10-01T08:00:00Z"
-    ],
-    [
-      "tch-2",
-      "Mtra. Elena Valladares",
-      "elena.valladares@keyinstitute.edu.sv",
-      "docente2026",
-      "teacher",
-      "Coordinaci\xF3n de Lectura Cr\xEDtica y Comunicaci\xF3n Cient\xEDfica",
-      "ms-oid-elena-102",
-      "microsoft",
-      "2026-10-01T08:05:00Z"
-    ]
-  ];
-  const demoStudents = isCleanProductionSeed ? [] : [
-    [
-      "stu-1",
-      "Sof\xEDa Mart\xEDnez",
-      "sofia.martinez@keyinstitute.edu.sv",
-      "key2026",
-      "student",
-      "Ingenier\xEDa en Ciencias de la Computaci\xF3n \xB7 Admisi\xF3n 2027",
-      "ms-oid-sofia-001",
-      "microsoft",
-      "2026-10-15T08:30:00Z"
-    ],
-    [
-      "stu-2",
-      "Diego Alejandro Rivas",
-      "diego.rivas@keyinstitute.edu.sv",
-      "key2026",
-      "student",
-      "Ingenier\xEDa Mecatr\xF3nica y Rob\xF3tica \xB7 Admisi\xF3n 2027",
-      "ms-oid-diego-002",
-      "microsoft",
-      "2026-10-16T09:15:00Z"
-    ],
-    [
-      "stu-3",
-      "Valeria C\xE1ceres",
-      "valeria.caceres@keyinstitute.edu.sv",
-      "key2026",
-      "student",
-      "Ingenier\xEDa Aeroespacial y Ciencias Aplicadas \xB7 Admisi\xF3n 2027",
-      "ms-oid-valeria-003",
-      "microsoft",
-      "2026-10-18T14:00:00Z"
-    ]
-  ];
-  const users = [...demoStudents, ...facultyTeachers];
-  const statements = [];
-  for (const u of users) {
-    statements.push({
-      sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: u
-    });
-  }
-  const materials = [
-    [
-      "mat-1",
-      "Gu\xEDa Esencial: Relaciones de Vol\xFAmenes y Tri\xE1ngulos Especiales en la PAA",
-      "math",
-      "Geometr\xEDa y Trigonometr\xEDa",
-      "Domina la comparaci\xF3n r\xE1pida entre cilindros, conos y esferas, as\xED como las razones exactas en tri\xE1ngulos 30\xB0-60\xB0-90\xB0 y 45\xB0-45\xB0-90\xB0.",
-      `En la secci\xF3n de Matem\xE1ticas de la PAA, muchos problemas geom\xE9tricos se resuelven sin necesidad de largos c\xE1lculos decimales si identificas las proporciones estructurales entre figuras.
+var INITIAL_FACULTY_TEACHERS = [
+  [
+    "tch-1",
+    "Dr. Roberto M\xE9ndez",
+    "roberto.mendez@keyinstitute.edu.sv",
+    "MICROSOFT_SSO",
+    "teacher",
+    "Departamento de Matem\xE1ticas y F\xEDsica Aplicada",
+    "ms-oid-roberto-101",
+    "microsoft",
+    "2026-10-01T08:00:00Z"
+  ],
+  [
+    "tch-2",
+    "Mtra. Elena Valladares",
+    "elena.valladares@keyinstitute.edu.sv",
+    "MICROSOFT_SSO",
+    "teacher",
+    "Coordinaci\xF3n de Lectura Cr\xEDtica y Comunicaci\xF3n Cient\xEDfica",
+    "ms-oid-elena-102",
+    "microsoft",
+    "2026-10-01T08:05:00Z"
+  ]
+];
+var INITIAL_STUDY_MATERIALS = [
+  [
+    "mat-1",
+    "Gu\xEDa Esencial: Relaciones de Vol\xFAmenes y Tri\xE1ngulos Especiales en la PAA",
+    "math",
+    "Geometr\xEDa y Trigonometr\xEDa",
+    "Domina la comparaci\xF3n r\xE1pida entre cilindros, conos y esferas, as\xED como las razones exactas en tri\xE1ngulos 30\xB0-60\xB0-90\xB0 y 45\xB0-45\xB0-90\xB0.",
+    `En la secci\xF3n de Matem\xE1ticas de la PAA, muchos problemas geom\xE9tricos se resuelven sin necesidad de largos c\xE1lculos decimales si identificas las proporciones estructurales entre figuras.
 
 1) Proporci\xF3n Cilindro vs. Cono con igual base y altura:
 El volumen de un cilindro circular recto es $V_{\\text{cil}} = \\pi r^2 h$, mientras que el volumen de un cono circular recto es $V_{\\text{cono}} = \\frac{1}{3}\\pi r^2 h$.
@@ -437,18 +441,18 @@ Por lo tanto, si un l\xEDquido llena un cilindro de altura $h = 10\\text{ cm}$ y
 2) Tri\xE1ngulos Rect\xE1ngulos Especiales:
 \u2022 Tri\xE1ngulo $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$: Si el cateto menor (opuesto a $30^\\circ$) mide $x$, el cateto adyacente (opuesto a $60^\\circ$) mide $x\\sqrt{3}$ y la hipotenusa mide exactamente $2x$.
 \u2022 Tri\xE1ngulo $45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ$: Los dos catetos son iguales ($s$) y la diagonal o hipotenusa mide $s\\sqrt{2}$. Si un cuadrado est\xE1 inscrito en un c\xEDrculo de radio $r$, su diagonal es igual al di\xE1metro $d = 2r = s\\sqrt{2}$.`,
-      7,
-      "tch-1",
-      "Dr. Roberto M\xE9ndez",
-      "2026-10-20T10:00:00Z"
-    ],
-    [
-      "mat-2",
-      "\xC1lgebra Estrat\xE9gica: Diferencia de Cuadrados y Forma Can\xF3nica Cuadr\xE1tica",
-      "math",
-      "\xC1lgebra y Funciones",
-      "Aprende a reconocer atajos algebraicos en sistemas de ecuaciones y a leer el v\xE9rtice m\xE1ximo o m\xEDnimo de una par\xE1bola por inspecci\xF3n.",
-      `El tiempo en la PAA es un recurso cr\xEDtico. Antes de despejar variables individuales en un sistema, observa qu\xE9 expresi\xF3n te pide realmente la pregunta.
+    7,
+    "tch-1",
+    "Dr. Roberto M\xE9ndez",
+    "2026-10-20T10:00:00Z"
+  ],
+  [
+    "mat-2",
+    "\xC1lgebra Estrat\xE9gica: Diferencia de Cuadrados y Forma Can\xF3nica Cuadr\xE1tica",
+    "math",
+    "\xC1lgebra y Funciones",
+    "Aprende a reconocer atajos algebraicos en sistemas de ecuaciones y a leer el v\xE9rtice m\xE1ximo o m\xEDnimo de una par\xE1bola por inspecci\xF3n.",
+    `El tiempo en la PAA es un recurso cr\xEDtico. Antes de despejar variables individuales en un sistema, observa qu\xE9 expresi\xF3n te pide realmente la pregunta.
 
 1) Factorizaci\xF3n por Diferencia de Cuadrados:
 Siempre que veas la expresi\xF3n $x^2 - y^2$, escr\xEDbela mentalmente como:
@@ -461,49 +465,97 @@ $$f(t) = a(t - h)^2 + k$$
 tiene su v\xE9rtice exactamente en el punto $(h, k)$.
 \u2022 Si $a < 0$, la par\xE1bola abre hacia abajo y alcanza su valor m\xE1ximo $k$ cuando $t = h$.
 \u2022 Por ejemplo, en $h(t) = -5(t - 4)^2 + 120$, la altura m\xE1xima es $120\\text{ m}$ y ocurre en $t = 4\\text{ s}$.`,
-      6,
-      "tch-1",
-      "Dr. Roberto M\xE9ndez",
-      "2026-10-22T15:30:00Z"
-    ],
-    [
-      "mat-3",
-      "Lectura Cr\xEDtica por L\xEDneas Citadas: Vocabulario en Contexto e Inferencia",
-      "reading",
-      "Comprensi\xF3n de Lectura",
-      "Estrategia de lectura en ventana (\xB13 l\xEDneas alrededor de la cita) para responder preguntas de vocabulario contextual y funci\xF3n estructural.",
-      `En la vista dividida de Lectura de la PAA, los pasajes tienen sus l\xEDneas numeradas de 5 en 5 en el margen izquierdo. Aprovecha esta numeraci\xF3n aplicando la t\xE9cnica de ventana contextual:
+    6,
+    "tch-1",
+    "Dr. Roberto M\xE9ndez",
+    "2026-10-22T15:30:00Z"
+  ],
+  [
+    "mat-3",
+    "Lectura Cr\xEDtica por L\xEDneas Citadas: Vocabulario en Contexto e Inferencia",
+    "reading",
+    "Comprensi\xF3n de Lectura",
+    "Estrategia de lectura en ventana (\xB13 l\xEDneas alrededor de la cita) para responder preguntas de vocabulario contextual y funci\xF3n estructural.",
+    `En la vista dividida de Lectura de la PAA, los pasajes tienen sus l\xEDneas numeradas de 5 en 5 en el margen izquierdo. Aprovecha esta numeraci\xF3n aplicando la t\xE9cnica de ventana contextual:
 
 1) Vocabulario en Contexto:
 Cuando una pregunta cita las l\xEDneas 10\u201311 (por ejemplo, \xABfrugalidad creativa\xBB), nunca elijas la definici\xF3n literal de diccionario aislada. Lee desde dos l\xEDneas antes hasta dos l\xEDneas despu\xE9s: si el texto habla de dise\xF1ar sat\xE9lites modulares de $10\\text{ cm}$ y $1\\text{ kg}$ que redujeron costos en un orden de magnitud, \xABfrugalidad creativa\xBB significa maximizar la innovaci\xF3n con recursos f\xEDsicos y financieros m\xEDnimos.
 
 2) Funci\xF3n de un P\xE1rrafo en la Estructura Global:
 Observa siempre el conector inicial del p\xE1rrafo citado. Expresiones adversativas como \xABNo obstante,\xBB, \xABSin embargo,\xBB o \xABPor el contrario,\xBB indican un giro argumentativo o la introducci\xF3n de una advertencia/l\xEDmite t\xE9cnico frente a la tesis previa.`,
-      5,
-      "tch-2",
-      "Mtra. Elena Valladares",
-      "2026-10-21T11:20:00Z"
-    ],
-    [
-      "mat-4",
-      "Redacci\xF3n Indirecta PAA: Econom\xEDa Verbal, Que\xEDsmo y Conectores L\xF3gicos",
-      "reading",
-      "Redacci\xF3n y Estilo",
-      "C\xF3mo identificar redundancias, giros perifr\xE1sticos (\xABDebido a esto, es que...\xBB) y elegir el conector l\xF3gico preciso.",
-      `La secci\xF3n de Redacci\xF3n Indirecta de la PAA eval\xFAa tres pilares: concisi\xF3n (econom\xEDa verbal), precisi\xF3n normativa y cohesi\xF3n l\xF3gica entre oraciones.
+    5,
+    "tch-2",
+    "Mtra. Elena Valladares",
+    "2026-10-21T11:20:00Z"
+  ],
+  [
+    "mat-4",
+    "Redacci\xF3n Indirecta PAA: Econom\xEDa Verbal, Que\xEDsmo y Conectores L\xF3gicos",
+    "reading",
+    "Redacci\xF3n y Estilo",
+    "C\xF3mo identificar redundancias, giros perifr\xE1sticos (\xABDebido a esto, es que...\xBB) y elegir el conector l\xF3gico preciso.",
+    `La secci\xF3n de Redacci\xF3n Indirecta de la PAA eval\xFAa tres pilares: concisi\xF3n (econom\xEDa verbal), precisi\xF3n normativa y cohesi\xF3n l\xF3gica entre oraciones.
 
 1) Eliminaci\xF3n de Per\xEDfrasis Redundantes:
 En espa\xF1ol acad\xE9mico se deben evitar construcciones pesadas como \xABDebido a esto, es que...\xBB, \xABEs por esta raz\xF3n que...\xBB o \xABA causa de esto es por lo que...\xBB. Sustit\xFAyelas por conectores causales limpios y directos como \xABPor ello,\xBB, \xABPor consiguiente,\xBB o \xABEn consecuencia,\xBB.
 
 2) Uso del Punto y Coma con Conectores Adversativos:
 Cuando dos proposiciones independientes contrastan capacidades complementarias \u2014por ejemplo, la velocidad de c\xE1lculo de una computadora frente al juicio \xE9tico humano\u2014, el uso de punto y coma seguido de \xAB; en cambio,\xBB o \xAB; sin embargo,\xBB establece un contraste equilibrado sin romper la unidad tem\xE1tica del p\xE1rrafo.`,
-      6,
-      "tch-2",
-      "Mtra. Elena Valladares",
-      "2026-10-23T09:45:00Z"
+    6,
+    "tch-2",
+    "Mtra. Elena Valladares",
+    "2026-10-23T09:45:00Z"
+  ]
+];
+async function seedDatabaseIfEmpty() {
+  const countRow = await dbGet("SELECT COUNT(*) as total FROM users");
+  if (countRow && Number(countRow.total) > 0) return;
+  const isCleanLocalSeed = (process.env.VITE_ENABLE_DEMO_ACCOUNTS || "true").trim().toLowerCase() === "false";
+  const demoStudents = isCleanLocalSeed ? [] : [
+    [
+      "stu-1",
+      "Sof\xEDa Mart\xEDnez",
+      "sofia.martinez@keyinstitute.edu.sv",
+      "LOCAL_DEMO_ONLY",
+      "student",
+      "Ingenier\xEDa en Ciencias de la Computaci\xF3n \xB7 Admisi\xF3n 2027",
+      "ms-oid-sofia-001",
+      "microsoft",
+      "2026-10-15T08:30:00Z"
+    ],
+    [
+      "stu-2",
+      "Diego Alejandro Rivas",
+      "diego.rivas@keyinstitute.edu.sv",
+      "LOCAL_DEMO_ONLY",
+      "student",
+      "Ingenier\xEDa Mecatr\xF3nica y Rob\xF3tica \xB7 Admisi\xF3n 2027",
+      "ms-oid-diego-002",
+      "microsoft",
+      "2026-10-16T09:15:00Z"
+    ],
+    [
+      "stu-3",
+      "Valeria C\xE1ceres",
+      "valeria.caceres@keyinstitute.edu.sv",
+      "LOCAL_DEMO_ONLY",
+      "student",
+      "Ingenier\xEDa Aeroespacial y Ciencias Aplicadas \xB7 Admisi\xF3n 2027",
+      "ms-oid-valeria-003",
+      "microsoft",
+      "2026-10-18T14:00:00Z"
     ]
   ];
-  for (const m of materials) {
+  const users = [...demoStudents, ...INITIAL_FACULTY_TEACHERS];
+  const statements = [];
+  for (const u of users) {
+    statements.push({
+      sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: u
+    });
+  }
+  for (const m of INITIAL_STUDY_MATERIALS) {
     statements.push({
       sql: `INSERT OR IGNORE INTO study_materials (
               id, title, section, category, summary, content,
@@ -512,7 +564,7 @@ Cuando dos proposiciones independientes contrastan capacidades complementarias \
       args: m
     });
   }
-  if (!isCleanProductionSeed) {
+  if (!isCleanLocalSeed) {
     const sampleAttempts = [
       [
         "att-1",
@@ -780,23 +832,17 @@ async function getAllUsers() {
 }
 async function updateUserCohort(userId, cohort, options) {
   await ensureDbReady();
-  const existingUser = await dbGet(
-    `SELECT id, role, cohort, name FROM users WHERE id = ?`,
-    [userId]
-  );
+  const existingUser = await dbGet(`SELECT id, role, cohort, name FROM users WHERE id = ?`, [userId]);
   if (!existingUser) {
-    const err = new Error("Usuario no encontrado.");
-    err.statusCode = 404;
-    throw err;
+    throw createDbHttpError("Usuario no encontrado.", 404);
   }
   const isTeacher = options?.allowOverride || options?.updatedByRole === "teacher";
   if (!isTeacher && existingUser.role === "student" && existingUser.cohort && existingUser.cohort.trim() !== "") {
-    const err = new Error(
-      "El ciclo de admisi\xF3n ya ha sido definido y no puede ser modificado por el estudiante."
+    throw createDbHttpError(
+      "El ciclo de admisi\xF3n ya ha sido definido y no puede ser modificado por el estudiante.",
+      403,
+      "COHORT_ALREADY_SET"
     );
-    err.statusCode = 403;
-    err.code = "COHORT_ALREADY_SET";
-    throw err;
   }
   const newCohort = typeof cohort === "string" ? cohort.trim() : existingUser.cohort;
   const newName = isTeacher && typeof options?.name === "string" && options.name.trim() !== "" ? options.name.trim() : existingUser.name;
@@ -855,15 +901,14 @@ async function verifyTokenWithMicrosoftGraph(accessToken) {
     }
   });
   if (!response.ok) {
-    const err = new Error(
-      "Microsoft Graph rechaz\xF3 el token de acceso. Autenticaci\xF3n no v\xE1lida."
+    throw createDbHttpError(
+      "Microsoft Graph rechaz\xF3 el token de acceso. Autenticaci\xF3n no v\xE1lida.",
+      401
     );
-    err.statusCode = 401;
-    throw err;
   }
   const profile = await response.json();
   return {
-    microsoftOid: profile.id,
+    microsoftOid: profile.id || "",
     name: profile.displayName || profile.givenName || "",
     email: (profile.mail || profile.userPrincipalName || "").toLowerCase()
   };
@@ -881,34 +926,27 @@ async function authenticateMicrosoftUser(payload) {
   } else if (payload.idToken) {
     const claims = decodeJwtPayload(payload.idToken);
     if (!claims) {
-      const err = new Error("El token devuelto por Microsoft Entra ID es inv\xE1lido.");
-      err.statusCode = 401;
-      throw err;
+      throw createDbHttpError("El token devuelto por Microsoft Entra ID es inv\xE1lido.", 401);
     }
     if (claims.exp && Date.now() >= claims.exp * 1e3) {
-      const err = new Error("La sesi\xF3n de Microsoft ha expirado. Vuelve a intentarlo.");
-      err.statusCode = 401;
-      throw err;
+      throw createDbHttpError("La sesi\xF3n de Microsoft ha expirado. Vuelve a intentarlo.", 401);
     }
     verifiedEmail = (claims.preferred_username || claims.email || claims.upn || verifiedEmail).trim().toLowerCase();
     verifiedName = (claims.name || verifiedName).trim();
     verifiedOid = claims.oid || claims.sub || verifiedOid;
   }
   if (!verifiedEmail || !verifiedEmail.includes("@")) {
-    const err = new Error("Microsoft no devolvi\xF3 un correo institucional v\xE1lido.");
-    err.statusCode = 400;
-    throw err;
+    throw createDbHttpError("Microsoft no devolvi\xF3 un correo institucional v\xE1lido.", 400);
   }
   if (!verifiedName) {
     verifiedName = verifiedEmail.split("@")[0].replace(/[._]/g, " ");
   }
   const domainCheck = isEmailDomainAllowed(verifiedEmail);
   if (!domainCheck.allowed) {
-    const err = new Error(
-      `El correo ${verifiedEmail} no pertenece a los dominios institucionales autorizados (${domainCheck.allowedList.map((d) => `@${d}`).join(", ")}).`
+    throw createDbHttpError(
+      `El correo ${verifiedEmail} no pertenece a los dominios institucionales autorizados (${domainCheck.allowedList.map((d) => `@${d}`).join(", ")}).`,
+      403
     );
-    err.statusCode = 403;
-    throw err;
   }
   const existingUser = await dbGet(
     `SELECT
@@ -989,15 +1027,14 @@ async function verifyGoogleAccessToken(accessToken) {
     }
   });
   if (!response.ok) {
-    const err = new Error(
-      "Google rechaz\xF3 el token de acceso. Autenticaci\xF3n no v\xE1lida."
+    throw createDbHttpError(
+      "Google rechaz\xF3 el token de acceso. Autenticaci\xF3n no v\xE1lida.",
+      401
     );
-    err.statusCode = 401;
-    throw err;
   }
   const profile = await response.json();
   return {
-    googleId: profile.sub,
+    googleId: profile.sub || "",
     name: profile.name || profile.given_name || "",
     email: (profile.email || "").toLowerCase()
   };
@@ -1025,20 +1062,17 @@ async function authenticateGoogleUser(payload) {
     }
   }
   if (!verifiedEmail || !verifiedEmail.includes("@")) {
-    const err = new Error("Google no devolvi\xF3 un correo v\xE1lido.");
-    err.statusCode = 400;
-    throw err;
+    throw createDbHttpError("Google no devolvi\xF3 un correo v\xE1lido.", 400);
   }
   if (!verifiedName) {
     verifiedName = verifiedEmail.split("@")[0].replace(/[._]/g, " ");
   }
   const domainCheck = isEmailDomainAllowed(verifiedEmail);
   if (!domainCheck.allowed) {
-    const err = new Error(
-      `El correo ${verifiedEmail} no pertenece a los dominios autorizados (${domainCheck.allowedList.map((d) => `@${d}`).join(", ")}).`
+    throw createDbHttpError(
+      `El correo ${verifiedEmail} no pertenece a los dominios autorizados (${domainCheck.allowedList.map((d) => `@${d}`).join(", ")}).`,
+      403
     );
-    err.statusCode = 403;
-    throw err;
   }
   const existingUser = await dbGet(
     `SELECT
@@ -1111,7 +1145,7 @@ async function registerUser(payload) {
   const id = `${payload.role === "teacher" ? "tch" : "stu"}-${crypto.randomUUID().slice(0, 8)}`;
   const createdAt = (/* @__PURE__ */ new Date()).toISOString();
   const email = payload.email.trim().toLowerCase();
-  const password = payload.password?.trim() || "key2026";
+  const password = payload.password?.trim() || "LOCAL_DEMO_ONLY";
   await dbRun(
     `INSERT INTO users (id, name, email, password, role, cohort, auth_provider, created_at)
      VALUES (?, ?, ?, ?, ?, ?, 'local', ?)`,
@@ -1164,6 +1198,26 @@ async function getUploadedFileFromDb(filename) {
     size: Number(row.size) || buffer.length,
     buffer
   };
+}
+async function removeStoredAttachmentByUrl(attachmentUrl) {
+  if (!attachmentUrl || !attachmentUrl.startsWith("/api/uploads/")) return;
+  const raw = attachmentUrl.replace("/api/uploads/", "").trim();
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    decoded = raw;
+  }
+  const filename = path2.basename(decoded).trim();
+  if (!filename || filename === "." || filename === "..") return;
+  await dbRun("DELETE FROM uploaded_files WHERE filename = ?", [filename]);
+  try {
+    const filePath = path2.join(UPLOADS_DIR, filename);
+    if (fs2.existsSync(filePath)) {
+      fs2.unlinkSync(filePath);
+    }
+  } catch {
+  }
 }
 async function saveBase64AttachmentIfPresent(payload) {
   if (payload.attachmentDataBase64 && payload.attachmentName) {
@@ -1240,6 +1294,7 @@ async function updateStudyMaterial(id, payload) {
     attachmentUrl: existing?.attachmentUrl ?? null
   };
   if (payload.removeAttachment) {
+    await removeStoredAttachmentByUrl(existing?.attachmentUrl);
     att = {
       attachmentName: null,
       attachmentMime: null,
@@ -1248,6 +1303,9 @@ async function updateStudyMaterial(id, payload) {
     };
   } else if (payload.attachmentDataBase64 && payload.attachmentName) {
     att = await saveBase64AttachmentIfPresent(payload);
+    if (existing?.attachmentUrl && existing.attachmentUrl !== att.attachmentUrl) {
+      await removeStoredAttachmentByUrl(existing.attachmentUrl);
+    }
   }
   await dbRun(
     `UPDATE study_materials
@@ -1281,6 +1339,11 @@ async function updateStudyMaterial(id, payload) {
 }
 async function deleteStudyMaterial(id) {
   await ensureDbReady();
+  const existing = await dbGet(
+    "SELECT attachment_url as attachmentUrl FROM study_materials WHERE id = ?",
+    [id]
+  );
+  await removeStoredAttachmentByUrl(existing?.attachmentUrl);
   await dbRun("DELETE FROM study_materials WHERE id = ?", [id]);
   return { deletedId: id };
 }
@@ -1309,9 +1372,10 @@ async function getAllTestAttempts(userId) {
     FROM test_attempts t
     JOIN users u ON u.id = t.user_id
   `;
-  const rows = userId ? await dbAll(`${baseQuery} WHERE t.user_id = ? ORDER BY datetime(t.completed_at) DESC`, [
-    userId
-  ]) : await dbAll(`${baseQuery} ORDER BY datetime(t.completed_at) DESC`);
+  const rows = userId ? await dbAll(
+    `${baseQuery} WHERE t.user_id = ? ORDER BY datetime(t.completed_at) DESC`,
+    [userId]
+  ) : await dbAll(`${baseQuery} ORDER BY datetime(t.completed_at) DESC`);
   return rows.map((row) => {
     const { answersJson, ...rest } = row;
     let answers = {};
@@ -1360,6 +1424,12 @@ async function createTestAttempt(payload) {
 }
 
 // server/apiPlugin.ts
+function createApiError(message, statusCode, code) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  if (code) err.code = code;
+  return err;
+}
 function readJsonBody(req) {
   if (req.body !== void 0 && req.body !== null) {
     if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
@@ -1369,24 +1439,20 @@ function readJsonBody(req) {
       try {
         return Promise.resolve(req.body.trim() ? JSON.parse(req.body) : {});
       } catch (e) {
-        const err = new Error(
-          `Formato JSON inv\xE1lido en el cuerpo de la petici\xF3n: ${e.message}`
+        const msg = e instanceof Error ? e.message : String(e);
+        return Promise.reject(
+          createApiError(`Formato JSON inv\xE1lido en el cuerpo de la petici\xF3n: ${msg}`, 400, "INVALID_JSON_BODY")
         );
-        err.statusCode = 400;
-        err.code = "INVALID_JSON_BODY";
-        return Promise.reject(err);
       }
     }
     if (Buffer.isBuffer(req.body)) {
       try {
         return Promise.resolve(JSON.parse(req.body.toString("utf-8")));
       } catch (e) {
-        const err = new Error(
-          `Formato JSON inv\xE1lido en el cuerpo de la petici\xF3n: ${e.message}`
+        const msg = e instanceof Error ? e.message : String(e);
+        return Promise.reject(
+          createApiError(`Formato JSON inv\xE1lido en el cuerpo de la petici\xF3n: ${msg}`, 400, "INVALID_JSON_BODY")
         );
-        err.statusCode = 400;
-        err.code = "INVALID_JSON_BODY";
-        return Promise.reject(err);
       }
     }
   }
@@ -1395,24 +1461,30 @@ function readJsonBody(req) {
   }
   return new Promise((resolve, reject) => {
     const chunks = [];
-    req.on("data", (chunk) => {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    req.on?.("data", (chunk) => {
+      if (Buffer.isBuffer(chunk)) {
+        chunks.push(chunk);
+      } else if (chunk instanceof Uint8Array) {
+        chunks.push(Buffer.from(chunk));
+      } else if (typeof chunk === "string") {
+        chunks.push(Buffer.from(chunk, "utf-8"));
+      }
     });
-    req.on("end", () => {
+    req.on?.("end", () => {
       if (chunks.length === 0) return resolve({});
       try {
         const raw = Buffer.concat(chunks).toString("utf-8");
         resolve(raw.trim() ? JSON.parse(raw) : {});
       } catch (err) {
-        const parseErr = new Error(
-          `Formato JSON inv\xE1lido en el cuerpo de la petici\xF3n: ${err.message}`
+        const msg = err instanceof Error ? err.message : String(err);
+        reject(
+          createApiError(`Formato JSON inv\xE1lido en el cuerpo de la petici\xF3n: ${msg}`, 400, "INVALID_JSON_BODY")
         );
-        parseErr.statusCode = 400;
-        parseErr.code = "INVALID_JSON_BODY";
-        reject(parseErr);
       }
     });
-    req.on("error", reject);
+    req.on?.("error", (err) => {
+      reject(err instanceof Error ? err : new Error(String(err)));
+    });
   });
 }
 function sendJson(res, statusCode, payload) {
@@ -1420,6 +1492,12 @@ function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.end(JSON.stringify(payload));
+}
+function getHeaderString(req, key) {
+  const val = req.headers?.[key];
+  if (typeof val === "string") return val;
+  if (Array.isArray(val) && typeof val[0] === "string") return val[0];
+  return "";
 }
 function getMimeTypeByExtension(filename) {
   const ext = path3.extname(filename).toLowerCase();
@@ -1449,7 +1527,7 @@ async function handleApiRequest(req, res) {
   const catchAllParam = req.query?.path;
   const catchAllPath = Array.isArray(catchAllParam) ? catchAllParam.join("/") : typeof catchAllParam === "string" ? catchAllParam : "";
   const catchAllPathname = catchAllPath ? catchAllPath.startsWith("/api") ? catchAllPath : "/api/" + (catchAllPath.startsWith("/") ? catchAllPath.slice(1) : catchAllPath) : "";
-  const rawCandidate = queryPathname || catchAllPathname || (typeof req.headers?.["x-forwarded-uri"] === "string" ? req.headers["x-forwarded-uri"] : "") || (typeof req.headers?.["x-matched-path"] === "string" ? req.headers["x-matched-path"] : "") || (typeof req.originalUrl === "string" ? req.originalUrl : "") || urlObj.pathname || "/";
+  const rawCandidate = queryPathname || catchAllPathname || getHeaderString(req, "x-forwarded-uri") || getHeaderString(req, "x-matched-path") || (typeof req.originalUrl === "string" ? req.originalUrl : "") || urlObj.pathname || "/";
   let pathname = rawCandidate.split("?")[0].split("#")[0].trim() || "/";
   pathname = pathname.replace(/\/+/g, "/");
   if (pathname === "/" || pathname === "") {
@@ -1465,14 +1543,14 @@ async function handleApiRequest(req, res) {
   }
   const method = (req.method || "GET").toUpperCase();
   if (typeof res.setHeader === "function") {
-    res.setHeader("Access-Control-Allow-Origin", req.headers?.origin || "*");
+    res.setHeader("Access-Control-Allow-Origin", getHeaderString(req, "origin") || "*");
     res.setHeader(
       "Access-Control-Allow-Methods",
       "GET, POST, PUT, DELETE, OPTIONS"
     );
     res.setHeader(
       "Access-Control-Allow-Headers",
-      req.headers?.["access-control-request-headers"] || "Content-Type, Authorization, X-Requested-With, Accept"
+      getHeaderString(req, "access-control-request-headers") || "Content-Type, Authorization, X-Requested-With, Accept"
     );
     res.setHeader("Access-Control-Max-Age", "86400");
   }
@@ -1483,20 +1561,11 @@ async function handleApiRequest(req, res) {
   }
   try {
     if (method === "GET" && (pathname === "/api/health" || pathname === "/api")) {
-      const { url: urlEnv, token: tokenEnv } = getTursoConfig();
-      const detectedKeys = Object.keys(process.env).filter(
-        (k) => /turso|database|token/i.test(k)
-      );
+      const turso = isTursoConfigured();
       sendJson(res, 200, {
         status: "ok",
-        tursoConfigured: isTursoConfigured(),
-        diagnostics: {
-          hasTursoUrl: Boolean(urlEnv),
-          urlPrefix: urlEnv ? urlEnv.slice(0, 15) + "..." : null,
-          hasTursoToken: Boolean(tokenEnv),
-          tokenLength: tokenEnv.length,
-          detectedEnvKeys: detectedKeys
-        },
+        databaseMode: turso ? "turso" : "local-sqlite",
+        tursoConfigured: turso,
         environment: process.env.NODE_ENV || "production",
         timestamp: (/* @__PURE__ */ new Date()).toISOString()
       });
@@ -1576,8 +1645,8 @@ async function handleApiRequest(req, res) {
     if (method === "POST" && pathname === "/api/auth/microsoft") {
       const body = await readJsonBody(req);
       const user = await authenticateMicrosoftUser({
-        name: body.name,
-        email: body.email,
+        name: body.name || "",
+        email: body.email || "",
         microsoftOid: body.microsoftOid,
         idToken: body.idToken,
         accessToken: body.accessToken,
@@ -1592,8 +1661,8 @@ async function handleApiRequest(req, res) {
     if (method === "POST" && pathname === "/api/auth/google") {
       const body = await readJsonBody(req);
       const user = await authenticateGoogleUser({
-        name: body.name,
-        email: body.email,
+        name: body.name || "",
+        email: body.email || "",
         googleId: body.googleId,
         idToken: body.idToken,
         accessToken: body.accessToken,
@@ -1678,7 +1747,20 @@ async function handleApiRequest(req, res) {
     }
     if (method === "POST" && pathname === "/api/materials") {
       const body = await readJsonBody(req);
-      const created = await createStudyMaterial(body);
+      const created = await createStudyMaterial({
+        title: body.title || "",
+        section: body.section === "reading" ? "reading" : "math",
+        category: body.category || "",
+        summary: body.summary || "",
+        content: body.content || "",
+        readingTimeMinutes: Number(body.readingTimeMinutes) || 5,
+        authorId: body.authorId || "",
+        authorName: body.authorName || "",
+        attachmentName: body.attachmentName,
+        attachmentMime: body.attachmentMime,
+        attachmentSize: body.attachmentSize,
+        attachmentDataBase64: body.attachmentDataBase64
+      });
       const materials = await getAllStudyMaterials();
       sendJson(res, 201, {
         material: created,
@@ -1698,7 +1780,20 @@ async function handleApiRequest(req, res) {
         return true;
       }
       const body = await readJsonBody(req);
-      const updated = await updateStudyMaterial(id, body);
+      const updated = await updateStudyMaterial(id, {
+        title: body.title || "",
+        section: body.section === "reading" ? "reading" : "math",
+        category: body.category || "",
+        summary: body.summary || "",
+        content: body.content || "",
+        readingTimeMinutes: Number(body.readingTimeMinutes) || 5,
+        attachmentName: body.attachmentName,
+        attachmentMime: body.attachmentMime,
+        attachmentSize: body.attachmentSize,
+        attachmentDataBase64: body.attachmentDataBase64,
+        attachmentUrl: body.attachmentUrl,
+        removeAttachment: body.removeAttachment
+      });
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, {
         material: updated,
@@ -1739,7 +1834,22 @@ async function handleApiRequest(req, res) {
     }
     if (method === "POST" && pathname === "/api/attempts") {
       const body = await readJsonBody(req);
-      const attempt = await createTestAttempt(body);
+      const mode = body.mode === "sprint_reading" || body.mode === "sprint_math" ? body.mode : "simulacro";
+      const attempt = await createTestAttempt({
+        userId: body.userId || "",
+        mode,
+        modeTitle: body.modeTitle || "",
+        readingCorrect: Number(body.readingCorrect) || 0,
+        readingTotal: Number(body.readingTotal) || 0,
+        mathCorrect: Number(body.mathCorrect) || 0,
+        mathTotal: Number(body.mathTotal) || 0,
+        totalCorrect: Number(body.totalCorrect) || 0,
+        totalQuestions: Number(body.totalQuestions) || 0,
+        percentage: Number(body.percentage) || 0,
+        scaledScore: Number(body.scaledScore) || 0,
+        durationSeconds: Number(body.durationSeconds) || 0,
+        answers: body.answers || {}
+      });
       const attempts = await getAllTestAttempts();
       sendJson(res, 201, {
         attempt,
@@ -1752,10 +1862,11 @@ async function handleApiRequest(req, res) {
     });
     return true;
   } catch (err) {
-    const status = err?.statusCode || 500;
+    const httpErr = err;
+    const status = httpErr?.statusCode || 500;
     sendJson(res, status, {
-      error: err?.message || "Error interno en el servidor de base de datos",
-      code: err?.code
+      error: httpErr?.message || "Error interno en el servidor de base de datos",
+      code: httpErr?.code
     });
     return true;
   }
@@ -1764,11 +1875,12 @@ async function handleApiRequest(req, res) {
 // server/vercelHandler.ts
 if (typeof process !== "undefined" && typeof process.on === "function") {
   process.removeAllListeners("warning");
-  process.on("warning", (warning) => {
+  process.on("warning", (rawWarning) => {
+    const warning = rawWarning;
     if (warning && warning.name === "DeprecationWarning" && (warning.code === "DEP0169" || warning.message && warning.message.includes("url.parse"))) {
       return;
     }
-    console.warn(warning);
+    console.warn(rawWarning);
   });
 }
 var config = {
@@ -1792,13 +1904,14 @@ async function handler(req, res) {
     }
   } catch (err) {
     console.error("Unhandled Serverless Error:", err);
+    const httpErr = err;
     if (!res.writableEnded) {
-      res.statusCode = err?.statusCode || 500;
+      res.statusCode = httpErr?.statusCode || 500;
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.end(
         JSON.stringify({
-          error: err?.message || "Error interno en la funci\xF3n serverless",
-          code: err?.code
+          error: httpErr?.message || "Error interno en la funci\xF3n serverless",
+          code: httpErr?.code
         })
       );
     }
