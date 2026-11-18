@@ -5170,48 +5170,57 @@ async function deleteStudyMaterial(id) {
   await dbRun("DELETE FROM study_materials WHERE id = ?", [id]);
   return { deletedId: id };
 }
+var ATTEMPT_SELECT_SQL = `
+  SELECT
+    t.id,
+    t.user_id as userId,
+    u.name as userName,
+    u.email as userEmail,
+    u.cohort as userCohort,
+    t.mode,
+    t.mode_title as modeTitle,
+    t.reading_correct as readingCorrect,
+    t.reading_total as readingTotal,
+    t.math_correct as mathCorrect,
+    t.math_total as mathTotal,
+    t.total_correct as totalCorrect,
+    t.total_questions as totalQuestions,
+    t.percentage,
+    t.scaled_score as scaledScore,
+    t.duration_seconds as durationSeconds,
+    t.answers_json as answersJson,
+    t.completed_at as completedAt
+  FROM test_attempts t
+  JOIN users u ON u.id = t.user_id
+`;
+function mapAttemptRow(row) {
+  const { answersJson, ...rest } = row;
+  let answers = {};
+  try {
+    answers = JSON.parse(answersJson || "{}");
+  } catch {
+    answers = {};
+  }
+  return {
+    ...rest,
+    answers
+  };
+}
 async function getAllTestAttempts(userId) {
   await ensureDbReady();
-  const baseQuery = `
-    SELECT
-      t.id,
-      t.user_id as userId,
-      u.name as userName,
-      u.email as userEmail,
-      u.cohort as userCohort,
-      t.mode,
-      t.mode_title as modeTitle,
-      t.reading_correct as readingCorrect,
-      t.reading_total as readingTotal,
-      t.math_correct as mathCorrect,
-      t.math_total as mathTotal,
-      t.total_correct as totalCorrect,
-      t.total_questions as totalQuestions,
-      t.percentage,
-      t.scaled_score as scaledScore,
-      t.duration_seconds as durationSeconds,
-      t.answers_json as answersJson,
-      t.completed_at as completedAt
-    FROM test_attempts t
-    JOIN users u ON u.id = t.user_id
-  `;
   const rows = userId ? await dbAll(
-    `${baseQuery} WHERE t.user_id = ? ORDER BY datetime(t.completed_at) DESC`,
+    `${ATTEMPT_SELECT_SQL} WHERE t.user_id = ? ORDER BY datetime(t.completed_at) DESC`,
     [userId]
-  ) : await dbAll(`${baseQuery} ORDER BY datetime(t.completed_at) DESC`);
-  return rows.map((row) => {
-    const { answersJson, ...rest } = row;
-    let answers = {};
-    try {
-      answers = JSON.parse(answersJson || "{}");
-    } catch {
-      answers = {};
-    }
-    return {
-      ...rest,
-      answers
-    };
-  });
+  ) : await dbAll(`${ATTEMPT_SELECT_SQL} ORDER BY datetime(t.completed_at) DESC`);
+  return rows.map(mapAttemptRow);
+}
+async function getTestAttemptById(attemptId) {
+  await ensureDbReady();
+  const row = await dbGet(
+    `${ATTEMPT_SELECT_SQL} WHERE t.id = ? LIMIT 1`,
+    [attemptId]
+  );
+  return row ? mapAttemptRow(row) : null;
 }
 var serverQuestionsMap = simulacroPaa_default.preguntas;
 function normalizeOpenAnswer(text) {
@@ -5219,12 +5228,14 @@ function normalizeOpenAnswer(text) {
 }
 function parseOpenNumericValue(text) {
   const t = normalizeOpenAnswer(text);
-  const fraction = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (!t || t.length > 4 || t.startsWith("/") || t.startsWith("-")) return null;
+  if (!/^[0-9./]+$/.test(t)) return null;
+  const fraction = t.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
   if (fraction) {
     const denominator = Number(fraction[2]);
     return denominator === 0 ? null : Number(fraction[1]) / denominator;
   }
-  return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
+  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
 }
 function isServerAnswerCorrect(q, answer) {
   if (!answer) return false;
@@ -5420,6 +5431,13 @@ function getMimeTypeByExtension(filename) {
     ".txt": "text/plain; charset=utf-8"
   };
   return map[ext] || "application/octet-stream";
+}
+var MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
+var MAX_ATTACHMENT_BASE64_CHARS = 43e5;
+function isAttachmentTooLarge(body) {
+  const size = Number(body.attachmentSize) || 0;
+  const base64Len = typeof body.attachmentDataBase64 === "string" ? body.attachmentDataBase64.length : 0;
+  return size > MAX_ATTACHMENT_BYTES || base64Len > MAX_ATTACHMENT_BASE64_CHARS;
 }
 async function handleApiRequest(req, res) {
   const urlObj = new URL(req.url || "/", "http://localhost");
@@ -5773,6 +5791,13 @@ async function handleApiRequest(req, res) {
     if (method === "POST" && pathname === "/api/materials") {
       if (requireTeacher()) return true;
       const body = await readJsonBody(req);
+      if (isAttachmentTooLarge(body)) {
+        sendJson(res, 413, {
+          error: "El archivo adjunto supera el l\xEDmite permitido de 3 MB.",
+          code: "ATTACHMENT_TOO_LARGE"
+        });
+        return true;
+      }
       const created = await createStudyMaterial({
         title: body.title || "",
         section: body.section === "reading" ? "reading" : "math",
@@ -5807,6 +5832,13 @@ async function handleApiRequest(req, res) {
         return true;
       }
       const body = await readJsonBody(req);
+      if (isAttachmentTooLarge(body)) {
+        sendJson(res, 413, {
+          error: "El archivo adjunto supera el l\xEDmite permitido de 3 MB.",
+          code: "ATTACHMENT_TOO_LARGE"
+        });
+        return true;
+      }
       const updated = await updateStudyMaterial(id, {
         title: body.title || "",
         section: body.section === "reading" ? "reading" : "math",
@@ -5843,6 +5875,33 @@ async function handleApiRequest(req, res) {
       await deleteStudyMaterial(id);
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
+      return true;
+    }
+    if (method === "GET" && pathname.startsWith("/api/attempts/")) {
+      if (requireAuth()) return true;
+      let attemptId = "";
+      try {
+        attemptId = decodeURIComponent(pathname.replace("/api/attempts/", "")).trim();
+      } catch {
+        attemptId = pathname.replace("/api/attempts/", "").trim();
+      }
+      if (!attemptId) {
+        sendJson(res, 400, { error: "Identificador de intento obligatorio" });
+        return true;
+      }
+      const attempt = await getTestAttemptById(attemptId);
+      if (!attempt) {
+        sendJson(res, 404, { error: "Intento no encontrado.", code: "ATTEMPT_NOT_FOUND" });
+        return true;
+      }
+      if (session && session.role === "student" && session.userId !== attempt.userId) {
+        sendJson(res, 403, {
+          error: "No autorizado para consultar intentos de otro estudiante.",
+          code: "FORBIDDEN_ROLE"
+        });
+        return true;
+      }
+      sendJson(res, 200, { attempt });
       return true;
     }
     if (method === "GET" && pathname === "/api/attempts") {

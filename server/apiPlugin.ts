@@ -16,6 +16,7 @@ import {
   updateStudyMaterial,
   deleteStudyMaterial,
   getAllTestAttempts,
+  getTestAttemptById,
   createTestAttempt,
 } from './database.ts';
 import { isTursoConfigured, type HttpError } from './dbDriver.ts';
@@ -196,6 +197,16 @@ interface AttemptRequestBody {
   scaledScore?: number;
   durationSeconds?: number;
   answers?: Record<string, string>;
+}
+
+const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
+const MAX_ATTACHMENT_BASE64_CHARS = 4_300_000;
+
+function isAttachmentTooLarge(body: MaterialRequestBody): boolean {
+  const size = Number(body.attachmentSize) || 0;
+  const base64Len =
+    typeof body.attachmentDataBase64 === 'string' ? body.attachmentDataBase64.length : 0;
+  return size > MAX_ATTACHMENT_BYTES || base64Len > MAX_ATTACHMENT_BASE64_CHARS;
 }
 
 export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promise<boolean> {
@@ -649,6 +660,13 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
     if (method === 'POST' && pathname === '/api/materials') {
       if (requireTeacher()) return true;
       const body = await readJsonBody<MaterialRequestBody>(req);
+      if (isAttachmentTooLarge(body)) {
+        sendJson(res, 413, {
+          error: 'El archivo adjunto supera el límite permitido de 3 MB.',
+          code: 'ATTACHMENT_TOO_LARGE',
+        });
+        return true;
+      }
       const created = await createStudyMaterial({
         title: body.title || '',
         section: body.section === 'reading' ? 'reading' : 'math',
@@ -685,6 +703,13 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         return true;
       }
       const body = await readJsonBody<MaterialRequestBody>(req);
+      if (isAttachmentTooLarge(body)) {
+        sendJson(res, 413, {
+          error: 'El archivo adjunto supera el límite permitido de 3 MB.',
+          code: 'ATTACHMENT_TOO_LARGE',
+        });
+        return true;
+      }
       const updated = await updateStudyMaterial(id, {
         title: body.title || '',
         section: body.section === 'reading' ? 'reading' : 'math',
@@ -723,6 +748,35 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       await deleteStudyMaterial(id);
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
+      return true;
+    }
+
+    // GET /api/attempts/:id
+    if (method === 'GET' && pathname.startsWith('/api/attempts/')) {
+      if (requireAuth()) return true;
+      let attemptId = '';
+      try {
+        attemptId = decodeURIComponent(pathname.replace('/api/attempts/', '')).trim();
+      } catch {
+        attemptId = pathname.replace('/api/attempts/', '').trim();
+      }
+      if (!attemptId) {
+        sendJson(res, 400, { error: 'Identificador de intento obligatorio' });
+        return true;
+      }
+      const attempt = await getTestAttemptById(attemptId);
+      if (!attempt) {
+        sendJson(res, 404, { error: 'Intento no encontrado.', code: 'ATTEMPT_NOT_FOUND' });
+        return true;
+      }
+      if (session && session.role === 'student' && session.userId !== attempt.userId) {
+        sendJson(res, 403, {
+          error: 'No autorizado para consultar intentos de otro estudiante.',
+          code: 'FORBIDDEN_ROLE',
+        });
+        return true;
+      }
+      sendJson(res, 200, { attempt });
       return true;
     }
 

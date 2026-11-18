@@ -1493,52 +1493,63 @@ export async function deleteStudyMaterial(id: string): Promise<{ deletedId: stri
   return { deletedId: id };
 }
 
+const ATTEMPT_SELECT_SQL = `
+  SELECT
+    t.id,
+    t.user_id as userId,
+    u.name as userName,
+    u.email as userEmail,
+    u.cohort as userCohort,
+    t.mode,
+    t.mode_title as modeTitle,
+    t.reading_correct as readingCorrect,
+    t.reading_total as readingTotal,
+    t.math_correct as mathCorrect,
+    t.math_total as mathTotal,
+    t.total_correct as totalCorrect,
+    t.total_questions as totalQuestions,
+    t.percentage,
+    t.scaled_score as scaledScore,
+    t.duration_seconds as durationSeconds,
+    t.answers_json as answersJson,
+    t.completed_at as completedAt
+  FROM test_attempts t
+  JOIN users u ON u.id = t.user_id
+`;
+
+function mapAttemptRow(row: DbAttemptQueryRow): DbTestAttemptRecord {
+  const { answersJson, ...rest } = row;
+  let answers: Record<string, string> = {};
+  try {
+    answers = JSON.parse(answersJson || '{}') as Record<string, string>;
+  } catch {
+    answers = {};
+  }
+  return {
+    ...rest,
+    answers,
+  };
+}
+
 export async function getAllTestAttempts(userId?: string): Promise<DbTestAttemptRecord[]> {
   await ensureDbReady();
-  const baseQuery = `
-    SELECT
-      t.id,
-      t.user_id as userId,
-      u.name as userName,
-      u.email as userEmail,
-      u.cohort as userCohort,
-      t.mode,
-      t.mode_title as modeTitle,
-      t.reading_correct as readingCorrect,
-      t.reading_total as readingTotal,
-      t.math_correct as mathCorrect,
-      t.math_total as mathTotal,
-      t.total_correct as totalCorrect,
-      t.total_questions as totalQuestions,
-      t.percentage,
-      t.scaled_score as scaledScore,
-      t.duration_seconds as durationSeconds,
-      t.answers_json as answersJson,
-      t.completed_at as completedAt
-    FROM test_attempts t
-    JOIN users u ON u.id = t.user_id
-  `;
-
   const rows = userId
     ? await dbAll<DbAttemptQueryRow>(
-        `${baseQuery} WHERE t.user_id = ? ORDER BY datetime(t.completed_at) DESC`,
+        `${ATTEMPT_SELECT_SQL} WHERE t.user_id = ? ORDER BY datetime(t.completed_at) DESC`,
         [userId]
       )
-    : await dbAll<DbAttemptQueryRow>(`${baseQuery} ORDER BY datetime(t.completed_at) DESC`);
+    : await dbAll<DbAttemptQueryRow>(`${ATTEMPT_SELECT_SQL} ORDER BY datetime(t.completed_at) DESC`);
 
-  return rows.map((row) => {
-    const { answersJson, ...rest } = row;
-    let answers: Record<string, string> = {};
-    try {
-      answers = JSON.parse(answersJson || '{}') as Record<string, string>;
-    } catch {
-      answers = {};
-    }
-    return {
-      ...rest,
-      answers,
-    };
-  });
+  return rows.map(mapAttemptRow);
+}
+
+export async function getTestAttemptById(attemptId: string): Promise<DbTestAttemptRecord | null> {
+  await ensureDbReady();
+  const row = await dbGet<DbAttemptQueryRow>(
+    `${ATTEMPT_SELECT_SQL} WHERE t.id = ? LIMIT 1`,
+    [attemptId]
+  );
+  return row ? mapAttemptRow(row) : null;
 }
 
 interface ServerQuestionDef {
@@ -1559,12 +1570,14 @@ function normalizeOpenAnswer(text: string): string {
 
 function parseOpenNumericValue(text: string): number | null {
   const t = normalizeOpenAnswer(text);
-  const fraction = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (!t || t.length > 4 || t.startsWith('/') || t.startsWith('-')) return null;
+  if (!/^[0-9./]+$/.test(t)) return null;
+  const fraction = t.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
   if (fraction) {
     const denominator = Number(fraction[2]);
     return denominator === 0 ? null : Number(fraction[1]) / denominator;
   }
-  return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
+  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
 }
 
 function isServerAnswerCorrect(q: ServerQuestionDef, answer: string | undefined): boolean {

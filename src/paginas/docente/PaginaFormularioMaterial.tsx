@@ -9,7 +9,7 @@ import { claseCampo, tamanoArchivo } from '../../components/docente/datos';
 import type { SectionType } from '../../types/exam';
 
 const EXTENSIONES = '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg,.webp,.gif,.svg,.csv,.txt';
-const LIMITE = 15 * 1024 * 1024;
+const LIMITE = 3 * 1024 * 1024;
 const MAX_RESUMEN = 200;
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
@@ -81,7 +81,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
     setErrorArchivo(null);
     if (!file) return;
     if (file.size > LIMITE) {
-      setErrorArchivo('El archivo pesa más de 15 MB. Comprímelo o súbelo en partes.');
+      setErrorArchivo('El archivo pesa más de 3 MB. Comprímelo o súbelo en partes.');
       return;
     }
     const lector = new FileReader();
@@ -427,7 +427,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
               >
                 <Upload aria-hidden="true" className="w-5 h-5 text-key-azul" />
                 <span className="font-semibold text-key-tinta">Arrastra un archivo o elígelo</span>
-                <span className="text-sm text-key-texto-suave">PDF, Word, PowerPoint, Excel o imagen, hasta 15 MB</span>
+                <span className="text-sm text-key-texto-suave">PDF, Word, PowerPoint, Excel o imagen, hasta 3 MB</span>
                 <input type="file" accept={EXTENSIONES} onChange={(e) => leerArchivo(e.target.files?.[0])} className="sr-only" />
               </label>
             )}

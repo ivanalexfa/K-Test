@@ -731,6 +731,71 @@ async function runTests() {
       ) {
         throw new Error('Server must override spoofed score/userId using authoritative grading and session');
       }
+
+      // 5.7 On-demand GET /api/attempts/:id with RBAC checks
+      const savedId = spoofSaved.id;
+      const stu2Cookie = createSessionCookieHeader({
+        userId: 'stu-2',
+        role: 'student',
+        email: 'diego.lopez@keyinstitute.edu.sv',
+      }).split(';')[0];
+
+      const resAttemptOwner = await invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=/api/attempts/${savedId}`,
+        method: 'GET',
+        query: { __pathname: `/api/attempts/${savedId}` },
+        headers: { cookie: stuCookie },
+      });
+      const resAttemptTeacher = await invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=/api/attempts/${savedId}`,
+        method: 'GET',
+        query: { __pathname: `/api/attempts/${savedId}` },
+        headers: { cookie: tchCookie },
+      });
+      const resAttemptOtherStu = await invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=/api/attempts/${savedId}`,
+        method: 'GET',
+        query: { __pathname: `/api/attempts/${savedId}` },
+        headers: { cookie: stu2Cookie },
+      });
+      console.log(
+        '  5.7 GET /api/attempts/:id RBAC (owner/teacher/other):',
+        resAttemptOwner.statusCode,
+        resAttemptTeacher.statusCode,
+        resAttemptOtherStu.statusCode
+      );
+      if (
+        resAttemptOwner.statusCode !== 200 ||
+        resAttemptTeacher.statusCode !== 200 ||
+        resAttemptOtherStu.statusCode !== 403 ||
+        JSON.parse(resAttemptOwner.body).attempt?.id !== savedId
+      ) {
+        throw new Error('GET /api/attempts/:id must allow owner and teacher, and reject other students with 403');
+      }
+
+      // 5.8 Attachment > 3 MB returns 413 ATTACHMENT_TOO_LARGE
+      const resTooLarge = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/materials',
+        method: 'POST',
+        query: { __pathname: '/api/materials' },
+        headers: { cookie: tchCookie },
+        body: {
+          title: 'Adjunto demasiado pesado',
+          section: 'math',
+          category: 'Geometría',
+          summary: 'Prueba de límite 3 MB',
+          content: 'Contenido',
+          readingTimeMinutes: 5,
+          attachmentName: 'pesado.pdf',
+          attachmentMime: 'application/pdf',
+          attachmentSize: 3 * 1024 * 1024 + 1,
+          attachmentDataBase64: 'JVBERi0xLjQ=',
+        },
+      });
+      console.log('  5.8 Attachment > 3 MB guard:', resTooLarge.statusCode, JSON.parse(resTooLarge.body).code);
+      if (resTooLarge.statusCode !== 413 || JSON.parse(resTooLarge.body).code !== 'ATTACHMENT_TOO_LARGE') {
+        throw new Error('Material attachment larger than 3 MB must return 413 ATTACHMENT_TOO_LARGE');
+      }
     } finally {
       if (prevEnforceProdAuth === undefined) delete process.env.ENFORCE_PROD_AUTH;
       else process.env.ENFORCE_PROD_AUTH = prevEnforceProdAuth;

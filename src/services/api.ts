@@ -274,3 +274,20 @@ export async function apiSaveTestAttempt(payload: {
     'Error al guardar resultado en la base de datos'
   );
 }
+
+export async function apiFetchAttemptById(
+  attemptId: string
+): Promise<TestAttemptRecord | null> {
+  try {
+    const data = await safeFetchJson<{ attempt?: TestAttemptRecord }>(
+      `/api/attempts/${encodeURIComponent(attemptId)}`,
+      undefined,
+      'No se pudo cargar el detalle del intento'
+    );
+    return data.attempt ?? null;
+  } catch (err: unknown) {
+    const status = (err as { statusCode?: number } | null)?.statusCode;
+    if (status === 404 || status === 403 || status === 401) return null;
+    throw err;
+  }
+}

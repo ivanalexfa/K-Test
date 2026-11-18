@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useLocation } from 'react-router';
 import { ResultsView } from '../components/ResultsView';
+import { Cargando } from './Cargando';
 import { useSesion } from '../estado/useSesion';
 import { useExamen } from '../estado/useExamen';
+import { apiFetchAttemptById } from '../services/api';
 import { preguntasDeIntento, preguntasDelExamen } from '../estado/banco';
 import { rutas } from '../rutas';
+import type { TestAttemptRecord } from '../types/exam';
 
 /**
  * Resultados y solucionario de un intento: /resultados/<id>.
  * Justo después de entregar se usa lo que dejó el examen; al abrir un intento del historial
- * se arma desde lo guardado (el simulacro o las preguntas de su sprint).
+ * se arma desde lo guardado (el simulacro o las preguntas de su sprint). Si no está en memoria,
+ * intenta cargarlo bajo demanda desde /api/attempts/:id.
  * `/resultados/ultimo` muestra el examen recién entregado si no se pudo guardar.
  */
 export const PaginaResultados: React.FC = () => {
@@ -31,6 +35,29 @@ export const PaginaResultados: React.FC = () => {
     ultimoResultado &&
     (intentoId === 'ultimo' || (ultimoResultado.intentoId && ultimoResultado.intentoId === intentoId));
 
+  const intentoEnMemoria = intentos.find((a) => a.id === intentoId);
+  const debeBuscarRemoto = Boolean(
+    !esElUltimo && !intentoEnMemoria && intentoId && intentoId !== 'ultimo' && usuario,
+  );
+  const [remoto, setRemoto] = useState<{ id: string; attempt: TestAttemptRecord | null } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    if (!debeBuscarRemoto) return;
+    let cancelado = false;
+    apiFetchAttemptById(intentoId)
+      .then((attempt) => {
+        if (!cancelado) setRemoto({ id: intentoId, attempt });
+      })
+      .catch(() => {
+        if (!cancelado) setRemoto({ id: intentoId, attempt: null });
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, [debeBuscarRemoto, intentoId]);
+
   if (esElUltimo && ultimoResultado) {
     return (
       <ResultsView
@@ -43,7 +70,11 @@ export const PaginaResultados: React.FC = () => {
     );
   }
 
-  const intento = intentos.find((a) => a.id === intentoId);
+  if (debeBuscarRemoto && remoto?.id !== intentoId) {
+    return <Cargando />;
+  }
+
+  const intento = intentoEnMemoria ?? (remoto?.id === intentoId ? remoto.attempt ?? undefined : undefined);
   const puedeVerlo =
     intento && usuario && (usuario.role === 'teacher' || intento.userId === usuario.id);
 
