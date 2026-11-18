@@ -65,27 +65,47 @@ const RespuestaAbierta: React.FC<{
 }> = ({ pregunta, respuesta = '', instrucciones, onResponder }) => {
   const id = useId();
   const invalida = respuesta !== '' && !respuestaAbiertaValida(respuesta);
+  const casillas = Array.from({ length: 4 }, (_, i) => respuesta[i] ?? '');
   return (
     <div className="border-[0.8px] border-key-negro p-5">
       <label htmlFor={id} className="block font-semibold text-key-tinta">
         Tu respuesta a la pregunta {pregunta.numero}
       </label>
-      <input
-        id={id}
-        value={respuesta}
-        onChange={(e) => onResponder(e.target.value.replace(/[^0-9./,]/g, '').slice(0, 4))}
-        inputMode="decimal"
-        autoComplete="off"
-        aria-invalid={invalida}
-        placeholder="7/12"
-        aria-describedby={invalida ? `${id}-error` : undefined}
-        className={`mt-3 w-40 h-14 px-4 border-[0.8px] font-mono-num text-2xl text-key-tinta text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
-          invalida ? 'border-estado-error' : 'border-key-negro'
-        }`}
-      />
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <input
+          id={id}
+          value={respuesta}
+          onChange={(e) =>
+            onResponder(e.target.value.replace(/,/g, '.').replace(/[^0-9./]/g, '').slice(0, 4))
+          }
+          inputMode="decimal"
+          autoComplete="off"
+          aria-invalid={invalida}
+          placeholder="7/12"
+          aria-describedby={invalida ? `${id}-error` : undefined}
+          className={`w-40 h-14 px-4 border-[0.8px] font-mono-num text-2xl text-key-tinta text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
+            invalida ? 'border-estado-error' : 'border-key-negro'
+          }`}
+        />
+        <div
+          aria-hidden="true"
+          className="grid grid-cols-4 border-[0.8px] border-key-negro h-14 w-36 shrink-0"
+        >
+          {casillas.map((ch, idx) => (
+            <div
+              key={idx}
+              className={`flex items-center justify-center font-mono-num text-lg ${
+                idx > 0 ? 'border-l-[0.8px] border-key-negro' : ''
+              } ${ch ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-texto-suave'}`}
+            >
+              {ch || '·'}
+            </div>
+          ))}
+        </div>
+      </div>
       {invalida && (
         <p id={`${id}-error`} className="mt-2 text-sm text-estado-error">
-          Escribe un número o una fracción, por ejemplo 2.5 o 7/12.
+          Escribe hasta 4 caracteres positivos (números, punto decimal o fracción sin «/» al inicio), por ejemplo 2.5 o 7/12.
         </p>
       )}
       {instrucciones && (

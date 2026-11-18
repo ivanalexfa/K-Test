@@ -16,8 +16,7 @@ export default tseslint.config(
       'playwright-report',
       'test-results',
       '.claude/**',
-      // Backend (Iván): fuera del lint del frontend por ahora; ver el ADR 0002.
-      'server/**',
+      // Scripts de utilería fuera del lint del frontend por ahora; ver el ADR 0002.
       'scripts/**',
     ],
   },
@@ -48,7 +47,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['e2e/**/*.ts', '*.config.{js,ts}'],
+    files: ['e2e/**/*.ts', 'server/**/*.ts', '*.config.{js,ts}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     languageOptions: {
       ecmaVersion: 2022,

@@ -8,6 +8,7 @@ import {
 } from '../types/exam';
 
 export interface BootstrapResponse {
+  user?: UserRecord | null;
   users: UserRecord[];
   materials: StudyMaterial[];
   attempts: TestAttemptRecord[];
@@ -24,7 +25,7 @@ async function safeFetchJson<T = any>(
 ): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(input, init);
+    res = await fetch(input, { credentials: 'include', ...init });
   } catch (networkErr: any) {
     throw new Error(
       `No se pudo conectar con el servidor: ${networkErr?.message || 'Error de red'}`
@@ -58,11 +59,24 @@ async function safeFetchJson<T = any>(
   return data as T;
 }
 
-export async function fetchBootstrapData(): Promise<BootstrapResponse> {
+export async function fetchBootstrapData(
+  devUserId?: string | null
+): Promise<BootstrapResponse> {
+  const init: RequestInit | undefined = devUserId
+    ? { headers: { 'X-KTest-Dev-User': devUserId } }
+    : undefined;
   return safeFetchJson<BootstrapResponse>(
     '/api/bootstrap',
-    undefined,
+    init,
     'No se pudo conectar con la base de datos (/api/bootstrap)'
+  );
+}
+
+export async function apiLogout(): Promise<void> {
+  await safeFetchJson<{ ok: boolean }>(
+    '/api/auth/logout',
+    { method: 'POST' },
+    'Error al cerrar sesión'
   );
 }
 
@@ -259,4 +273,21 @@ export async function apiSaveTestAttempt(payload: {
     },
     'Error al guardar resultado en la base de datos'
   );
+}
+
+export async function apiFetchAttemptById(
+  attemptId: string
+): Promise<TestAttemptRecord | null> {
+  try {
+    const data = await safeFetchJson<{ attempt?: TestAttemptRecord }>(
+      `/api/attempts/${encodeURIComponent(attemptId)}`,
+      undefined,
+      'No se pudo cargar el detalle del intento'
+    );
+    return data.attempt ?? null;
+  } catch (err: unknown) {
+    const status = (err as { statusCode?: number } | null)?.statusCode;
+    if (status === 404 || status === 403 || status === 401) return null;
+    throw err;
+  }
 }

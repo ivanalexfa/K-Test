@@ -33,6 +33,7 @@ export default defineConfig({
     timeout: 120_000,
     env: {
       SQLITE_DB_PATH: path.resolve('e2e/.tmp/e2e.sqlite'),
+      VITE_ENABLE_DEMO_ACCOUNTS: 'true',
     },
   },
 });

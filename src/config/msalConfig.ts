@@ -3,7 +3,7 @@ import { Configuration, PublicClientApplication } from '@azure/msal-browser';
 const env = (import.meta as any).env || {};
 
 export const MSAL_CLIENT_ID: string = (
-  env.VITE_MSAL_CLIENT_ID || 'a80687e4-353c-4654-a13e-8f3c21438110'
+  env.VITE_MSAL_CLIENT_ID || ''
 ).trim();
 export const MSAL_TENANT_ID: string = (env.VITE_MSAL_TENANT_ID || 'common').trim();
 export const MSAL_REDIRECT_URI: string =

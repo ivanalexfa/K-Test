@@ -1,4 +1,3 @@
-// @ts-nocheck
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -9,21 +8,92 @@ import {
   dbBatch,
   getUploadsDir,
   isTursoConfigured,
-} from './dbDriver';
+  type HttpError,
+  type SqlArg,
+  type SqlStatement,
+} from './dbDriver.ts';
+import { isProdAuthEnforced, verifyTeacherPinConstantTime } from './auth.ts';
+import simulacroRaw from '../src/data/simulacroPaa.json' with { type: 'json' };
+import { SPRINTS_CATALOG } from '../src/data/sprintsCatalog.ts';
 
 export const UPLOADS_DIR = getUploadsDir();
 
 let dbInitPromise: Promise<void> | null = null;
 
-export { resetLocalDbInstance } from './dbDriver';
+export { resetLocalDbInstance } from './dbDriver.ts';
 
-export function resetDbInitPromise() {
+export function resetDbInitPromise(): void {
   dbInitPromise = null;
+}
+
+export interface DbUserRow {
+  id: string;
+  name: string;
+  email: string;
+  role: 'student' | 'teacher';
+  cohort: string;
+  microsoftOid?: string | null;
+  googleId?: string | null;
+  authProvider?: string | null;
+  createdAt: string;
+}
+
+interface DbUserWithPasswordRow extends DbUserRow {
+  password: string;
+}
+
+export interface DbStudyMaterialRow {
+  id: string;
+  title: string;
+  section: 'reading' | 'math';
+  category: string;
+  summary: string;
+  content: string;
+  readingTimeMinutes: number;
+  authorId: string;
+  authorName: string;
+  attachmentName?: string | null;
+  attachmentMime?: string | null;
+  attachmentSize?: number | null;
+  attachmentUrl?: string | null;
+  createdAt: string;
+}
+
+interface DbAttemptQueryRow {
+  id: string;
+  userId: string;
+  userName: string;
+  userEmail: string;
+  userCohort: string;
+  mode: 'simulacro' | 'sprint_reading' | 'sprint_math';
+  modeTitle: string;
+  readingCorrect: number;
+  readingTotal: number;
+  mathCorrect: number;
+  mathTotal: number;
+  totalCorrect: number;
+  totalQuestions: number;
+  percentage: number;
+  scaledScore: number;
+  durationSeconds: number;
+  answersJson: string;
+  completedAt: string;
+}
+
+export interface DbTestAttemptRecord extends Omit<DbAttemptQueryRow, 'answersJson'> {
+  answers: Record<string, string>;
+}
+
+function createDbHttpError(message: string, statusCode: number, code?: string): HttpError {
+  const err: HttpError = new Error(message);
+  err.statusCode = statusCode;
+  if (code) err.code = code;
+  return err;
 }
 
 export async function ensureDbReady(): Promise<void> {
   if (!dbInitPromise) {
-    dbInitPromise = initializeSchemaAndSeed().catch((err) => {
+    dbInitPromise = initializeSchemaAndSeed().catch((err: unknown) => {
       dbInitPromise = null;
       throw err;
     });
@@ -95,128 +165,99 @@ async function initializeSchemaAndSeed(): Promise<void> {
         created_at TEXT NOT NULL
       )`,
     },
+    {
+      sql: `CREATE TABLE IF NOT EXISTS schema_migrations (
+        version TEXT PRIMARY KEY,
+        applied_at TEXT NOT NULL
+      )`,
+    },
+    {
+      sql: `CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)`,
+    },
+    {
+      sql: `CREATE INDEX IF NOT EXISTS idx_attempts_user_completed ON test_attempts(user_id, completed_at DESC)`,
+    },
+    {
+      sql: `CREATE INDEX IF NOT EXISTS idx_materials_section_created ON study_materials(section, created_at DESC)`,
+    },
   ]);
 
-  // Safe column migrations for pre-existing local SQLite databases
-  const migrationCols = [
-    `ALTER TABLE users ADD COLUMN microsoft_oid TEXT`,
-    `ALTER TABLE users ADD COLUMN auth_provider TEXT DEFAULT 'local'`,
-    `ALTER TABLE users ADD COLUMN google_id TEXT`,
-    `ALTER TABLE study_materials ADD COLUMN attachment_name TEXT`,
-    `ALTER TABLE study_materials ADD COLUMN attachment_mime TEXT`,
-    `ALTER TABLE study_materials ADD COLUMN attachment_size INTEGER`,
-    `ALTER TABLE study_materials ADD COLUMN attachment_url TEXT`,
-  ];
+  const mig = await dbGet<{ version: string }>(
+    `SELECT version FROM schema_migrations WHERE version = 'v1_columns'`
+  );
+  if (!mig) {
+    // Safe column migrations for pre-existing local SQLite databases
+    const migrationCols = [
+      `ALTER TABLE users ADD COLUMN microsoft_oid TEXT`,
+      `ALTER TABLE users ADD COLUMN auth_provider TEXT DEFAULT 'local'`,
+      `ALTER TABLE users ADD COLUMN google_id TEXT`,
+      `ALTER TABLE study_materials ADD COLUMN attachment_name TEXT`,
+      `ALTER TABLE study_materials ADD COLUMN attachment_mime TEXT`,
+      `ALTER TABLE study_materials ADD COLUMN attachment_size INTEGER`,
+      `ALTER TABLE study_materials ADD COLUMN attachment_url TEXT`,
+    ];
 
-  for (const sql of migrationCols) {
-    try {
-      await dbRun(sql);
-    } catch {
-      // Column already exists
+    for (const sql of migrationCols) {
+      try {
+        await dbRun(sql);
+      } catch {
+        // Column already exists
+      }
     }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v1_columns', ?)`,
+      [new Date().toISOString()]
+    );
+  }
+
+  // En TursoDB producción nunca sembramos usuarios ni intentos ficticios automáticamente.
+  if (isTursoConfigured()) {
+    return;
   }
 
   await seedDatabaseIfEmpty();
 
-  const isCleanProductionSeed =
-    isTursoConfigured() ||
+  const isCleanLocalSeed =
     (process.env.VITE_ENABLE_DEMO_ACCOUNTS || 'true').trim().toLowerCase() === 'false';
 
-  if (!isCleanProductionSeed) {
+  if (!isCleanLocalSeed) {
     await ensureScaleSampleData();
   }
 }
 
-async function seedDatabaseIfEmpty() {
-  const countRow: any = await dbGet('SELECT COUNT(*) as total FROM users');
-  if (countRow && Number(countRow.total) > 0) return;
+const INITIAL_FACULTY_TEACHERS: SqlArg[][] = [
+  [
+    'tch-1',
+    'Dr. Roberto Méndez',
+    'roberto.mendez@keyinstitute.edu.sv',
+    'MICROSOFT_SSO',
+    'teacher',
+    'Departamento de Matemáticas y Física Aplicada',
+    'ms-oid-roberto-101',
+    'microsoft',
+    '2026-10-01T08:00:00Z',
+  ],
+  [
+    'tch-2',
+    'Mtra. Elena Valladares',
+    'elena.valladares@keyinstitute.edu.sv',
+    'MICROSOFT_SSO',
+    'teacher',
+    'Coordinación de Lectura Crítica y Comunicación Científica',
+    'ms-oid-elena-102',
+    'microsoft',
+    '2026-10-01T08:05:00Z',
+  ],
+];
 
-  const isCleanProductionSeed =
-    isTursoConfigured() ||
-    (process.env.VITE_ENABLE_DEMO_ACCOUNTS || 'true').trim().toLowerCase() === 'false';
-
-  const facultyTeachers = [
-    [
-      'tch-1',
-      'Dr. Roberto Méndez',
-      'roberto.mendez@keyinstitute.edu.sv',
-      'docente2026',
-      'teacher',
-      'Departamento de Matemáticas y Física Aplicada',
-      'ms-oid-roberto-101',
-      'microsoft',
-      '2026-10-01T08:00:00Z',
-    ],
-    [
-      'tch-2',
-      'Mtra. Elena Valladares',
-      'elena.valladares@keyinstitute.edu.sv',
-      'docente2026',
-      'teacher',
-      'Coordinación de Lectura Crítica y Comunicación Científica',
-      'ms-oid-elena-102',
-      'microsoft',
-      '2026-10-01T08:05:00Z',
-    ],
-  ];
-
-  const demoStudents = isCleanProductionSeed
-    ? []
-    : [
-        [
-          'stu-1',
-          'Sofía Martínez',
-          'sofia.martinez@keyinstitute.edu.sv',
-          'key2026',
-          'student',
-          'Ingeniería en Ciencias de la Computación · Admisión 2027',
-          'ms-oid-sofia-001',
-          'microsoft',
-          '2026-10-15T08:30:00Z',
-        ],
-        [
-          'stu-2',
-          'Diego Alejandro Rivas',
-          'diego.rivas@keyinstitute.edu.sv',
-          'key2026',
-          'student',
-          'Ingeniería Mecatrónica y Robótica · Admisión 2027',
-          'ms-oid-diego-002',
-          'microsoft',
-          '2026-10-16T09:15:00Z',
-        ],
-        [
-          'stu-3',
-          'Valeria Cáceres',
-          'valeria.caceres@keyinstitute.edu.sv',
-          'key2026',
-          'student',
-          'Ingeniería Aeroespacial y Ciencias Aplicadas · Admisión 2027',
-          'ms-oid-valeria-003',
-          'microsoft',
-          '2026-10-18T14:00:00Z',
-        ],
-      ];
-
-  const users = [...demoStudents, ...facultyTeachers];
-  const statements: { sql: string; args?: any[] }[] = [];
-
-  for (const u of users) {
-    statements.push({
-      sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: u,
-    });
-  }
-
-  const materials = [
-    [
-      'mat-1',
-      'Guía Esencial: Relaciones de Volúmenes y Triángulos Especiales en la PAA',
-      'math',
-      'Geometría y Trigonometría',
-      'Domina la comparación rápida entre cilindros, conos y esferas, así como las razones exactas en triángulos 30°-60°-90° y 45°-45°-90°.',
-      `En la sección de Matemáticas de la PAA, muchos problemas geométricos se resuelven sin necesidad de largos cálculos decimales si identificas las proporciones estructurales entre figuras.
+const INITIAL_STUDY_MATERIALS: SqlArg[][] = [
+  [
+    'mat-1',
+    'Guía Esencial: Relaciones de Volúmenes y Triángulos Especiales en la PAA',
+    'math',
+    'Geometría y Trigonometría',
+    'Domina la comparación rápida entre cilindros, conos y esferas, así como las razones exactas en triángulos 30°-60°-90° y 45°-45°-90°.',
+    `En la sección de Matemáticas de la PAA, muchos problemas geométricos se resuelven sin necesidad de largos cálculos decimales si identificas las proporciones estructurales entre figuras.
 
 1) Proporción Cilindro vs. Cono con igual base y altura:
 El volumen de un cilindro circular recto es $V_{\\text{cil}} = \\pi r^2 h$, mientras que el volumen de un cono circular recto es $V_{\\text{cono}} = \\frac{1}{3}\\pi r^2 h$.
@@ -226,18 +267,18 @@ Por lo tanto, si un líquido llena un cilindro de altura $h = 10\\text{ cm}$ y s
 2) Triángulos Rectángulos Especiales:
 • Triángulo $30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$: Si el cateto menor (opuesto a $30^\\circ$) mide $x$, el cateto adyacente (opuesto a $60^\\circ$) mide $x\\sqrt{3}$ y la hipotenusa mide exactamente $2x$.
 • Triángulo $45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ$: Los dos catetos son iguales ($s$) y la diagonal o hipotenusa mide $s\\sqrt{2}$. Si un cuadrado está inscrito en un círculo de radio $r$, su diagonal es igual al diámetro $d = 2r = s\\sqrt{2}$.`,
-      7,
-      'tch-1',
-      'Dr. Roberto Méndez',
-      '2026-10-20T10:00:00Z',
-    ],
-    [
-      'mat-2',
-      'Álgebra Estratégica: Diferencia de Cuadrados y Forma Canónica Cuadrática',
-      'math',
-      'Álgebra y Funciones',
-      'Aprende a reconocer atajos algebraicos en sistemas de ecuaciones y a leer el vértice máximo o mínimo de una parábola por inspección.',
-      `El tiempo en la PAA es un recurso crítico. Antes de despejar variables individuales en un sistema, observa qué expresión te pide realmente la pregunta.
+    7,
+    'tch-1',
+    'Dr. Roberto Méndez',
+    '2026-10-20T10:00:00Z',
+  ],
+  [
+    'mat-2',
+    'Álgebra Estratégica: Diferencia de Cuadrados y Forma Canónica Cuadrática',
+    'math',
+    'Álgebra y Funciones',
+    'Aprende a reconocer atajos algebraicos en sistemas de ecuaciones y a leer el vértice máximo o mínimo de una parábola por inspección.',
+    `El tiempo en la PAA es un recurso crítico. Antes de despejar variables individuales en un sistema, observa qué expresión te pide realmente la pregunta.
 
 1) Factorización por Diferencia de Cuadrados:
 Siempre que veas la expresión $x^2 - y^2$, escríbela mentalmente como:
@@ -250,50 +291,62 @@ $$f(t) = a(t - h)^2 + k$$
 tiene su vértice exactamente en el punto $(h, k)$.
 • Si $a < 0$, la parábola abre hacia abajo y alcanza su valor máximo $k$ cuando $t = h$.
 • Por ejemplo, en $h(t) = -5(t - 4)^2 + 120$, la altura máxima es $120\\text{ m}$ y ocurre en $t = 4\\text{ s}$.`,
-      6,
-      'tch-1',
-      'Dr. Roberto Méndez',
-      '2026-10-22T15:30:00Z',
-    ],
-    [
-      'mat-3',
-      'Lectura Crítica por Líneas Citadas: Vocabulario en Contexto e Inferencia',
-      'reading',
-      'Comprensión de Lectura',
-      'Estrategia de lectura en ventana (±3 líneas alrededor de la cita) para responder preguntas de vocabulario contextual y función estructural.',
-      `En la vista dividida de Lectura de la PAA, los pasajes tienen sus líneas numeradas de 5 en 5 en el margen izquierdo. Aprovecha esta numeración aplicando la técnica de ventana contextual:
+    6,
+    'tch-1',
+    'Dr. Roberto Méndez',
+    '2026-10-22T15:30:00Z',
+  ],
+  [
+    'mat-3',
+    'Lectura Crítica por Líneas Citadas: Vocabulario en Contexto e Inferencia',
+    'reading',
+    'Comprensión de Lectura',
+    'Estrategia de lectura en ventana (±3 líneas alrededor de la cita) para responder preguntas de vocabulario contextual y función estructural.',
+    `En la vista dividida de Lectura de la PAA, los pasajes tienen sus líneas numeradas de 5 en 5 en el margen izquierdo. Aprovecha esta numeración aplicando la técnica de ventana contextual:
 
 1) Vocabulario en Contexto:
 Cuando una pregunta cita las líneas 10–11 (por ejemplo, «frugalidad creativa»), nunca elijas la definición literal de diccionario aislada. Lee desde dos líneas antes hasta dos líneas después: si el texto habla de diseñar satélites modulares de $10\\text{ cm}$ y $1\\text{ kg}$ que redujeron costos en un orden de magnitud, «frugalidad creativa» significa maximizar la innovación con recursos físicos y financieros mínimos.
 
 2) Función de un Párrafo en la Estructura Global:
 Observa siempre el conector inicial del párrafo citado. Expresiones adversativas como «No obstante,», «Sin embargo,» o «Por el contrario,» indican un giro argumentativo o la introducción de una advertencia/límite técnico frente a la tesis previa.`,
-      5,
-      'tch-2',
-      'Mtra. Elena Valladares',
-      '2026-10-21T11:20:00Z',
-    ],
-    [
-      'mat-4',
-      'Redacción Indirecta PAA: Economía Verbal, Queísmo y Conectores Lógicos',
-      'reading',
-      'Redacción y Estilo',
-      'Cómo identificar redundancias, giros perifrásticos («Debido a esto, es que...») y elegir el conector lógico preciso.',
-      `La sección de Redacción Indirecta de la PAA evalúa tres pilares: concisión (economía verbal), precisión normativa y cohesión lógica entre oraciones.
+    5,
+    'tch-2',
+    'Mtra. Elena Valladares',
+    '2026-10-21T11:20:00Z',
+  ],
+  [
+    'mat-4',
+    'Redacción Indirecta PAA: Economía Verbal, Queísmo y Conectores Lógicos',
+    'reading',
+    'Redacción y Estilo',
+    'Cómo identificar redundancias, giros perifrásticos («Debido a esto, es que...») y elegir el conector lógico preciso.',
+    `La sección de Redacción Indirecta de la PAA evalúa tres pilares: concisión (economía verbal), precisión normativa y cohesión lógica entre oraciones.
 
 1) Eliminación de Perífrasis Redundantes:
 En español académico se deben evitar construcciones pesadas como «Debido a esto, es que...», «Es por esta razón que...» o «A causa de esto es por lo que...». Sustitúyelas por conectores causales limpios y directos como «Por ello,», «Por consiguiente,» o «En consecuencia,».
 
 2) Uso del Punto y Coma con Conectores Adversativos:
 Cuando dos proposiciones independientes contrastan capacidades complementarias —por ejemplo, la velocidad de cálculo de una computadora frente al juicio ético humano—, el uso de punto y coma seguido de «; en cambio,» o «; sin embargo,» establece un contraste equilibrado sin romper la unidad temática del párrafo.`,
-      6,
-      'tch-2',
-      'Mtra. Elena Valladares',
-      '2026-10-23T09:45:00Z',
-    ],
-  ];
+    6,
+    'tch-2',
+    'Mtra. Elena Valladares',
+    '2026-10-23T09:45:00Z',
+  ],
+];
 
-  for (const m of materials) {
+export async function seedInitialMaterialsOnly(): Promise<void> {
+  await ensureDbReady();
+  const statements: SqlStatement[] = [];
+
+  for (const t of INITIAL_FACULTY_TEACHERS) {
+    statements.push({
+      sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: t,
+    });
+  }
+
+  for (const m of INITIAL_STUDY_MATERIALS) {
     statements.push({
       sql: `INSERT OR IGNORE INTO study_materials (
               id, title, section, category, summary, content,
@@ -303,8 +356,77 @@ Cuando dos proposiciones independientes contrastan capacidades complementarias �
     });
   }
 
-  if (!isCleanProductionSeed) {
-    const sampleAttempts = [
+  await dbBatch(statements);
+}
+
+async function seedDatabaseIfEmpty(): Promise<void> {
+  const countRow = await dbGet<{ total: number }>('SELECT COUNT(*) as total FROM users');
+  if (countRow && Number(countRow.total) > 0) return;
+
+  const isCleanLocalSeed =
+    (process.env.VITE_ENABLE_DEMO_ACCOUNTS || 'true').trim().toLowerCase() === 'false';
+
+  const demoStudents: SqlArg[][] = isCleanLocalSeed
+    ? []
+    : [
+        [
+          'stu-1',
+          'Sofía Martínez',
+          'sofia.martinez@keyinstitute.edu.sv',
+          'LOCAL_DEMO_ONLY',
+          'student',
+          'Ingeniería en Ciencias de la Computación · Admisión 2027',
+          'ms-oid-sofia-001',
+          'microsoft',
+          '2026-10-15T08:30:00Z',
+        ],
+        [
+          'stu-2',
+          'Diego Alejandro Rivas',
+          'diego.rivas@keyinstitute.edu.sv',
+          'LOCAL_DEMO_ONLY',
+          'student',
+          'Ingeniería Mecatrónica y Robótica · Admisión 2027',
+          'ms-oid-diego-002',
+          'microsoft',
+          '2026-10-16T09:15:00Z',
+        ],
+        [
+          'stu-3',
+          'Valeria Cáceres',
+          'valeria.caceres@keyinstitute.edu.sv',
+          'LOCAL_DEMO_ONLY',
+          'student',
+          'Ingeniería Aeroespacial y Ciencias Aplicadas · Admisión 2027',
+          'ms-oid-valeria-003',
+          'microsoft',
+          '2026-10-18T14:00:00Z',
+        ],
+      ];
+
+  const users = [...demoStudents, ...INITIAL_FACULTY_TEACHERS];
+  const statements: SqlStatement[] = [];
+
+  for (const u of users) {
+    statements.push({
+      sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: u,
+    });
+  }
+
+  for (const m of INITIAL_STUDY_MATERIALS) {
+    statements.push({
+      sql: `INSERT OR IGNORE INTO study_materials (
+              id, title, section, category, summary, content,
+              reading_time_minutes, author_id, author_name, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: m,
+    });
+  }
+
+  if (!isCleanLocalSeed) {
+    const sampleAttempts: SqlArg[][] = [
       [
         'att-1',
         'stu-1',
@@ -453,13 +575,13 @@ Cuando dos proposiciones independientes contrastan capacidades complementarias �
   await dbBatch(statements);
 }
 
-async function ensureScaleSampleData() {
-  const stuCountRow: any = await dbGet(
+async function ensureScaleSampleData(): Promise<void> {
+  const stuCountRow = await dbGet<{ total: number }>(
     "SELECT COUNT(*) as total FROM users WHERE role = 'student'"
   );
   if (stuCountRow && Number(stuCountRow.total) >= 10) return;
 
-  const statements: { sql: string; args?: any[] }[] = [
+  const statements: SqlStatement[] = [
     {
       sql: "UPDATE users SET cohort = ? WHERE id = 'stu-1'",
       args: ['Ingeniería en Ciencias de la Computación · Admisión 2027'],
@@ -474,7 +596,7 @@ async function ensureScaleSampleData() {
     },
   ];
 
-  const extraStudents = [
+  const extraStudents: SqlArg[][] = [
     [
       'stu-4',
       'Mateo Hernández Lemus',
@@ -560,9 +682,28 @@ async function ensureScaleSampleData() {
   await dbBatch(statements);
 }
 
-export async function getAllUsers() {
+export async function getUserById(userId: string): Promise<DbUserRow | undefined> {
   await ensureDbReady();
-  return dbAll(
+  return dbGet<DbUserRow>(
+    `SELECT
+       id,
+       name,
+       email,
+       role,
+       cohort,
+       microsoft_oid as microsoftOid,
+       google_id as googleId,
+       auth_provider as authProvider,
+       created_at as createdAt
+     FROM users
+     WHERE id = ?`,
+    [userId]
+  );
+}
+
+export async function getAllUsers(): Promise<DbUserRow[]> {
+  await ensureDbReady();
+  return dbAll<DbUserRow>(
     `SELECT
        id,
        name,
@@ -582,16 +723,17 @@ export async function updateUserCohort(
   userId: string,
   cohort: string,
   options?: { allowOverride?: boolean; updatedByRole?: string; name?: string }
-) {
+): Promise<DbUserRow | undefined> {
   await ensureDbReady();
-  const existingUser: any = await dbGet(
-    `SELECT id, role, cohort, name FROM users WHERE id = ?`,
-    [userId]
-  );
+  const existingUser = await dbGet<{
+    id: string;
+    role: 'student' | 'teacher';
+    cohort: string;
+    name: string;
+  }>(`SELECT id, role, cohort, name FROM users WHERE id = ?`, [userId]);
+
   if (!existingUser) {
-    const err: any = new Error('Usuario no encontrado.');
-    err.statusCode = 404;
-    throw err;
+    throw createDbHttpError('Usuario no encontrado.', 404);
   }
 
   const isTeacher = options?.allowOverride || options?.updatedByRole === 'teacher';
@@ -603,12 +745,11 @@ export async function updateUserCohort(
     existingUser.cohort &&
     existingUser.cohort.trim() !== ''
   ) {
-    const err: any = new Error(
-      'El ciclo de admisión ya ha sido definido y no puede ser modificado por el estudiante.'
+    throw createDbHttpError(
+      'El ciclo de admisión ya ha sido definido y no puede ser modificado por el estudiante.',
+      403,
+      'COHORT_ALREADY_SET'
     );
-    err.statusCode = 403;
-    err.code = 'COHORT_ALREADY_SET';
-    throw err;
   }
 
   const newCohort = typeof cohort === 'string' ? cohort.trim() : existingUser.cohort;
@@ -618,7 +759,7 @@ export async function updateUserCohort(
       : existingUser.name;
 
   await dbRun(`UPDATE users SET cohort = ?, name = ? WHERE id = ?`, [newCohort, newName, userId]);
-  return dbGet(
+  return dbGet<DbUserRow>(
     `SELECT
        id,
        name,
@@ -635,15 +776,25 @@ export async function updateUserCohort(
   );
 }
 
+interface JwtClaims {
+  exp?: number;
+  preferred_username?: string;
+  email?: string;
+  upn?: string;
+  name?: string;
+  oid?: string;
+  sub?: string;
+}
+
 /**
  * Decodes JWT payload (for Microsoft Entra ID / Google idToken verification)
  */
-function decodeJwtPayload(token: string) {
+function decodeJwtPayload(token: string): JwtClaims | null {
   const parts = token.split('.');
   if (parts.length !== 3) return null;
   try {
     const json = Buffer.from(parts[1], 'base64url').toString('utf-8');
-    return JSON.parse(json);
+    return JSON.parse(json) as JwtClaims;
   } catch {
     return null;
   }
@@ -691,6 +842,14 @@ function isTeacherInstitutionalDomain(email: string): {
   };
 }
 
+interface MicrosoftGraphProfile {
+  id?: string;
+  displayName?: string;
+  givenName?: string;
+  mail?: string;
+  userPrincipalName?: string;
+}
+
 /**
  * Verifies a real Microsoft OAuth2 accessToken directly against Microsoft Graph API
  */
@@ -702,16 +861,15 @@ async function verifyTokenWithMicrosoftGraph(accessToken: string) {
   });
 
   if (!response.ok) {
-    const err: any = new Error(
-      'Microsoft Graph rechazó el token de acceso. Autenticación no válida.'
+    throw createDbHttpError(
+      'Microsoft Graph rechazó el token de acceso. Autenticación no válida.',
+      401
     );
-    err.statusCode = 401;
-    throw err;
   }
 
-  const profile: any = await response.json();
+  const profile = (await response.json()) as MicrosoftGraphProfile;
   return {
-    microsoftOid: profile.id,
+    microsoftOid: profile.id || '',
     name: profile.displayName || profile.givenName || '',
     email: (profile.mail || profile.userPrincipalName || '').toLowerCase(),
   };
@@ -729,8 +887,16 @@ export async function authenticateMicrosoftUser(payload: {
   requestedRole?: 'student' | 'teacher';
   teacherPin?: string;
   cohort?: string;
-}) {
+}): Promise<DbUserRow | undefined> {
   await ensureDbReady();
+  if (isProdAuthEnforced() && !payload.accessToken) {
+    throw createDbHttpError(
+      'Se requiere un token de acceso OAuth válido.',
+      401,
+      'TOKEN_REQUIRED'
+    );
+  }
+
   let verifiedEmail = (payload.email || '').trim().toLowerCase();
   let verifiedName = (payload.name || '').trim();
   let verifiedOid = payload.microsoftOid || '';
@@ -743,14 +909,10 @@ export async function authenticateMicrosoftUser(payload: {
   } else if (payload.idToken) {
     const claims = decodeJwtPayload(payload.idToken);
     if (!claims) {
-      const err: any = new Error('El token devuelto por Microsoft Entra ID es inválido.');
-      err.statusCode = 401;
-      throw err;
+      throw createDbHttpError('El token devuelto por Microsoft Entra ID es inválido.', 401);
     }
     if (claims.exp && Date.now() >= claims.exp * 1000) {
-      const err: any = new Error('La sesión de Microsoft ha expirado. Vuelve a intentarlo.');
-      err.statusCode = 401;
-      throw err;
+      throw createDbHttpError('La sesión de Microsoft ha expirado. Vuelve a intentarlo.', 401);
     }
     verifiedEmail = (
       claims.preferred_username ||
@@ -765,9 +927,7 @@ export async function authenticateMicrosoftUser(payload: {
   }
 
   if (!verifiedEmail || !verifiedEmail.includes('@')) {
-    const err: any = new Error('Microsoft no devolvió un correo institucional válido.');
-    err.statusCode = 400;
-    throw err;
+    throw createDbHttpError('Microsoft no devolvió un correo institucional válido.', 400);
   }
 
   if (!verifiedName) {
@@ -776,16 +936,15 @@ export async function authenticateMicrosoftUser(payload: {
 
   const domainCheck = isEmailDomainAllowed(verifiedEmail);
   if (!domainCheck.allowed) {
-    const err: any = new Error(
+    throw createDbHttpError(
       `El correo ${verifiedEmail} no pertenece a los dominios institucionales autorizados (${domainCheck.allowedList
         .map((d) => `@${d}`)
-        .join(', ')}).`
+        .join(', ')}).`,
+      403
     );
-    err.statusCode = 403;
-    throw err;
   }
 
-  const existingUser: any = await dbGet(
+  const existingUser = await dbGet<DbUserRow>(
     `SELECT
        id, name, email, role, cohort,
        microsoft_oid as microsoftOid,
@@ -802,6 +961,12 @@ export async function authenticateMicrosoftUser(payload: {
   // Any other Microsoft account -> student
   const teacherDomainCheck = isTeacherInstitutionalDomain(verifiedEmail);
   const isTeacher = teacherDomainCheck.allowed;
+
+  const requirePin =
+    (process.env.ALWAYS_REQUIRE_TEACHER_PIN || 'false').trim().toLowerCase() === 'true';
+  if (isTeacher && requirePin && !verifyTeacherPinConstantTime(payload.teacherPin)) {
+    throw createDbHttpError('Código de cátedra docente inválido.', 403, 'INVALID_TEACHER_PIN');
+  }
 
   if (isTeacher) {
     if (existingUser) {
@@ -860,7 +1025,7 @@ export async function authenticateMicrosoftUser(payload: {
     }
   }
 
-  return dbGet(
+  return dbGet<DbUserRow>(
     `SELECT
        id, name, email, role, cohort,
        microsoft_oid as microsoftOid,
@@ -871,6 +1036,13 @@ export async function authenticateMicrosoftUser(payload: {
      WHERE LOWER(email) = ?`,
     [verifiedEmail]
   );
+}
+
+interface GoogleUserInfoProfile {
+  sub?: string;
+  name?: string;
+  given_name?: string;
+  email?: string;
 }
 
 /**
@@ -884,16 +1056,15 @@ async function verifyGoogleAccessToken(accessToken: string) {
   });
 
   if (!response.ok) {
-    const err: any = new Error(
-      'Google rechazó el token de acceso. Autenticación no válida.'
+    throw createDbHttpError(
+      'Google rechazó el token de acceso. Autenticación no válida.',
+      401
     );
-    err.statusCode = 401;
-    throw err;
   }
 
-  const profile: any = await response.json();
+  const profile = (await response.json()) as GoogleUserInfoProfile;
   return {
-    googleId: profile.sub,
+    googleId: profile.sub || '',
     name: profile.name || profile.given_name || '',
     email: (profile.email || '').toLowerCase(),
   };
@@ -911,8 +1082,17 @@ export async function authenticateGoogleUser(payload: {
   requestedRole?: 'student' | 'teacher';
   teacherPin?: string;
   cohort?: string;
-}) {
+}): Promise<DbUserRow | undefined> {
   await ensureDbReady();
+  const enforceProd = isProdAuthEnforced();
+  if (enforceProd && !payload.accessToken) {
+    throw createDbHttpError(
+      'Se requiere un token de acceso OAuth válido.',
+      401,
+      'TOKEN_REQUIRED'
+    );
+  }
+
   let verifiedEmail = (payload.email || '').trim().toLowerCase();
   let verifiedName = (payload.name || '').trim();
   let verifiedGoogleId = payload.googleId || '';
@@ -923,8 +1103,8 @@ export async function authenticateGoogleUser(payload: {
       verifiedEmail = gProfile.email || verifiedEmail;
       verifiedName = gProfile.name || verifiedName;
       verifiedGoogleId = gProfile.googleId || verifiedGoogleId;
-    } catch (e) {
-      if (!verifiedEmail) throw e;
+    } catch (e: unknown) {
+      if (enforceProd || !verifiedEmail) throw e;
     }
   } else if (payload.idToken) {
     const claims = decodeJwtPayload(payload.idToken);
@@ -936,9 +1116,7 @@ export async function authenticateGoogleUser(payload: {
   }
 
   if (!verifiedEmail || !verifiedEmail.includes('@')) {
-    const err: any = new Error('Google no devolvió un correo válido.');
-    err.statusCode = 400;
-    throw err;
+    throw createDbHttpError('Google no devolvió un correo válido.', 400);
   }
 
   if (!verifiedName) {
@@ -947,16 +1125,15 @@ export async function authenticateGoogleUser(payload: {
 
   const domainCheck = isEmailDomainAllowed(verifiedEmail);
   if (!domainCheck.allowed) {
-    const err: any = new Error(
+    throw createDbHttpError(
       `El correo ${verifiedEmail} no pertenece a los dominios autorizados (${domainCheck.allowedList
         .map((d) => `@${d}`)
-        .join(', ')}).`
+        .join(', ')}).`,
+      403
     );
-    err.statusCode = 403;
-    throw err;
   }
 
-  const existingUser: any = await dbGet(
+  const existingUser = await dbGet<DbUserRow>(
     `SELECT
        id, name, email, role, cohort,
        microsoft_oid as microsoftOid,
@@ -995,7 +1172,7 @@ export async function authenticateGoogleUser(payload: {
     );
   }
 
-  return dbGet(
+  return dbGet<DbUserRow>(
     `SELECT
        id, name, email, role, cohort,
        microsoft_oid as microsoftOid,
@@ -1008,10 +1185,13 @@ export async function authenticateGoogleUser(payload: {
   );
 }
 
-export async function loginUser(email: string, password?: string) {
+export async function loginUser(
+  email: string,
+  password?: string
+): Promise<DbUserRow | null> {
   await ensureDbReady();
   const normalized = email.trim().toLowerCase();
-  const user: any = await dbGet(
+  const user = await dbGet<DbUserWithPasswordRow>(
     `SELECT
        id, name, email, password, role, cohort,
        microsoft_oid as microsoftOid,
@@ -1038,12 +1218,12 @@ export async function registerUser(payload: {
   password?: string;
   role: 'student' | 'teacher';
   cohort: string;
-}) {
+}): Promise<DbUserRow> {
   await ensureDbReady();
   const id = `${payload.role === 'teacher' ? 'tch' : 'stu'}-${crypto.randomUUID().slice(0, 8)}`;
   const createdAt = new Date().toISOString();
   const email = payload.email.trim().toLowerCase();
-  const password = payload.password?.trim() || 'key2026';
+  const password = payload.password?.trim() || 'LOCAL_DEMO_ONLY';
 
   await dbRun(
     `INSERT INTO users (id, name, email, password, role, cohort, auth_provider, created_at)
@@ -1062,9 +1242,9 @@ export async function registerUser(payload: {
   };
 }
 
-export async function getAllStudyMaterials() {
+export async function getAllStudyMaterials(): Promise<DbStudyMaterialRow[]> {
   await ensureDbReady();
-  return dbAll(
+  return dbAll<DbStudyMaterialRow>(
     `SELECT
        id,
        title,
@@ -1091,7 +1271,7 @@ export async function getUploadedFileFromDb(filename: string): Promise<{
   buffer: Buffer;
 } | null> {
   await ensureDbReady();
-  const row: any = await dbGet(
+  const row = await dbGet<{ mimeType?: string; size?: number; dataBase64?: string }>(
     `SELECT mime_type as mimeType, size, data_base64 as dataBase64
      FROM uploaded_files
      WHERE filename = ?`,
@@ -1104,6 +1284,29 @@ export async function getUploadedFileFromDb(filename: string): Promise<{
     size: Number(row.size) || buffer.length,
     buffer,
   };
+}
+
+async function removeStoredAttachmentByUrl(attachmentUrl?: string | null): Promise<void> {
+  if (!attachmentUrl || !attachmentUrl.startsWith('/api/uploads/')) return;
+  const raw = attachmentUrl.replace('/api/uploads/', '').trim();
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    decoded = raw;
+  }
+  const filename = path.basename(decoded).trim();
+  if (!filename || filename === '.' || filename === '..') return;
+
+  await dbRun('DELETE FROM uploaded_files WHERE filename = ?', [filename]);
+  try {
+    const filePath = path.join(UPLOADS_DIR, filename);
+    if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  } catch {
+    // Ignore on read-only serverless disk
+  }
 }
 
 async function saveBase64AttachmentIfPresent(payload: {
@@ -1169,7 +1372,7 @@ export async function createStudyMaterial(payload: {
   attachmentMime?: string | null;
   attachmentSize?: number | null;
   attachmentDataBase64?: string | null;
-}) {
+}): Promise<DbStudyMaterialRow | undefined> {
   await ensureDbReady();
   const id = `mat-${crypto.randomUUID().slice(0, 8)}`;
   const createdAt = new Date().toISOString();
@@ -1201,7 +1404,7 @@ export async function createStudyMaterial(payload: {
   );
 
   const all = await getAllStudyMaterials();
-  return all.find((m: any) => m.id === id);
+  return all.find((m) => m.id === id);
 }
 
 export async function updateStudyMaterial(
@@ -1220,10 +1423,10 @@ export async function updateStudyMaterial(
     attachmentUrl?: string | null;
     removeAttachment?: boolean;
   }
-) {
+): Promise<DbStudyMaterialRow | undefined> {
   await ensureDbReady();
   const allBefore = await getAllStudyMaterials();
-  const existing: any = allBefore.find((m: any) => m.id === id);
+  const existing = allBefore.find((m) => m.id === id);
 
   let att = {
     attachmentName: existing?.attachmentName ?? null,
@@ -1233,6 +1436,7 @@ export async function updateStudyMaterial(
   };
 
   if (payload.removeAttachment) {
+    await removeStoredAttachmentByUrl(existing?.attachmentUrl);
     att = {
       attachmentName: null,
       attachmentMime: null,
@@ -1241,6 +1445,9 @@ export async function updateStudyMaterial(
     };
   } else if (payload.attachmentDataBase64 && payload.attachmentName) {
     att = await saveBase64AttachmentIfPresent(payload);
+    if (existing?.attachmentUrl && existing.attachmentUrl !== att.attachmentUrl) {
+      await removeStoredAttachmentByUrl(existing.attachmentUrl);
+    }
   }
 
   await dbRun(
@@ -1272,60 +1479,197 @@ export async function updateStudyMaterial(
   );
 
   const allAfter = await getAllStudyMaterials();
-  return allAfter.find((m: any) => m.id === id);
+  return allAfter.find((m) => m.id === id);
 }
 
-export async function deleteStudyMaterial(id: string) {
+export async function deleteStudyMaterial(id: string): Promise<{ deletedId: string }> {
   await ensureDbReady();
+  const existing = await dbGet<{ attachmentUrl?: string | null }>(
+    'SELECT attachment_url as attachmentUrl FROM study_materials WHERE id = ?',
+    [id]
+  );
+  await removeStoredAttachmentByUrl(existing?.attachmentUrl);
   await dbRun('DELETE FROM study_materials WHERE id = ?', [id]);
   return { deletedId: id };
 }
 
-export async function getAllTestAttempts(userId?: string) {
+const ATTEMPT_SELECT_SQL = `
+  SELECT
+    t.id,
+    t.user_id as userId,
+    u.name as userName,
+    u.email as userEmail,
+    u.cohort as userCohort,
+    t.mode,
+    t.mode_title as modeTitle,
+    t.reading_correct as readingCorrect,
+    t.reading_total as readingTotal,
+    t.math_correct as mathCorrect,
+    t.math_total as mathTotal,
+    t.total_correct as totalCorrect,
+    t.total_questions as totalQuestions,
+    t.percentage,
+    t.scaled_score as scaledScore,
+    t.duration_seconds as durationSeconds,
+    t.answers_json as answersJson,
+    t.completed_at as completedAt
+  FROM test_attempts t
+  JOIN users u ON u.id = t.user_id
+`;
+
+function mapAttemptRow(row: DbAttemptQueryRow): DbTestAttemptRecord {
+  const { answersJson, ...rest } = row;
+  let answers: Record<string, string> = {};
+  try {
+    answers = JSON.parse(answersJson || '{}') as Record<string, string>;
+  } catch {
+    answers = {};
+  }
+  return {
+    ...rest,
+    answers,
+  };
+}
+
+export async function getAllTestAttempts(userId?: string): Promise<DbTestAttemptRecord[]> {
   await ensureDbReady();
-  const baseQuery = `
-    SELECT
-      t.id,
-      t.user_id as userId,
-      u.name as userName,
-      u.email as userEmail,
-      u.cohort as userCohort,
-      t.mode,
-      t.mode_title as modeTitle,
-      t.reading_correct as readingCorrect,
-      t.reading_total as readingTotal,
-      t.math_correct as mathCorrect,
-      t.math_total as mathTotal,
-      t.total_correct as totalCorrect,
-      t.total_questions as totalQuestions,
-      t.percentage,
-      t.scaled_score as scaledScore,
-      t.duration_seconds as durationSeconds,
-      t.answers_json as answersJson,
-      t.completed_at as completedAt
-    FROM test_attempts t
-    JOIN users u ON u.id = t.user_id
-  `;
-
   const rows = userId
-    ? await dbAll(`${baseQuery} WHERE t.user_id = ? ORDER BY datetime(t.completed_at) DESC`, [
-        userId,
-      ])
-    : await dbAll(`${baseQuery} ORDER BY datetime(t.completed_at) DESC`);
+    ? await dbAll<DbAttemptQueryRow>(
+        `${ATTEMPT_SELECT_SQL} WHERE t.user_id = ? ORDER BY datetime(t.completed_at) DESC`,
+        [userId]
+      )
+    : await dbAll<DbAttemptQueryRow>(`${ATTEMPT_SELECT_SQL} ORDER BY datetime(t.completed_at) DESC`);
 
-  return rows.map((row: any) => {
-    const { answersJson, ...rest } = row;
-    let answers = {};
-    try {
-      answers = JSON.parse(answersJson || '{}');
-    } catch {
-      answers = {};
+  return rows.map(mapAttemptRow);
+}
+
+export async function getTestAttemptById(attemptId: string): Promise<DbTestAttemptRecord | null> {
+  await ensureDbReady();
+  const row = await dbGet<DbAttemptQueryRow>(
+    `${ATTEMPT_SELECT_SQL} WHERE t.id = ? LIMIT 1`,
+    [attemptId]
+  );
+  return row ? mapAttemptRow(row) : null;
+}
+
+interface ServerQuestionDef {
+  id: string;
+  parte: 'lectura' | 'redaccion' | 'matematicas';
+  tipo: 'opcion' | 'abierta';
+  clave: string;
+  aceptadas?: string[];
+}
+
+const serverQuestionsMap = (
+  simulacroRaw as unknown as { preguntas: Record<string, ServerQuestionDef> }
+).preguntas;
+
+function normalizeOpenAnswer(text: string): string {
+  return text.trim().replace(/\s+/g, '').replace(',', '.');
+}
+
+function parseOpenNumericValue(text: string): number | null {
+  const t = normalizeOpenAnswer(text);
+  if (!t || t.length > 4 || t.startsWith('/') || t.startsWith('-')) return null;
+  if (!/^[0-9./]+$/.test(t)) return null;
+  const fraction = t.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (fraction) {
+    const denominator = Number(fraction[2]);
+    return denominator === 0 ? null : Number(fraction[1]) / denominator;
+  }
+  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
+}
+
+function isServerAnswerCorrect(q: ServerQuestionDef, answer: string | undefined): boolean {
+  if (!answer) return false;
+  if (q.tipo === 'opcion') return answer === q.clave;
+  const accepted = q.aceptadas?.length ? q.aceptadas : [q.clave];
+  const r = normalizeOpenAnswer(answer);
+  if (accepted.some((a) => normalizeOpenAnswer(a) === r)) return true;
+  const v = parseOpenNumericValue(answer);
+  return (
+    v !== null &&
+    accepted.some((a) => {
+      const va = parseOpenNumericValue(a);
+      return va !== null && Math.abs(va - v) < 0.001;
+    })
+  );
+}
+
+function scaleAreaScore(correct: number, total: number): number {
+  if (total <= 0) return 200;
+  return Math.round(200 + (correct / total) * 600);
+}
+
+function gradeAttemptAuthoritatively(payload: {
+  mode: 'simulacro' | 'sprint_reading' | 'sprint_math';
+  modeTitle: string;
+  readingCorrect: number;
+  readingTotal: number;
+  mathCorrect: number;
+  mathTotal: number;
+  totalCorrect: number;
+  totalQuestions: number;
+  percentage: number;
+  scaledScore: number;
+  answers: Record<string, string>;
+}) {
+  const answers = payload.answers ?? {};
+  let questionIds: string[] | null = null;
+
+  if (payload.mode === 'simulacro') {
+    questionIds = Object.keys(serverQuestionsMap);
+  } else {
+    const codeMatch = payload.modeTitle.match(/^Sprint ([A-Z]-\d{2}):/);
+    const sprint = codeMatch
+      ? SPRINTS_CATALOG.find((s) => s.code === codeMatch[1])
+      : undefined;
+    if (sprint) {
+      questionIds = sprint.questionIds;
     }
+  }
+
+  if (!questionIds) {
     return {
-      ...rest,
-      answers,
+      readingCorrect: payload.readingCorrect,
+      readingTotal: payload.readingTotal,
+      mathCorrect: payload.mathCorrect,
+      mathTotal: payload.mathTotal,
+      totalCorrect: payload.totalCorrect,
+      totalQuestions: payload.totalQuestions,
+      percentage: payload.percentage,
+      scaledScore: payload.scaledScore,
     };
-  });
+  }
+
+  const questions = questionIds
+    .map((id) => serverQuestionsMap[id])
+    .filter((q): q is ServerQuestionDef => Boolean(q));
+  const lectura = questions.filter((q) => q.parte !== 'matematicas');
+  const mate = questions.filter((q) => q.parte === 'matematicas');
+
+  const readingCorrect = lectura.filter((q) => isServerAnswerCorrect(q, answers[q.id])).length;
+  const mathCorrect = mate.filter((q) => isServerAnswerCorrect(q, answers[q.id])).length;
+  const readingTotal = lectura.length;
+  const mathTotal = mate.length;
+  const totalCorrect = readingCorrect + mathCorrect;
+  const totalQuestions = questions.length;
+  const percentage = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+  const lecturaEscala = readingTotal ? scaleAreaScore(readingCorrect, readingTotal) : 0;
+  const mateEscala = mathTotal ? scaleAreaScore(mathCorrect, mathTotal) : 0;
+  const scaledScore =
+    payload.mode === 'simulacro' ? lecturaEscala + mateEscala : lecturaEscala || mateEscala;
+
+  return {
+    readingCorrect,
+    readingTotal,
+    mathCorrect,
+    mathTotal,
+    totalCorrect,
+    totalQuestions,
+    percentage,
+    scaledScore,
+  };
 }
 
 export async function createTestAttempt(payload: {
@@ -1342,10 +1686,11 @@ export async function createTestAttempt(payload: {
   scaledScore: number;
   durationSeconds: number;
   answers: Record<string, string>;
-}) {
+}): Promise<DbTestAttemptRecord | undefined> {
   await ensureDbReady();
   const id = `att-${crypto.randomUUID().slice(0, 8)}`;
   const completedAt = new Date().toISOString();
+  const graded = gradeAttemptAuthoritatively(payload);
 
   await dbRun(
     `INSERT INTO test_attempts (
@@ -1359,20 +1704,20 @@ export async function createTestAttempt(payload: {
       payload.userId,
       payload.mode,
       payload.modeTitle,
-      payload.readingCorrect,
-      payload.readingTotal,
-      payload.mathCorrect,
-      payload.mathTotal,
-      payload.totalCorrect,
-      payload.totalQuestions,
-      payload.percentage,
-      payload.scaledScore,
+      graded.readingCorrect,
+      graded.readingTotal,
+      graded.mathCorrect,
+      graded.mathTotal,
+      graded.totalCorrect,
+      graded.totalQuestions,
+      graded.percentage,
+      graded.scaledScore,
       payload.durationSeconds,
       JSON.stringify(payload.answers ?? {}),
       completedAt,
     ]
   );
 
-  const all = await getAllTestAttempts();
-  return all.find((item: any) => item.id === id);
+  const all = await getAllTestAttempts(payload.userId);
+  return all.find((item) => item.id === id);
 }

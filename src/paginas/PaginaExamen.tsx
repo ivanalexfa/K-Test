@@ -9,6 +9,7 @@ import { QuestionNavigatorModal } from '../components/QuestionNavigatorModal';
 import { SectionTransitionModal } from '../components/SectionTransitionModal';
 import { LogoKey } from '../components/brand/LogoKey';
 import { useExamen } from '../estado/useExamen';
+import type { BorradorExamen } from '../estado/persistenciaExamen';
 import { examenDeClave, tituloDeExamen } from '../estado/examenes';
 import { ORDEN_PARTES, parteDe, preguntasDelExamen } from '../estado/banco';
 import { rutas } from '../rutas';
@@ -16,9 +17,8 @@ import { rutas } from '../rutas';
 /**
  * Examen en curso: /examen/simulacro o /examen/<id de sprint>. ADR examen/0003.
  *
- * Si se llega a la URL sin un examen en curso (enlace directo o recarga a mitad del examen),
- * se muestra una pantalla para empezarlo: nunca se reinicia solo ni se pierden respuestas
- * sin avisar.
+ * Si se llega a la URL sin un examen activo en memoria (enlace directo o recarga a mitad del examen),
+ * se ofrece continuar el borrador autoguardado localmente o empezar uno nuevo.
  */
 export const PaginaExamen: React.FC = () => {
   const { clave = '' } = useParams();
@@ -27,36 +27,79 @@ export const PaginaExamen: React.FC = () => {
 
   if (!definicion) return <Navigate to={rutas.pruebas} replace />;
   if (examen.enCurso !== clave) {
-    return <EmpezarExamen titulo={tituloDeExamen(clave)} onEmpezar={() => examen.iniciar(definicion.modo, definicion.sprint)} />;
+    const borrador = examen.tieneBorrador(clave);
+    return (
+      <EmpezarExamen
+        titulo={tituloDeExamen(clave)}
+        borrador={borrador}
+        onEmpezar={() => examen.iniciar(definicion.modo, definicion.sprint)}
+        onContinuar={() => examen.reanudarBorrador(clave)}
+      />
+    );
   }
   return examen.enIntro ? <InstruccionesParte /> : <ExamenEnCurso />;
 };
 
-const EmpezarExamen: React.FC<{ titulo: string; onEmpezar: () => void }> = ({ titulo, onEmpezar }) => (
-  <main className="min-h-dvh flex items-center justify-center bg-key-blanco px-5">
-    <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-negro p-8 space-y-6 text-center">
-      <h1 className="text-2xl font-semibold text-key-tinta text-balance">{titulo}</h1>
-      <p className="text-key-texto">
-        Si recargas la página durante el examen, se pierden tus respuestas.
-      </p>
-      <div className="flex flex-col gap-3">
-        <button
-          type="button"
-          onClick={onEmpezar}
-          className="h-12 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
-        >
-          Empezar examen
-        </button>
-        <Link
-          to={rutas.pruebas}
-          className="h-12 inline-flex items-center justify-center rounded-full border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
-        >
-          Volver a mis pruebas
-        </Link>
+const EmpezarExamen: React.FC<{
+  titulo: string;
+  borrador: BorradorExamen | null;
+  onEmpezar: () => void;
+  onContinuar: () => void;
+}> = ({ titulo, borrador, onEmpezar, onContinuar }) => {
+  const hayProgreso = Boolean(
+    borrador && (!borrador.enIntro || Object.keys(borrador.respuestas).length > 0 || borrador.parteIdx > 0),
+  );
+  const respondidas = borrador ? Object.keys(borrador.respuestas).length : 0;
+
+  return (
+    <main className="min-h-dvh flex items-center justify-center bg-key-blanco px-5">
+      <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-negro p-8 space-y-6 text-center">
+        <h1 className="text-2xl font-semibold text-key-tinta text-balance">{titulo}</h1>
+        {hayProgreso ? (
+          <div className="border-[0.8px] border-key-negro bg-key-gris-claro px-4 py-3 text-sm text-key-tinta">
+            <p className="font-semibold">Tienes un intento guardado</p>
+            <p className="mt-1 text-key-texto">
+              <span className="font-mono-num font-semibold text-key-tinta">{respondidas}</span>{' '}
+              {respondidas === 1 ? 'pregunta respondida' : 'preguntas respondidas'}. Puedes continuar donde quedaste o empezar de nuevo.
+            </p>
+          </div>
+        ) : (
+          <p className="text-key-texto">
+            Tus respuestas se guardan automáticamente en este dispositivo mientras avanzas.
+          </p>
+        )}
+        <div className="flex flex-col gap-3">
+          {hayProgreso && (
+            <button
+              type="button"
+              onClick={onContinuar}
+              className="h-12 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            >
+              Continuar intento guardado
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onEmpezar}
+            className={
+              hayProgreso
+                ? 'h-12 rounded-full border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
+                : 'h-12 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
+            }
+          >
+            Empezar examen
+          </button>
+          <Link
+            to={rutas.pruebas}
+            className="h-12 inline-flex items-center justify-center rounded-full border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          >
+            Volver a mis pruebas
+          </Link>
+        </div>
       </div>
-    </div>
-  </main>
-);
+    </main>
+  );
+};
 
 /**
  * Antes de cada parte: su nombre, tiempo, cantidad de ejercicios e instrucciones, como la portada

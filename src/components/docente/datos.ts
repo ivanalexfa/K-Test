@@ -1,4 +1,6 @@
 import type { TestAttemptRecord, UserRecord } from '../../types/exam';
+import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
+import { esCorrecta, parteDe, preguntaDe } from '../../estado/banco';
 import { NIVELES as ESCALA, escalaArea, nivelDe, puntajeDeIntento } from '../../estado/puntaje';
 
 /**
@@ -51,6 +53,62 @@ export function enNivel(puntaje: number | null, nivel: Nivel): boolean {
 
 /** Nivel de un intento (en un sprint, estimado del tema). */
 export const nivelDeIntento = (a: TestAttemptRecord) => nivelDe(puntajeDeIntento(a).puntaje);
+
+export interface DesgloseTema {
+  clave: string;
+  tema: string;
+  area: string;
+  respondidas: number;
+  correctas: number;
+  porcentaje: number;
+}
+
+const TEMA_POR_PREGUNTA = (() => {
+  const mapa = new Map<string, { clave: string; tema: string; area: string }>();
+  for (const s of SPRINTS_CATALOG) {
+    const area = parteDe(s.parte).titulo;
+    for (const qId of s.questionIds) {
+      mapa.set(qId, { clave: s.id, tema: s.title, area });
+    }
+  }
+  return mapa;
+})();
+
+/**
+ * Agrupa las preguntas respondidas en los intentos del estudiante por bloque temático del catálogo
+ * (y «Lectura: narrativa y ensayo» para los pasajes literarios exclusivos del simulacro).
+ */
+export function desglosarPorTema(intentos: TestAttemptRecord[]): DesgloseTema[] {
+  const acumulado = new Map<string, { clave: string; tema: string; area: string; respondidas: number; correctas: number }>();
+
+  for (const intento of intentos) {
+    for (const [qId, respuesta] of Object.entries(intento.answers ?? {})) {
+      if (!respuesta || !respuesta.trim()) continue;
+      const pregunta = preguntaDe(qId);
+      if (!pregunta) continue;
+
+      const meta =
+        TEMA_POR_PREGUNTA.get(qId) ??
+        (pregunta.parte === 'lectura'
+          ? { clave: 'lectura-literaria', tema: 'Lectura: narrativa y ensayo', area: 'Lectura' }
+          : { clave: pregunta.parte, tema: parteDe(pregunta.parte).titulo, area: parteDe(pregunta.parte).titulo });
+
+      const actual = acumulado.get(meta.clave) ?? { ...meta, respondidas: 0, correctas: 0 };
+      actual.respondidas += 1;
+      if (esCorrecta(pregunta, respuesta)) {
+        actual.correctas += 1;
+      }
+      acumulado.set(meta.clave, actual);
+    }
+  }
+
+  return Array.from(acumulado.values())
+    .map((item) => ({
+      ...item,
+      porcentaje: item.respondidas > 0 ? Math.round((item.correctas / item.respondidas) * 100) : 0,
+    }))
+    .sort((a, b) => a.porcentaje - b.porcentaje || a.area.localeCompare(b.area, 'es'));
+}
 
 /** Iniciales para el cuadro del estudiante («Sofía Martínez» → «SM»). */
 export const iniciales = (nombre: string) =>

@@ -6,6 +6,7 @@ import {
   apiAuthenticateWithMicrosoft,
   apiCreateStudyMaterial,
   apiDeleteStudyMaterial,
+  apiLogout,
   apiUpdateStudyMaterial,
   apiUpdateUserCohort,
   fetchBootstrapData,
@@ -73,11 +74,19 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [usuarioId, setUsuarioId] = useState<string | null>(leerSesionGuardada);
 
   useEffect(() => {
-    fetchBootstrapData()
+    const inicial = leerSesionGuardada();
+    fetchBootstrapData(inicial)
       .then((datos) => {
         setUsuarios(datos.users);
         setMateriales(datos.materials);
         setIntentos(datos.attempts);
+        if (datos.user) {
+          setUsuarioId(datos.user.id);
+          guardarSesion(datos.user.id);
+        } else if (inicial && !datos.users.some((u) => u.id === inicial)) {
+          setUsuarioId(null);
+          guardarSesion(null);
+        }
       })
       .catch((error) => {
         console.error('Error cargando la base de datos:', error);
@@ -90,10 +99,18 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     [usuarioId, usuarios],
   );
 
-  const iniciar = useCallback((nuevo: UserRecord, lista: UserRecord[]) => {
+  const iniciar = useCallback(async (nuevo: UserRecord, lista: UserRecord[]) => {
     setUsuarios(lista);
     setUsuarioId(nuevo.id);
     guardarSesion(nuevo.id);
+    try {
+      const datos = await fetchBootstrapData(nuevo.id);
+      if (datos.users.length > 0) setUsuarios(datos.users);
+      setMateriales(datos.materials);
+      setIntentos(datos.attempts);
+    } catch {
+      // Conserva el usuario autenticado si falla la carga secundaria
+    }
     return nuevo;
   }, []);
 
@@ -115,10 +132,30 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       entrarComo: (u) => {
         setUsuarioId(u.id);
         guardarSesion(u.id);
+        void fetchBootstrapData(u.id)
+          .then((datos) => {
+            if (datos.users.length > 0) setUsuarios(datos.users);
+            setMateriales(datos.materials);
+            setIntentos(datos.attempts);
+          })
+          .catch(() => {
+            // En modo demo local conserva sesión si falla el refresco
+          });
       },
       salir: () => {
         setUsuarioId(null);
         guardarSesion(null);
+        setIntentos([]);
+        void apiLogout()
+          .then(() => fetchBootstrapData())
+          .then((datos) => {
+            setUsuarios(datos.users);
+            setMateriales(datos.materials);
+            setIntentos(datos.attempts);
+          })
+          .catch(() => {
+            // Ignorar error de red al cerrar sesión
+          });
       },
       actualizarEstudiante: async (estudianteId, datos) => {
         const res = await apiUpdateUserCohort(estudianteId, datos.cohort, {

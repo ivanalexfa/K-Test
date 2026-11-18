@@ -58,15 +58,17 @@ function normalizar(texto: string): string {
   return texto.trim().replace(/\s+/g, '').replace(',', '.');
 }
 
-/** Valor numérico de «7/12», «.111» o «2.5»; null si no es un número. */
+/** Valor numérico de «7/12», «.111» o «2.5» según reglas de hoja óptica PAA (4 casillas positivas); null si no es válido. */
 function valor(texto: string): number | null {
   const t = normalizar(texto);
-  const fraccion = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (!t || t.length > 4 || t.startsWith('/') || t.startsWith('-')) return null;
+  if (!/^[0-9./]+$/.test(t)) return null;
+  const fraccion = t.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
   if (fraccion) {
     const d = Number(fraccion[2]);
     return d === 0 ? null : Number(fraccion[1]) / d;
   }
-  return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
+  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
 }
 
 /**

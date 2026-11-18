@@ -1,8 +1,8 @@
-// @ts-nocheck
 // Suppress benign DEP0169 warning emitted by runtime wrapper invoking legacy url.parse()
 if (typeof process !== 'undefined' && typeof process.on === 'function') {
   process.removeAllListeners('warning');
-  process.on('warning', (warning: any) => {
+  process.on('warning', (rawWarning: unknown) => {
+    const warning = rawWarning as { name?: string; code?: string; message?: string } | null;
     if (
       warning &&
       warning.name === 'DeprecationWarning' &&
@@ -10,11 +10,12 @@ if (typeof process !== 'undefined' && typeof process.on === 'function') {
     ) {
       return;
     }
-    console.warn(warning);
+    console.warn(rawWarning);
   });
 }
 
-import { handleApiRequest } from './apiPlugin';
+import { handleApiRequest, type ApiRequest, type ApiResponse } from './apiPlugin.ts';
+import type { HttpError } from './dbDriver.ts';
 
 export const config = {
   api: {
@@ -24,7 +25,7 @@ export const config = {
   },
 };
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
   try {
     const handled = await handleApiRequest(req, res);
     if (!handled && !res.writableEnded) {
@@ -36,15 +37,16 @@ export default async function handler(req: any, res: any) {
         })
       );
     }
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Unhandled Serverless Error:', err);
+    const httpErr = err as HttpError | null;
     if (!res.writableEnded) {
-      res.statusCode = err?.statusCode || 500;
+      res.statusCode = httpErr?.statusCode || 500;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.end(
         JSON.stringify({
-          error: err?.message || 'Error interno en la función serverless',
-          code: err?.code,
+          error: httpErr?.message || 'Error interno en la función serverless',
+          code: httpErr?.code,
         })
       );
     }

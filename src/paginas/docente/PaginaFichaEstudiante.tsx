@@ -5,7 +5,7 @@ import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
 import { Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
-import { iniciales, nivelDeIntento, resumirEstudiante } from '../../components/docente/datos';
+import { desglosarPorTema, iniciales, nivelDeIntento, resumirEstudiante } from '../../components/docente/datos';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
 import { nivelDe } from '../../estado/puntaje';
 import { ModalEditarEstudiante } from '../../components/docente/ModalEditarEstudiante';
@@ -27,6 +27,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
 
   const r = resumirEstudiante(estudiante, intentos);
   const simulacros = r.intentos.filter((a) => a.mode === 'simulacro').length;
+  const desgloseTemas = desglosarPorTema(r.intentos);
 
   const handleGuardar = async (datos: { cohort: string; name?: string }) => {
     await actualizarEstudiante(estudiante.id, datos);
@@ -173,6 +174,62 @@ export const PaginaFichaEstudiante: React.FC = () => {
           )}
         </div>
       </section>
+
+      {r.intentos.length > 0 && (
+        <section aria-labelledby="ficha-temas" className="mt-10">
+          <h2 id="ficha-temas" className="text-xl font-semibold text-key-tinta">
+            Desempeño por tema
+          </h2>
+          <div className="mt-3">
+            {desgloseTemas.length === 0 ? (
+              <Vacio texto="Estos intentos pertenecen a un formato anterior sin desglose por tema." />
+            ) : (
+              <div className="border-[0.8px] border-key-negro">
+                <table className="w-full text-left text-base">
+                  <caption className="sr-only">Desempeño por tema de {estudiante.name}</caption>
+                  <thead className="max-md:hidden">
+                    <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
+                      <th scope="col" className="px-6 py-3 font-medium">Tema</th>
+                      <th scope="col" className="px-4 py-3 font-medium">Área</th>
+                      <th scope="col" className="px-4 py-3 font-medium text-right">Respondidas</th>
+                      <th scope="col" className="px-4 py-3 font-medium text-right">Correctas</th>
+                      <th scope="col" className="px-6 py-3 font-medium text-right">Precisión</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {desgloseTemas.map((t) => (
+                      <tr
+                        key={t.clave}
+                        className="border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4"
+                      >
+                        <th scope="row" className="md:px-6 md:py-4 font-medium text-key-tinta max-md:col-span-2">
+                          {t.tema}
+                        </th>
+                        <td className="md:px-4 md:py-4 text-key-texto max-md:text-sm max-md:col-span-2">
+                          <span className="md:hidden text-key-texto-suave">Área </span>
+                          {t.area}
+                        </td>
+                        <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
+                          <span className="md:hidden text-key-texto-suave font-sans">Respondidas </span>
+                          {t.respondidas}
+                        </td>
+                        <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
+                          <span className="md:hidden text-key-texto-suave font-sans">Correctas </span>
+                          {t.correctas}
+                        </td>
+                        <td className="md:px-6 md:py-4 md:text-right font-mono-num font-semibold max-md:text-sm">
+                          <span className="md:hidden text-key-texto-suave font-sans font-normal">Precisión </span>
+                          {t.porcentaje}%
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <ModalEditarEstudiante
         isOpen={modalAbierto}

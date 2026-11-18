@@ -67,6 +67,24 @@ test.describe('Estudiante', () => {
     await empezarParte(page);
   });
 
+  test('al recargar durante un examen permite continuar el intento guardado con sus respuestas', async ({ page }) => {
+    await page.goto('/examen/sprint-r1');
+    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await empezarParte(page);
+    await page.getByRole('radio').first().click();
+    await expect
+      .poll(() => page.locator('[data-numero-pregunta]').getAttribute('data-numero-pregunta'))
+      .toBe('redaccion-2');
+
+    await page.reload();
+    await expect(page.getByText(/1 pregunta respondida/)).toBeVisible();
+    await page.getByRole('button', { name: 'Continuar intento guardado' }).click();
+
+    await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible();
+    await page.getByRole('button', { name: /Mapa de preguntas/ }).click();
+    await expect(page.getByText(/1 de \d+ respondidas/)).toBeVisible();
+  });
+
   test('al entregar un sprint abre /resultados/<id> y vuelve a sus resultados', async ({ page }) => {
     await page.goto('/examen/sprint-r1');
     await page.getByRole('button', { name: 'Empezar examen' }).click();
