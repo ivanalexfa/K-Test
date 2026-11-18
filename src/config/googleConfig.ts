@@ -1,8 +1,7 @@
 const env = (import.meta as any).env || {};
 
 export const GOOGLE_CLIENT_ID: string = (
-  env.VITE_GOOGLE_CLIENT_ID ||
-  '992221704874-eg8ah1q0j8s1a9r1k5sl91o51uhr55ma.apps.googleusercontent.com'
+  env.VITE_GOOGLE_CLIENT_ID || ''
 ).trim();
 
 export interface GoogleIdentityPayload {
