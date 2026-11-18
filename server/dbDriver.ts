@@ -53,7 +53,7 @@ export function getTursoConfig(): { url: string; token: string } {
   const rawToken = process.env.TURSO_AUTH_TOKEN || '';
 
   const url = rawUrl.replace(/^['"]|['"]$/g, '').trim();
-  const token = rawToken.replace(/^['"]|['"]$/g, '').trim();
+  const token = rawToken.replace(/^['"]|['"]$/g, '').trim().replace(/^EyJ/, 'eyJ');
   return { url, token };
 }
 

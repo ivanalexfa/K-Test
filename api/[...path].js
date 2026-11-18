@@ -57,7 +57,7 @@ function getTursoConfig() {
   const rawUrl = process.env.TURSO_DATABASE_URL || "";
   const rawToken = process.env.TURSO_AUTH_TOKEN || "";
   const url = rawUrl.replace(/^['"]|['"]$/g, "").trim();
-  const token = rawToken.replace(/^['"]|['"]$/g, "").trim();
+  const token = rawToken.replace(/^['"]|['"]$/g, "").trim().replace(/^EyJ/, "eyJ");
   return { url, token };
 }
 function isTursoConfigured() {
