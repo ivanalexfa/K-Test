@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { claveDeExamen, examenDeClave, tituloDeExamen } from './examenes';
 import { SPRINTS_CATALOG } from '../data/sprintsCatalog';
-import { esCorrecta, preguntasDeParte, simulacro } from './banco';
+import { esCorrecta, preguntasDeParte, respuestaAbiertaValida, simulacro } from './banco';
 import { escalaArea, nivelDe, puntajeDeIntento, siguienteNivel } from './puntaje';
 import { rutaDeRol, rutas } from '../rutas';
 import type { TestAttemptRecord } from '../types/exam';
@@ -53,6 +53,12 @@ describe('banco del simulacro', () => {
     const q50 = simulacro.preguntas['matematicas-50'];
     expect(esCorrecta(q50, '1,55')).toBe(true);
     expect(esCorrecta(simulacro.preguntas['matematicas-47'], '4')).toBe(true);
+
+    expect(respuestaAbiertaValida('1/9')).toBe(true);
+    expect(respuestaAbiertaValida('.111')).toBe(true);
+    expect(respuestaAbiertaValida('/5')).toBe(false);
+    expect(respuestaAbiertaValida('-3')).toBe(false);
+    expect(respuestaAbiertaValida('12345')).toBe(false);
   });
 });
 
