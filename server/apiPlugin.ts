@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import {
   UPLOADS_DIR,
   getUploadedFileFromDb,
+  getUserById,
   getAllUsers,
   updateUserCohort,
   loginUser,
@@ -18,6 +19,13 @@ import {
   createTestAttempt,
 } from './database.ts';
 import { isTursoConfigured, type HttpError } from './dbDriver.ts';
+import {
+  createLogoutCookieHeader,
+  createSessionCookieHeader,
+  isProdAuthEnforced,
+  readSessionFromRequest,
+  type SessionPayload,
+} from './auth.ts';
 
 export interface ApiRequest extends IncomingMessage {
   query?: Record<string, string | string[] | undefined>;
@@ -251,7 +259,11 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
   // Inject standard CORS headers on all API responses
   if (typeof res.setHeader === 'function') {
-    res.setHeader('Access-Control-Allow-Origin', getHeaderString(req, 'origin') || '*');
+    const requestOrigin = getHeaderString(req, 'origin');
+    res.setHeader('Access-Control-Allow-Origin', requestOrigin || '*');
+    if (requestOrigin) {
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+    }
     res.setHeader(
       'Access-Control-Allow-Methods',
       'GET, POST, PUT, DELETE, OPTIONS'
@@ -259,7 +271,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
     res.setHeader(
       'Access-Control-Allow-Headers',
       getHeaderString(req, 'access-control-request-headers') ||
-        'Content-Type, Authorization, X-Requested-With, Accept'
+        'Content-Type, Authorization, X-Requested-With, Accept, X-KTest-Dev-User'
     );
     res.setHeader('Access-Control-Max-Age', '86400');
   }
@@ -348,25 +360,120 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return true;
     }
 
+    const prodEnforced = isProdAuthEnforced();
+    let session: SessionPayload | null = readSessionFromRequest(req);
+    if (!session && !prodEnforced) {
+      const devUserId = getHeaderString(req, 'x-ktest-dev-user').trim();
+      if (devUserId) {
+        const devUser = await getUserById(devUserId);
+        if (devUser) {
+          session = {
+            userId: devUser.id,
+            role: devUser.role,
+            email: devUser.email,
+            exp: Date.now() + 86_400_000,
+          };
+          res.setHeader(
+            'Set-Cookie',
+            createSessionCookieHeader({
+              userId: devUser.id,
+              role: devUser.role,
+              email: devUser.email,
+            })
+          );
+        }
+      }
+    }
+
+    const requireAuth = (): boolean => {
+      if (prodEnforced && !session) {
+        sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      return false;
+    };
+
+    const requireTeacher = (): boolean => {
+      if (requireAuth()) return true;
+      if (session && session.role !== 'teacher') {
+        sendJson(res, 403, {
+          error: 'Solo los docentes pueden modificar el material de estudio.',
+          code: 'FORBIDDEN_ROLE',
+        });
+        return true;
+      }
+      return false;
+    };
+
     // GET /api/bootstrap
     if (method === 'GET' && pathname === '/api/bootstrap') {
+      const authConfig = {
+        alwaysRequireTeacherPin:
+          (process.env.ALWAYS_REQUIRE_TEACHER_PIN || 'false')
+            .trim()
+            .toLowerCase() === 'true',
+        allowedDomains: process.env.ALLOWED_EMAIL_DOMAINS || '*',
+      };
+
+      if (session) {
+        const currentUser = await getUserById(session.userId);
+        if (!currentUser) {
+          sendJson(res, 200, {
+            user: null,
+            users: [],
+            materials: [],
+            attempts: [],
+            authConfig,
+          });
+          return true;
+        }
+        const [users, materials, attempts] = await Promise.all([
+          currentUser.role === 'teacher' ? getAllUsers() : Promise.resolve([currentUser]),
+          getAllStudyMaterials(),
+          currentUser.role === 'teacher'
+            ? getAllTestAttempts()
+            : getAllTestAttempts(currentUser.id),
+        ]);
+        sendJson(res, 200, {
+          user: currentUser,
+          users,
+          materials,
+          attempts,
+          authConfig,
+        });
+        return true;
+      }
+
+      if (prodEnforced) {
+        sendJson(res, 200, {
+          user: null,
+          users: [],
+          materials: [],
+          attempts: [],
+          authConfig,
+        });
+        return true;
+      }
+
       const [users, materials, attempts] = await Promise.all([
         getAllUsers(),
         getAllStudyMaterials(),
         getAllTestAttempts(),
       ]);
       sendJson(res, 200, {
+        user: null,
         users,
         materials,
         attempts,
-        authConfig: {
-          alwaysRequireTeacherPin:
-            (process.env.ALWAYS_REQUIRE_TEACHER_PIN || 'false')
-              .trim()
-              .toLowerCase() === 'true',
-          allowedDomains: process.env.ALLOWED_EMAIL_DOMAINS || '*',
-        },
+        authConfig,
       });
+      return true;
+    }
+
+    // POST /api/auth/logout
+    if (method === 'POST' && pathname === '/api/auth/logout') {
+      res.setHeader('Set-Cookie', createLogoutCookieHeader());
+      sendJson(res, 200, { ok: true });
       return true;
     }
 
@@ -383,7 +490,18 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         teacherPin: body.teacherPin,
         cohort: body.cohort,
       });
-      const users = await getAllUsers();
+      if (user) {
+        res.setHeader(
+          'Set-Cookie',
+          createSessionCookieHeader({ userId: user.id, role: user.role, email: user.email })
+        );
+      }
+      const users =
+        prodEnforced && user?.role === 'student'
+          ? [user]
+          : user
+            ? await getAllUsers()
+            : [];
       sendJson(res, 200, { user, users });
       return true;
     }
@@ -401,13 +519,31 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         teacherPin: body.teacherPin,
         cohort: body.cohort,
       });
-      const users = await getAllUsers();
+      if (user) {
+        res.setHeader(
+          'Set-Cookie',
+          createSessionCookieHeader({ userId: user.id, role: user.role, email: user.email })
+        );
+      }
+      const users =
+        prodEnforced && user?.role === 'student'
+          ? [user]
+          : user
+            ? await getAllUsers()
+            : [];
       sendJson(res, 200, { user, users });
       return true;
     }
 
     // POST /api/auth/login
     if (method === 'POST' && pathname === '/api/auth/login') {
+      if (prodEnforced) {
+        sendJson(res, 403, {
+          error: 'El acceso por contraseña local está deshabilitado en producción.',
+          code: 'LOCAL_AUTH_DISABLED',
+        });
+        return true;
+      }
       const body = await readJsonBody<AuthRequestBody>(req);
       const user = await loginUser(body.email || '', body.password);
       if (!user) {
@@ -422,6 +558,13 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // POST /api/auth/register
     if (method === 'POST' && pathname === '/api/auth/register') {
+      if (prodEnforced) {
+        sendJson(res, 403, {
+          error: 'El acceso por contraseña local está deshabilitado en producción.',
+          code: 'LOCAL_AUTH_DISABLED',
+        });
+        return true;
+      }
       const body = await readJsonBody<AuthRequestBody>(req);
       if (!body.name || !body.email || !body.role) {
         sendJson(res, 400, {
@@ -451,6 +594,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       pathname.startsWith('/api/users/') &&
       pathname.endsWith('/cohort')
     ) {
+      if (requireAuth()) return true;
       const match = pathname.match(/^\/api\/users\/(.+)\/cohort$/);
       let userId = '';
       if (match && match[1]) {
@@ -464,19 +608,27 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         sendJson(res, 400, { error: 'Identificador de usuario obligatorio' });
         return true;
       }
+      if (session && session.role === 'student' && session.userId !== userId) {
+        sendJson(res, 403, {
+          error: 'No autorizado para modificar otro usuario.',
+          code: 'FORBIDDEN_ROLE',
+        });
+        return true;
+      }
       const body = await readJsonBody<CohortRequestBody>(req);
       if (body.cohort === undefined || body.cohort === null) {
         sendJson(res, 400, { error: 'La cohorte es obligatoria' });
         return true;
       }
       const updatedUser = await updateUserCohort(userId, body.cohort, {
-        allowOverride: body.allowOverride === true,
-        updatedByRole: body.updatedByRole,
+        allowOverride: session ? session.role === 'teacher' : body.allowOverride === true,
+        updatedByRole: session ? session.role : body.updatedByRole,
         name: body.name,
       });
+      const isStudentSession = session?.role === 'student';
       const [users, attempts] = await Promise.all([
-        getAllUsers(),
-        getAllTestAttempts(),
+        isStudentSession ? Promise.resolve(updatedUser ? [updatedUser] : []) : getAllUsers(),
+        isStudentSession ? getAllTestAttempts(userId) : getAllTestAttempts(),
       ]);
       sendJson(res, 200, {
         user: updatedUser,
@@ -495,6 +647,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // POST /api/materials
     if (method === 'POST' && pathname === '/api/materials') {
+      if (requireTeacher()) return true;
       const body = await readJsonBody<MaterialRequestBody>(req);
       const created = await createStudyMaterial({
         title: body.title || '',
@@ -503,7 +656,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         summary: body.summary || '',
         content: body.content || '',
         readingTimeMinutes: Number(body.readingTimeMinutes) || 5,
-        authorId: body.authorId || '',
+        authorId: session ? session.userId : body.authorId || '',
         authorName: body.authorName || '',
         attachmentName: body.attachmentName,
         attachmentMime: body.attachmentMime,
@@ -520,6 +673,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // PUT /api/materials/:id
     if (method === 'PUT' && pathname.startsWith('/api/materials/')) {
+      if (requireTeacher()) return true;
       let id = '';
       try {
         id = decodeURIComponent(pathname.replace('/api/materials/', '')).trim();
@@ -555,6 +709,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // DELETE /api/materials/:id
     if (method === 'DELETE' && pathname.startsWith('/api/materials/')) {
+      if (requireTeacher()) return true;
       let id = '';
       try {
         id = decodeURIComponent(pathname.replace('/api/materials/', '')).trim();
@@ -573,6 +728,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // GET /api/attempts
     if (method === 'GET' && pathname === '/api/attempts') {
+      if (requireAuth()) return true;
       const queryUserId = req.query?.userId;
       const rawUserId =
         (typeof queryUserId === 'string' && queryUserId) ||
@@ -587,6 +743,9 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
           userId = rawUserId.trim() || undefined;
         }
       }
+      if (session && session.role === 'student') {
+        userId = session.userId;
+      }
       const attempts = await getAllTestAttempts(userId);
       sendJson(res, 200, { attempts });
       return true;
@@ -594,13 +753,18 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // POST /api/attempts
     if (method === 'POST' && pathname === '/api/attempts') {
+      if (requireAuth()) return true;
       const body = await readJsonBody<AttemptRequestBody>(req);
       const mode: 'simulacro' | 'sprint_reading' | 'sprint_math' =
         body.mode === 'sprint_reading' || body.mode === 'sprint_math'
           ? body.mode
           : 'simulacro';
+      const targetUserId =
+        session && session.role === 'student'
+          ? session.userId
+          : body.userId || session?.userId || '';
       const attempt = await createTestAttempt({
-        userId: body.userId || '',
+        userId: targetUserId,
         mode,
         modeTitle: body.modeTitle || '',
         readingCorrect: Number(body.readingCorrect) || 0,
@@ -614,7 +778,10 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         durationSeconds: Number(body.durationSeconds) || 0,
         answers: body.answers || {},
       });
-      const attempts = await getAllTestAttempts();
+      const attempts =
+        session && session.role === 'student'
+          ? await getAllTestAttempts(session.userId)
+          : await getAllTestAttempts();
       sendJson(res, 201, {
         attempt,
         attempts,

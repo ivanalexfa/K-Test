@@ -560,6 +560,184 @@ async function runTests() {
       throw new Error(`Expected deleted material attachment to return 404, got ${resGetUploadAfter.statusCode}`);
     }
 
+    // ==========================================
+    // Section 5: Production Security, HttpOnly Cookies, RBAC & Server Grading
+    // ==========================================
+    console.log('\n--- Section 5: Production Auth, RBAC & Authoritative Server Grading ---');
+    const prevEnforceProdAuth = process.env.ENFORCE_PROD_AUTH;
+    const prevSessionSecret = process.env.SESSION_SECRET;
+    process.env.ENFORCE_PROD_AUTH = 'true';
+    process.env.SESSION_SECRET = 'test-suite-session-secret-0123456789abcdef0123456789abcdef';
+
+    try {
+      const { createSessionCookieHeader } = await import('../server/auth.ts');
+      const stuCookie = createSessionCookieHeader({
+        userId: 'stu-1',
+        role: 'student',
+        email: 'sofia.martinez@keyinstitute.edu.sv',
+      }).split(';')[0];
+      const tchCookie = createSessionCookieHeader({
+        userId: 'tch-1',
+        role: 'teacher',
+        email: 'roberto.mendez@keyinstitute.edu.sv',
+      }).split(';')[0];
+
+      // 5.1 Unauthenticated GET /api/bootstrap leaks zero users/attempts in production
+      const resBootAnon = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/bootstrap',
+        query: { __pathname: '/api/bootstrap' },
+      });
+      const bootAnon = JSON.parse(resBootAnon.body);
+      console.log('  5.1 GET /api/bootstrap without cookie:', resBootAnon.statusCode, 'Users:', bootAnon.users?.length, 'Attempts:', bootAnon.attempts?.length);
+      if (resBootAnon.statusCode !== 200 || bootAnon.users?.length !== 0 || bootAnon.attempts?.length !== 0) {
+        throw new Error('Unauthenticated /api/bootstrap in production must return empty users and attempts');
+      }
+
+      // 5.2 Password login disabled & OAuth without accessToken rejected in production
+      const resOAuthNoToken = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/auth/microsoft',
+        method: 'POST',
+        query: { __pathname: '/api/auth/microsoft' },
+        body: { name: 'Attacker', email: 'attacker@keyinstitute.edu.sv' },
+      });
+      console.log('  5.2a POST /api/auth/microsoft without accessToken:', resOAuthNoToken.statusCode, JSON.parse(resOAuthNoToken.body).code);
+      if (resOAuthNoToken.statusCode !== 401 || JSON.parse(resOAuthNoToken.body).code !== 'TOKEN_REQUIRED') {
+        throw new Error('Microsoft login without accessToken must return 401 TOKEN_REQUIRED in production');
+      }
+
+      const resPasswordLogin = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/auth/login',
+        method: 'POST',
+        query: { __pathname: '/api/auth/login' },
+        body: { email: 'tch-1@keyinstitute.edu.sv', password: 'any' },
+      });
+      console.log('  5.2b POST /api/auth/login in production:', resPasswordLogin.statusCode, JSON.parse(resPasswordLogin.body).code);
+      if (resPasswordLogin.statusCode !== 403 || JSON.parse(resPasswordLogin.body).code !== 'LOCAL_AUTH_DISABLED') {
+        throw new Error('POST /api/auth/login must return 403 LOCAL_AUTH_DISABLED in production');
+      }
+
+      // 5.3 Tampered session cookie is rejected
+      const tamperedCookie = `${stuCookie.slice(0, -4)}0000`;
+      const resTampered = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/bootstrap',
+        query: { __pathname: '/api/bootstrap' },
+        headers: { cookie: tamperedCookie },
+      });
+      const bootTampered = JSON.parse(resTampered.body);
+      console.log('  5.3 Tampered cookie rejected:', resTampered.statusCode, 'User:', bootTampered.user, 'Users:', bootTampered.users?.length);
+      if (bootTampered.user !== null || bootTampered.users?.length !== 0) {
+        throw new Error('Tampered session cookie must not authenticate');
+      }
+
+      // 5.4 Student session only sees own data and gets 403 on teacher routes & other users
+      const resBootStu = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/bootstrap',
+        query: { __pathname: '/api/bootstrap' },
+        headers: { cookie: stuCookie },
+      });
+      const bootStu = JSON.parse(resBootStu.body);
+      console.log('  5.4a Student /api/bootstrap:', resBootStu.statusCode, 'Users:', bootStu.users?.length, 'Attempts:', bootStu.attempts?.length);
+      if (
+        resBootStu.statusCode !== 200 ||
+        bootStu.user?.id !== 'stu-1' ||
+        bootStu.users?.length !== 1 ||
+        bootStu.attempts?.some((a) => a.userId !== 'stu-1')
+      ) {
+        throw new Error('Student bootstrap must return only current student and own attempts');
+      }
+
+      const resStuCreateMat = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/materials',
+        method: 'POST',
+        query: { __pathname: '/api/materials' },
+        headers: { cookie: stuCookie },
+        body: { title: 'Hack', section: 'math', category: 'X', summary: 'X', content: 'X', readingTimeMinutes: 1 },
+      });
+      const resStuDelMat = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/materials/mat-1',
+        method: 'DELETE',
+        query: { __pathname: '/api/materials/mat-1' },
+        headers: { cookie: stuCookie },
+      });
+      const resStuEditOther = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/users/stu-2/cohort',
+        method: 'PUT',
+        query: { __pathname: '/api/users/stu-2/cohort' },
+        headers: { cookie: stuCookie },
+        body: { cohort: 'Hacked', updatedByRole: 'teacher' },
+      });
+      console.log('  5.4b Student RBAC blocks:', resStuCreateMat.statusCode, resStuDelMat.statusCode, resStuEditOther.statusCode);
+      if (resStuCreateMat.statusCode !== 403 || resStuDelMat.statusCode !== 403 || resStuEditOther.statusCode !== 403) {
+        throw new Error('Student must receive 403 on teacher material endpoints and editing another user');
+      }
+
+      // 5.5 Teacher session gets full users/attempts and can update student cohort
+      const resBootTch = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/bootstrap',
+        query: { __pathname: '/api/bootstrap' },
+        headers: { cookie: tchCookie },
+      });
+      const bootTch = JSON.parse(resBootTch.body);
+      console.log('  5.5a Teacher /api/bootstrap:', resBootTch.statusCode, 'Users:', bootTch.users?.length, 'Attempts:', bootTch.attempts?.length);
+      if (resBootTch.statusCode !== 200 || bootTch.users?.length < 2 || bootTch.attempts?.length < 2) {
+        throw new Error('Teacher bootstrap must return all users and attempts');
+      }
+
+      const resTchCohort = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/users/stu-2/cohort',
+        method: 'PUT',
+        query: { __pathname: '/api/users/stu-2/cohort' },
+        headers: { cookie: tchCookie },
+        body: { cohort: 'Ciclo 1 2028' },
+      });
+      console.log('  5.5b Teacher cohort update:', resTchCohort.statusCode, JSON.parse(resTchCohort.body).user?.cohort);
+      if (resTchCohort.statusCode !== 200 || JSON.parse(resTchCohort.body).user?.cohort !== 'Ciclo 1 2028') {
+        throw new Error('Teacher session must be allowed to update student cohort');
+      }
+
+      // 5.6 Authoritative server-side grading overrides spoofed client score
+      const resSpoofAttempt = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/attempts',
+        method: 'POST',
+        query: { __pathname: '/api/attempts' },
+        headers: { cookie: stuCookie },
+        body: {
+          userId: 'stu-2', // should be forced to stu-1 from session cookie
+          mode: 'sprint_math',
+          modeTitle: 'Sprint M-01: Números y operaciones',
+          readingCorrect: 0,
+          readingTotal: 0,
+          mathCorrect: 14,
+          mathTotal: 14,
+          totalCorrect: 14,
+          totalQuestions: 14,
+          percentage: 100,
+          scaledScore: 1600,
+          durationSeconds: 90,
+          answers: {
+            'matematicas-1': 'D',
+            'matematicas-2': 'A',
+            'matematicas-46': '6',
+          },
+        },
+      });
+      const spoofSaved = JSON.parse(resSpoofAttempt.body).attempt;
+      console.log('  5.6 Server grading override:', resSpoofAttempt.statusCode, 'userId:', spoofSaved?.userId, 'correct:', spoofSaved?.totalCorrect, 'scaledScore:', spoofSaved?.scaledScore);
+      if (
+        resSpoofAttempt.statusCode !== 201 ||
+        spoofSaved?.userId !== 'stu-1' ||
+        spoofSaved?.totalCorrect !== 2 ||
+        spoofSaved?.scaledScore !== 286
+      ) {
+        throw new Error('Server must override spoofed score/userId using authoritative grading and session');
+      }
+    } finally {
+      if (prevEnforceProdAuth === undefined) delete process.env.ENFORCE_PROD_AUTH;
+      else process.env.ENFORCE_PROD_AUTH = prevEnforceProdAuth;
+      if (prevSessionSecret === undefined) delete process.env.SESSION_SECRET;
+      else process.env.SESSION_SECRET = prevSessionSecret;
+    }
+
     console.log('\n======================================================');
     console.log('🎉 ALL VERIFICATION TESTS PASSED SUCCESSFULLY!');
     console.log('======================================================');

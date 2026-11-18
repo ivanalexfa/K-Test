@@ -12,6 +12,9 @@ import {
   type SqlArg,
   type SqlStatement,
 } from './dbDriver.ts';
+import { isProdAuthEnforced, verifyTeacherPinConstantTime } from './auth.ts';
+import simulacroRaw from '../src/data/simulacroPaa.json' with { type: 'json' };
+import { SPRINTS_CATALOG } from '../src/data/sprintsCatalog.ts';
 
 export const UPLOADS_DIR = getUploadsDir();
 
@@ -679,6 +682,25 @@ async function ensureScaleSampleData(): Promise<void> {
   await dbBatch(statements);
 }
 
+export async function getUserById(userId: string): Promise<DbUserRow | undefined> {
+  await ensureDbReady();
+  return dbGet<DbUserRow>(
+    `SELECT
+       id,
+       name,
+       email,
+       role,
+       cohort,
+       microsoft_oid as microsoftOid,
+       google_id as googleId,
+       auth_provider as authProvider,
+       created_at as createdAt
+     FROM users
+     WHERE id = ?`,
+    [userId]
+  );
+}
+
 export async function getAllUsers(): Promise<DbUserRow[]> {
   await ensureDbReady();
   return dbAll<DbUserRow>(
@@ -867,6 +889,14 @@ export async function authenticateMicrosoftUser(payload: {
   cohort?: string;
 }): Promise<DbUserRow | undefined> {
   await ensureDbReady();
+  if (isProdAuthEnforced() && !payload.accessToken) {
+    throw createDbHttpError(
+      'Se requiere un token de acceso OAuth válido.',
+      401,
+      'TOKEN_REQUIRED'
+    );
+  }
+
   let verifiedEmail = (payload.email || '').trim().toLowerCase();
   let verifiedName = (payload.name || '').trim();
   let verifiedOid = payload.microsoftOid || '';
@@ -931,6 +961,12 @@ export async function authenticateMicrosoftUser(payload: {
   // Any other Microsoft account -> student
   const teacherDomainCheck = isTeacherInstitutionalDomain(verifiedEmail);
   const isTeacher = teacherDomainCheck.allowed;
+
+  const requirePin =
+    (process.env.ALWAYS_REQUIRE_TEACHER_PIN || 'false').trim().toLowerCase() === 'true';
+  if (isTeacher && requirePin && !verifyTeacherPinConstantTime(payload.teacherPin)) {
+    throw createDbHttpError('Código de cátedra docente inválido.', 403, 'INVALID_TEACHER_PIN');
+  }
 
   if (isTeacher) {
     if (existingUser) {
@@ -1048,6 +1084,15 @@ export async function authenticateGoogleUser(payload: {
   cohort?: string;
 }): Promise<DbUserRow | undefined> {
   await ensureDbReady();
+  const enforceProd = isProdAuthEnforced();
+  if (enforceProd && !payload.accessToken) {
+    throw createDbHttpError(
+      'Se requiere un token de acceso OAuth válido.',
+      401,
+      'TOKEN_REQUIRED'
+    );
+  }
+
   let verifiedEmail = (payload.email || '').trim().toLowerCase();
   let verifiedName = (payload.name || '').trim();
   let verifiedGoogleId = payload.googleId || '';
@@ -1059,7 +1104,7 @@ export async function authenticateGoogleUser(payload: {
       verifiedName = gProfile.name || verifiedName;
       verifiedGoogleId = gProfile.googleId || verifiedGoogleId;
     } catch (e: unknown) {
-      if (!verifiedEmail) throw e;
+      if (enforceProd || !verifiedEmail) throw e;
     }
   } else if (payload.idToken) {
     const claims = decodeJwtPayload(payload.idToken);
@@ -1496,6 +1541,124 @@ export async function getAllTestAttempts(userId?: string): Promise<DbTestAttempt
   });
 }
 
+interface ServerQuestionDef {
+  id: string;
+  parte: 'lectura' | 'redaccion' | 'matematicas';
+  tipo: 'opcion' | 'abierta';
+  clave: string;
+  aceptadas?: string[];
+}
+
+const serverQuestionsMap = (
+  simulacroRaw as unknown as { preguntas: Record<string, ServerQuestionDef> }
+).preguntas;
+
+function normalizeOpenAnswer(text: string): string {
+  return text.trim().replace(/\s+/g, '').replace(',', '.');
+}
+
+function parseOpenNumericValue(text: string): number | null {
+  const t = normalizeOpenAnswer(text);
+  const fraction = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (fraction) {
+    const denominator = Number(fraction[2]);
+    return denominator === 0 ? null : Number(fraction[1]) / denominator;
+  }
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
+}
+
+function isServerAnswerCorrect(q: ServerQuestionDef, answer: string | undefined): boolean {
+  if (!answer) return false;
+  if (q.tipo === 'opcion') return answer === q.clave;
+  const accepted = q.aceptadas?.length ? q.aceptadas : [q.clave];
+  const r = normalizeOpenAnswer(answer);
+  if (accepted.some((a) => normalizeOpenAnswer(a) === r)) return true;
+  const v = parseOpenNumericValue(answer);
+  return (
+    v !== null &&
+    accepted.some((a) => {
+      const va = parseOpenNumericValue(a);
+      return va !== null && Math.abs(va - v) < 0.001;
+    })
+  );
+}
+
+function scaleAreaScore(correct: number, total: number): number {
+  if (total <= 0) return 200;
+  return Math.round(200 + (correct / total) * 600);
+}
+
+function gradeAttemptAuthoritatively(payload: {
+  mode: 'simulacro' | 'sprint_reading' | 'sprint_math';
+  modeTitle: string;
+  readingCorrect: number;
+  readingTotal: number;
+  mathCorrect: number;
+  mathTotal: number;
+  totalCorrect: number;
+  totalQuestions: number;
+  percentage: number;
+  scaledScore: number;
+  answers: Record<string, string>;
+}) {
+  const answers = payload.answers ?? {};
+  let questionIds: string[] | null = null;
+
+  if (payload.mode === 'simulacro') {
+    questionIds = Object.keys(serverQuestionsMap);
+  } else {
+    const codeMatch = payload.modeTitle.match(/^Sprint ([A-Z]-\d{2}):/);
+    const sprint = codeMatch
+      ? SPRINTS_CATALOG.find((s) => s.code === codeMatch[1])
+      : undefined;
+    if (sprint) {
+      questionIds = sprint.questionIds;
+    }
+  }
+
+  if (!questionIds) {
+    return {
+      readingCorrect: payload.readingCorrect,
+      readingTotal: payload.readingTotal,
+      mathCorrect: payload.mathCorrect,
+      mathTotal: payload.mathTotal,
+      totalCorrect: payload.totalCorrect,
+      totalQuestions: payload.totalQuestions,
+      percentage: payload.percentage,
+      scaledScore: payload.scaledScore,
+    };
+  }
+
+  const questions = questionIds
+    .map((id) => serverQuestionsMap[id])
+    .filter((q): q is ServerQuestionDef => Boolean(q));
+  const lectura = questions.filter((q) => q.parte !== 'matematicas');
+  const mate = questions.filter((q) => q.parte === 'matematicas');
+
+  const readingCorrect = lectura.filter((q) => isServerAnswerCorrect(q, answers[q.id])).length;
+  const mathCorrect = mate.filter((q) => isServerAnswerCorrect(q, answers[q.id])).length;
+  const readingTotal = lectura.length;
+  const mathTotal = mate.length;
+  const totalCorrect = readingCorrect + mathCorrect;
+  const totalQuestions = questions.length;
+  const percentage = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+  const lecturaEscala = readingTotal ? scaleAreaScore(readingCorrect, readingTotal) : 0;
+  const mateEscala = mathTotal ? scaleAreaScore(mathCorrect, mathTotal) : 0;
+  const scaledScore =
+    payload.mode === 'simulacro' ? lecturaEscala + mateEscala : lecturaEscala || mateEscala;
+
+  return {
+    readingCorrect,
+    readingTotal,
+    mathCorrect,
+    mathTotal,
+    totalCorrect,
+    totalQuestions,
+    percentage,
+    scaledScore,
+  };
+}
+
 export async function createTestAttempt(payload: {
   userId: string;
   mode: 'simulacro' | 'sprint_reading' | 'sprint_math';
@@ -1514,6 +1677,7 @@ export async function createTestAttempt(payload: {
   await ensureDbReady();
   const id = `att-${crypto.randomUUID().slice(0, 8)}`;
   const completedAt = new Date().toISOString();
+  const graded = gradeAttemptAuthoritatively(payload);
 
   await dbRun(
     `INSERT INTO test_attempts (
@@ -1527,20 +1691,20 @@ export async function createTestAttempt(payload: {
       payload.userId,
       payload.mode,
       payload.modeTitle,
-      payload.readingCorrect,
-      payload.readingTotal,
-      payload.mathCorrect,
-      payload.mathTotal,
-      payload.totalCorrect,
-      payload.totalQuestions,
-      payload.percentage,
-      payload.scaledScore,
+      graded.readingCorrect,
+      graded.readingTotal,
+      graded.mathCorrect,
+      graded.mathTotal,
+      graded.totalCorrect,
+      graded.totalQuestions,
+      graded.percentage,
+      graded.scaledScore,
       payload.durationSeconds,
       JSON.stringify(payload.answers ?? {}),
       completedAt,
     ]
   );
 
-  const all = await getAllTestAttempts();
+  const all = await getAllTestAttempts(payload.userId);
   return all.find((item) => item.id === id);
 }

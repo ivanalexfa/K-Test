@@ -39,6 +39,9 @@ declare module 'node:path' {
 declare module 'node:crypto' {
   export function randomUUID(): string;
   export function randomBytes(size: number): Buffer;
+  export function createHash(algorithm: string): {
+    update(data: string | Uint8Array): { digest(encoding: 'hex' | 'base64url' | 'base64'): string };
+  };
   export function createHmac(
     algorithm: string,
     key: string | Uint8Array

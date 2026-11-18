@@ -55,12 +55,13 @@ export interface ExamenValor {
   terminar: () => Promise<void>;
 }
 
-/** Preguntas de una parte para el examen en curso: todas en el simulacro, las del sprint en un sprint. */
+/** Preguntas de una parte para el examen en curso: todas en el simulacro, las del sprint en un sprint (sin exponer claves en el estado activo). */
 function preguntasPara(parte: ParteId, sprint: SprintConfig | null): PreguntaPaa[] {
   const todas = preguntasDeParte(parte);
-  if (!sprint) return todas;
-  const ids = new Set(sprint.questionIds);
-  return todas.filter((q) => ids.has(q.id));
+  const filtradas = sprint
+    ? todas.filter((q) => new Set(sprint.questionIds).has(q.id))
+    : todas;
+  return filtradas.map((q) => ({ ...q, clave: '', aceptadas: undefined }));
 }
 
 /**
