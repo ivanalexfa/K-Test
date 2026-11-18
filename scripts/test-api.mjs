@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 import http from 'node:http';
+import { Writable } from 'node:stream';
 
 const origDbPath = path.resolve(process.cwd(), 'data', 'paa_platform.sqlite');
 const origDbStatBefore = fs.statSync(origDbPath);
@@ -28,29 +29,45 @@ async function invokeHandler(handler, { url, method = 'GET', body = null, header
     req.headers = { host: 'localhost', ...headers };
     req.query = query;
 
-    const res = {
-      statusCode: 200,
-      setHeader(k, v) {
-        responseHeaders[k] = v;
-        responseHeaders[k.toLowerCase()] = v;
+    const chunks = [];
+    const res = new Writable({
+      write(chunk, _encoding, callback) {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        callback();
       },
-      getHeader(k) {
-        return responseHeaders[k];
+      final(callback) {
+        callback();
       },
-      writeHead(code, h) {
-        statusCode = code;
-        if (h) Object.assign(responseHeaders, h);
-      },
-      end(chunk) {
-        if (chunk) responseBody += chunk.toString();
-        this.writableEnded = true;
+    });
+    res.statusCode = 200;
+    res.setHeader = (k, v) => {
+      responseHeaders[k] = v;
+      responseHeaders[k.toLowerCase()] = v;
+    };
+    res.getHeader = (k) => responseHeaders[k];
+    res.writeHead = (code, h) => {
+      statusCode = code;
+      res.statusCode = code;
+      if (h) Object.assign(responseHeaders, h);
+    };
+    const origEnd = res.end.bind(res);
+    res.end = (chunk, encoding, cb) => {
+      let resolved = false;
+      const done = () => {
+        if (resolved) return;
+        resolved = true;
+        responseBody = Buffer.concat(chunks).toString('utf-8');
         resolve({
-          statusCode: this.statusCode || statusCode,
+          statusCode: res.statusCode || statusCode,
           headers: responseHeaders,
           body: responseBody,
         });
-      },
-      writableEnded: false,
+      };
+      res.once('finish', done);
+      return origEnd(chunk, encoding, () => {
+        done();
+        if (typeof cb === 'function') cb();
+      });
     };
 
     if (body) {
@@ -450,6 +467,97 @@ async function runTests() {
       parsedTeacherUpdate.user?.name !== 'Nuevo Aspirante Editado'
     ) {
       throw new Error('Teacher must be able to update/reassign student cohort and edit student information');
+    }
+
+    // 4.21 Health endpoint does not leak sensitive diagnostics
+    const healthPayload = JSON.parse(resHealth.body);
+    console.log('  4.21 GET /api/health sanitized payload:', resHealth.statusCode, healthPayload.databaseMode);
+    if (
+      healthPayload.databaseMode !== 'local-sqlite' ||
+      'diagnostics' in healthPayload ||
+      'detectedEnvKeys' in healthPayload ||
+      'urlPrefix' in healthPayload ||
+      'tokenLength' in healthPayload
+    ) {
+      throw new Error('GET /api/health must not expose diagnostics, tokenLength, urlPrefix, or detectedEnvKeys');
+    }
+
+    // 4.22 dbBatch atomic rollback on intermediate SQL error
+    const { dbBatch, dbGet } = await import('../server/dbDriver.ts');
+    const rollbackTestId = 'mat-rollback-check';
+    let batchFailedAsExpected = false;
+    try {
+      await dbBatch([
+        {
+          sql: `INSERT INTO study_materials (id, title, section, category, summary, content, reading_time_minutes, author_id, author_name, created_at)
+                VALUES (?, 'Rollback Test', 'math', 'Test', 'Test', 'Test', 1, 'tch-1', 'Dr. Roberto Méndez', ?)`,
+          args: [rollbackTestId, new Date().toISOString()],
+        },
+        {
+          sql: 'INSERT INTO non_existent_table (x) VALUES (?)',
+          args: ['boom'],
+        },
+      ]);
+    } catch {
+      batchFailedAsExpected = true;
+    }
+    const rolledBackRow = await dbGet('SELECT id FROM study_materials WHERE id = ?', [rollbackTestId]);
+    console.log('  4.22 dbBatch rollback verification:', batchFailedAsExpected, 'Row persisted:', Boolean(rolledBackRow));
+    if (!batchFailedAsExpected || rolledBackRow) {
+      throw new Error('dbBatch must roll back previous statements when an intermediate statement fails');
+    }
+
+    // 4.23 Material attachment upload & orphan cleanup on delete
+    const sampleContent = 'Guia PAA de prueba para verificar limpieza de adjuntos';
+    const resCreateMat = await invokeHandler(indexHandler, {
+      url: '/api/index.js?__pathname=/api/materials',
+      method: 'POST',
+      query: { __pathname: '/api/materials' },
+      body: {
+        title: 'Material con adjunto de prueba',
+        section: 'math',
+        category: 'Pruebas',
+        summary: 'Resumen de prueba',
+        content: 'Contenido de prueba',
+        readingTimeMinutes: 3,
+        authorId: 'tch-1',
+        authorName: 'Dr. Roberto Méndez',
+        attachmentName: 'guia-prueba.txt',
+        attachmentMime: 'text/plain',
+        attachmentSize: sampleContent.length,
+        attachmentDataBase64: Buffer.from(sampleContent, 'utf-8').toString('base64'),
+      },
+    });
+    const createdMat = JSON.parse(resCreateMat.body).material;
+    if (resCreateMat.statusCode !== 201 || !createdMat?.attachmentUrl) {
+      throw new Error('POST /api/materials with attachment failed');
+    }
+    const uploadPathname = createdMat.attachmentUrl;
+    const resGetUploadBefore = await invokeHandler(indexHandler, {
+      url: `/api/index.js?__pathname=${uploadPathname}`,
+      method: 'GET',
+      query: { __pathname: uploadPathname },
+    });
+    if (resGetUploadBefore.statusCode !== 200 || resGetUploadBefore.body !== sampleContent) {
+      throw new Error(`Expected uploaded attachment to return 200 and matching content, got ${resGetUploadBefore.statusCode}`);
+    }
+
+    const resDeleteMat = await invokeHandler(indexHandler, {
+      url: `/api/index.js?__pathname=/api/materials/${createdMat.id}`,
+      method: 'DELETE',
+      query: { __pathname: `/api/materials/${createdMat.id}` },
+    });
+    if (resDeleteMat.statusCode !== 200) {
+      throw new Error('DELETE /api/materials/:id failed');
+    }
+    const resGetUploadAfter = await invokeHandler(indexHandler, {
+      url: `/api/index.js?__pathname=${uploadPathname}`,
+      method: 'GET',
+      query: { __pathname: uploadPathname },
+    });
+    console.log('  4.23 Attachment orphan cleanup:', resGetUploadBefore.statusCode, '->', resGetUploadAfter.statusCode);
+    if (resGetUploadAfter.statusCode !== 404) {
+      throw new Error(`Expected deleted material attachment to return 404, got ${resGetUploadAfter.statusCode}`);
     }
 
     console.log('\n======================================================');
