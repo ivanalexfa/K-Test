@@ -16,6 +16,7 @@ K-test **no es una sub-marca**. Se ve y se siente como una extensión de [keyins
 | Borde característico | Línea fina de 0.8 px en negro |
 | Voz | Directa, segura, de ingeniería: «Aprende haciendo», «Ingenieros para la vida» |
 | Tokens | `src/index.css` (`@theme`) |
+| Manuales visuales | [Key](manuales/key/index.html) y [K-Test](manuales/k-test/index.html) (ADR [marca/0004](decisiones/0004-manuales-de-marca.md)). Este documento sigue siendo la fuente técnica |
 
 ## 1. Color
 
@@ -222,3 +223,4 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
 - **1.1 (2026-11-10):** «K-TEST» junto al logo y «K-Test» en el texto (Fase 3, `feat/landing`).
 - **1.2 (2026-11-11):** «Plataforma interna» con el estilo de líneas de Key y sin tarjetas redondeadas (Fase 5, `feat/dashboard-estudiante`).
 - **1.3 (2026-11-11):** sin íconos decorativos y una página por vista (Fase 8, `feat/rediseno-docente-examen`).
+- **1.4 (2026-12-10):** manuales visuales de Key y de K-Test en `manuales/`, que muestran este documento (#24, `docs/manuales-marca`).

@@ -1,0 +1,197 @@
+<!doctype html>
+<!--
+  PLANTILLA de referencia para los manuales de marca. No se publica.
+  Las páginas reales viven UNA carpeta más abajo (manuales/key/index.html y
+  manuales/k-test/index.html), así que allí las rutas son:
+    CSS:     ../comun.css        JS: ../comun.js (type="module")
+    Activos: ../../../../public/brand/...   (por ejemplo ../../../../public/brand/key/logo-key-horizontal-negro.svg)
+  En ESTE archivo (en manuales/) se usan las mismas rutas para que los ejemplos funcionen
+  si lo copias a key/ o k-test/; abierto aquí, el CSS/JS y las imágenes no cargarán.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de marca · Plantilla</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="../../../../public/favicon.svg">
+  <link rel="stylesheet" href="../comun.css">
+  <script defer src="../comun.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <!-- Encabezado fijo: logo + título + índice (el índice se vuelve tira horizontal en celular) -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="encabezado__logo" href="#portada" aria-label="Key Institute, inicio del manual">
+        <img src="../../../../public/brand/key/logo-key-horizontal-negro.svg" alt="key | Instituto Kriete de Ingeniería y Ciencias" width="409" height="69">
+      </a>
+      <p class="encabezado__titulo">Manual de marca</p> <!-- en K-Test: añade encabezado__titulo--producto y escribe «K-Test» -->
+      <nav class="indice" aria-label="Secciones del manual">
+        <a class="indice__enlace" href="#color">Color</a>
+        <a class="indice__enlace" href="#tipografia">Tipografía</a>
+        <a class="indice__enlace" href="#componentes">Componentes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="principal">
+    <!-- Portada -->
+    <section class="seccion seccion--portada" id="portada" aria-labelledby="t-portada">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">00</span> Manual</p>
+        <h1 class="t-gigante" id="t-portada" data-entra>Título gigante de la portada</h1>
+        <p class="t-texto texto-largo" data-entra style="margin-top:24px">Texto largo con un máximo de 940 px.</p>
+        <p style="margin-top:40px" data-entra><a class="boton" href="#color">Ver el color</a></p>
+      </div>
+    </section>
+    <div class="franja-degradado" data-entra></div>
+
+    <!-- Sección 1: color, contraste, sí/no -->
+    <section class="seccion" id="color" aria-labelledby="t-color">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">01</span> Color</p>
+        <h2 class="seccion__titulo" id="t-color" data-entra>Titular de sección</h2>
+        <p class="seccion__intro t-texto" data-entra>Introducción de la sección.</p>
+
+        <div class="rejilla rejilla--3">
+          <!-- Muestra: --muestra es el color; .muestra ya anima su relleno desde la izquierda -->
+          <div class="muestra" style="--muestra:#006DFF" data-entra>
+            <div class="muestra__bloque"><span class="muestra__relleno"></span></div>
+            <div class="muestra__info">
+              <p class="muestra__nombre">Azul Key</p>
+              <code class="muestra__hex">#006DFF</code>
+              <code class="muestra__token">key-azul</code>
+              <p class="muestra__uso">Botón principal, enlaces, foco.</p>
+              <button class="copiar" type="button" data-copiar="#006DFF">Copiar</button>
+            </div>
+          </div>
+          <div class="muestra muestra--alta" style="--muestra:#F5F500" data-entra>
+            <div class="muestra__bloque"><span class="muestra__relleno"></span></div>
+            <div class="muestra__info">
+              <p class="muestra__nombre">Industrial</p>
+              <code class="muestra__hex">#F5F500</code>
+              <code class="muestra__token">carrera-industrial</code>
+              <button class="copiar" type="button" data-copiar="#F5F500">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subtitulo" data-entra>Contraste</h3>
+        <div class="rejilla rejilla--2">
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#fff;--bg:#006DFF">Aa</div>
+            <div class="contraste__datos">
+              <p class="contraste__par">Blanco sobre azul Key</p>
+              <p class="contraste__ratio"><span data-cuenta="4.53" data-sufijo=":1">4.53:1</span></p>
+              <span class="sello sello--si">Sí, cualquier tamaño</span>
+            </div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#006DFF;--bg:#F5F7FA">Aa</div>
+            <div class="contraste__datos">
+              <p class="contraste__par">Azul Key sobre gris claro</p>
+              <p class="contraste__ratio"><span data-cuenta="4.2" data-sufijo=":1">4.2:1</span></p>
+              <span class="sello sello--no">No en texto chico</span>
+            </div>
+          </div>
+        </div>
+        <p class="aviso" data-entra style="margin-top:30px">Aviso con color de alerta.</p>
+
+        <h3 class="subtitulo" data-entra>Sí y no</h3>
+        <div class="rejilla rejilla--2">
+          <div class="regla regla--si" data-entra>
+            <p class="regla__sello">Sí</p>
+            <p class="regla__ejemplo">Ejemplo correcto</p>
+            <p class="regla__motivo">Por qué está bien.</p>
+          </div>
+          <div class="regla regla--no" data-entra>
+            <p class="regla__sello">No</p>
+            <p class="regla__ejemplo">Ejemplo incorrecto</p>
+            <p class="regla__motivo">Por qué no.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: tipografía, celdas, tabla, botones, fotos -->
+    <section class="seccion" id="tipografia" aria-labelledby="t-tipo">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">02</span> Tipografía</p>
+        <h2 class="seccion__titulo" id="t-tipo" data-entra>Albert Sans en todo</h2>
+
+        <!-- Filas de muestra. Clases de escala: Key = t-gigante t-mayus t-subtitulo t-seccion t-anuncio t-texto t-tarjeta t-menu t-etiqueta
+             K-Test = k-display k-h1 k-h2 k-h3 k-intro k-texto k-pequeno; cifras: mono-num -->
+        <div>
+          <div class="espec" data-entra>
+            <div class="espec__meta">
+              <p class="espec__rol">Titular gigante</p>
+              <p class="espec__datos">85 / 89 px · 700</p>
+            </div>
+            <p class="espec__muestra t-gigante">Aprende haciendo</p>
+          </div>
+          <div class="espec" data-entra>
+            <div class="espec__meta">
+              <p class="espec__rol">Texto</p>
+              <p class="espec__datos">20 / 30 px · 400</p>
+            </div>
+            <p class="espec__muestra t-texto">Texto corrido de ejemplo.</p>
+          </div>
+        </div>
+
+        <h3 class="subtitulo" data-entra>Celdas, tabla y botones</h3>
+        <!-- Celdas que se tocan: .marco opcional si no usas .celdas (que ya trae su línea) -->
+        <div class="marco celdas celdas--3" data-entra>
+          <div class="celda"><p class="celda__titulo">Celda</p><p>Contenido.</p><p class="celda__dato">dato-en-mono</p></div>
+          <div class="celda"><p class="celda__titulo">Celda</p><p>Contenido.</p></div>
+          <div class="celda bloque-azul"><p class="celda__titulo" style="color:#fff">Acción protagonista</p><a class="boton boton--blanco" href="#color">Empezar</a></div>
+        </div>
+
+        <div class="tabla-envoltura" data-entra style="margin-top:30px">
+          <table class="tabla">
+            <thead><tr><th scope="col">Tipo</th><th scope="col">Fondo</th><th scope="col">Texto</th></tr></thead>
+            <tbody><tr><td>Principal</td><td><code>#006DFF</code></td><td>Blanco</td></tr></tbody>
+          </table>
+        </div>
+
+        <p style="margin-top:30px; display:flex; flex-wrap:wrap; gap:16px" data-entra>
+          <a class="boton" href="#color">Principal</a>
+          <a class="boton boton--negro" href="#color">Secundario</a>
+          <a class="boton boton--fantasma" href="#color">Fantasma</a>
+          <a class="boton boton--carrera" style="--c:var(--color-carrera-mecatronica)" href="#color">Carrera</a>
+        </p>
+
+        <h3 class="subtitulo" data-entra>Fotografía</h3>
+        <div class="galeria" data-entra>
+          <figure class="foto foto--ancha">
+            <img src="../../../../public/brand/fotos/estudiantes-trabajando-1600.webp" alt="Seis personas conversando alrededor de una mesa redonda con una laptop" loading="lazy">
+            <figcaption>Estudiantes trabajando <span class="foto__origen">DOKIU2lCSkJ</span></figcaption>
+          </figure>
+          <figure class="foto foto--vertical">
+            <img src="../../../../public/brand/fotos/laboratorio-proyecto-800.webp" alt="Manos armando un mecanismo de piezas azules y de madera" loading="lazy">
+            <figcaption>Laboratorio</figcaption>
+          </figure>
+          <figure class="foto">
+            <img src="../../../../public/brand/fotos/cohorte-campus-800.webp" alt="Foto grupal de la cohorte en un salón con ventanales" loading="lazy">
+            <figcaption>Cohorte</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3 mínima, para que el índice tenga 3 destinos -->
+    <section class="seccion" id="componentes" aria-labelledby="t-comp">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">03</span> Componentes</p>
+        <h2 class="seccion__titulo" id="t-comp" data-entra>Texto sobre bloque negro</h2>
+        <div class="bloque-negro" data-entra><p class="t-seccion" style="color:#fff">Bloque negro, texto blanco.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor"><p>Pie del manual.</p></div>
+  </footer>
+</body>
+</html>
