@@ -1,7 +1,7 @@
 ---
 name: trabajo
-description: Registra las horas trabajadas en K-Test. Toma la hora del primer prompt de la sesión y la hora en que se abre el PR, calcula las horas y las anota en docs/HORAS-DE-TRABAJO.md. Úsala siempre justo después de abrir un PR (gh pr create), cuando Soham pida «registra las horas», «cuánto llevo», «/trabajo», o quiera ver el resumen de horas.
-argument-hint: "[registrar <n.º de PR> | estado]"
+description: Registra las horas trabajadas en K-Test. Toma la hora del primer prompt de la sesión y la hora en que se abre el PR, calcula las horas y las guarda en docs/horas/<n.º de PR>.md (el resumen va en docs/HORAS-DE-TRABAJO.md). Úsala siempre justo después de abrir un PR (gh pr create), cuando Soham pida «registra las horas», «cuánto llevo», «/trabajo», o quiera ver el resumen de horas.
+argument-hint: "[registrar <n.º de PR> | estado | resumen]"
 ---
 
 # Trabajo: horas por PR
@@ -41,18 +41,19 @@ Ningún issue se empieza sin un plan que Soham apruebe.
 
 ### Al abrir un PR
 
-1. Corre desde la raíz del repo, con el número del PR y el id de esta sesión:
+1. **Docs al día:** antes del commit final, revisa si el cambio toca algo documentado (`docs/README.md`, ADR del módulo, `docs/PLAN.md`, `AGENTS.md`, `CLAUDE.md`, guías). Si aplica, actualízalo en el mismo PR.
+2. Justo después de `gh pr create`, corre desde la raíz del repo, en la rama del PR:
 
    ```
    node .claude/skills/trabajo/horas.mjs registrar --pr <n.º> --sesion ${CLAUDE_SESSION_ID}
    ```
 
-   Si `${CLAUDE_SESSION_ID}` llega vacío, omite `--sesion`: el script toma la conversación más reciente del proyecto.
-
-2. El script agrega una fila a `docs/HORAS-DE-TRABAJO.md` (fecha, PR, tarea, inicio, PR abierto, horas) y recalcula el total. Si el PR ya estaba registrado, no lo duplica.
-3. **Docs al día:** antes de hacer commit, revisa si el cambio del PR toca algo documentado (`docs/README.md`, ADR del módulo, `docs/PLAN.md`, `AGENTS.md`, `CLAUDE.md`, guías). Si aplica, actualízalo en el mismo PR.
-4. Haz commit de `docs/HORAS-DE-TRABAJO.md` en la rama del PR (`docs: horas del PR #<n.º>`) y súbelo, para que las horas viajen con el PR.
+   Si `${CLAUDE_SESSION_ID}` llega vacío, omite `--sesion`: el script toma la conversación más reciente del proyecto. Si la rama del PR todavía no tiene la skill (salió de `main` antes de que entrara), corre el script desde otra rama que sí la tenga: `git show chore/skill-trabajo:.claude/skills/trabajo/horas.mjs > <scratchpad>/horas.mjs` y `node <scratchpad>/horas.mjs registrar ...`, siempre desde la raíz del repo.
+3. El script crea **`docs/horas/<n.º>.md`** con el PR, la rama, el inicio, la hora del PR y las horas. Cada PR tiene su archivo, así los PR abiertos a la vez no chocan. Si el PR ya estaba registrado, no lo duplica.
+4. Haz commit de ese archivo en la rama del PR (`docs: horas del PR #<n.º>`) y súbelo.
 5. Dile a Soham en una línea: «PR #<n.º>: de <inicio> a <fin>, <horas>».
+
+**No** rehagas `docs/HORAS-DE-TRABAJO.md` en cada PR: eso volvería a hacer chocar los PR.
 
 ### Estado
 
@@ -62,8 +63,16 @@ node .claude/skills/trabajo/horas.mjs estado --sesion ${CLAUDE_SESSION_ID}
 
 Muestra desde qué hora corre la tarea actual y cuánto va. No escribe nada.
 
+### Resumen
+
+```
+node .claude/skills/trabajo/horas.mjs resumen
+```
+
+Rehace la tabla y el total de `docs/HORAS-DE-TRABAJO.md` a partir de `docs/horas/*.md`. Solo cuando Soham pide el resumen o al cerrar una etapa, en una rama propia (`docs/horas-<fecha>`).
+
 ## Reglas
 
 - Las ramas no se cierran ni se borran al registrar horas; eso lo decide Soham.
-- No edites a mano las filas entre los marcadores `<!-- horas:inicio -->` y `<!-- horas:fin -->`; el script las mantiene. Las notas fuera de la tabla sí se pueden editar.
-- Si una tarea siguió en otra sesión (otro día), el script solo ve la sesión actual. Avisa a Soham y deja que él decida si corrige la fila.
+- No edites a mano los archivos de `docs/horas/` ni la tabla de `HORAS-DE-TRABAJO.md`; los mantiene el script. Las notas fuera de la tabla sí se pueden editar.
+- Si una tarea siguió en otra sesión (otro día), el script solo ve la sesión actual. Avísale a Soham y que decida si se corrige el archivo.

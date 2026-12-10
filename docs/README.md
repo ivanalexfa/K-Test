@@ -8,7 +8,7 @@ Aquí vive el porqué de lo que construimos. El código dice *qué* hace el sist
 docs/
 ├── README.md              ← este índice
 ├── PLAN.md                ← plan del rediseño del frontend, por fases
-├── HORAS-DE-TRABAJO.md    ← horas por PR, las anota la skill trabajo
+├── HORAS-DE-TRABAJO.md    ← resumen de horas; cada PR trae docs/horas/<n.º>.md (skill trabajo)
 ├── entrega/               ← resumen de la entrega: capturas de antes y después y pendientes
 ├── plantilla-adr.md       ← copia esta plantilla para cada decisión nueva
 ├── general/decisiones/    ← flujo de trabajo, herramientas, arquitectura

@@ -1,17 +1,19 @@
 #!/usr/bin/env node
-// Horas trabajadas por PR: del primer prompt de la sesión a la apertura del PR.
-// Uso:
+// Horas trabajadas por PR: del primer prompt de la tarea a la apertura del PR.
+// Cada PR guarda su propio archivo en docs/horas/<n.º>.md, así los PR nunca chocan.
+// Uso (desde la raíz del repo):
 //   node .claude/skills/trabajo/horas.mjs registrar --pr 52 [--sesion <id>]
 //   node .claude/skills/trabajo/horas.mjs estado [--sesion <id>]
+//   node .claude/skills/trabajo/horas.mjs resumen      (rehace la tabla de docs/HORAS-DE-TRABAJO.md)
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const DOC = resolve('docs/HORAS-DE-TRABAJO.md');
+const CARPETA = resolve('docs/horas');
+const RESUMEN = resolve('docs/HORAS-DE-TRABAJO.md');
 const INICIO = '<!-- horas:inicio -->';
 const FIN = '<!-- horas:fin -->';
-const ENCABEZADO = '| Fecha | PR | Tarea | Inicio | PR abierto | Horas | Sesión |\n| :--- | :--- | :--- | :--- | :--- | ---: | :--- |';
 
 function args() {
   const [modo, ...resto] = process.argv.slice(2);
@@ -20,13 +22,8 @@ function args() {
   return { modo, opciones };
 }
 
-function carpetaDelProyecto() {
-  const nombre = process.cwd().replace(/[^a-zA-Z0-9]/g, '-');
-  return join(homedir(), '.claude', 'projects', nombre);
-}
-
 function archivoDeSesion(sesion) {
-  const carpeta = carpetaDelProyecto();
+  const carpeta = join(homedir(), '.claude', 'projects', process.cwd().replace(/[^a-zA-Z0-9]/g, '-'));
   if (sesion && !sesion.includes('CLAUDE_SESSION_ID')) {
     const archivo = join(carpeta, `${sesion}.jsonl`);
     if (existsSync(archivo)) return archivo;
@@ -50,74 +47,107 @@ function promptsHumanos(archivo) {
     const humano = e.origin ? e.origin.kind === 'human' : typeof e.message?.content === 'string';
     if (humano) prompts.push(new Date(e.timestamp));
   }
-  return prompts;
+  return prompts.sort((a, b) => a - b);
 }
 
-function leerDoc() {
-  if (!existsSync(DOC)) throw new Error(`Falta ${DOC}`);
-  const texto = readFileSync(DOC, 'utf8');
+const gh = (...a) => JSON.parse(execFileSync('gh', a, { encoding: 'utf8' }));
+const fmtFecha = (d) => d.toLocaleDateString('es-SV', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const fmtHora = (d) => d.toLocaleString('es-SV', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+const fmtMin = (min) => `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
+
+// La tarea empieza en el primer prompt de la sesión, o en el primero después del último PR
+// que abrió la misma persona durante la sesión (sea de la rama que sea).
+function inicioDeTarea(prompts, hasta, excluirPr) {
+  const desdeSesion = prompts[0];
+  const mios = gh('pr', 'list', '--state', 'all', '--author', '@me', '--limit', '50', '--json', 'number,createdAt');
+  const anterior = mios
+    .filter((p) => p.number !== excluirPr)
+    .map((p) => new Date(p.createdAt))
+    .filter((d) => d > desdeSesion && d < hasta)
+    .sort((a, b) => b - a)[0];
+  // Si no hubo prompt después del PR anterior, la tarea empezó justo al abrirse ese PR.
+  return prompts.find((p) => (!anterior || p > anterior) && p <= hasta) ?? anterior ?? desdeSesion;
+}
+
+function leerRegistros() {
+  if (!existsSync(CARPETA)) return [];
+  return readdirSync(CARPETA)
+    .filter((f) => /^\d+\.md$/.test(f))
+    .map((f) => readFileSync(join(CARPETA, f), 'utf8').match(/<!-- horas: (\{.*\}) -->/))
+    .filter(Boolean)
+    .map((m) => JSON.parse(m[1]))
+    .sort((a, b) => a.fin.localeCompare(b.fin));
+}
+
+function resumen() {
+  if (!existsSync(RESUMEN)) throw new Error(`Falta ${RESUMEN}`);
+  const texto = readFileSync(RESUMEN, 'utf8');
   const a = texto.indexOf(INICIO);
   const b = texto.indexOf(FIN);
   if (a < 0 || b < 0) throw new Error('Faltan los marcadores de la tabla en HORAS-DE-TRABAJO.md');
-  const filas = texto.slice(a + INICIO.length, b).split('\n')
-    .filter((l) => l.startsWith('|') && !l.startsWith('| Fecha') && !l.startsWith('| :') && !l.startsWith('| **Total'));
-  return { texto, a, b, filas };
-}
-
-const celdas = (fila) => fila.split('|').slice(1, -1).map((c) => c.trim());
-const fmtFecha = (d) => d.toLocaleDateString('es-SV', { day: '2-digit', month: '2-digit', year: 'numeric' });
-const fmtHora = (d) => d.toLocaleString('es-SV', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
-function fmtHoras(ms) {
-  const min = Math.round(ms / 60000);
-  return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
-}
-const aMinutos = (t) => { const m = t.match(/(\d+) h (\d+) min/); return m ? Number(m[1]) * 60 + Number(m[2]) : 0; };
-
-// La tarea empieza en el primer prompt de la sesión, o en el primero después del último PR registrado en ella.
-function inicioDeTarea(prompts, sesionId, filas, hasta) {
-  const registrados = filas.map(celdas).filter((c) => c[6] === sesionId.slice(0, 8)).map((c) => c[7]).filter(Boolean)
-    .map((iso) => new Date(iso)).filter((d) => d < hasta).sort((x, y) => y - x);
-  const desde = registrados[0];
-  return prompts.find((p) => (!desde || p > desde) && p <= hasta) ?? prompts[0];
+  const regs = leerRegistros();
+  const total = regs.reduce((s, r) => s + r.minutos, 0);
+  const filas = regs.map((r) => `| ${fmtFecha(new Date(r.fin))} | [#${r.pr}](horas/${r.pr}.md) | ${r.titulo} | ${fmtHora(new Date(r.inicio))} | ${fmtHora(new Date(r.fin))} | ${fmtMin(r.minutos)} |`);
+  const tabla = [
+    '| Fecha | PR | Tarea | Inicio | PR abierto | Horas |',
+    '| :--- | :--- | :--- | :--- | :--- | ---: |',
+    ...filas,
+    `| **Total** | | | | | **${fmtMin(total)}** |`,
+  ].join('\n');
+  writeFileSync(RESUMEN, `${texto.slice(0, a + INICIO.length)}\n${tabla}\n${texto.slice(b)}`, 'utf8');
+  console.log(`Resumen: ${regs.length} PR, ${fmtMin(total)}.`);
 }
 
 function main() {
   const { modo, opciones } = args();
+  if (modo === 'resumen') return resumen();
+
   const archivo = archivoDeSesion(opciones.sesion);
   const sesionId = archivo.split(/[\\/]/).pop().replace('.jsonl', '');
   const prompts = promptsHumanos(archivo);
   if (!prompts.length) throw new Error('No encontré prompts en la conversación');
-  const doc = leerDoc();
-  // Al final de cada fila va la hora exacta del PR (ISO) en un comentario; aquí pasa a ser la columna 8.
-  const filas = doc.filas.map((f) => f.replace(/\| <!-- (\S+) -->$/, '| $1 |'));
 
   if (modo === 'estado') {
     const ahora = new Date();
-    const inicio = inicioDeTarea(prompts, sesionId, filas, ahora);
-    console.log(`Tarea actual: desde ${fmtHora(inicio)}, van ${fmtHoras(ahora - inicio)} (sesión ${sesionId.slice(0, 8)}).`);
+    const inicio = inicioDeTarea(prompts, ahora);
+    console.log(`Tarea actual: desde ${fmtHora(inicio)}, van ${fmtMin(Math.round((ahora - inicio) / 60000))} (sesión ${sesionId.slice(0, 8)}).`);
     return;
   }
   if (modo !== 'registrar' || !opciones.pr) {
-    console.error('Uso: horas.mjs registrar --pr <n.º> [--sesion <id>] | estado [--sesion <id>]');
+    console.error('Uso: horas.mjs registrar --pr <n.º> [--sesion <id>] | estado [--sesion <id>] | resumen');
     process.exit(1);
   }
 
-  const pr = JSON.parse(execFileSync('gh', ['pr', 'view', opciones.pr, '--json', 'number,url,title,createdAt'], { encoding: 'utf8' }));
-  if (doc.filas.some((f) => celdas(f)[1].includes(`#${pr.number}]`))) {
-    console.log(`El PR #${pr.number} ya está registrado.`);
+  const pr = gh('pr', 'view', opciones.pr, '--json', 'number,url,title,createdAt,headRefName');
+  const destino = join(CARPETA, `${pr.number}.md`);
+  if (existsSync(destino)) {
+    console.log(`El PR #${pr.number} ya está registrado en docs/horas/${pr.number}.md.`);
     return;
   }
   const fin = new Date(pr.createdAt);
-  const inicio = inicioDeTarea(prompts, sesionId, filas, fin);
+  const inicio = inicioDeTarea(prompts, fin, pr.number);
   if (inicio > fin) throw new Error(`El PR #${pr.number} se abrió antes de esta sesión; regístralo desde la sesión en que se abrió.`);
+  const minutos = Math.round((fin - inicio) / 60000);
   const titulo = pr.title.replace(/\|/g, '/');
-  const nueva = `| ${fmtFecha(fin)} | [#${pr.number}](${pr.url}) | ${titulo} | ${fmtHora(inicio)} | ${fmtHora(fin)} | ${fmtHoras(fin - inicio)} | ${sesionId.slice(0, 8)} | <!-- ${fin.toISOString()} -->`;
+  const datos = { pr: pr.number, titulo, rama: pr.headRefName, inicio: inicio.toISOString(), fin: fin.toISOString(), minutos, sesion: sesionId.slice(0, 8) };
 
-  const todas = [...doc.filas, nueva];
-  const total = todas.reduce((s, f) => s + aMinutos(celdas(f)[5]), 0);
-  const tabla = `\n${ENCABEZADO}\n${todas.join('\n')}\n| **Total** | | | | | **${fmtHoras(total * 60000)}** | |\n`;
-  writeFileSync(DOC, doc.texto.slice(0, doc.a + INICIO.length) + tabla + doc.texto.slice(doc.b), 'utf8');
-  console.log(`PR #${pr.number}: de ${fmtHora(inicio)} a ${fmtHora(fin)}, ${fmtHoras(fin - inicio)}. Total: ${fmtHoras(total * 60000)}.`);
+  mkdirSync(CARPETA, { recursive: true });
+  writeFileSync(destino, [
+    `# Horas del PR #${pr.number}`,
+    '',
+    `| | |`,
+    `| :--- | :--- |`,
+    `| PR | [#${pr.number}](${pr.url}) · ${titulo} |`,
+    `| Rama | \`${pr.headRefName}\` |`,
+    `| Inicio | ${fmtHora(inicio)} |`,
+    `| PR abierto | ${fmtHora(fin)} |`,
+    `| Horas | ${fmtMin(minutos)} |`,
+    `| Sesión | ${sesionId.slice(0, 8)} |`,
+    '',
+    `<!-- horas: ${JSON.stringify(datos)} -->`,
+    '',
+  ].join('\n'), 'utf8');
+  console.log(`PR #${pr.number}: de ${fmtHora(inicio)} a ${fmtHora(fin)}, ${fmtMin(minutos)}. Archivo: docs/horas/${pr.number}.md`);
 }
 
 try { main(); } catch (e) { console.error(e.message); process.exit(1); }
