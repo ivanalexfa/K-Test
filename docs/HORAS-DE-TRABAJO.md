@@ -7,7 +7,8 @@ La tabla la llena la skill [`trabajo`](../.claude/skills/trabajo/SKILL.md) al ab
 <!-- horas:inicio -->
 | Fecha | PR | Tarea | Inicio | PR abierto | Horas | Sesión |
 | :--- | :--- | :--- | :--- | :--- | ---: | :--- |
-| **Total** | | | | | **0 h 00 min** | |
+| 10/12/2026 | [#49](https://github.com/ivanalexfa/K-Test/pull/49) | chore(trabajo): skill de horas por PR y plan de los issues de diciembre | 10/12, 00:48 | 10/12, 01:54 | 1 h 06 min | 97af32e0 | <!-- 2026-12-10T07:54:40.000Z -->
+| **Total** | | | | | **1 h 06 min** | |
 <!-- horas:fin -->
 
 ## Notas
