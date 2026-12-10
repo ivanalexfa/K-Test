@@ -104,8 +104,8 @@ Plan para cerrar los issues abiertos de Soham, aprobado el 10 de diciembre. Cada
 
 | # | Issue | Rama | Depende de | Horas | Estado |
 | :-- | :--- | :--- | :--- | :---: | :--- |
-| 0 | Skill `trabajo` y horas | `chore/skill-trabajo` | — | 0,5 | En curso |
-| 1 | [#24](https://github.com/ivanalexfa/K-Test/issues/24) Colores y fuentes Key | — (revisar y cerrar) | — | 0,25 | Pendiente |
+| 0 | Skill `trabajo` y horas | `chore/skill-trabajo` | — | 0,5 | En PR [#49](https://github.com/ivanalexfa/K-Test/pull/49) |
+| 1 | [#24](https://github.com/ivanalexfa/K-Test/issues/24) Colores y fuentes Key: manuales visuales de Key y de K-Test | `docs/manuales-marca` | — | 0,5 | En PR [#50](https://github.com/ivanalexfa/K-Test/pull/50) |
 | 2 | [#42](https://github.com/ivanalexfa/K-Test/issues/42) Página 404 | `feat/pagina-404` | — | 2 | Pendiente |
 | 3 | [#28](https://github.com/ivanalexfa/K-Test/issues/28) FAQ en la landing | `feat/landing-faq` | preguntas y respuestas de Soham | 2 | Pendiente |
 | 4 | [#41](https://github.com/ivanalexfa/K-Test/issues/41) SEO | `feat/seo` | — | 3 | Pendiente |
@@ -120,6 +120,8 @@ Ya decidido:
 - **#42:** el botón de la 404 lleva al inicio del rol si hay sesión; si no, a la landing.
 - **#28:** las preguntas y respuestas las da Soham. Van en una lista desplegable como la del sitio de Key, arriba del bloque de admisiones.
 - **#41:** lo hace Claude (antes lo iba a hacer Soham).
+- **#24:** en vez de esperar el manual de Key, dos manuales visuales en `docs/marca/manuales/` (ADR marca/0004). El producto se escribe **K-Test**.
+- **Horas:** un archivo por PR en `docs/horas/`, para que los PR no choquen.
 
 Por decidir al empezar cada issue (con opciones y capturas): el diseño de la 404, la imagen para compartir y los títulos, qué skills de diseño se instalan, el formato del feedback y qué pasa con los 8 sprints actuales.
 
