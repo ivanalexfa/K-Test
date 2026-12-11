@@ -53,6 +53,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | # | Decisión | Estado |
 | :--- | :--- | :--- |
 | [0001](landing/decisiones/0001-estructura-de-la-landing.md) | Estructura de la landing: un solo llamado y la lógica del Tec con el estilo de Key | Aceptada |
+| [0002](landing/decisiones/0002-preguntas-frecuentes-y-landing-interactiva.md) | Preguntas frecuentes y una landing que reacciona al cursor | Aceptada |
 
 ### Acceso
 
