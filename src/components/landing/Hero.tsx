@@ -35,7 +35,7 @@ export const Hero: React.FC = () => (
         >
           Practica y prepárate para tu prueba de admisión
         </h1>
-        <p className="mt-6 max-w-[560px] text-key-blanco/90 text-lg leading-7 sm:text-xl sm:leading-[30px]">
+        <p className="mt-6 max-w-[640px] text-key-blanco/90 text-xl leading-[30px] sm:text-[22px]">
           Simulacros y sprints de la Prueba de Aptitud Académica (PAA), hechos por Key Institute.
           Gratis y a tu ritmo.
         </p>

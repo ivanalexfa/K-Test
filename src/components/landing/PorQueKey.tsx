@@ -70,7 +70,7 @@ const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, marco, texto, enlace,
       ref={ref}
       onPointerMove={inclinar}
       onPointerLeave={soltar}
-      className={`${fondo} text-key-negro transition-[transform,box-shadow] duration-200 ease-key-salida motion-safe:hover:-translate-y-1.5 hover:z-10 hover:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)]`}
+      className={`${fondo} text-key-negro transition-[transform,box-shadow] duration-200 ease-key-salida [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 hover:z-10 [@media(hover:hover)]:hover:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)]`}
     >
       <a
         href={destino}
@@ -89,12 +89,12 @@ const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, marco, texto, enlace,
         <span className="block text-xl leading-7 sm:text-2xl sm:leading-8 font-medium text-pretty">
           {texto}
         </span>
-        <span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-[0.8px] underline-offset-4">
+        <span className="block min-h-[2.75rem]">
+          <span className="inline-flex items-start gap-1.5 text-sm font-semibold text-pretty underline decoration-[0.8px] underline-offset-4">
             {enlace}
             <ArrowUpRight
               aria-hidden="true"
-              className="h-4 w-4 transition-transform duration-200 ease-key motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              className="mt-[3px] h-4 w-4 shrink-0 transition-transform duration-200 ease-key motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
             />
             <span className="sr-only">(abre keyinstitute.com en otra pestaña)</span>
           </span>

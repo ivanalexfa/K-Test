@@ -1,0 +1,78 @@
+import { test, expect, empezarParte, terminarAhora } from './ayudantes';
+
+/** Pulido de diseño (auditoría 2026-12, lote A): desborde, áreas táctiles y Beneficios en táctil. */
+test.describe('Pulido de diseño', () => {
+  test('el inicio del estudiante no desborda en 1280, 768, 390 y 320', async ({ page }) => {
+    await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
+    for (const width of [1280, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/inicio');
+      await expect(page.getByRole('heading', { level: 2, name: 'Mis resultados' })).toBeVisible();
+      const desbordados = await page.evaluate(() =>
+        [...document.querySelectorAll('main *')]
+          .filter((el) => {
+            if (el.closest('.sr-only')) return false;
+            const h = el as HTMLElement;
+            if (h.scrollWidth <= h.clientWidth + 1) return false;
+            const overflow = getComputedStyle(h).overflowX;
+            return overflow !== 'auto' && overflow !== 'scroll';
+          })
+          .map((el) => `${el.tagName}.${(el as HTMLElement).className}`.slice(0, 80)),
+      );
+      expect(desbordados, `Desborde a ${width}px`).toEqual([]);
+    }
+  });
+
+  test('en móvil los enlaces «Ver …» tienen al menos 44 px de alto', async ({ page }, info) => {
+    test.skip(info.project.name !== 'movil', 'Solo en el proyecto móvil');
+    await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
+    await page.goto('/inicio');
+    for (const nombre of ['Ver todos', 'Ver historial', 'Ver todo']) {
+      const caja = await page.getByRole('link', { name: nombre, exact: true }).boundingBox();
+      expect(caja?.height ?? 0, nombre).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test('en táctil los textos de Beneficios están visibles al cargar', async ({ page }, info) => {
+    test.skip(info.project.name !== 'movil', 'Solo en el proyecto móvil (táctil)');
+    await page.goto('/');
+    await expect(page.getByText('Familiarízate con el formato')).toBeVisible();
+    await expect(page.getByText('Accede a los simulacros')).toBeVisible();
+  });
+  test('un sprint sin respuestas dice «Aún sin nivel» y «Sin responder» no va en rojo', async ({ page }) => {
+    await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
+    await page.goto('/examen/sprint-m2');
+    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await empezarParte(page);
+    await terminarAhora(page);
+    await expect(page).toHaveURL(/\/resultados\//);
+    await expect(page.getByText('Aún sin nivel')).toBeVisible();
+    const pastilla = page.getByText(/^Sin responder · Correcta/).first();
+    await expect(pastilla).toBeVisible();
+    await expect(pastilla).not.toHaveClass(/estado-error/);
+  });
+
+  test('en el examen móvil el pie no repite «Pregunta N de M» a la vista, pero sí para lectores de pantalla', async ({ page }, info) => {
+    test.skip(info.project.name !== 'movil', 'Solo en el proyecto móvil');
+    await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
+    await page.goto('/examen/sprint-m2');
+    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await empezarParte(page);
+    await expect(page.getByRole('button', { name: /Mapa de preguntas, 1\// })).toBeVisible();
+    const caja = await page.locator('footer [aria-live="polite"]').boundingBox();
+    expect((caja?.width ?? 0) <= 1).toBeTruthy();
+  });
+
+  test('los intentos del docente se muestran de 10 en 10 con «Ver más»', async ({ page }) => {
+    await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'tch-1'));
+    await page.goto('/docente/intentos');
+    const conteo = page.getByText(/^\d+ intentos$/);
+    await expect(conteo).toBeVisible();
+    const total = Number((await conteo.textContent())?.match(/\d+/)?.[0] ?? 0);
+    test.skip(total <= 10, 'La base de prueba tiene 10 intentos o menos');
+    const filas = page.locator('tbody tr');
+    await expect(filas).toHaveCount(10);
+    await page.getByRole('button', { name: 'Ver más' }).click();
+    await expect(filas).toHaveCount(Math.min(20, total));
+  });
+});

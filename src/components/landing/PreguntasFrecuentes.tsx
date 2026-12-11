@@ -137,7 +137,7 @@ const MapaFepade: React.FC = () => (
       </span>
       <span className="sr-only">(abre Google Maps en otra pestaña)</span>
     </a>
-    <figcaption className="mt-1 text-xs leading-4 text-key-texto-suave">
+    <figcaption className="mt-1 text-sm leading-5 text-key-texto-suave">
       © Colaboradores de OpenStreetMap
     </figcaption>
   </figure>

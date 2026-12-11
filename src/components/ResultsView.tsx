@@ -5,7 +5,7 @@ import { LogoKey } from './brand/LogoKey';
 import { TextoPaa } from './examen/TextoPaa';
 import { EscalaNiveles } from './progreso/EscalaNiveles';
 import { esCorrecta, parteDe } from '../estado/banco';
-import { escalaArea, nivelDe, textoMeta } from '../estado/puntaje';
+import { NIVEL_NINGUNO, contestadas, escalaArea, nivelDe, textoMeta } from '../estado/puntaje';
 
 interface ResultsViewProps {
   testMode: TestMode;
@@ -40,7 +40,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
   const esSimulacro = testMode === 'simulacro';
   // Simulacro: suma de las dos áreas. Sprint: su área × 2, como estimado del tema.
   const puntaje = esSimulacro ? escalaLectura + escalaMate : Math.min(1600, (escalaLectura || escalaMate) * 2);
-  const nivel = nivelDe(puntaje);
+  const sinRespuestas = contestadas(answers) === 0;
+  const nivel = sinRespuestas ? { nombre: NIVEL_NINGUNO } : nivelDe(puntaje);
   const correctas = aciertosLectura + aciertosMate;
   const total = totalLectura + totalMate;
 
@@ -199,10 +200,12 @@ const PreguntaResuelta: React.FC<{ pregunta: PreguntaPaa; respuesta?: string }> 
           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-[0.8px] text-xs font-bold ${
             bien
               ? 'bg-estado-exito-fondo text-estado-exito border-estado-exito'
-              : 'bg-estado-error-fondo text-estado-error border-estado-error'
+              : respuesta
+                ? 'bg-estado-error-fondo text-estado-error border-estado-error'
+                : 'bg-key-blanco text-key-texto-suave border-key-negro'
           }`}
         >
-          {bien ? <Check aria-hidden="true" className="w-3.5 h-3.5" /> : <X aria-hidden="true" className="w-3.5 h-3.5" />}
+          {bien ? <Check aria-hidden="true" className="w-3.5 h-3.5" /> : !respuesta ? null : <X aria-hidden="true" className="w-3.5 h-3.5" />}
           {bien
             ? `Correcta (${respuesta})`
             : respuesta

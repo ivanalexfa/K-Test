@@ -74,7 +74,7 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
           <div className="flex items-center gap-4 min-w-0">
             <div className="hidden md:block text-right min-w-0">
               <p className="text-sm font-semibold text-key-tinta truncate max-w-[220px]">{nombre}</p>
-              {detalle && <p className="text-xs text-key-texto-suave truncate max-w-[220px]">{detalle}</p>}
+              {detalle && <p className="text-sm text-key-texto-suave truncate max-w-[220px]">{detalle}</p>}
             </div>
             <button
               type="button"

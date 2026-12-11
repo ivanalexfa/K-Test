@@ -423,7 +423,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
                   setArrastrando(false);
                   leerArchivo(e.dataTransfer.files?.[0]);
                 }}
-                className={`flex flex-col items-center justify-center gap-1 px-4 py-8 border-[0.8px] border-dashed border-key-negro text-center cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-key-azul ${
+                className={`flex flex-col items-center justify-center gap-1 px-4 py-8 border-[0.8px] border-solid border-key-negro text-center cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-key-azul ${
                   arrastrando ? 'bg-key-gris-claro' : 'hover:bg-key-gris-claro'
                 }`}
               >
@@ -444,7 +444,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
         {/* Vista previa: como la verá el estudiante en Material */}
         <aside
           aria-label="Vista previa"
-          className={`min-w-0 bg-key-gris-claro ${vista === 'editar' ? 'max-lg:hidden' : ''}`}
+          className={`min-w-0 bg-key-blanco border-[0.8px] border-key-negro ${vista === 'editar' ? 'max-lg:hidden' : ''}`}
         >
           <div className="lg:sticky lg:top-24">
             <p className="px-5 sm:px-7 py-4 border-b-[0.8px] border-key-negro font-semibold text-key-tinta">
@@ -458,12 +458,16 @@ export const PaginaFormularioMaterial: React.FC = () => {
               <h2 className="mt-1 text-2xl font-semibold text-key-tinta text-balance">
                 {titulo || 'Título del material'}
               </h2>
-              <p className="mt-2 text-key-texto">{resumen || 'El resumen aparece aquí.'}</p>
+              {resumen ? (
+                <p className="mt-2 text-key-texto">{resumen}</p>
+              ) : (
+                <p className="mt-2 bg-key-gris-claro px-3 py-2 text-key-texto-suave">El resumen aparece aquí.</p>
+              )}
               <div className="mt-5 text-key-tinta leading-relaxed">
                 {contenido.trim() ? (
                   <LatexRenderer content={contenido} />
                 ) : (
-                  <p className="text-key-texto-suave">El contenido aparece aquí mientras escribes.</p>
+                  <p className="bg-key-gris-claro px-3 py-2 text-key-texto-suave">El contenido aparece aquí mientras escribes.</p>
                 )}
               </div>
               {archivo && !quitarArchivo && (

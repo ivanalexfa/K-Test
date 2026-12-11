@@ -316,11 +316,11 @@ const ExamenEnCurso: React.FC = () => {
           <button
             type="button"
             onClick={() => setNavegadorAbierto(true)}
-            className="inline-flex items-center gap-2 h-11 px-2 sm:px-4 text-sm text-key-tinta hover:underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center justify-center gap-2 h-11 min-w-11 px-2 sm:px-4 text-sm text-key-tinta hover:underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
           >
             <LayoutGrid aria-hidden="true" className="w-4 h-4 text-key-azul" />
-            <span aria-live="polite">
-              <span className="max-[379px]:hidden">Pregunta </span>
+            <span aria-live="polite" className="whitespace-nowrap max-sm:sr-only">
+              Pregunta{' '}
               <strong className="font-mono-num">{indice + 1}</strong> de{' '}
               <strong className="font-mono-num">{preguntas.length}</strong>
             </span>
