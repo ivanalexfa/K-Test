@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { m, useIsPresent } from 'motion/react';
 import { useMovimiento } from './contexto';
 import { entradaTerminada } from './foco';
@@ -15,12 +15,15 @@ export const PantallaAnimada = React.forwardRef<
 >(function PantallaAnimada({ zona, children }, ref) {
   const movimiento = useMovimiento();
   const presente = useIsPresent();
+  // Cómo llegó esta pantalla: se fija al montarse y no cambia cuando llegan otros cambios de ruta.
+  const [alEntrar] = useState(movimiento.origen);
   const saliendo = presente ? {} : { inert: '', 'aria-hidden': true };
 
   return (
     <m.div
       ref={ref}
       data-pantalla={zona}
+      data-transicion={alEntrar ?? undefined}
       custom={movimiento}
       variants={variantesPantalla}
       initial='entrar'

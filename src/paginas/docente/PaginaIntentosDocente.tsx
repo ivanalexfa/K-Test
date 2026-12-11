@@ -169,6 +169,7 @@ export const PaginaIntentosDocente: React.FC = () => {
                   <th scope="row" className="md:px-6 md:py-4 font-normal max-md:col-span-2">
                     <Link
                       to={rutas.fichaEstudiante(a.userId)}
+                      data-origen
                       className="font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
                     >
                       {a.userName}
@@ -195,6 +196,7 @@ export const PaginaIntentosDocente: React.FC = () => {
                   <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                     <Link
                       to={rutas.resultados(a.id)}
+                      data-origen
                       className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                     >
                       Ver solucionario

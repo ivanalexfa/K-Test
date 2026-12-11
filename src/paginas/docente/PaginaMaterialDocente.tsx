@@ -57,6 +57,7 @@ export const PaginaMaterialDocente: React.FC = () => {
                 <div className="min-w-0 flex-1">
                   <Link
                     to={rutas.editarMaterial(m.id)}
+                    data-origen
                     className={`text-lg font-semibold text-key-tinta hover:underline underline-offset-4 ${foco}`}
                   >
                     {m.title}
@@ -75,6 +76,7 @@ export const PaginaMaterialDocente: React.FC = () => {
                 <div className="flex gap-2 shrink-0">
                   <Link
                     to={rutas.editarMaterial(m.id)}
+                    data-origen
                     className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro ${foco}`}
                   >
                     Editar

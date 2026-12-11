@@ -40,7 +40,7 @@ export const Hero: React.FC = () => (
           Gratis y a tu ritmo.
         </p>
         <div className="mt-10">
-          <BotonPastilla to={rutas.entrar} flecha tamano="grande">
+          <BotonPastilla to={rutas.entrar} origen flecha tamano="grande">
             Empezar a practicar
           </BotonPastilla>
         </div>

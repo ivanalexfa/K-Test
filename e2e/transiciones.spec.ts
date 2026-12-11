@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect } from './ayudantes';
+import { test, expect, empezarParte, terminarAhora } from './ayudantes';
 
 /** Transiciones entre pantallas (src/movimiento/): sin errores, con foco al final, sin desborde y con «reducir movimiento». */
 async function entrarComoEstudiante(page: Page) {
@@ -201,6 +201,103 @@ test.describe('Transiciones entre pantallas', () => {
       const menu = page.getByRole('navigation', { name: 'Portal del docente' });
       for (const nombre of ['Estudiantes', 'Intentos', 'Material']) await expect(menu.getByRole('link', { name: nombre })).toBeVisible();
       await expect(menu.getByRole('link', { name: 'Estudiantes' })).toHaveAttribute('aria-current', 'page');
+    });
+  });
+
+  test.describe('Transformación de contenedor (desde lo que se toca)', () => {
+    const clipPath = (page: Page, modo: string) =>
+      page.evaluate(
+        (m) => getComputedStyle(document.querySelector(`[data-fantasma-origen="${m}"]`)!).clipPath,
+        modo,
+      );
+
+    test('«Empezar simulacro» abre el examen desde el botón y «Volver» lo encoge hacia él', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto('/inicio');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
+      const boton = page.getByRole('button', { name: 'Empezar simulacro' });
+      const caja = (await boton.boundingBox())!;
+
+      await empezarAMedir(page);
+      await boton.click();
+      await expect(page).toHaveURL(/\/examen\/simulacro$/);
+      // El fantasma nace con el recorte de la caja tocada y no desliza nada en x.
+      const fantasma = page.locator('[data-fantasma-origen="desde-origen"]');
+      await expect(fantasma).toBeAttached();
+      expect(await clipPath(page, 'desde-origen')).toMatch(/inset/);
+      await expect(page.locator('[data-pantalla="examen"]')).toHaveAttribute('data-transicion', 'desde-origen');
+      await expect(fantasma).toHaveCount(0, { timeout: 3000 });
+      const medidas = await terminarDeMedir(page);
+      expect(medidas.every((m) => m.ancho <= 0)).toBe(true);
+      expect(medidas.every((m) => m.transforms.every(sinTransform))).toBe(true);
+      expect(caja.width).toBeGreaterThan(0);
+
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('main [data-pantalla], [data-pantalla="examen"]')).toHaveCount(1);
+      // Con la animación terminada nada tapa la página.
+      await expect(page.getByRole('link', { name: 'Volver a mis pruebas' })).toBeVisible();
+
+      await page.goBack();
+      await expect(page).toHaveURL(/\/inicio$/);
+      await expect(page.locator('[data-pantalla="estudiante"]')).toHaveAttribute('data-transicion', 'hacia-origen');
+      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(1);
+    });
+
+    test('al entregar un sprint la pantalla se encoge hacia «Empezar» y aparece el resultado', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto('/inicio/pruebas');
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await page.getByRole('button', { name: /Números y operaciones/ }).first().click();
+      await expect(page).toHaveURL(/\/examen\//);
+      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await empezarParte(page);
+      await terminarAhora(page);
+      await expect(page).toHaveURL(/\/resultados\//);
+      await expect(page.locator('[data-pantalla="resultados"]')).toHaveAttribute('data-transicion', 'hacia-origen');
+      await expect(page.locator('[data-fantasma-origen="hacia-origen"]')).toBeAttached();
+      expect(await clipPath(page, 'hacia-origen')).toMatch(/inset/);
+      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await expect(page.locator('[data-pantalla="resultados"]')).toHaveCount(1);
+      await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(0);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    });
+
+    test('en la landing «Empezar a practicar» abre «Entrar» desde el botón y al volver se encoge', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.addInitScript(() => window.sessionStorage.removeItem('ktest_usuario'));
+      await page.goto('/');
+      await page.getByRole('link', { name: /Empezar a practicar/ }).first().click();
+      await expect(page).toHaveURL(/\/entrar$/);
+      await expect(page.locator('[data-fantasma-origen="desde-origen"]')).toBeAttached();
+      await expect(page.locator('[data-pantalla="entrar"]')).toHaveAttribute('data-transicion', 'desde-origen');
+      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await page.goBack();
+      await expect(page).toHaveURL(/\/$/);
+      await expect(page.locator('[data-pantalla="landing"]')).toHaveAttribute('data-transicion', 'hacia-origen');
+      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+    });
+
+    test('sin origen (carga directa) no hay fantasma y vale la transición de siempre', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto('/inicio');
+      await page.getByRole('navigation', { name: 'Portal del estudiante' }).getByRole('link', { name: 'Pruebas' }).click();
+      await expect(page).toHaveURL(/\/inicio\/pruebas$/);
+      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0);
+    });
+
+    test('con «reducir movimiento» no hay recorte ni escala: solo un fundido', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/inicio');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
+      await empezarAMedir(page);
+      await page.getByRole('button', { name: 'Empezar simulacro' }).click();
+      await expect(page).toHaveURL(/\/examen\/simulacro$/);
+      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0);
+      await expect(page.locator('[data-pantalla="examen"]')).not.toHaveAttribute('data-transicion', /.+/);
+      const medidas = await terminarDeMedir(page);
+      for (const m of medidas) expect(m.transforms.every(sinTransform)).toBe(true);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   });
 });

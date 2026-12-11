@@ -209,6 +209,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                       <Link
                         to={rutas.fichaEstudiante(r.estudiante.id)}
                         state={{ desde: search }}
+                        data-origen
                         className="flex items-center min-h-11 -my-2.5 font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
                       >
                         {r.estudiante.name}
@@ -245,6 +246,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                       <Link
                         to={rutas.fichaEstudiante(r.estudiante.id)}
                         state={{ desde: search }}
+                        data-origen
                         aria-label={`Ver ficha de ${r.estudiante.name}`}
                         className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                       >

@@ -25,7 +25,7 @@ export const EncabezadoPublico: React.FC<{ accion?: boolean }> = ({ accion = tru
         </span>
       </Link>
       {accion && (
-        <BotonPastilla to={rutas.entrar} flecha className="max-[379px]:px-4">
+        <BotonPastilla to={rutas.entrar} origen flecha className="max-[379px]:px-4">
 
           <span className="sm:hidden">Empezar</span>
           <span className="hidden sm:inline">Empezar a practicar</span>

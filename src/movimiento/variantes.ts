@@ -1,7 +1,13 @@
 import type { Variants } from 'motion/react';
 import { desplazamientos } from './direccion';
 import type { Movimiento } from './contexto';
-import { TRANSICION_ENTRADA, TRANSICION_REDUCIDA, TRANSICION_SALIDA } from './transiciones';
+import {
+  EASE_KEY_SALIDA,
+  ORIGEN,
+  TRANSICION_ENTRADA,
+  TRANSICION_REDUCIDA,
+  TRANSICION_SALIDA,
+} from './transiciones';
 
 /** Cuánto se desplaza, o 0 con «reducir movimiento» (queda solo la opacidad). */
 function origen(m: Movimiento, cual: 'entra' | 'sale'): number {
@@ -13,15 +19,27 @@ function origen(m: Movimiento, cual: 'entra' | 'sale'): number {
  * a que termine, como en la skill de transiciones (`--duration-exit` antes de `--duration-enter`).
  */
 export const variantesPantalla: Variants = {
-  entrar: (m: Movimiento) => ({ opacity: 0, x: origen(m, 'entra') }),
-  visible: (m: Movimiento) => ({
-    opacity: 1,
-    x: 0,
-    transition: m.reducir ? TRANSICION_REDUCIDA : TRANSICION_ENTRADA,
-  }),
-  salir: (m: Movimiento) => ({
-    opacity: 0,
-    x: origen(m, 'sale'),
-    transition: m.reducir ? TRANSICION_REDUCIDA : TRANSICION_SALIDA,
-  }),
+  entrar: (m: Movimiento) => ({ opacity: 0, x: m.origen ? 0 : origen(m, 'entra') }),
+  visible: (m: Movimiento) => {
+    if (m.origen) {
+      // La pantalla se deja ver cuando el fantasma ya casi cubre la ventana (o se encoge).
+      const retraso = m.origen === 'desde-origen' ? ORIGEN.retraso.desde : ORIGEN.retraso.hacia;
+      return { opacity: 1, x: 0, transition: { opacity: { duration: ORIGEN.fundido, ease: 'easeOut', delay: retraso } } };
+    }
+    return { opacity: 1, x: 0, transition: m.reducir ? TRANSICION_REDUCIDA : TRANSICION_ENTRADA };
+  },
+  salir: (m: Movimiento) => {
+    if (m.origen === 'desde-origen') {
+      // Se queda quieta debajo mientras la nueva crece, apenas atenuada.
+      return { opacity: ORIGEN.atenuada, x: 0, transition: { opacity: { duration: ORIGEN.mover, ease: EASE_KEY_SALIDA } } };
+    }
+    if (m.origen === 'hacia-origen') {
+      return { opacity: 0, x: 0, transition: { opacity: { duration: 0.25, ease: 'easeIn' } } };
+    }
+    return {
+      opacity: 0,
+      x: origen(m, 'sale'),
+      transition: m.reducir ? TRANSICION_REDUCIDA : TRANSICION_SALIDA,
+    };
+  },
 };

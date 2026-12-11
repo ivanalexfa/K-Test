@@ -48,3 +48,19 @@ export const TRANSICION_REDUCIDA: Transition = {
   duration: DURACION.salida,
   ease: 'linear',
 };
+
+/**
+ * Transformación de contenedor (abrir desde lo que se tocó y volver hacia ello). El fantasma
+ * crece o se encoge en `mover`; la pantalla aparece al final. Sin rebote: el borde no debe pasarse.
+ */
+export const ORIGEN = {
+  /** Lo que tarda la caja en ir de lo tocado a toda la ventana (o al revés). */
+  mover: 0.44,
+  /** Todo el fantasma, con su fundido final. */
+  total: 0.5,
+  /** Cuándo empieza a verse la pantalla nueva y cuánto dura su fundido. */
+  retraso: { desde: 0.28, hacia: 0.3 },
+  fundido: 0.2,
+  /** La pantalla de la que se sale se atenúa un poco al abrir; al volver se apaga rápido. */
+  atenuada: 0.7,
+} as const;

@@ -1,8 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, LazyMotion, MotionConfig, useReducedMotion } from 'motion/react';
 import { useLocation, useNavigationType, type Location } from 'react-router';
 import { ContextoMovimiento, type Movimiento } from './contexto';
 import { calcularDireccion, claveDeZona, SIN_DIRECCION, type Direccion } from './direccion';
+import { FantasmaOrigen } from './FantasmaOrigen';
+import { decidirOrigen, registrarOrigenes, type DecisionOrigen } from './origen';
 import { PantallaAnimada } from './PantallaAnimada';
 
 // Motion se baja aparte de la primera carga; mientras llega, las pantallas cambian sin animar.
@@ -24,22 +26,37 @@ export const TransicionRutas: React.FC<Props> = ({ children }) => {
   const reducir = useReducedMotion() ?? false;
 
   // Se guarda la ruta anterior para saber de dónde viene el cambio (ajuste durante el render).
-  const [ultima, setUltima] = useState<{ key: string; pathname: string; direccion: Direccion }>({
+  const [ultima, setUltima] = useState<{
+    key: string;
+    pathname: string;
+    direccion: Direccion;
+    origen: DecisionOrigen | null;
+  }>({
     key: ubicacion.key,
     pathname: ubicacion.pathname,
     direccion: SIN_DIRECCION,
+    origen: null,
   });
   if (ultima.key !== ubicacion.key) {
     setUltima({
       key: ubicacion.key,
       pathname: ubicacion.pathname,
       direccion: calcularDireccion(ultima.pathname, ubicacion.pathname, tipoNavegacion === 'POP'),
+      origen: decidirOrigen(ubicacion.key, ultima.pathname, ubicacion.pathname),
     });
   }
 
   const pop = tipoNavegacion === 'POP';
   const { tipo, lado } = ultima.direccion;
-  const movimiento = useMemo<Movimiento>(() => ({ tipo, lado, reducir, pop }), [tipo, lado, reducir, pop]);
+  // Con «reducir movimiento» no hay caja que crezca: queda el fundido corto.
+  const modoOrigen = reducir ? null : (ultima.origen?.modo ?? null);
+  const movimiento = useMemo<Movimiento>(
+    () => ({ tipo, lado, reducir, pop, origen: modoOrigen }),
+    [tipo, lado, reducir, pop, modoOrigen],
+  );
+  const [terminado, setTerminado] = useState('');
+  const alTerminarFantasma = useCallback(() => setTerminado(ubicacion.key), [ubicacion.key]);
+  useEffect(() => registrarOrigenes(), []);
   const zona = claveDeZona(ubicacion.pathname);
 
   return (
@@ -60,6 +77,14 @@ export const TransicionRutas: React.FC<Props> = ({ children }) => {
               </PantallaAnimada>
             </AnimatePresence>
           </div>
+          {modoOrigen && ultima.origen && terminado !== ultima.key && (
+            <FantasmaOrigen
+              key={ultima.key}
+              modo={modoOrigen}
+              origen={ultima.origen.origen}
+              alTerminar={alTerminarFantasma}
+            />
+          )}
         </ContextoMovimiento.Provider>
       </MotionConfig>
     </LazyMotion>

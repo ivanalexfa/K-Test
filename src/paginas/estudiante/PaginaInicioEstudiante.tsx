@@ -118,6 +118,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
                   <li key={m.id} style={anim.style} className={`${anim.className} border-b-[0.8px] border-key-negro last:border-b-0`}>
                     <Link
                       to={rutas.materialDe(m.id)}
+                      data-origen
                       className="group py-3 flex items-start gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
                     >
                       <FileText aria-hidden="true" strokeWidth={1.5} className="mt-0.5 h-5 w-5 shrink-0 text-key-azul" />

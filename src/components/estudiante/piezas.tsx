@@ -109,7 +109,7 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
           {minutos}&nbsp;min · {preguntas} preguntas
         </span>
       </p>
-      <Pastilla variante="blanca" grande className="mt-6" onClick={onEmpezar}>
+      <Pastilla variante="blanca" grande className="mt-6" onClick={onEmpezar} data-origen data-origen-color="#006dff">
         Empezar simulacro
       </Pastilla>
     </section>
@@ -130,6 +130,7 @@ export const FilaSprint: React.FC<{
     <button
       type="button"
       onClick={onEmpezar}
+      data-origen
       className="group w-full py-3.5 flex items-center gap-4 text-left cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
