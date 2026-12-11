@@ -15,6 +15,7 @@ import {
 } from '../../components/docente/datos';
 import { KEY_ADMISSION_COHORTS } from '../../data/cohortsCatalog';
 import { nivelDe } from '../../estado/puntaje';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
  * Estudiantes (/docente): una fila por estudiante, con sus cifras y «Ver ficha».
@@ -22,6 +23,7 @@ import { nivelDe } from '../../estado/puntaje';
  * conserva la búsqueda. ADR docente/0002.
  */
 export const PaginaEstudiantesDocente: React.FC = () => {
+  useTituloPagina('Estudiantes');
   const { usuario, usuarios, intentos } = useSesion();
   const [parametros, setParametros] = useSearchParams();
   const { search } = useLocation();

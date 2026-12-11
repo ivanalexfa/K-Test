@@ -13,6 +13,7 @@ import type { BorradorExamen } from '../estado/persistenciaExamen';
 import { examenDeClave, tituloDeExamen } from '../estado/examenes';
 import { ORDEN_PARTES, parteDe, preguntasDelExamen } from '../estado/banco';
 import { rutas } from '../rutas';
+import { useTituloPagina } from '../hooks/useTituloPagina';
 
 /**
  * Examen en curso: /examen/simulacro o /examen/<id de sprint>. ADR examen/0003.
@@ -24,6 +25,7 @@ export const PaginaExamen: React.FC = () => {
   const { clave = '' } = useParams();
   const examen = useExamen();
   const definicion = examenDeClave(clave);
+  useTituloPagina(definicion ? tituloDeExamen(clave) : 'Examen');
 
   if (!definicion) return <Navigate to={rutas.pruebas} replace />;
   if (examen.enCurso !== clave) {

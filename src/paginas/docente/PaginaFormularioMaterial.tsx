@@ -7,6 +7,7 @@ import { LatexRenderer } from '../../components/LatexRenderer';
 import { MATERIA } from '../../components/estudiante/formato';
 import { claseCampo, tamanoArchivo } from '../../components/docente/datos';
 import type { SectionType } from '../../types/exam';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 const EXTENSIONES = '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg,.webp,.gif,.svg,.csv,.txt';
 const LIMITE = 3 * 1024 * 1024;
@@ -34,6 +35,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
   const { usuario, materiales, crearMaterial, editarMaterial } = useSesion();
   const navigate = useNavigate();
   const existente = id ? materiales.find((m) => m.id === id) : undefined;
+  useTituloPagina(existente ? 'Editar material' : 'Publicar material');
 
   const [titulo, setTitulo] = useState(existente?.title ?? '');
   const [materia, setMateria] = useState<SectionType>(existente?.section ?? 'math');

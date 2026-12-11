@@ -18,6 +18,7 @@ import {
 import { MATERIA } from '../../components/estudiante/formato';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
 import { textoMeta, ultimoSimulacro } from '../../estado/puntaje';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
  * Inicio del estudiante (/inicio), versión A1 (ADR estudiante/0001):
@@ -26,6 +27,7 @@ import { textoMeta, ultimoSimulacro } from '../../estado/puntaje';
  * En escritorio cabe sin scroll en 1440×900; en celular se apila.
  */
 export const PaginaInicioEstudiante: React.FC = () => {
+  useTituloPagina('Inicio');
   const { usuario, materiales, intentos } = useSesion();
   const empezar = useEmpezarExamen();
 

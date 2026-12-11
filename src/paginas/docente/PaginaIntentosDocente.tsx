@@ -8,6 +8,7 @@ import { TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
 import { NIVELES, claseCampo, enNivel, nivelDeIntento, type Nivel } from '../../components/docente/datos';
 import { puntajeDeIntento } from '../../estado/puntaje';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
  * Intentos (/docente/intentos): todas las pruebas entregadas, la más reciente primero, con
@@ -15,6 +16,7 @@ import { puntajeDeIntento } from '../../estado/puntaje';
  * nombre lleva a la ficha del estudiante. ADR docente/0002.
  */
 export const PaginaIntentosDocente: React.FC = () => {
+  useTituloPagina('Intentos');
   const { intentos } = useSesion();
   const [parametros, setParametros] = useSearchParams();
   const q = parametros.get('q') ?? '';

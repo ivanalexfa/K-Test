@@ -9,6 +9,7 @@ import { desglosarPorTema, iniciales, nivelDeIntento, resumirEstudiante } from '
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
 import { nivelDe } from '../../estado/puntaje';
 import { ModalEditarEstudiante } from '../../components/docente/ModalEditarEstudiante';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
  * Ficha de un estudiante (/docente/estudiantes/<id>): una pantalla propia, no un bloque sobre
@@ -23,6 +24,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
   const [mensajeExito, setMensajeExito] = useState<string | null>(null);
 
   const estudiante = usuarios.find((u) => u.id === id && u.role === 'student');
+  useTituloPagina(estudiante ? `Ficha de ${estudiante.name}` : 'Ficha del estudiante');
   if (!estudiante) return <Navigate to={rutas.docente} replace />;
 
   const r = resumirEstudiante(estudiante, intentos);
