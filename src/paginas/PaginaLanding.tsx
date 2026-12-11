@@ -3,6 +3,7 @@ import { EncabezadoPublico } from '../components/landing/EncabezadoPublico';
 import { Hero } from '../components/landing/Hero';
 import { Beneficios } from '../components/landing/Beneficios';
 import { PorQueKey } from '../components/landing/PorQueKey';
+import { PreguntasFrecuentes } from '../components/landing/PreguntasFrecuentes';
 import { BloqueAdmisiones } from '../components/landing/BloqueAdmisiones';
 import { PiePagina } from '../components/landing/PiePagina';
 
@@ -23,6 +24,7 @@ export const PaginaLanding: React.FC = () => (
       <Hero />
       <Beneficios />
       <PorQueKey />
+      <PreguntasFrecuentes />
       <BloqueAdmisiones />
     </main>
     <PiePagina />

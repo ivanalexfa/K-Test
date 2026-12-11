@@ -53,4 +53,106 @@ test.describe('Landing', () => {
       expect(problemas, `a ${ancho} px`).toEqual({ desborde: 0, cortados: [] });
     }
   });
+
+  test('con todas las respuestas abiertas, nada se sale de su caja, de 1280 a 320 px', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000); // abre las nueve respuestas en nueve anchos
+    for (const ancho of [1280, 1100, 1024, 900, 820, 768, 640, 390, 320]) {
+      await page.setViewportSize({ width: ancho, height: 900 });
+      await page.goto('/');
+      const faq = page.getByRole('region', { name: 'Preguntas frecuentes' });
+      const preguntas = faq.getByRole('button', { expanded: false });
+      // Fija cada respuesta con un clic (el cursor queda fuera para no tapar nada).
+      while ((await preguntas.count()) > 0) await preguntas.first().click();
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(400); // fin del despliegue
+
+      const problemas = await page.evaluate(() => {
+        const desborde = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        // Un elemento cuyo contenido es más ancho que él (con overflow visible u oculto) se
+        // encima o se corta. Se excluyen los textos solo para lectores de pantalla y los
+        // contenedores con scroll a propósito (la tabla en celular).
+        const encimados = [...document.querySelectorAll('#contenido *')]
+          .filter((e) => {
+            if (!(e instanceof HTMLElement) || e.closest('.sr-only')) return false;
+            const { overflowX } = getComputedStyle(e);
+            if (overflowX === 'auto' || overflowX === 'scroll') return false;
+            if (e.closest('[class*="overflow-x-auto"]')) return false;
+            return e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1;
+          })
+          .map((e) => `${e.tagName.toLowerCase()}: ${e.textContent?.trim().slice(0, 30)}`);
+        return { desborde, encimados };
+      });
+      expect(problemas, `a ${ancho} px`).toEqual({ desborde: 0, encimados: [] });
+    }
+  });
+
+  test.describe('preguntas frecuentes', () => {
+    const pregunta = '¿Cuántos puntos necesito?';
+
+    test('al pasar el cursor se ve la respuesta y al salir se oculta', async ({ page, isMobile }) => {
+      test.skip(isMobile, 'En pantallas táctiles no hay cursor: se abre al tocar');
+      await page.goto('/');
+      const boton = page.getByRole('button', { name: pregunta });
+      const respuesta = page.getByRole('region', { name: pregunta });
+      await boton.scrollIntoViewIfNeeded();
+      await expect(respuesta).toBeHidden();
+
+      await boton.hover();
+      await expect(boton).toHaveAttribute('aria-expanded', 'true');
+      await expect(respuesta).toBeVisible();
+      await expect(respuesta).toContainText('1100 puntos');
+
+      await page.getByRole('heading', { level: 1 }).hover();
+      await expect(boton).toHaveAttribute('aria-expanded', 'false');
+      await expect(respuesta).toBeHidden();
+    });
+
+    test('el clic fija la respuesta y otro clic la suelta', async ({ page }) => {
+      await page.goto('/');
+      const boton = page.getByRole('button', { name: pregunta });
+      const respuesta = page.getByRole('region', { name: pregunta });
+      await boton.scrollIntoViewIfNeeded();
+
+      await boton.click();
+      await page.getByRole('heading', { level: 1 }).hover();
+      await expect(respuesta).toBeVisible();
+      await expect(boton).toHaveAttribute('aria-expanded', 'true');
+
+      await boton.click();
+      await expect(boton).toHaveAttribute('aria-expanded', 'false');
+      await expect(respuesta).toBeHidden();
+    });
+
+    test('con teclado, Enter abre y cierra la respuesta', async ({ page }) => {
+      await page.goto('/');
+      const boton = page.getByRole('button', { name: '¿Qué es la PAA?' });
+      await boton.focus();
+      await expect(boton).toHaveAttribute('aria-expanded', 'false');
+
+      await page.keyboard.press('Enter');
+      await expect(boton).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.getByRole('region', { name: '¿Qué es la PAA?' })).toBeVisible();
+
+      await page.keyboard.press('Enter');
+      await expect(boton).toHaveAttribute('aria-expanded', 'false');
+    });
+  });
+
+  test('un beneficio se queda abierto después de pasar el cursor', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'En pantallas táctiles el texto ya está abierto desde el inicio');
+    await page.goto('/');
+    const boton = page.getByRole('button', { name: 'Conoce la prueba' });
+    const texto = page.getByText('Familiarízate con el formato');
+    await boton.scrollIntoViewIfNeeded();
+    await expect(texto).toBeHidden();
+
+    await boton.hover();
+    await expect(texto).toBeVisible();
+
+    await page.getByRole('heading', { level: 1 }).hover();
+    await expect(texto).toBeVisible();
+    await expect(boton).toHaveAttribute('aria-expanded', 'true');
+  });
 });

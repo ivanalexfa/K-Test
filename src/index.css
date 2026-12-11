@@ -141,6 +141,16 @@ dialog.paa-dialog::backdrop {
   }
 }
 
+/* Flecha de BotonPastilla (flecha): empuja hacia la derecha mientras el botón está en hover/foco. */
+@keyframes empujon {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
 /* Número de línea de las lecturas de la PAA (como el margen del folleto). Ver TextoPaa. */
 .marcador-linea {
   display: inline-block;

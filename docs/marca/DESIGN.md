@@ -97,8 +97,8 @@ La misma lógica, reducida para una app que se usa más tiempo y en celular:
 | :--- | :--- | :--- | :--- | :--- |
 | Display (hero de la landing) | 72 / 76 px | 40 / 44 px | 700, `-0.02em` | `text-[72px]` / `text-[40px]` |
 | H1 de pantalla | 44 / 52 px | 30 / 36 px | 600 | |
-| H2 de sección | 30 / 38 px | 24 / 30 px | 600 | |
-| H3 de tarjeta | 20 / 28 px | 18 / 26 px | 600 | |
+| H2 de sección | 30 / 38 px | 24 / 30 px | 600 (500 en la landing, como Key; ADR landing/0002) | |
+| H3 de tarjeta | 20 / 28 px | 18 / 26 px | 600 (500 en la landing) | |
 | Texto grande (intro) | 20 / 30 px | 18 / 28 px | 400 | |
 | Texto | 16 / 26 px | 16 / 26 px | 400 | |
 | Pequeño | 14 / 20 px | 14 / 20 px | 400–500 | |
@@ -183,6 +183,10 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
 - Hover de botones: 0.2 s, `cubic-bezier(0.175, 0.885, 0.32, 1.275)` (`--ease-key`), leve rebote.
 - Cambios de fondo: 0.2–0.3 s.
 - **Decisión K-test** (skills `frontend-design` y `web-design-guidelines`): un solo momento de movimiento orquestado por pantalla (por ejemplo, la entrada del hero); nada de animar cada sección al aparecer. Animar solo `transform` y `opacity`, nunca `transition: all`, y respetar siempre `prefers-reduced-motion`.
+- **Decisión K-Test, landing** (ADR landing/0002): la landing reacciona al cursor y al foco, nunca sola al hacer scroll.
+  - «Empezar a practicar» crece con rebote y muestra una flecha que empuja a la derecha (`BotonPastilla flecha`, keyframe `empujon`).
+  - Las celdas y fichas se levantan 6 px **siempre con sombra** (`0 18px 36px -12px rgb(0 0 0 / .35)`) y se llenan de color desde abajo. Las fichas de Key además se inclinan siguiendo el cursor, hasta unos 6°, solo con cursor y sin «reducir movimiento».
+  - Las respuestas de la FAQ se despliegan al pasar el cursor, después de 150 ms.
 
 ## 10. Voz
 
@@ -224,3 +228,4 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
 - **1.2 (2026-11-11):** «Plataforma interna» con el estilo de líneas de Key y sin tarjetas redondeadas (Fase 5, `feat/dashboard-estudiante`).
 - **1.3 (2026-11-11):** sin íconos decorativos y una página por vista (Fase 8, `feat/rediseno-docente-examen`).
 - **1.4 (2026-12-10):** manuales visuales de Key y de K-Test en `manuales/`, que muestran este documento (#24, `docs/manuales-marca`).
+- **1.5 (2026-12-11):** landing que reacciona al cursor (con sombra al levantarse) y títulos de sección de la landing en 500 (#28, `feat/landing-faq`, ADR landing/0002).
