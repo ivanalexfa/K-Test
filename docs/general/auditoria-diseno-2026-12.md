@@ -40,6 +40,7 @@ Los 16 están hechos. Esto es lo que salió distinto de la propuesta:
 - **H1:** la rejilla quedó `grid-cols-[auto_auto_minmax(0,1fr)]` en celular, porque a 320 px «Simulacro» tampoco cabía con `1fr_1fr_1.4fr`.
 - **H7:** «Pregunta N de M» no se borró. En celular queda solo para lectores de pantalla (`sr-only`), y en pantallas más grandes va en una línea.
 - **H9:** «Ver más» suma 10 intentos cada vez, y la cuenta vuelve a 10 cuando cambia un filtro.
+- **H14:** en escritorio (`lg`) los títulos vuelven a una línea, para que el inicio quepa en 1440×900 sin scroll; los dos renglones quedan para celular y tableta.
 - **H8:** también subió a 14 px el crédito del mapa de la FAQ («© Colaboradores de OpenStreetMap»), que la segunda medición encontró en 12 px.
 - **H16:** las cuentas de prueba solo aparecen con `VITE_ENABLE_DEMO_ACCOUNTS=true`. El repo no la activa para producción, pero queda por confirmar que Vercel no la tenga.
 

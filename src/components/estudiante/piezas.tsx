@@ -128,7 +128,7 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
       className="group w-full py-3.5 flex items-center gap-4 text-left cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
-        <span className="block line-clamp-2 text-base font-medium text-key-tinta">{sprint.title}</span>
+        <span title={sprint.title} className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta">{sprint.title}</span>
         {detalle && (
           <span className="mt-1 block text-sm text-key-texto line-clamp-2">{sprint.description}</span>
         )}
@@ -184,7 +184,7 @@ export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento 
       className="group py-3 flex items-center gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
-        <span className="block line-clamp-2 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
+        <span className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
           {intento.modeTitle}
         </span>
         <span className="block text-sm text-key-texto-suave">
