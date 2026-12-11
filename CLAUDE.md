@@ -19,8 +19,13 @@ K-test es la plataforma de práctica de la PAA (College Board) para los admitido
 | `web-design-guidelines` | Revisión de UI contra las Web Interface Guidelines (copia fija en `guidelines.md`) |
 | `webapp-testing` | Probar la app en el navegador con Playwright (Anthropic) |
 | `trabajo` | Plan antes de cada issue y, al abrir cada PR, sus horas en `docs/horas/<n.º>.md` (resumen en `docs/HORAS-DE-TRABAJO.md`) |
+| `improve-animations`, `review-animations`, `emil-design-eng`, `fix-layout-shift`, `animation-performance` | Auditar y revisar el movimiento, el diseño fino y los saltos de layout (Emil Kowalski, copia fija) |
+| `impeccable` | Auditoría y crítica de diseño: tipografía, espaciado, accesibilidad y lo que delata una web hecha con IA (copia fija, sin sus scripts; no correr `init`, `document` ni `new-work`) |
+| `design-taste-frontend` | Criterios de «buen gusto» para revisar páginas (Taste, copia fija, sin sus herramientas ni su hook) |
 
-Precedencia cuando chocan: **marca de Key (`docs/marca/DESIGN.md`) > skills > preferencias generales.** La accesibilidad (WCAG AA) no se negocia.
+Las skills de terceros tienen su `ORIGEN.md` con el repo, el commit y lo que se dejó fuera (ADR `general/0008`). Para probar en el navegador, `.mcp.json` trae **Playwright MCP**: Claude Code lo pide aprobar la primera vez que se abre el repo.
+
+Precedencia cuando chocan: **marca de Key (`docs/marca/DESIGN.md`) > skills > preferencias generales.** Vale también para las skills de terceros: si Impeccable o Taste proponen otra dirección visual, gana la marca. La accesibilidad (WCAG AA) no se negocia.
 
 ## Convenciones del frontend
 

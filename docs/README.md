@@ -36,6 +36,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0004](general/decisiones/0004-fases-por-rama-de-integracion.md) | Las fases entran a `rediseno/estudiante` y llegan a `main` en pocas entregas | Aceptada |
 | [0005](general/decisiones/0005-react-router-y-estado.md) | React Router, una URL por pantalla y el estado en dos contextos | Aceptada; la ruta `*` la precisa 0006 |
 | [0006](general/decisiones/0006-pagina-404-propia.md) | Página 404 propia con el bloque azul de Key | Aceptada |
+| [0008](general/decisiones/0008-skills-de-diseno-y-pruebas-en-navegador.md) | Skills de diseño de terceros y pruebas en el navegador | Aceptada |
 
 ### Marca
 
