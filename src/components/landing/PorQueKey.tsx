@@ -7,11 +7,10 @@ import type { Carrera } from '../brand/IconoCarrera';
  * cada una en el color de una carrera, sin ícono (el único lugar de K-test con colores de
  * carrera; ADR marca/0002). Llevan a la página de Key de cada tema.
  */
-const FICHAS: { carrera: Carrera; fondo: string; marco: string; texto: string; enlace: string; destino: string }[] = [
+const FICHAS: { carrera: Carrera; fondo: string; texto: string; enlace: string; destino: string }[] = [
   {
     carrera: 'computacion',
     fondo: 'bg-carrera-computacion',
-    marco: 'border-carrera-computacion',
     texto: 'Nuestras carreras utilizan la tecnología como herramienta para la humanidad.',
     enlace: 'Descubre nuestras carreras',
     destino: 'https://www.keyinstitute.com/carreras',
@@ -19,7 +18,6 @@ const FICHAS: { carrera: Carrera; fondo: string; marco: string; texto: string; e
   {
     carrera: 'industrial',
     fondo: 'bg-carrera-industrial',
-    marco: 'border-carrera-industrial',
     texto: 'Vinculación con la empresa para acelerar el conocimiento.',
     enlace: 'Descubre por qué la industria es nuestra aliada',
     destino: 'https://www.keyinstitute.com/industria',
@@ -27,7 +25,6 @@ const FICHAS: { carrera: Carrera; fondo: string; marco: string; texto: string; e
   {
     carrera: 'mecatronica',
     fondo: 'bg-carrera-mecatronica',
-    marco: 'border-carrera-mecatronica',
     texto: 'Buscamos crear líderes incentivados por los problemas del mundo.',
     enlace: 'Descubre nuestro modelo educativo',
     destino: 'https://www.keyinstitute.com/metodo-educativo',
@@ -35,7 +32,6 @@ const FICHAS: { carrera: Carrera; fondo: string; marco: string; texto: string; e
   {
     carrera: 'quimica',
     fondo: 'bg-carrera-quimica',
-    marco: 'border-carrera-quimica',
     texto: 'Creemos que aprender no debería tener límites.',
     enlace: 'Descubre nuestras becas',
     destino: 'https://www.keyinstitute.com/asistencia-financiera',
@@ -50,7 +46,7 @@ const puedeInclinar = () =>
   window.matchMedia('(hover: hover)').matches &&
   window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
-const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, marco, texto, enlace, destino }) => {
+const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, texto, enlace, destino }) => {
   const ref = useRef<HTMLLIElement>(null);
 
   const cuadro = useRef(0);
@@ -96,15 +92,11 @@ const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, marco, texto, enlace,
         href={destino}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative isolate flex h-full min-h-[240px] lg:min-h-[300px] flex-col justify-between overflow-hidden p-7 sm:p-8 transition-colors duration-300 hover:text-key-blanco focus-visible:text-key-blanco focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
+        className="group relative isolate flex h-full min-h-[240px] lg:min-h-[300px] flex-col justify-between overflow-hidden p-7 sm:p-8 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
       >
         <span
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-key-negro translate-y-full transition-transform duration-300 ease-key-salida group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:translate-y-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 group-hover:motion-reduce:opacity-100 group-focus-visible:motion-reduce:opacity-100"
-        />
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-[6px] -z-10 border-[1.5px] ${marco} opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100`}
+          className={`pointer-events-none absolute inset-[6px] -z-10 border-[1.5px] border-key-negro opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100`}
         />
         <span className="block text-xl leading-7 sm:text-2xl sm:leading-8 font-medium text-pretty">
           {texto}
