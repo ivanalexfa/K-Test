@@ -52,9 +52,18 @@ Las pruebas están en `e2e/pulido.spec.ts`:
 - El pie del examen en celular no repite la posición.
 - Intentos muestra «Ver más».
 
+## Segunda pasada: todo lo bueno de cada skill
+
+La primera pasada descartó en bloque las skills de movimiento y solo usó lo que se veía en las capturas. Soham pidió aprovechar todo lo útil de cada skill y descartar solo el punto exacto que choca con la marca. De ahí salieron dos inventarios, implementados en `feat/movimiento-emil`:
+
+- [Movimiento con las skills de Emil](auditoria-diseno-2026-12-movimiento.md): 39 puntos (lote A, piezas compartidas; lote B, páginas y examen).
+- [Impeccable, Taste, Web Interface Guidelines, design-system, brand y ui-ux-pro-max](auditoria-diseno-2026-12-skills.md): 36 puntos (O1 a O36).
+
+**Quedó fuera:** A15, la fuente de reserva con métricas calculadas, porque requiere una herramienta externa. Y de O15, la protección de los enlaces del menú en el formulario de material, porque las rutas son declarativas: solo se protegieron «Material», «Cancelar» y cerrar la pestaña.
+
 ## Descartado por la marca (DESIGN.md manda)
 
-- **improve-animations §1 (quitar animación de hover «de decenas de veces al día»), §2 (duraciones < 300 ms) y §3 (sin rebote).** El rebote `--ease-key`, el relleno azul de 300 ms, la inclinación de 6° y la sombra al levantarse son decisión de DESIGN §9 y del ADR landing/0002.
+- **Solo el movimiento «sobrio, rápido y casi invisible» de Emil:** no se quitan animaciones de hover, no se bajan las duraciones a menos de 200 ms y no se quita el rebote. Todo lo demás de sus skills sí se aplicó (ver «Segunda pasada»).
 - **Quitar la apertura de la FAQ al pasar el cursor** y los 150 ms de retardo (ADR landing/0002, decisión de Soham).
 - **design-taste-frontend:** sombras suaves, tarjetas redondeadas, íconos en chips, degradados como fondo, secciones «un hero + shader». DESIGN §11 dice «Sin sombras, degradados, tarjetas flotantes» y radio 0.
 - **impeccable (`typeset`/`critique`):** pedir otra fuente que no sea Albert Sans, o mayúsculas con espaciado en etiquetas. Albert Sans es la fuente de Key; las etiquetas van en frase normal.
