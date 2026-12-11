@@ -30,7 +30,7 @@ También pide configurar **Playwright MCP**, para que el agente abra K-Test, lo 
 - **Pruebas en el navegador:**
   - **CI y regresiones:** la suite e2e de Playwright (`e2e/`) se queda.
   - **Revisión interactiva del agente:** `.mcp.json` declara Playwright MCP (`@playwright/mcp@0.0.87`, Chromium, 1280 × 800). Cada persona lo aprueba la primera vez, y no trae secretos. El navegador integrado de la app de Claude y la skill `webapp-testing` siguen disponibles.
-  - Qué método queda como el principal para revisar a mano se decide con la auditoría de diseño del #44. Se anota aquí cuando esté.
+  - **Resultado de la auditoría:** para auditar y revisar regresiones se usa un **script de Playwright**. Es repetible, mide CLS y errores de consola, y saca capturas a página completa en los dos tamaños. **Playwright MCP** queda para depurar un caso puntual (hover, foco por teclado o un estado raro del examen), porque cada paso cuesta un viaje de ida y vuelta y no deja nada repetible. El informe está en [`auditoria-diseno-2026-12.md`](../auditoria-diseno-2026-12.md).
 
 ## Alternativas consideradas
 

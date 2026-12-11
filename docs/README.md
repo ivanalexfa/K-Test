@@ -9,6 +9,7 @@ docs/
 ├── README.md              ← este índice
 ├── PLAN.md                ← plan del rediseño del frontend, por fases
 ├── HORAS-DE-TRABAJO.md    ← resumen de horas; cada PR trae docs/horas/<n.º>.md (skill trabajo)
+├── general/auditoria-diseno-2026-12.md ← auditoría de diseño del #44 (hallazgos para elegir)
 ├── entrega/               ← resumen de la entrega: capturas de antes y después y pendientes
 ├── plantilla-adr.md       ← copia esta plantilla para cada decisión nueva
 ├── general/decisiones/    ← flujo de trabajo, herramientas, arquitectura
