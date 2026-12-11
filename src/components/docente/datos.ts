@@ -1,7 +1,7 @@
 import type { TestAttemptRecord, UserRecord } from '../../types/exam';
 import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
 import { esCorrecta, parteDe, preguntaDe } from '../../estado/banco';
-import { NIVELES as ESCALA, escalaArea, nivelDe, puntajeDeIntento } from '../../estado/puntaje';
+import { NIVELES as ESCALA, escalaArea, nivelDe, nombreNivelDeIntento } from '../../estado/puntaje';
 
 /**
  * Resumen de un estudiante a partir de sus intentos (lista de estudiantes y ficha). Su nivel es el
@@ -52,7 +52,7 @@ export function enNivel(puntaje: number | null, nivel: Nivel): boolean {
 }
 
 /** Nivel de un intento (en un sprint, estimado del tema). */
-export const nivelDeIntento = (a: TestAttemptRecord) => nivelDe(puntajeDeIntento(a).puntaje);
+export const nivelDeIntento = (a: TestAttemptRecord) => ({ nombre: nombreNivelDeIntento(a) });
 
 export interface DesgloseTema {
   clave: string;

@@ -178,7 +178,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                 <th scope="col" className="px-4 py-3 font-medium text-right">Pruebas</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Simulacro</th>
                 <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Lectura y Redacción</th>
+                <th scope="col" className="px-4 py-3 font-medium text-right whitespace-nowrap">Lectura y Redacción</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Matemáticas</th>
                 <th scope="col" className="px-4 py-3 font-medium">Última prueba</th>
                 <th scope="col" className="px-6 py-3"><span className="sr-only">Ficha</span></th>
@@ -196,7 +196,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                       <Link
                         to={rutas.fichaEstudiante(r.estudiante.id)}
                         state={{ desde: search }}
-                        className="block font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
+                        className="flex items-center min-h-11 -my-2.5 font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
                       >
                         {r.estudiante.name}
                       </Link>

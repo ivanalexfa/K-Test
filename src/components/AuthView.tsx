@@ -268,7 +268,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
     <div className="min-h-dvh flex flex-col bg-key-negro">
       <main className="flex-1 flex items-center justify-center px-5 py-12 sm:py-16">
         <div className="w-full max-w-[460px]">
-          <div className="bg-key-blanco text-key-tinta rounded-[4px] px-5 py-8 min-[380px]:px-7 min-[380px]:py-9 sm:px-10 sm:py-11">
+          <div className="relative overflow-hidden bg-key-blanco text-key-tinta rounded-[4px] px-5 py-8 min-[380px]:px-7 min-[380px]:py-9 sm:px-10 sm:py-11">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 block h-1.5 bg-[image:var(--key-degradado)]" />
             <Link
               to={rutas.inicio}
               aria-label="K-Test, inicio"
@@ -316,7 +317,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               </button>
             </div>
 
-            <p className="mt-7 border-t-[0.8px] border-key-gris pt-5 text-sm leading-6 text-key-texto-suave">
+            <p className="mt-7 border-t-[0.8px] border-key-gris pt-5 text-sm leading-6 text-key-texto">
               ¿Eres docente? Entra con tu cuenta de Microsoft de Key (
               <span className="whitespace-nowrap">@{INSTITUTIONAL_TEACHER_DOMAINS[0]}</span>).
             </p>
@@ -358,7 +359,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold">{u.name}</span>
-                          <span className="block truncate text-xs text-key-blanco/70">
+                          <span className="block truncate text-sm text-key-blanco/70">
                             {u.role === 'teacher' ? 'Docente' : 'Estudiante'} · {u.cohort}
                           </span>
                         </span>

@@ -109,7 +109,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
                     >
                       <FileText aria-hidden="true" strokeWidth={1.5} className="mt-0.5 h-5 w-5 shrink-0 text-key-azul" />
                       <span className="min-w-0">
-                        <span className="block truncate text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
+                        <span className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
                           {m.title}
                         </span>
                         <span className="block text-sm text-key-texto-suave">

@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-11
 - **Hecha por:** Claude Code con las skills del ADR [general/0008](decisiones/0008-skills-de-diseno-y-pruebas-en-navegador.md), revisada por Opus
-- **Estado:** Soham elige qué hallazgos se arreglan en `feat/pulido-diseno`
+- **Estado:** Soham eligió arreglar los 16. Todos están hechos en `feat/pulido-diseno`; abajo se anota lo que se hizo distinto a la propuesta.
 
 Las capturas no van en el repo. Se generan de nuevo con el script de la auditoría y Soham las recibió en la sesión.
 
@@ -32,6 +32,25 @@ Lentes usadas: impeccable (`reference/audit.md`: touch targets < 44 px y WCAG 2.
 | H14 | Bajo | Inicio, títulos largos (móvil) | Los títulos de sprints y material se truncan con puntos suspensivos («Datos, estadística y probabili…»). Se pierde justo la parte que distingue un sprint de otro. | impeccable `layout.md` (no truncar lo identificador) | `line-clamp-2` en lugar de `truncate` en `piezas.tsx:131` y `:187`. | `10-inicio-mobile.png` | S |
 | H15 | Bajo | Landing, FAQ y beneficios | El hover usa `transition-[translate,color,box-shadow]` y el relleno azul 300 ms; el cierre y apertura de respuestas se hace por alto medido (grid-rows). La FAQ responde al pasar el cursor tras 150 ms (decisión del dueño). Ver «Descartado». Solo queda: el `translate-y-[101%]` del relleno no usa `will-change`, (no verificado en dispositivo real) y el hover no está limitado a `@media (hover:hover)` en las fichas de `PorQueKey.tsx:73` (se dispara con el primer toque en táctil). | improve-animations `AUDIT.md` §6 (hover ungated en táctil) | Envolver `hover:-translate-y-1.5` y la sombra con `[@media(hover:hover)]:`. Sin cambios de duración. | `01-landing-mobile.png` | S |
 | H16 | Bajo | `/entrar` | Fondo negro total con la tarjeta blanca centrada y, debajo, «Cuentas de prueba (solo desarrollo)» en el mismo bloque. El pie «¿Eres docente? …» está en `text-key-texto-suave` 14 px de poco peso, sobre la línea gris suave. Es la única pantalla sin encabezado ni barra de Key. | design-taste (consistencia del sistema); DESIGN.md §4 | Añadir la franja degradada de 6 px bajo el logo o encima de la tarjeta, y subir el pie a `text-key-texto`. El selector de cuentas de prueba, ocultarlo en producción (ya depende de `VITE_ENABLE_DEMO_ACCOUNTS`; confirmar que no sale en Vercel). | `03-entrar-desktop.png` | S |
+
+## Cómo quedó
+
+Los 16 están hechos. Esto es lo que salió distinto de la propuesta:
+
+- **H1:** la rejilla quedó `grid-cols-[auto_auto_minmax(0,1fr)]` en celular, porque a 320 px «Simulacro» tampoco cabía con `1fr_1fr_1.4fr`.
+- **H7:** «Pregunta N de M» no se borró. En celular queda solo para lectores de pantalla (`sr-only`), y en pantallas más grandes va en una línea.
+- **H9:** «Ver más» suma 10 intentos cada vez, y la cuenta vuelve a 10 cuando cambia un filtro.
+- **H14:** en escritorio (`lg`) los títulos vuelven a una línea, para que el inicio quepa en 1440×900 sin scroll; los dos renglones quedan para celular y tableta.
+- **H8:** también subió a 14 px el crédito del mapa de la FAQ («© Colaboradores de OpenStreetMap»), que la segunda medición encontró en 12 px.
+- **H16:** las cuentas de prueba solo aparecen con `VITE_ENABLE_DEMO_ACCOUNTS=true`. El repo no la activa para producción, pero queda por confirmar que Vercel no la tenga.
+
+Las pruebas están en `e2e/pulido.spec.ts`:
+- No hay desbordes de 1280 a 320 px.
+- Los enlaces «Ver …» miden 44 px o más.
+- En celular, los beneficios se ven abiertos.
+- Un sprint sin respuestas dice «Aún sin nivel».
+- El pie del examen en celular no repite la posición.
+- Intentos muestra «Ver más».
 
 ## Descartado por la marca (DESIGN.md manda)
 

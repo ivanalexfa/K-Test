@@ -144,7 +144,7 @@ export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, resp
       )}
       {!conTexto && grupo?.figura && <Figura src={grupo.figura} descripcion={grupo.descripcionFigura} />}
       {pregunta.figura && <Figura src={pregunta.figura} descripcion={pregunta.descripcionFigura} />}
-      <TextoPaa texto={pregunta.enunciado} className="text-lg leading-relaxed text-key-tinta" />
+      <TextoPaa texto={pregunta.enunciado} className="text-lg leading-relaxed lg:text-xl lg:leading-[30px] text-key-tinta" />
       {pregunta.tipo === 'opcion' ? (
         <Opciones
           pregunta={pregunta}

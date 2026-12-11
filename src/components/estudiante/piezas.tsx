@@ -4,7 +4,7 @@ import { ArrowRight, Clock } from 'lucide-react';
 import type { SprintConfig, TestAttemptRecord } from '../../types/exam';
 import { formatoFecha } from './formato';
 import { parteDe, simulacro } from '../../estado/banco';
-import { nivelDe, puntajeDeIntento } from '../../estado/puntaje';
+import { nivelDe, nombreNivelDeIntento, puntajeDeIntento } from '../../estado/puntaje';
 import { rutas } from '../../rutas';
 
 /**
@@ -72,7 +72,7 @@ export const EncabezadoBloque: React.FC<{
       {enlace && (
         <Link
           to={enlace.ruta}
-          className={`inline-flex items-center gap-1 text-sm font-semibold text-key-azul hover:underline underline-offset-4 rounded-sm ${anilloFoco}`}
+          className={`inline-flex items-center gap-1 min-h-11 -my-3 text-sm font-semibold text-key-azul hover:underline underline-offset-4 rounded-sm ${anilloFoco}`}
         >
           {enlace.texto}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -128,7 +128,7 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
       className="group w-full py-3.5 flex items-center gap-4 text-left cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-medium text-key-tinta">{sprint.title}</span>
+        <span title={sprint.title} className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta">{sprint.title}</span>
         {detalle && (
           <span className="mt-1 block text-sm text-key-texto line-clamp-2">{sprint.description}</span>
         )}
@@ -160,15 +160,15 @@ export const DatosEstudiante: React.FC<{ pruebas: number; ultimoSimulacro: TestA
   pruebas,
   ultimoSimulacro,
 }) => (
-  <dl className="grid grid-cols-3 border-[0.8px] border-key-negro">
+  <dl className="grid grid-cols-[auto_auto_minmax(0,1fr)] sm:grid-cols-3 border-[0.8px] border-key-negro">
     {[
       ['Pruebas', String(pruebas)],
       ['Simulacro', ultimoSimulacro ? String(ultimoSimulacro.scaledScore) : '—'],
       ['Nivel', ultimoSimulacro ? nivelDe(ultimoSimulacro.scaledScore).nombre : '—'],
     ].map(([termino, valor]) => (
-      <div key={termino} className="p-3 sm:p-4 border-l-[0.8px] border-key-negro first:border-l-0 min-w-0">
-        <dt className="text-xs sm:text-sm text-key-texto-suave truncate">{termino}</dt>
-        <dd className={`mt-0.5 font-semibold text-key-tinta ${termino === 'Nivel' ? 'text-base sm:text-lg leading-7 sm:leading-8' : 'text-xl sm:text-2xl font-mono-num'}`}>
+      <div key={termino} className="px-2 min-[360px]:px-3 py-3 sm:p-4 border-l-[0.8px] border-key-negro first:border-l-0 min-w-0">
+        <dt className="text-[13px] min-[360px]:text-sm text-key-texto-suave">{termino}</dt>
+        <dd className={`mt-0.5 font-semibold text-key-tinta ${termino === 'Nivel' ? 'text-base sm:text-lg leading-7 sm:leading-8 break-words' : 'text-xl sm:text-2xl font-mono-num'}`}>
           {valor}
         </dd>
       </div>
@@ -184,7 +184,7 @@ export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento 
       className="group py-3 flex items-center gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
+        <span className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
           {intento.modeTitle}
         </span>
         <span className="block text-sm text-key-texto-suave">
@@ -215,9 +215,9 @@ export const NivelDeIntento: React.FC<{ intento: TestAttemptRecord }> = ({ inten
     <span className="shrink-0 text-right">
       {!estimado && <span className="block text-lg font-semibold text-key-tinta font-mono-num">{puntaje}</span>}
       <span className={`block text-sm ${estimado ? 'font-semibold text-key-tinta' : 'text-key-texto-suave'}`}>
-        {nivelDe(puntaje).nombre}
+        {nombreNivelDeIntento(intento)}
       </span>
-      {estimado && <span className="block text-xs text-key-texto-suave">estimado del tema</span>}
+      {estimado && <span className="block text-sm text-key-texto-suave">estimado del tema</span>}
     </span>
   );
 };

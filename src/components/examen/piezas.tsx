@@ -80,7 +80,7 @@ export const Opciones: React.FC<{
             role="radio"
             aria-checked={elegida}
             onClick={() => onSeleccionar(opcion.id)}
-            className="flex-1 min-w-0 flex items-center gap-4 px-4 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
+            className="flex-1 min-w-0 flex items-center gap-4 px-4 py-3 lg:min-h-[72px] text-left cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
           >
             <span
               className={`w-9 h-9 shrink-0 flex items-center justify-center font-semibold border-[0.8px] ${

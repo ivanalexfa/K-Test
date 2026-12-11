@@ -231,3 +231,9 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
 - **1.4 (2026-12-10):** manuales visuales de Key y de K-Test en `manuales/`, que muestran este documento (#24, `docs/manuales-marca`).
 - **1.5 (2026-12-11):** landing que reacciona al cursor (con sombra al levantarse) y títulos de sección de la landing en 500 (#28, `feat/landing-faq`, ADR landing/0002).
 - **1.6 (2026-12-11):** imagen para compartir (Open Graph) con la foto de Key (#41, `feat/seo`).
+- **1.7 (2026-12-11):** reglas de la auditoría de diseño (#44, `feat/pulido-diseno`):
+  - El área táctil mínima es de 44 px de alto, aunque el texto se vea más chico.
+  - Ningún texto baja de 14 px; la única excepción son las etiquetas de nivel con números, que van en 13 px.
+  - El levantarse y la sombra al pasar el cursor van solo con `(hover: hover)`. En celular lo que se abre con el cursor ya arranca abierto.
+  - «Sin responder» va en gris y no en rojo. Un intento sin respuestas dice «Aún sin nivel».
+  - Nada de bordes punteados: la zona para subir archivos también lleva línea continua.

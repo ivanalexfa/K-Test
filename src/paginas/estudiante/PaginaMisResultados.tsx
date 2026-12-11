@@ -7,7 +7,7 @@ import { BotonPastilla } from '../../components/landing/BotonPastilla';
 import { DatosEstudiante, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
-import { nivelDe, puntajeDeIntento, ultimoSimulacro } from '../../estado/puntaje';
+import { nombreNivelDeIntento, ultimoSimulacro } from '../../estado/puntaje';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
@@ -85,8 +85,8 @@ export const PaginaMisResultados: React.FC = () => {
                   </td>
                   <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
-                    {nivelDe(puntajeDeIntento(a).puntaje).nombre}
-                    {a.mode !== 'simulacro' && <span className="block text-xs font-normal text-key-texto-suave">estimado del tema</span>}
+                    {nombreNivelDeIntento(a)}
+                    {a.mode !== 'simulacro' && <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>}
                   </td>
                   <td className="md:px-4 md:py-4 md:text-right font-mono-num text-key-texto max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-sans">Tiempo </span>

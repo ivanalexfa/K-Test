@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Search, X } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
@@ -9,6 +9,8 @@ import { formatoFecha } from '../../components/estudiante/formato';
 import { NIVELES, claseCampo, enNivel, nivelDeIntento, type Nivel } from '../../components/docente/datos';
 import { puntajeDeIntento } from '../../estado/puntaje';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+
+const PAGINA = 10;
 
 /**
  * Intentos (/docente/intentos): todas las pruebas entregadas, la más reciente primero, con
@@ -23,7 +25,10 @@ export const PaginaIntentosDocente: React.FC = () => {
   const prueba = parametros.get('prueba') ?? 'all';
   const nivel = (parametros.get('nivel') ?? 'all') as Nivel;
 
+  const [limite, setLimite] = useState(PAGINA);
+
   const cambiar = (clave: string, valor: string) => {
+    setLimite(PAGINA);
     const nuevos = new URLSearchParams(parametros);
     if (!valor || valor === 'all') nuevos.delete(clave);
     else nuevos.set(clave, valor);
@@ -43,6 +48,7 @@ export const PaginaIntentosDocente: React.FC = () => {
     } else if (prueba !== 'all' && a.mode !== prueba) return false;
     return enNivel(puntajeDeIntento(a).puntaje, nivel);
   });
+  const mostrados = visibles.slice(0, limite);
   const hayFiltros = Boolean(texto) || prueba !== 'all' || nivel !== 'all';
 
   return (
@@ -134,7 +140,7 @@ export const PaginaIntentosDocente: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {visibles.map((a) => (
+              {mostrados.map((a) => (
                 <tr
                   key={a.id}
                   className="border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4"
@@ -159,9 +165,9 @@ export const PaginaIntentosDocente: React.FC = () => {
                   <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
                     {nivelDeIntento(a).nombre}
-                    {a.mode !== 'simulacro' && <span className="block text-xs font-normal text-key-texto-suave">estimado del tema</span>}
+                    {a.mode !== 'simulacro' && <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>}
                   </td>
-                  <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
+                  <td className={`md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm ${a.mode !== 'simulacro' ? 'max-md:hidden' : ''}`}>
                     <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
                     {a.mode === 'simulacro' ? a.scaledScore : '—'}
                   </td>
@@ -177,6 +183,20 @@ export const PaginaIntentosDocente: React.FC = () => {
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+      {visibles.length > mostrados.length && (
+        <div className="mt-6 flex flex-col items-center gap-2">
+          <p className="text-sm text-key-texto-suave">
+            Mostrando {mostrados.length} de {visibles.length}
+          </p>
+          <button
+            type="button"
+            onClick={() => setLimite((n) => n + PAGINA)}
+            className="inline-flex items-center justify-center h-11 px-6 rounded-full border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          >
+            Ver más
+          </button>
         </div>
       )}
     </>

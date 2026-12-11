@@ -51,6 +51,19 @@ export function puntajeDeIntento(intento: TestAttemptRecord): { puntaje: number;
   return { puntaje: Math.min(PUNTAJE_MAXIMO, intento.scaledScore * 2), estimado: true };
 }
 
+/** Respuestas contestadas de un intento (las vacías no cuentan). */
+export const contestadas = (respuestas: Record<string, string> | undefined): number =>
+  Object.values(respuestas ?? {}).filter((r) => r !== undefined && r !== null && String(r).trim() !== '').length;
+
+/** Un intento sin ninguna respuesta no da nivel: se muestra «Aún sin nivel». */
+export const NIVEL_NINGUNO = 'Aún sin nivel';
+
+/** Nombre del nivel de un intento, o «Aún sin nivel» si no contestó nada. */
+export function nombreNivelDeIntento(intento: TestAttemptRecord): string {
+  if (contestadas(intento.answers) === 0) return NIVEL_NINGUNO;
+  return nivelDe(puntajeDeIntento(intento).puntaje).nombre;
+}
+
 /** El simulacro más reciente: es el que marca el progreso. */
 export function ultimoSimulacro(intentos: TestAttemptRecord[]): TestAttemptRecord | null {
   return (

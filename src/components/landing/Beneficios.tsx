@@ -48,7 +48,7 @@ export const Beneficios: React.FC = () => {
             <li
               key={titulo}
               onPointerEnter={() => abrir(titulo)}
-              className={`group relative isolate overflow-hidden p-7 sm:p-9 lg:p-10 bg-key-blanco transition-[translate,color,box-shadow] duration-200 ease-key hover:z-10 focus-within:z-10 hover:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] focus-within:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] motion-safe:hover:-translate-y-1.5 focus-within:text-key-blanco hover:text-key-blanco ${i > 0 ? 'max-md:border-t-[0.8px] md:border-l-[0.8px] border-key-negro' : ''}`}
+              className={`group relative isolate overflow-hidden p-7 sm:p-9 lg:p-10 bg-key-blanco transition-[translate,color,box-shadow] duration-200 ease-key [@media(hover:hover)]:hover:z-10 focus-within:z-10 [@media(hover:hover)]:hover:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] focus-within:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 focus-within:text-key-blanco [@media(hover:hover)]:hover:text-key-blanco ${i > 0 ? 'max-md:border-t-[0.8px] md:border-l-[0.8px] border-key-negro' : ''}`}
             >
               {/* Relleno azul que sube desde abajo al pasar el cursor o enfocar. */}
               <span
@@ -74,7 +74,7 @@ export const Beneficios: React.FC = () => {
               {/* En pantallas táctiles (sin hover) el texto se muestra abierto desde el inicio. */}
               <div
                 id={`beneficio-${i}`}
-                className={`grid transition-[grid-template-rows,visibility] duration-300 ease-key-salida motion-reduce:transition-none [@media(hover:none)]:visible [@media(hover:none)]:grid-rows-[1fr] ${abierto ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
+                className={`grid grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-300 ease-key-salida motion-reduce:transition-none ${abierto ? '[@media(hover:hover)]:visible [@media(hover:hover)]:grid-rows-[1fr]' : '[@media(hover:hover)]:invisible [@media(hover:hover)]:grid-rows-[0fr]'}`}
               >
                 <div className="min-h-0 overflow-hidden">
                   <p className="pt-3 max-w-[38ch] text-key-texto group-hover:text-key-blanco group-focus-within:text-key-blanco transition-colors duration-200 text-base leading-[26px] sm:text-lg sm:leading-7">
