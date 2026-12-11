@@ -1,7 +1,8 @@
 import React from 'react';
-import { Outlet, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { EncabezadoPortal } from '../../components/EncabezadoPortal';
 import { useFocoAlNavegar } from '../../hooks/useFocoAlNavegar';
+import { OutletAnimado } from '../../movimiento/OutletAnimado';
 import { useSesion } from '../../estado/useSesion';
 import { MENU_ESTUDIANTE, rutas } from '../../rutas';
 
@@ -36,7 +37,7 @@ export const LayoutEstudiante: React.FC = () => {
         }}
       />
       <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Outlet />
+        <OutletAnimado />
       </main>
     </div>
   );

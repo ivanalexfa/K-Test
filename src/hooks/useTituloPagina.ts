@@ -10,9 +10,11 @@ export function useTituloPagina(titulo: string | null | undefined): void {
   useEffect(() => {
     if (!titulo) return;
     const anterior = document.title;
-    document.title = `${titulo} · ${SUFIJO_TITULO}`;
+    const propio = `${titulo} · ${SUFIJO_TITULO}`;
+    document.title = propio;
     return () => {
-      document.title = anterior;
+      // La pantalla que sale se desmonta después de que la nueva ya puso su título: no lo pisa.
+      if (document.title === propio) document.title = anterior;
     };
   }, [titulo]);
 }

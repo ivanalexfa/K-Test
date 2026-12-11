@@ -23,6 +23,7 @@ import { PaginaFormularioMaterial } from './paginas/docente/PaginaFormularioMate
 import { PaginaExamen } from './paginas/PaginaExamen';
 import { PaginaResultados } from './paginas/PaginaResultados';
 import { RequiereCualquierSesion, RequiereSesion } from './paginas/RequiereSesion';
+import { TransicionRutas } from './movimiento/TransicionRutas';
 import { rutas } from './rutas';
 
 /**
@@ -63,37 +64,41 @@ const Rutas: React.FC = () => {
   }
 
   return (
-    <Routes>
-      <Route path={rutas.inicio} element={<PaginaLanding />} />
-      <Route path={rutas.entrar} element={<PaginaAcceso />} />
+    <TransicionRutas>
+      {(ubicacion) => (
+        <Routes location={ubicacion}>
+          <Route path={rutas.inicio} element={<PaginaLanding />} />
+          <Route path={rutas.entrar} element={<PaginaAcceso />} />
 
-      <Route element={<RequiereSesion rol="student" />}>
-        <Route element={<LayoutEstudiante />}>
-          <Route path={rutas.estudiante} element={<PaginaInicioEstudiante />} />
-          <Route path={rutas.pruebas} element={<PaginaPruebas />} />
-          <Route path={rutas.material} element={<PaginaMaterial />} />
-          <Route path={rutas.misResultados} element={<PaginaMisResultados />} />
-        </Route>
-        <Route path="/examen/:clave" element={<PaginaExamen />} />
-      </Route>
+          <Route element={<RequiereSesion rol="student" />}>
+            <Route element={<LayoutEstudiante />}>
+              <Route path={rutas.estudiante} element={<PaginaInicioEstudiante />} />
+              <Route path={rutas.pruebas} element={<PaginaPruebas />} />
+              <Route path={rutas.material} element={<PaginaMaterial />} />
+              <Route path={rutas.misResultados} element={<PaginaMisResultados />} />
+            </Route>
+            <Route path="/examen/:clave" element={<PaginaExamen />} />
+          </Route>
 
-      <Route element={<RequiereSesion rol="teacher" />}>
-        <Route element={<LayoutDocente />}>
-          <Route path={rutas.docente} element={<PaginaEstudiantesDocente />} />
-          <Route path="/docente/estudiantes/:id" element={<PaginaFichaEstudiante />} />
-          <Route path={rutas.intentosDocente} element={<PaginaIntentosDocente />} />
-          <Route path={rutas.materialDocente} element={<PaginaMaterialDocente />} />
-          <Route path={rutas.materialNuevo} element={<PaginaFormularioMaterial key="nuevo" />} />
-          <Route path="/docente/material/:id" element={<PaginaFormularioMaterial />} />
-        </Route>
-      </Route>
+          <Route element={<RequiereSesion rol="teacher" />}>
+            <Route element={<LayoutDocente />}>
+              <Route path={rutas.docente} element={<PaginaEstudiantesDocente />} />
+              <Route path="/docente/estudiantes/:id" element={<PaginaFichaEstudiante />} />
+              <Route path={rutas.intentosDocente} element={<PaginaIntentosDocente />} />
+              <Route path={rutas.materialDocente} element={<PaginaMaterialDocente />} />
+              <Route path={rutas.materialNuevo} element={<PaginaFormularioMaterial key="nuevo" />} />
+              <Route path="/docente/material/:id" element={<PaginaFormularioMaterial />} />
+            </Route>
+          </Route>
 
-      <Route element={<RequiereCualquierSesion />}>
-        <Route path="/resultados/:intentoId" element={<PaginaResultados />} />
-      </Route>
+          <Route element={<RequiereCualquierSesion />}>
+            <Route path="/resultados/:intentoId" element={<PaginaResultados />} />
+          </Route>
 
-      <Route path="*" element={<PaginaNoEncontrada />} />
-    </Routes>
+          <Route path="*" element={<PaginaNoEncontrada />} />
+        </Routes>
+      )}
+    </TransicionRutas>
   );
 };
 

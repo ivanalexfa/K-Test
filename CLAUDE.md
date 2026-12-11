@@ -21,6 +21,7 @@ K-test es la plataforma de práctica de la PAA (College Board) para los admitido
 | `trabajo` | Plan antes de cada issue, siempre con la mejor skill (todo lo útil, preguntando a Soham) y, al abrir cada PR, sus horas en `docs/horas/<n.º>.md` (resumen en `docs/HORAS-DE-TRABAJO.md`) |
 | `improve-animations`, `review-animations`, `emil-design-eng`, `fix-layout-shift`, `animation-performance` | Auditar y revisar el movimiento, el diseño fino y los saltos de layout (Emil Kowalski, copia fija) |
 | `impeccable` | Auditoría y crítica de diseño: tipografía, espaciado, accesibilidad y lo que delata una web hecha con IA (copia fija, sin sus scripts; no correr `init`, `document` ni `new-work`) |
+| `vercel-react-view-transitions` | Reglas de transiciones entre pantallas (relación espacial, elemento compartido, dirección al entrar y volver, movimiento reducido). Copia fija: en K-Test se traducen a Motion (React 18), no se usa su API `<ViewTransition>` |
 | `design-taste-frontend` | Criterios de «buen gusto» para revisar páginas (Taste, copia fija, sin sus herramientas ni su hook) |
 
 Las skills de terceros tienen su `ORIGEN.md` con el repo, el commit y lo que se dejó fuera (ADR `general/0008`). Para probar en el navegador, `.mcp.json` trae **Playwright MCP**: Claude Code lo pide aprobar la primera vez que se abre el repo.
