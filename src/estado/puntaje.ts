@@ -64,11 +64,11 @@ export function nombreNivelDeIntento(intento: TestAttemptRecord): string {
   return nivelDe(puntajeDeIntento(intento).puntaje).nombre;
 }
 
-/** El simulacro más reciente: es el que marca el progreso. */
+/** El simulacro más reciente con al menos una respuesta: es el que marca el progreso. */
 export function ultimoSimulacro(intentos: TestAttemptRecord[]): TestAttemptRecord | null {
   return (
     [...intentos]
-      .filter((a) => a.mode === 'simulacro')
+      .filter((a) => a.mode === 'simulacro' && contestadas(a.answers) > 0)
       .sort((a, b) => b.completedAt.localeCompare(a.completedAt))[0] ?? null
   );
 }

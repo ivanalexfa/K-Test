@@ -7,7 +7,7 @@ import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
 import { Pastilla, SinDato, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
 import { NIVELES, claseCampo, enNivel, nivelDeIntento, type Nivel } from '../../components/docente/datos';
-import { puntajeDeIntento } from '../../estado/puntaje';
+import { contestadas, puntajeDeIntento } from '../../estado/puntaje';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { entradaFila, useEntradaLista } from '../../hooks/useEntradaLista';
 
@@ -40,6 +40,12 @@ export const PaginaIntentosDocente: React.FC = () => {
     setParametros(nuevos, { replace: true });
   };
 
+  const limpiar = () => {
+    setLimite(PAGINA);
+    setNuevasDesde(null);
+    setParametros({}, { replace: true });
+  };
+
   const ordenados = useMemo(
     () => [...intentos].sort((a, b) => b.completedAt.localeCompare(a.completedAt)),
     [intentos],
@@ -51,7 +57,7 @@ export const PaginaIntentosDocente: React.FC = () => {
     if (prueba.startsWith('code:')) {
       if (!a.modeTitle.startsWith(prueba.slice(5))) return false;
     } else if (prueba !== 'all' && a.mode !== prueba) return false;
-    return enNivel(puntajeDeIntento(a).puntaje, nivel);
+    return enNivel(contestadas(a.answers) === 0 ? null : puntajeDeIntento(a).puntaje, nivel);
   });
   const mostrados = visibles.slice(0, limite);
   const hayFiltros = Boolean(texto) || prueba !== 'all' || nivel !== 'all';
@@ -109,7 +115,7 @@ export const PaginaIntentosDocente: React.FC = () => {
             <select id="intentos-nivel" value={nivel} onChange={(e) => cambiar('nivel', e.target.value)} className={claseCampo}>
               {NIVELES.map((n) => (
                 <option key={n.id} value={n.id}>
-                  {n.texto}
+                  {n.id === 'sin' ? 'Aún sin nivel' : n.texto}
                 </option>
               ))}
             </select>
@@ -117,7 +123,7 @@ export const PaginaIntentosDocente: React.FC = () => {
           {hayFiltros && (
             <button
               type="button"
-              onClick={() => setParametros({}, { replace: true })}
+              onClick={limpiar}
               className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               Limpiar
@@ -136,7 +142,7 @@ export const PaginaIntentosDocente: React.FC = () => {
         <Vacio
           texto="Ningún intento coincide con los filtros. Prueba con otro nombre o quita los filtros."
           accion={
-            <Pastilla variante="borde" onClick={() => setParametros({}, { replace: true })}>
+            <Pastilla variante="borde" onClick={limpiar}>
               Limpiar filtros
             </Pastilla>
           }
@@ -169,7 +175,7 @@ export const PaginaIntentosDocente: React.FC = () => {
                   <th scope="row" className="md:px-6 md:py-4 font-normal max-md:col-span-2">
                     <Link
                       to={rutas.fichaEstudiante(a.userId)}
-                      className="font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
+                      className="inline-flex items-center min-h-11 -my-2.5 font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
                     >
                       {a.userName}
                     </Link>
@@ -186,11 +192,13 @@ export const PaginaIntentosDocente: React.FC = () => {
                   <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
                     {nivelDeIntento(a).nombre}
-                    {a.mode !== 'simulacro' && <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>}
+                    {a.mode !== 'simulacro' && contestadas(a.answers) > 0 && (
+                      <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>
+                    )}
                   </td>
                   <td className={`md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm ${a.mode !== 'simulacro' ? 'max-md:hidden' : ''}`}>
                     <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
-                    {a.mode === 'simulacro' ? a.scaledScore : <SinDato />}
+                    {a.mode === 'simulacro' && contestadas(a.answers) > 0 ? a.scaledScore : <SinDato />}
                   </td>
                   <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                     <Link
