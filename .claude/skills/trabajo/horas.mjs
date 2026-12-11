@@ -56,12 +56,13 @@ const fmtHora = (d) => d.toLocaleString('es-SV', { day: '2-digit', month: '2-dig
 const fmtMin = (min) => `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
 
 // La tarea empieza en el primer prompt de la sesión, o en el primero después del último PR
-// que abrió la misma persona durante la sesión (sea de la rama que sea).
+// que abrió la misma persona durante la sesión (sea de la rama que sea). Los PR que salen de
+// una rama de integración (entrega/…) no cuentan: solo juntan trabajo, no cierran una tarea.
 function inicioDeTarea(prompts, hasta, excluirPr) {
   const desdeSesion = prompts[0];
-  const mios = gh('pr', 'list', '--state', 'all', '--author', '@me', '--limit', '50', '--json', 'number,createdAt');
+  const mios = gh('pr', 'list', '--state', 'all', '--author', '@me', '--limit', '50', '--json', 'number,createdAt,headRefName');
   const anterior = mios
-    .filter((p) => p.number !== excluirPr)
+    .filter((p) => p.number !== excluirPr && !p.headRefName.startsWith('entrega/'))
     .map((p) => new Date(p.createdAt))
     .filter((d) => d > desdeSesion && d < hasta)
     .sort((a, b) => b - a)[0];
