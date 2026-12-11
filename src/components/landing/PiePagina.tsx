@@ -38,6 +38,7 @@ export const PiePagina: React.FC = () => (
             <li key={e.href}>
               <a href={e.href} target="_blank" rel="noopener noreferrer" className={claseEnlace}>
                 {e.texto}
+                <span className="sr-only"> (abre en otra pestaña)</span>
               </a>
             </li>
           ))}
@@ -51,6 +52,7 @@ export const PiePagina: React.FC = () => (
             <li key={r.href}>
               <a href={r.href} target="_blank" rel="noopener noreferrer" className={claseEnlace}>
                 {r.texto}
+                <span className="sr-only"> (abre en otra pestaña)</span>
               </a>
             </li>
           ))}
@@ -59,7 +61,7 @@ export const PiePagina: React.FC = () => (
     </div>
     <div className="border-t-[0.8px] border-key-negro/30">
       <p className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-6 text-sm text-key-texto">
-        © {ANIO} Key Institute. K-Test es la plataforma de práctica de la PAA
+        © {ANIO} Key Institute. <span className="whitespace-nowrap">K-Test</span> es la plataforma de práctica de la PAA
         de Key Institute.
       </p>
     </div>

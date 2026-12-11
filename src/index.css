@@ -11,10 +11,25 @@
  * ============================================================================
  */
 
+/*
+ * Fuente de reserva con las medidas de Albert Sans: mientras carga la fuente de Google,
+ * Arial se ajusta al mismo ancho y alto de línea, así el texto no brinca al cambiar.
+ * Medido en el navegador (Albert Sans 400 contra Arial): ancho 103.89 %, ascenso 95 y
+ * descenso 25 por cada 100 px.
+ */
+@font-face {
+  font-family: 'Albert Sans Reserva';
+  src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 103.89%;
+  ascent-override: 91.44%;
+  descent-override: 24.06%;
+  line-gap-override: 0%;
+}
+
 @theme {
   /* Tipografía: Albert Sans en todo; JetBrains Mono solo para cifras y cronómetro. */
-  --font-sans: 'Albert Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Albert Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
+  --font-display: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Principales */
@@ -45,17 +60,49 @@
   --color-estado-error: #c2261e;        /* 5.85:1 */
   --color-estado-error-fondo: #fdeceb;
 
+  /* Escala de texto de la plataforma (DESIGN §2): los tamaños sueltos de las pantallas salen de aquí.
+     h1: título de pantalla (32/40 en escritorio, 28/36 en celular). nota: 13 px solo para cifras y
+     etiquetas muy cortas. boton-grande: la acción protagonista. */
+  --text-h1: 2rem;
+  --text-h1--line-height: 2.5rem;
+  --text-h1-movil: 1.75rem;
+  --text-h1-movil--line-height: 2.25rem;
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.75rem;
+  --text-nota: 0.8125rem;
+  --text-nota--line-height: 1.5;
+  --text-boton-grande: 1.0625rem;
+  --text-boton-grande--line-height: 1.5;
+
+  /* Alto mínimo de un control táctil (DESIGN §1.7): 44 px aunque la marca se vea más chica. */
+  --size-control: 2.75rem;
+
   /* Forma y movimiento */
   --radius-pastilla: 100px;
   --ease-key: cubic-bezier(0.175, 0.885, 0.32, 1.275); /* hover con leve rebote */
   --ease-key-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Toda transition-* de Tailwind sale con el tiempo y la curva de Key (DESIGN §9). */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-key);
 }
 
 @layer base {
   :root {
     /* Borde fino característico de Key (celdas del menú, campos, divisores). */
     --key-borde: 0.8px;
-    --key-degradado: linear-gradient(90deg, #006dff, #fbd2ff 63%, #f5f500);
+    --key-degradado: linear-gradient(90deg, var(--color-key-azul), #fbd2ff 63%, var(--color-carrera-industrial));
+  }
+
+  html {
+    /* Sin el retardo del doble toque en celular. */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Pantallas con encabezado fijo de 64–80 px (portales y resultados, marcadas con data-encabezado-fijo):
+     Tab no deja lo enfocado tapado. La landing queda fuera: allí cambiaría el scroll de sus anclajes. */
+  html:has([data-encabezado-fijo]) {
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -69,28 +116,92 @@
     font-family: var(--font-display);
   }
 
+  /* Títulos equilibrados y párrafos sin viudas. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
   .font-mono-num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Native <dialog> modern styling & backdrop transitions */
+/* Native <dialog> modern styling & backdrop transitions.
+   Entra en 260 ms y sale en 160 ms (la salida más corta). Origen al centro: los modales no
+   tienen un disparador anclado. Sin allow-discrete el navegador se queda como antes. */
 dialog.paa-dialog {
+  overscroll-behavior: contain;
   border: none;
   padding: 0;
   background: transparent;
   max-width: 100vw;
   max-height: 100dvh;
   margin: auto;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition:
+    opacity 160ms var(--ease-key-salida),
+    transform 160ms var(--ease-key-salida),
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
+}
+
+dialog.paa-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 260ms;
+}
+
+@starting-style {
+  dialog.paa-dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
 }
 
 dialog.paa-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  background: color-mix(in srgb, var(--color-key-negro) 60%, transparent);
   backdrop-filter: blur(4px);
+  opacity: 0;
+  transition:
+    opacity 160ms var(--ease-key-salida),
+    display 160ms allow-discrete,
+    overlay 160ms allow-discrete;
+}
+
+dialog.paa-dialog[open]::backdrop {
+  opacity: 1;
+  transition-duration: 260ms;
+}
+
+@starting-style {
+  dialog.paa-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Reducir movimiento: sin desplazamiento ni escala, queda el fundido. */
+@media (prefers-reduced-motion: reduce) {
+  dialog.paa-dialog,
+  dialog.paa-dialog[open] {
+    transform: none;
+  }
+  @starting-style {
+    dialog.paa-dialog[open] {
+      transform: none;
+    }
+  }
 }
 
 /* Custom subtle scrollbars for reading split-pane */
+.custom-scrollbar {
+  overscroll-behavior: contain;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -185,4 +296,118 @@ dialog.paa-dialog::backdrop {
     transparent calc(50% + 0.8px)
   );
   pointer-events: none;
+}
+
+/* Fundido: el respaldo de «reducir movimiento» para las entradas con desplazamiento. */
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Examen (lote B). Cambio de pregunta: entra con fundido y, solo si se pulsó «Anterior» o
+   «Siguiente», un desplazamiento corto (--dx). Con teclado o desde el mapa, solo fundido. */
+@keyframes pregunta-entra {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dx, 0px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Opciones A–D: entran escalonadas (40 ms entre una y otra, 120 ms en total, sin bloquear clics). */
+@keyframes opcion-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Letra de la opción elegida: un golpe corto de escala. */
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* La diagonal que tacha una fórmula se dibuja de izquierda a derecha. */
+@keyframes trazo {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opcion-tachada .katex::after {
+    animation: trazo 200ms var(--ease-key-salida) both;
+  }
+}
+
+/* «Reglas para escribir la respuesta»: abre y cierra con la altura animada (CSS progresivo;
+   sin soporte queda el comportamiento de siempre). */
+@media (prefers-reduced-motion: no-preference) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 250ms var(--ease-key-salida),
+      content-visibility 250ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Utilidades de pulsación (DESIGN §9, Emil: la interfaz «oye» el toque).
+   pulsa: pastillas y botones, se encoge a 0.97. pulsa-celda: celdas con borde compartido
+   (sin escala, para no separar los bordes de 0.8 px), solo pasan a gris. */
+@utility pulsa {
+  transition-property: background-color, border-color, color, transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-key);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+  }
+}
+
+@utility pulsa-celda {
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-key);
+  &:active:not(:disabled, [aria-pressed='true'], [aria-current]) {
+    background-color: var(--color-key-gris);
+  }
+}
+
+/* Red de seguridad: ninguna animación infinita nueva ignora «reducir movimiento».
+   No se pone transition-duration:0 global para conservar los fundidos de color y opacidad. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-iteration-count: 1 !important;
+  }
 }

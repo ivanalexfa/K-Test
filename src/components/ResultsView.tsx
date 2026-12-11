@@ -5,6 +5,7 @@ import { LogoKey } from './brand/LogoKey';
 import { TextoPaa } from './examen/TextoPaa';
 import { EscalaNiveles } from './progreso/EscalaNiveles';
 import { esCorrecta, parteDe } from '../estado/banco';
+import { formatoFechaHora } from './estudiante/formato';
 import { NIVEL_NINGUNO, contestadas, escalaArea, nivelDe, textoMeta } from '../estado/puntaje';
 
 interface ResultsViewProps {
@@ -14,6 +15,8 @@ interface ResultsViewProps {
   answers: Record<string, Respuesta>;
   attemptRecord?: TestAttemptRecord | null;
   onBackToPortal: () => void;
+  /** Texto del botón de volver: depende de quién mira y a dónde lo lleva. */
+  etiquetaVolver?: string;
 }
 
 type Filtro = 'todas' | ParteId | 'reforzar';
@@ -25,7 +28,7 @@ const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visib
  * su nivel; un sprint da un nivel estimado del tema, que no cuenta para el progreso. Debajo, cada
  * pregunta con la respuesta del estudiante y la clave oficial.
  */
-export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, answers, attemptRecord, onBackToPortal }) => {
+export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, answers, attemptRecord, onBackToPortal, etiquetaVolver = 'Volver' }) => {
   const [filtro, setFiltro] = useState<Filtro>('todas');
   const lista = preguntas ?? [];
 
@@ -49,11 +52,13 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
   const visibles = lista.filter((q) =>
     filtro === 'todas' ? true : filtro === 'reforzar' ? !esCorrecta(q, answers[q.id]) : q.parte === filtro,
   );
-  const fecha = attemptRecord ? new Date(attemptRecord.completedAt).toLocaleString('es-SV') : null;
+  // El intento no llegó al servidor: se encoló en este dispositivo (ExamenContext).
+  const sinGuardar = attemptRecord?.id === 'ultimo';
+  const fecha = attemptRecord ? formatoFechaHora.format(new Date(attemptRecord.completedAt)) : null;
 
   return (
     <div className="min-h-dvh bg-key-blanco text-key-tinta pb-16">
-      <header className="sticky top-0 z-30 bg-key-blanco border-b-[0.8px] border-key-negro">
+      <header data-encabezado-fijo className="sticky top-0 z-30 bg-key-blanco border-b-[0.8px] border-key-negro">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0 max-[379px]:[&_img]:h-7">
             <span className="hidden sm:inline-flex">
@@ -66,22 +71,30 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
           <button
             type="button"
             onClick={onBackToPortal}
-            className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta whitespace-nowrap transition-colors cursor-pointer shrink-0 ${foco}`}
+            className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta whitespace-nowrap cursor-pointer shrink-0 ${foco}`}
           >
             <ArrowLeft aria-hidden="true" className="w-4 h-4" />
-            <span>Volver al Portal</span>
+            <span>{etiquetaVolver}</span>
           </button>
         </div>
       </header>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+        {sinGuardar && (
+          <p
+            role="status"
+            className="border-[0.8px] border-estado-alerta bg-estado-alerta-fondo text-estado-alerta px-5 py-3.5 text-base"
+          >
+            No pudimos guardar este resultado. Se enviará solo la próxima vez que entres con conexión.
+          </p>
+        )}
         <section aria-labelledby="resultado-titulo" className="border-[0.8px] border-key-negro">
           <div className="bg-key-azul text-key-blanco px-6 sm:px-9 py-7 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="min-w-0">
               <p className="text-sm font-medium">
                 {fecha ? `${attemptRecord?.userName} · ${fecha}` : esSimulacro ? 'Simulacro completo' : 'Sprint'}
               </p>
-              <h1 id="resultado-titulo" className="font-display text-2xl sm:text-3xl font-bold mt-2 text-balance">
+              <h1 id="resultado-titulo" className="font-display text-h1-movil sm:text-h1 font-semibold mt-2 text-balance">
                 {attemptRecord ? attemptRecord.modeTitle : 'Resultados'}
               </h1>
               <p className="mt-2 text-sm">
@@ -155,7 +168,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
                     type="button"
                     aria-pressed={filtro === id}
                     onClick={() => setFiltro(id)}
-                    className={`h-10 px-3.5 -ml-[0.8px] first:ml-0 border-[0.8px] text-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+                    className={`h-11 px-3.5 -ml-[0.8px] first:ml-0 border-[0.8px] text-sm pulsa-celda cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
                       filtro === id
                         ? 'bg-key-azul text-key-blanco border-key-azul'
                         : 'bg-key-blanco text-key-tinta border-key-negro hover:bg-key-gris-claro'
@@ -167,6 +180,10 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               </div>
             )}
           </div>
+
+          <p role="status" className="sr-only">
+            {preguntas ? `${visibles.length} ${visibles.length === 1 ? 'pregunta' : 'preguntas'}` : ''}
+          </p>
 
           {!preguntas ? (
             <p className="bg-key-gris-claro p-5 text-key-texto">
@@ -197,7 +214,7 @@ const PreguntaResuelta: React.FC<{ pregunta: PreguntaPaa; respuesta?: string }> 
           {parteDe(q.parte).titulo} · {q.numero}
         </span>
         <span
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-[0.8px] text-xs font-bold ${
+          className={`inline-flex items-center gap-1 px-2.5 py-1 border-[0.8px] text-sm font-bold ${
             bien
               ? 'bg-estado-exito-fondo text-estado-exito border-estado-exito'
               : respuesta
@@ -234,12 +251,17 @@ const PreguntaResuelta: React.FC<{ pregunta: PreguntaPaa; respuesta?: string }> 
                         : 'border-key-negro bg-key-blanco text-key-texto'
                   }`}
                 >
-                  <span className="w-6 h-6 font-mono-num font-bold text-xs flex items-center justify-center shrink-0 border-[0.8px] border-current">
+                  <span className="w-6 h-6 font-mono-num font-bold text-nota flex items-center justify-center shrink-0 border-[0.8px] border-current">
                     {opt.id}
                   </span>
                   <span className="flex-1 pt-0.5">
                     <TextoPaa texto={opt.texto} enLinea />
                   </span>
+                  {(esClave || esSuya) && (
+                    <span className="ml-auto shrink-0 pt-0.5 text-sm font-semibold">
+                      {esClave && esSuya ? 'Tu respuesta · Correcta' : esClave ? 'Correcta' : 'Tu respuesta'}
+                    </span>
+                  )}
                 </div>
               );
             })}

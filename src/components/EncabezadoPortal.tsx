@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router';
-import { LogOut } from 'lucide-react';
 import { LogoKey } from './brand/LogoKey';
 
 /**
@@ -28,7 +27,7 @@ interface Props {
 
 const claseCelda = (activa: boolean) =>
   `flex items-center justify-center h-11 px-3 sm:px-5 text-sm sm:text-base whitespace-nowrap
-   border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 transition-colors duration-200
+   border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 pulsa-celda
    focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul
    ${activa ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'}`;
 
@@ -50,7 +49,7 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
     ));
 
   return (
-    <header className="sticky top-0 z-40 bg-key-blanco border-b-[0.8px] border-key-negro">
+    <header data-encabezado-fijo className="sticky top-0 z-40 bg-key-blanco border-b-[0.8px] border-key-negro">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
         <div className="h-16 lg:h-20 flex items-center justify-between gap-4">
           <Link
@@ -79,9 +78,9 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
             <button
               type="button"
               onClick={onSalir}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              data-aviso-salida
+              className="inline-flex items-center gap-2 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
-              <LogOut aria-hidden="true" className="h-4 w-4" />
               Salir
             </button>
           </div>
@@ -93,7 +92,7 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
           className="lg:hidden grid pb-3"
           style={{ gridTemplateColumns: `repeat(${menu.length}, minmax(0, 1fr))` }}
         >
-          {celdas('!px-1 text-[13px] min-[380px]:text-sm')}
+          {celdas('!px-1 text-nota min-[380px]:text-sm')}
         </nav>
       </div>
     </header>

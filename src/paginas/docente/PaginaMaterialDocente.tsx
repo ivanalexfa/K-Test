@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Paperclip, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Paperclip } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
 import { TituloPagina, Vacio } from '../../components/estudiante/piezas';
@@ -27,17 +27,19 @@ export const PaginaMaterialDocente: React.FC = () => {
         titulo="Material"
         accion={
           <BotonPastilla to={rutas.materialNuevo}>
-            <Plus aria-hidden="true" className="w-5 h-5 mr-1.5" />
             Publicar material
           </BotonPastilla>
         }
       />
 
-      {aviso && (
-        <p role="status" className="mt-6 bg-estado-exito-fondo text-estado-exito px-4 py-3 text-sm font-semibold">
+      {/* Hueco reservado: el aviso no empuja la lista, solo cambia su opacidad. */}
+      <div className="mt-6 min-h-[3rem]" role="status" aria-live="polite">
+        <p
+          className={`bg-estado-exito-fondo text-estado-exito px-4 py-3 text-sm font-semibold transition-opacity duration-200 ${aviso ? 'opacity-100' : 'opacity-0'}`}
+        >
           {aviso}
         </p>
-      )}
+      </div>
 
       <div className="mt-8">
         {materiales.length === 0 ? (
@@ -60,7 +62,7 @@ export const PaginaMaterialDocente: React.FC = () => {
                     {m.title}
                   </Link>
                   <p className="text-sm text-key-texto-suave">
-                    {MATERIA[m.section]} · {m.category} · <span className="font-mono-num">{m.readingTimeMinutes} min</span>{' '}
+                    {MATERIA[m.section]} · {m.category} · <span className="font-mono-num">{m.readingTimeMinutes}&nbsp;min</span>{' '}
                     · {m.authorName}
                   </p>
                   {m.attachmentName && (
@@ -73,18 +75,16 @@ export const PaginaMaterialDocente: React.FC = () => {
                 <div className="flex gap-2 shrink-0">
                   <Link
                     to={rutas.editarMaterial(m.id)}
-                    className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro transition-colors ${foco}`}
+                    className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro ${foco}`}
                   >
-                    <Pencil aria-hidden="true" className="w-4 h-4" />
                     Editar
                   </Link>
                   <button
                     type="button"
                     onClick={() => setPorEliminar(m)}
                     aria-label={`Eliminar ${m.title}`}
-                    className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[0.8px] border-estado-error text-sm font-semibold text-estado-error hover:bg-estado-error-fondo transition-colors cursor-pointer ${foco}`}
+                    className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-estado-error text-sm font-semibold text-estado-error hover:bg-estado-error-fondo cursor-pointer ${foco}`}
                   >
-                    <Trash2 aria-hidden="true" className="w-4 h-4" />
                     Eliminar
                   </button>
                 </div>
@@ -115,6 +115,7 @@ const ConfirmarEliminar: React.FC<{
   const ref = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   const [borrando, setBorrando] = useState(false);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const d = ref.current;
@@ -124,7 +125,12 @@ const ConfirmarEliminar: React.FC<{
   }, [material]);
 
   return (
-    <dialog ref={ref} aria-labelledby={titulo} onClose={onCancelar} className="paa-dialog w-[92vw] max-w-md">
+    <dialog ref={ref} aria-labelledby={titulo} onClose={() => {
+        setError(false);
+        onCancelar();
+      }}
+      className="paa-dialog w-[92vw] max-w-md"
+    >
       <div className="bg-key-blanco border-[0.8px] border-key-negro p-6">
         <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
           ¿Eliminar este material?
@@ -132,11 +138,16 @@ const ConfirmarEliminar: React.FC<{
         <p className="mt-2 text-key-texto">
           «{material?.title}» dejará de verse para tus estudiantes. No se puede deshacer.
         </p>
+        {error && (
+          <p role="alert" className="mt-3 bg-estado-error-fondo text-estado-error px-3 py-2 text-sm">
+            No se pudo eliminar. Inténtalo de nuevo.
+          </p>
+        )}
         <div className="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2">
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            className={`h-10 px-5 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
+            className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Cancelar
           </button>
@@ -145,15 +156,19 @@ const ConfirmarEliminar: React.FC<{
             disabled={borrando}
             onClick={async () => {
               setBorrando(true);
+              setError(false);
               try {
                 await onConfirmar();
+              } catch (e) {
+                console.error('Error eliminando el material:', e);
+                setError(true);
               } finally {
                 setBorrando(false);
               }
             }}
-            className={`h-10 px-5 rounded-full bg-estado-error text-sm font-semibold text-key-blanco hover:opacity-90 cursor-pointer disabled:opacity-60 ${foco}`}
+            className={`h-11 px-5 rounded-full pulsa bg-estado-error text-sm font-semibold text-key-blanco hover:opacity-90 cursor-pointer disabled:opacity-60 ${foco}`}
           >
-            {borrando ? 'Eliminando…' : 'Eliminar'}
+            {borrando ? 'Eliminando…' : 'Eliminar material'}
           </button>
         </div>
       </div>

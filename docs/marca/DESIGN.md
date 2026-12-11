@@ -183,7 +183,15 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
 
 - Hover de botones: 0.2 s, `cubic-bezier(0.175, 0.885, 0.32, 1.275)` (`--ease-key`), leve rebote.
 - Cambios de fondo: 0.2–0.3 s.
-- **Decisión K-test** (skills `frontend-design` y `web-design-guidelines`): un solo momento de movimiento orquestado por pantalla (por ejemplo, la entrada del hero); nada de animar cada sección al aparecer. Animar solo `transform` y `opacity`, nunca `transition: all`, y respetar siempre `prefers-reduced-motion`.
+- **Decisión K-test** (skills de Emil Kowalski, desde 1.8): el movimiento es vivo, pero cada movimiento tiene una razón.
+  - **Al presionar:** todo lo que se toca se hunde un poco (utilidades `pulsa` y `pulsa-celda`) y vuelve con el rebote de Key.
+  - **Ventanas:** los modales salen del centro con escala y opacidad. Entran en 260 ms y salen en 160 ms, más rápido de lo que entran.
+  - **Causa y efecto:** la opción elegida hace un «pop», y al cambiar de pregunta el enunciado entra desde el lado hacia el que avanzas. Con el teclado o el mapa solo se desvanece.
+  - **Listas:** entran en cascada corta, con 40 ms entre filas, solo las primeras filas y solo la primera vez. Nunca bloquean el clic.
+  - **Se anima solo `transform` y `opacity`**, nunca `transition: all`. Las sombras van en un pseudoelemento con opacidad.
+  - **Hover:** el efecto al pasar el cursor va solo con `(hover: hover)`, así que en celular no se dispara con el primer toque.
+  - **Reducir movimiento:** todo lo que se desplaza pasa a un fundido. Nada desaparece sin reemplazo.
+  - **Sin saltos de layout:** se reserva espacio para los avisos y los textos que se abren.
 - **Decisión K-Test, landing** (ADR landing/0002): la landing reacciona al cursor y al foco, nunca sola al hacer scroll.
   - «Empezar a practicar» crece con rebote y muestra una flecha que empuja a la derecha (`BotonPastilla flecha`, keyframe `empujon`).
   - Las celdas y fichas se levantan 6 px **siempre con sombra** (`0 18px 36px -12px rgb(0 0 0 / .35)`) y se llenan de color desde abajo. Las fichas de Key además se inclinan siguiendo el cursor, hasta unos 6°, solo con cursor y sin «reducir movimiento».
@@ -237,3 +245,4 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
   - El levantarse y la sombra al pasar el cursor van solo con `(hover: hover)`. En celular lo que se abre con el cursor ya arranca abierto.
   - «Sin responder» va en gris y no en rojo. Un intento sin respuestas dice «Aún sin nivel».
   - Nada de bordes punteados: la zona para subir archivos también lleva línea continua.
+- **1.8 (2026-12-11):** movimiento con las skills de Emil (ver §9), mejoras de Impeccable, Taste y las demás skills (estados de error visibles, «Correcta» y «Tu respuesta» en texto, escala de texto y `--size-control` de 44 px en `@theme`, textos de la interfaz en frase) y fichas de «¿Por qué estudiar en Key?» que conservan su color al pasar el cursor (#44, `feat/movimiento-emil`). Fuente de reserva «Albert Sans Reserva» (Arial ajustada a las medidas de Albert Sans) para que el texto no brinque mientras carga.

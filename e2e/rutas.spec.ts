@@ -82,13 +82,13 @@ test.describe('Estudiante', () => {
 
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Simulacro completo PAA' })).toBeVisible();
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
   });
 
   test('al recargar durante un examen permite continuar el intento guardado con sus respuestas', async ({ page }) => {
     await page.goto('/examen/sprint-r1');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     await page.getByRole('radio').first().click();
     await expect
@@ -106,7 +106,7 @@ test.describe('Estudiante', () => {
 
   test('al entregar un sprint abre /resultados/<id> y vuelve a sus resultados', async ({ page }) => {
     await page.goto('/examen/sprint-r1');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     await page.getByRole('radio').first().click();
     await page.getByRole('button', { name: /Siguiente/ }).click();
@@ -114,7 +114,7 @@ test.describe('Estudiante', () => {
     await terminarAhora(page);
 
     await expect(page).toHaveURL(/\/resultados\/att-[\w-]+$/);
-    await page.getByRole('button', { name: /Volver al Portal/ }).click();
+    await page.getByRole('button', { name: 'Volver a mis resultados' }).click();
     await expect(page).toHaveURL(/\/inicio\/resultados$/);
   });
 

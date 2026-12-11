@@ -2,7 +2,7 @@
 // Horas trabajadas por PR: del primer prompt de la tarea a la apertura del PR.
 // Cada PR guarda su propio archivo en docs/horas/<n.º>.md, así los PR nunca chocan.
 // Uso (desde la raíz del repo):
-//   node .claude/skills/trabajo/horas.mjs registrar --pr 52 [--sesion <id>]
+//   node .claude/skills/trabajo/horas.mjs registrar --pr 52 [--sesion <id>] [--pausa <minutos>]
 //   node .claude/skills/trabajo/horas.mjs estado [--sesion <id>]
 //   node .claude/skills/trabajo/horas.mjs resumen      (rehace la tabla de docs/HORAS-DE-TRABAJO.md)
 import { execFileSync } from 'node:child_process';
@@ -49,6 +49,9 @@ function promptsHumanos(archivo) {
   }
   return prompts.sort((a, b) => a - b);
 }
+
+// Pausas: no se descuentan solas (Soham revisa el trabajo sin escribir). Solo se descuenta lo
+// que él indique, con --pausa <minutos> al registrar.
 
 const gh = (...a) => JSON.parse(execFileSync('gh', a, { encoding: 'utf8' }));
 const fmtFecha = (d) => d.toLocaleDateString('es-SV', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -128,9 +131,10 @@ function main() {
   const fin = new Date(pr.createdAt);
   const inicio = inicioDeTarea(prompts, fin, pr.number);
   if (inicio > fin) throw new Error(`El PR #${pr.number} se abrió antes de esta sesión; regístralo desde la sesión en que se abrió.`);
-  const minutos = Math.round((fin - inicio) / 60000);
+  const pausa = Math.max(0, Number(opciones.pausa) || 0);
+  const minutos = Math.round((fin - inicio) / 60000) - pausa;
   const titulo = pr.title.replace(/\|/g, '/');
-  const datos = { pr: pr.number, titulo, rama: pr.headRefName, inicio: inicio.toISOString(), fin: fin.toISOString(), minutos, sesion: sesionId.slice(0, 8) };
+  const datos = { pr: pr.number, titulo, rama: pr.headRefName, inicio: inicio.toISOString(), fin: fin.toISOString(), minutos, pausa, sesion: sesionId.slice(0, 8) };
 
   mkdirSync(CARPETA, { recursive: true });
   writeFileSync(destino, [
@@ -143,6 +147,7 @@ function main() {
     `| Inicio | ${fmtHora(inicio)} |`,
     `| PR abierto | ${fmtHora(fin)} |`,
     `| Horas | ${fmtMin(minutos)} |`,
+    ...(pausa ? [`| Pausa descontada | ${fmtMin(pausa)} (indicada por Soham) |`] : []),
     `| Sesión | ${sesionId.slice(0, 8)} |`,
     '',
     `<!-- horas: ${JSON.stringify(datos)} -->`,

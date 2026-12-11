@@ -43,6 +43,17 @@ export const Header: React.FC<HeaderProps> = ({
   const seconds = secondsRemaining % 60;
   const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   const isLowTime = secondsRemaining <= 120;
+  // Aviso para lectores de pantalla: solo cambia al cruzar 5, 2 y 1 minuto (no cada segundo).
+  const avisoTiempo =
+    secondsRemaining <= 0
+      ? ''
+      : secondsRemaining <= 60
+        ? 'Queda 1 minuto'
+        : secondsRemaining <= 120
+          ? 'Quedan 2 minutos'
+          : secondsRemaining <= 300
+            ? 'Quedan 5 minutos'
+            : '';
   const progressPercentage = ((currentQuestionIndex + 1) / totalQuestions) * 100;
 
   return (
@@ -66,7 +77,10 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Reloj: celda con línea fina; en los últimos 2 minutos, en color de alerta */}
         <div
-          className={`flex items-center gap-1.5 h-10 px-2 sm:px-3 border-[0.8px] shrink-0 ${
+          role="timer"
+          aria-label="Tiempo restante"
+          aria-live="off"
+          className={`flex items-center gap-1.5 h-11 px-2 sm:px-3 border-[0.8px] shrink-0 ${
             isLowTime ? 'border-estado-alerta bg-estado-alerta-fondo text-estado-alerta' : 'border-key-negro'
           }`}
         >
@@ -74,14 +88,15 @@ export const Header: React.FC<HeaderProps> = ({
           {timerVisible ? (
             <span className="font-mono-num text-sm font-semibold">{formattedTime}</span>
           ) : (
-            <span className="text-xs text-key-texto-suave font-medium px-0.5">Oculto</span>
+            <span className="text-sm text-key-texto-suave font-medium px-0.5">Oculto</span>
           )}
+          {isLowTime && <span className="text-sm font-semibold max-[379px]:sr-only">Poco tiempo</span>}
           <button
             type="button"
             onClick={onToggleTimer}
             title={timerVisible ? 'Ocultar reloj' : 'Mostrar reloj'}
             aria-label={timerVisible ? 'Ocultar reloj' : 'Mostrar reloj'}
-            className="p-1 rounded-full hover:bg-key-gris-claro text-key-texto-suave hover:text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
+            className="inline-flex h-11 w-11 -mx-2.5 -my-2 items-center justify-center rounded-full pulsa hover:bg-key-gris-claro text-key-texto-suave hover:text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
           >
             {timerVisible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -94,7 +109,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenFormulaModal}
               aria-label="Fórmulas"
-              className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center gap-1.5 h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               <Sigma aria-hidden="true" className="w-4 h-4 text-key-azul" />
               <span className="hidden md:inline">Fórmulas</span>
@@ -104,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenNavigatorModal}
-            className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center gap-1.5 h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             title="Abrir mapa de preguntas"
             aria-label={`Mapa de preguntas, ${currentQuestionIndex + 1}/${totalQuestions}`}
           >
@@ -113,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
               {currentQuestionIndex + 1}/{totalQuestions}
             </span>
             {flaggedCount > 0 && (
-              <span className="hidden sm:inline-flex items-center justify-center w-5 h-5 text-xs font-bold bg-estado-alerta text-key-blanco rounded-full">
+              <span className="hidden sm:inline-flex items-center justify-center w-5 h-5 text-sm font-bold bg-estado-alerta text-key-blanco">
                 {flaggedCount}
               </span>
             )}
@@ -122,18 +137,22 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onTerminar}
-            className="inline-flex items-center h-10 px-3 sm:px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
-            Terminar<span className="hidden md:inline">&nbsp;examen</span>
+            Terminar
           </button>
         </div>
       </div>
 
+      <p role="status" className="sr-only">
+        {avisoTiempo}
+      </p>
+
       {/* Avance continuo */}
       <div className="w-full h-1 bg-key-gris overflow-hidden">
         <div
-          className="h-full bg-key-azul transition-[width] duration-300 ease-out"
-          style={{ width: `${progressPercentage}%` }}
+          className="h-full w-full origin-left bg-key-azul transition-transform duration-300 ease-key-salida"
+          style={{ transform: `scaleX(${progressPercentage / 100})` }}
           role="progressbar"
           aria-label="Avance de la sección"
           aria-valuenow={currentQuestionIndex + 1}

@@ -4,6 +4,8 @@ import { SesionProvider } from './estado/SesionContext';
 import { useSesion } from './estado/useSesion';
 import { ExamenProvider } from './estado/ExamenContext';
 import { Cargando } from './paginas/Cargando';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { PantallaError } from './components/PantallaError';
 import { PaginaAcceso } from './paginas/PaginaAcceso';
 import { PaginaLanding } from './paginas/PaginaLanding';
 import { PaginaNoEncontrada } from './paginas/PaginaNoEncontrada';
@@ -46,8 +48,19 @@ import { rutas } from './rutas';
  * | *                       | Página no encontrada (404)       | Todos        |
  */
 const Rutas: React.FC = () => {
-  const { cargando } = useSesion();
+  const { cargando, errorCarga } = useSesion();
   if (cargando) return <Cargando />;
+  // El servidor no respondió: no es «no hay sesión», así que no se manda al acceso.
+  if (errorCarga) {
+    return (
+      <PantallaError
+        titulo="No pudimos cargar K-Test"
+        mensaje="Revisa tu conexión e inténtalo de nuevo."
+        accion="Reintentar"
+        onAccion={() => window.location.reload()}
+      />
+    );
+  }
 
   return (
     <Routes>
@@ -85,11 +98,13 @@ const Rutas: React.FC = () => {
 };
 
 export const App: React.FC = () => (
-  <SesionProvider>
-    <ExamenProvider>
-      <Rutas />
-    </ExamenProvider>
-  </SesionProvider>
+  <ErrorBoundary>
+    <SesionProvider>
+      <ExamenProvider>
+        <Rutas />
+      </ExamenProvider>
+    </SesionProvider>
+  </ErrorBoundary>
 );
 
 export default App;

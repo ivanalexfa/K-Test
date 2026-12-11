@@ -1,5 +1,4 @@
 import React, { useEffect, useId, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
 
 /**
  * Confirmación antes de cerrar una parte o terminar el examen (ADR examen/0003). Dice cuántas
@@ -10,7 +9,7 @@ interface Props {
   onClose: () => void;
   titulo: string;
   mensaje: string;
-  /** Texto del botón azul, por ejemplo «Pasar a Redacción» o «Guardar y Ver Resultados». */
+  /** Texto del botón azul, por ejemplo «Pasar a Redacción» o «Guardar y ver resultados». */
   accion: string;
   respondidas: number;
   total: number;
@@ -60,7 +59,7 @@ export const SectionTransitionModal: React.FC<Props> = ({
             ['Marcadas', String(marcadas)],
           ].map(([termino, valor], i) => (
             <div key={termino} className={`p-3 ${i > 0 ? 'border-l-[0.8px] border-key-negro' : ''}`}>
-              <dt className="text-xs text-key-texto-suave">{termino}</dt>
+              <dt className="text-sm text-key-texto-suave">{termino}</dt>
               <dd className="mt-0.5 font-mono-num font-semibold text-key-tinta">{valor}</dd>
             </div>
           ))}
@@ -70,7 +69,7 @@ export const SectionTransitionModal: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="w-full sm:w-auto inline-flex items-center justify-center h-10 px-5 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Volver al examen
           </button>
@@ -80,10 +79,9 @@ export const SectionTransitionModal: React.FC<Props> = ({
               dialogRef.current?.close();
               onConfirmar();
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             {accion}
-            <ArrowRight aria-hidden="true" className="w-4 h-4" />
           </button>
         </div>
       </div>

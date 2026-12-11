@@ -61,11 +61,14 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
         </h2>
       </div>
 
-      {error && (
-        <p role="alert" className="p-3 border-[0.8px] border-estado-error bg-estado-error-fondo text-estado-error text-sm font-medium">
-          {error}
-        </p>
-      )}
+      {/* Franja reservada: el error aparece sin mover el formulario ni los botones. */}
+      <div className="min-h-[3.25rem]" aria-live="polite">
+        {error && (
+          <p role="alert" className="p-3 border-[0.8px] border-estado-error bg-estado-error-fondo text-estado-error text-sm font-medium">
+            {error}
+          </p>
+        )}
+      </div>
 
       <div>
         <label htmlFor="edit-estudiante-nombre" className="block text-sm font-medium text-key-tinta mb-1.5">
@@ -73,6 +76,8 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
         </label>
         <input
           id="edit-estudiante-nombre"
+          name="nombre"
+          autoComplete="off"
           type="text"
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
@@ -114,14 +119,14 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
           type="button"
           onClick={onCancelar}
           disabled={guardando}
-          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={guardando}
-          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-full bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco transition-colors cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
         >
           {guardando ? 'Guardando…' : 'Guardar cambios'}
         </button>

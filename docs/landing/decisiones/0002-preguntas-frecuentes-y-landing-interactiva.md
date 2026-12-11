@@ -43,7 +43,7 @@ El issue #28 pide resolver las dudas que los aspirantes le hacen a Key antes de 
   - su texto se despliega y **se queda abierto**.
 
   En celular, que no tiene cursor, el texto está abierto desde el inicio.
-- **Fichas de «¿Por qué estudiar en Key?»:** se levantan con sombra y se llenan de negro desde abajo, con un marco de 6 px del color de la ficha. Además se inclinan siguiendo el cursor, hasta unos 6°.
+- **Fichas de «¿Por qué estudiar en Key?»:** se levantan con sombra y muestran un marco negro fino a 6 px del borde. Conservan su color de carrera (Soham, 2026-12-11: ya no se llenan de negro). Además se inclinan siguiendo el cursor, hasta unos 6°.
 - **Todo lo que se levanta lleva sombra.** Sin sombra, el bloque levantado deja un hueco que se ve raro.
 - **Títulos de sección en peso 500**, como Key. El titular del hero sigue en 700.
 - Con «reducir movimiento» nada se mueve ni se inclina: las respuestas y los rellenos aparecen sin animación. Sin cursor, la inclinación no se activa.

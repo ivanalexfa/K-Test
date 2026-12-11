@@ -12,3 +12,9 @@ export const formatoFecha = new Intl.DateTimeFormat('es-SV', {
   month: 'short',
   year: 'numeric',
 });
+
+/** Fecha y hora del resultado: «10 nov 2026, 3:45 p. m.». */
+export const formatoFechaHora = new Intl.DateTimeFormat('es-SV', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+});

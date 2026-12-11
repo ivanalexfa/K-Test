@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
-import { ChevronLeft, ChevronRight, LayoutGrid, CheckCircle2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react';
 import { Header } from '../components/Header';
 import { VistaPregunta } from '../components/examen/VistaPregunta';
 import { TextoPaa } from '../components/examen/TextoPaa';
@@ -33,6 +33,7 @@ export const PaginaExamen: React.FC = () => {
     return (
       <EmpezarExamen
         titulo={tituloDeExamen(clave)}
+        etiquetaEmpezar={definicion.sprint ? 'Empezar sprint' : 'Empezar simulacro'}
         borrador={borrador}
         onEmpezar={() => examen.iniciar(definicion.modo, definicion.sprint)}
         onContinuar={() => examen.reanudarBorrador(clave)}
@@ -44,10 +45,11 @@ export const PaginaExamen: React.FC = () => {
 
 const EmpezarExamen: React.FC<{
   titulo: string;
+  etiquetaEmpezar: string;
   borrador: BorradorExamen | null;
   onEmpezar: () => void;
   onContinuar: () => void;
-}> = ({ titulo, borrador, onEmpezar, onContinuar }) => {
+}> = ({ titulo, etiquetaEmpezar, borrador, onEmpezar, onContinuar }) => {
   const hayProgreso = Boolean(
     borrador && (!borrador.enIntro || Object.keys(borrador.respuestas).length > 0 || borrador.parteIdx > 0),
   );
@@ -56,7 +58,7 @@ const EmpezarExamen: React.FC<{
   return (
     <main className="min-h-dvh flex items-center justify-center bg-key-blanco px-5">
       <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-negro p-8 space-y-6 text-center">
-        <h1 className="text-2xl font-semibold text-key-tinta text-balance">{titulo}</h1>
+        <h1 className="text-h1-movil sm:text-h1 font-semibold text-key-tinta text-balance">{titulo}</h1>
         {hayProgreso ? (
           <div className="border-[0.8px] border-key-negro bg-key-gris-claro px-4 py-3 text-sm text-key-tinta">
             <p className="font-semibold">Tienes un intento guardado</p>
@@ -75,7 +77,7 @@ const EmpezarExamen: React.FC<{
             <button
               type="button"
               onClick={onContinuar}
-              className="h-12 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="h-12 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               Continuar intento guardado
             </button>
@@ -85,15 +87,15 @@ const EmpezarExamen: React.FC<{
             onClick={onEmpezar}
             className={
               hayProgreso
-                ? 'h-12 rounded-full border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
-                : 'h-12 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
+                ? 'h-12 rounded-full pulsa border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
+                : 'h-12 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
             }
           >
-            Empezar examen
+            {etiquetaEmpezar}
           </button>
           <Link
             to={rutas.pruebas}
-            className="h-12 inline-flex items-center justify-center rounded-full border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="h-12 inline-flex items-center justify-center rounded-full pulsa border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Volver a mis pruebas
           </Link>
@@ -120,13 +122,13 @@ const InstruccionesParte: React.FC = () => {
           <p className="text-sm text-key-texto-suave">
             {sprint ? `Sprint ${sprint.code}` : `Parte ${numeroParte} de ${totalPartes}`}
           </p>
-          <h1 className="mt-1 text-[32px] leading-10 font-semibold text-key-tinta">
+          <h1 className="mt-1 text-h1-movil sm:text-h1 font-semibold text-key-tinta">
             {sprint ? sprint.title : parte.titulo}
           </h1>
           <dl className="mt-6 grid grid-cols-2 max-w-sm border-[0.8px] border-key-negro">
             <div className="px-5 py-3">
               <dt className="text-sm text-key-texto-suave">Tiempo</dt>
-              <dd className="font-mono-num text-2xl font-semibold text-key-tinta">{minutos} min</dd>
+              <dd className="font-mono-num text-2xl font-semibold text-key-tinta">{minutos}&nbsp;min</dd>
             </div>
             <div className="px-5 py-3 border-l-[0.8px] border-key-negro">
               <dt className="text-sm text-key-texto-suave">Ejercicios</dt>
@@ -144,10 +146,21 @@ const InstruccionesParte: React.FC = () => {
           <button
             type="button"
             onClick={comenzarParte}
-            className="mt-8 h-[52px] px-8 rounded-full bg-key-azul hover:bg-key-azul-hover text-[17px] font-semibold text-key-blanco transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="mt-8 h-[52px] px-8 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-boton-grande font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Empezar {sprint ? 'sprint' : parte.titulo}
           </button>
+          {/* Lo que el examen hace solo, dicho antes de que sorprenda (avance automático y atajos). */}
+          <div className="mt-6 max-w-prose space-y-1 text-sm text-key-texto-suave">
+            <p>Al responder pasas a la siguiente pregunta. Puedes apagarlo en el mapa de preguntas.</p>
+            <p className="max-lg:hidden">Atajos: A a D responde, flechas cambian de pregunta.</p>
+          </div>
+          <Link
+            to={rutas.pruebas}
+            className="mt-4 inline-flex items-center min-h-11 text-sm font-semibold text-key-tinta hover:underline underline-offset-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          >
+            Volver a mis pruebas
+          </Link>
         </div>
       </main>
     </div>
@@ -212,10 +225,28 @@ const ExamenEnCurso: React.FC = () => {
     [pregunta.id],
   );
 
+  /*
+   * Cambio de pregunta: con «Anterior» y «Siguiente» la nueva entra con fundido y un desplazamiento
+   * corto hacia el lado del avance; con teclado, avance automático o mapa, solo fundido (Emil: lo que
+   * se hace por teclado no debe moverse). `dir` lo lee la pregunta al montarse.
+   */
+  const [dir, setDir] = useState<-1 | 0 | 1>(0);
+  const irFundido = useCallback(
+    (i: number) => {
+      setDir(0);
+      irAPregunta(i);
+    },
+    [irAPregunta],
+  );
+  const irDeslizando = (i: number) => {
+    setDir(i > indice ? 1 : i < indice ? -1 : 0);
+    irAPregunta(i);
+  };
+
   const avanzar = useCallback(() => {
-    if (indice < preguntas.length - 1) irAPregunta(indice + 1);
+    if (indice < preguntas.length - 1) irFundido(indice + 1);
     else setCierreParte(true);
-  }, [indice, preguntas.length, irAPregunta]);
+  }, [indice, preguntas.length, irFundido]);
 
   const responderYAvanzar = useCallback(
     (respuesta: string) => {
@@ -249,15 +280,15 @@ const ExamenEnCurso: React.FC = () => {
         responderYAvanzar(letra);
       } else if (e.key === 'ArrowRight' && indice < preguntas.length - 1) {
         e.preventDefault();
-        irAPregunta(indice + 1);
+        irFundido(indice + 1);
       } else if (e.key === 'ArrowLeft' && indice > 0) {
         e.preventDefault();
-        irAPregunta(indice - 1);
+        irFundido(indice - 1);
       }
     };
     window.addEventListener('keydown', alPresionar);
     return () => window.removeEventListener('keydown', alPresionar);
-  }, [pregunta.tipo, indice, preguntas.length, irAPregunta, responderYAvanzar, avanzar]);
+  }, [pregunta.tipo, indice, preguntas.length, irFundido, responderYAvanzar, avanzar]);
 
   const respondidas = preguntas.filter((q) => Boolean(respuestas[q.id])).length;
   const marcadasCount = preguntas.filter((q) => Boolean(marcadas[q.id])).length;
@@ -289,16 +320,26 @@ const ExamenEnCurso: React.FC = () => {
       />
 
       <main className="flex-1 min-h-0">
-        <VistaPregunta
+        <div
           key={pregunta.id}
-          pregunta={pregunta}
-          posicion={indice + 1}
-          total={preguntas.length}
-          respuesta={respuestas[pregunta.id]}
-          marcada={Boolean(marcadas[pregunta.id])}
-          onResponder={responderYAvanzar}
-          onMarcar={alternarMarca}
-        />
+          data-entrada-pregunta
+          style={{ '--dx': `${dir * 16}px` } as React.CSSProperties}
+          className={`h-full ${
+            dir === 0
+              ? 'animate-[aparece_200ms_both]'
+              : 'motion-safe:animate-[pregunta-entra_220ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both]'
+          }`}
+        >
+          <VistaPregunta
+            pregunta={pregunta}
+            posicion={indice + 1}
+            total={preguntas.length}
+            respuesta={respuestas[pregunta.id]}
+            marcada={Boolean(marcadas[pregunta.id])}
+            onResponder={responderYAvanzar}
+            onMarcar={alternarMarca}
+          />
+        </div>
       </main>
 
       <footer className="shrink-0 bg-key-blanco border-t-[0.8px] border-key-negro">
@@ -306,8 +347,8 @@ const ExamenEnCurso: React.FC = () => {
           <button
             type="button"
             disabled={indice === 0}
-            onClick={() => irAPregunta(Math.max(0, indice - 1))}
-            className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta disabled:opacity-40 disabled:pointer-events-none"
+            onClick={() => irDeslizando(Math.max(0, indice - 1))}
+            className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta disabled:opacity-40 disabled:pointer-events-none"
           >
             <ChevronLeft aria-hidden="true" className="w-4 h-4" />
             <span className="max-[379px]:sr-only">Anterior</span>
@@ -329,8 +370,8 @@ const ExamenEnCurso: React.FC = () => {
           {!esUltima ? (
             <button
               type="button"
-              onClick={() => irAPregunta(Math.min(preguntas.length - 1, indice + 1))}
-              className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
+              onClick={() => irDeslizando(Math.min(preguntas.length - 1, indice + 1))}
+              className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
             >
               <span>Siguiente</span>
               <ChevronRight aria-hidden="true" className="w-4 h-4" />
@@ -339,10 +380,9 @@ const ExamenEnCurso: React.FC = () => {
             <button
               type="button"
               onClick={() => setCierreParte(true)}
-              className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
+              className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
             >
-              <CheckCircle2 aria-hidden="true" className="w-4 h-4" />
-              <span>{siguiente ? `Terminar ${parte.titulo}` : 'Entregar y Guardar'}</span>
+              <span>{siguiente ? `Terminar ${parte.titulo}` : 'Entregar y guardar'}</span>
             </button>
           )}
         </div>
@@ -358,7 +398,7 @@ const ExamenEnCurso: React.FC = () => {
         currentQuestionIndex={indice}
         answers={respuestas}
         flaggedQuestions={marcadas}
-        onSelectQuestionIndex={irAPregunta}
+        onSelectQuestionIndex={irFundido}
         onRequestFinishSection={() => setCierreParte(true)}
         autoAvance={autoAvance}
         onCambiarAutoAvance={cambiarAutoAvance}
@@ -373,7 +413,7 @@ const ExamenEnCurso: React.FC = () => {
             ? `Después ya no podrás volver a ${parte.titulo}.`
             : 'Verás tu puntaje y el solucionario.'
         }
-        accion={siguiente ? `Pasar a ${siguiente.titulo}` : 'Guardar y Ver Resultados'}
+        accion={siguiente ? `Pasar a ${siguiente.titulo}` : 'Guardar y ver resultados'}
         respondidas={respondidas}
         total={preguntas.length}
         marcadas={marcadasCount}
