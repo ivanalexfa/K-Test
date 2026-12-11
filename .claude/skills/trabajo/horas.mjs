@@ -2,7 +2,7 @@
 // Horas trabajadas por PR: del primer prompt de la tarea a la apertura del PR.
 // Cada PR guarda su propio archivo en docs/horas/<n.º>.md, así los PR nunca chocan.
 // Uso (desde la raíz del repo):
-//   node .claude/skills/trabajo/horas.mjs registrar --pr 52 [--sesion <id>]
+//   node .claude/skills/trabajo/horas.mjs registrar --pr 52 [--sesion <id>] [--pausa <minutos>]
 //   node .claude/skills/trabajo/horas.mjs estado [--sesion <id>]
 //   node .claude/skills/trabajo/horas.mjs resumen      (rehace la tabla de docs/HORAS-DE-TRABAJO.md)
 import { execFileSync } from 'node:child_process';
@@ -50,27 +50,8 @@ function promptsHumanos(archivo) {
   return prompts.sort((a, b) => a - b);
 }
 
-// Pausas: un hueco de más de 30 min sin actividad en la conversación (ni prompts ni herramientas
-// ni agentes) no cuenta como trabajo. Se descuenta solo.
-const PAUSA_MIN = 30;
-function marcas(archivo) {
-  const t = [];
-  for (const linea of readFileSync(archivo, 'utf8').split('\n')) {
-    if (!linea.trim()) continue;
-    try { const e = JSON.parse(linea); if (e.timestamp) t.push(new Date(e.timestamp)); } catch { /* línea rota */ }
-  }
-  return t.sort((a, b) => a - b);
-}
-function tiempoActivo(archivo, inicio, fin) {
-  const t = [inicio, ...marcas(archivo).filter((d) => d > inicio && d < fin), fin];
-  let activo = 0;
-  for (let i = 1; i < t.length; i++) {
-    const hueco = (t[i] - t[i - 1]) / 60000;
-    if (hueco <= PAUSA_MIN) activo += hueco;
-  }
-  const total = (fin - inicio) / 60000;
-  return { minutos: Math.round(activo), pausa: Math.round(total - activo) };
-}
+// Pausas: no se descuentan solas (Soham revisa el trabajo sin escribir). Solo se descuenta lo
+// que él indique, con --pausa <minutos> al registrar.
 
 const gh = (...a) => JSON.parse(execFileSync('gh', a, { encoding: 'utf8' }));
 const fmtFecha = (d) => d.toLocaleDateString('es-SV', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -133,8 +114,7 @@ function main() {
   if (modo === 'estado') {
     const ahora = new Date();
     const inicio = inicioDeTarea(prompts, ahora);
-    const { minutos, pausa } = tiempoActivo(archivo, inicio, ahora);
-    console.log(`Tarea actual: desde ${fmtHora(inicio)}, van ${fmtMin(minutos)}${pausa ? ` (sin ${fmtMin(pausa)} de pausa)` : ''} (sesión ${sesionId.slice(0, 8)}).`);
+    console.log(`Tarea actual: desde ${fmtHora(inicio)}, van ${fmtMin(Math.round((ahora - inicio) / 60000))} (sesión ${sesionId.slice(0, 8)}).`);
     return;
   }
   if (modo !== 'registrar' || !opciones.pr) {
@@ -151,7 +131,8 @@ function main() {
   const fin = new Date(pr.createdAt);
   const inicio = inicioDeTarea(prompts, fin, pr.number);
   if (inicio > fin) throw new Error(`El PR #${pr.number} se abrió antes de esta sesión; regístralo desde la sesión en que se abrió.`);
-  const { minutos, pausa } = tiempoActivo(archivo, inicio, fin);
+  const pausa = Math.max(0, Number(opciones.pausa) || 0);
+  const minutos = Math.round((fin - inicio) / 60000) - pausa;
   const titulo = pr.title.replace(/\|/g, '/');
   const datos = { pr: pr.number, titulo, rama: pr.headRefName, inicio: inicio.toISOString(), fin: fin.toISOString(), minutos, pausa, sesion: sesionId.slice(0, 8) };
 
@@ -166,7 +147,7 @@ function main() {
     `| Inicio | ${fmtHora(inicio)} |`,
     `| PR abierto | ${fmtHora(fin)} |`,
     `| Horas | ${fmtMin(minutos)} |`,
-    ...(pausa ? [`| Pausas descontadas | ${fmtMin(pausa)} (huecos de más de ${PAUSA_MIN} min sin actividad) |`] : []),
+    ...(pausa ? [`| Pausa descontada | ${fmtMin(pausa)} (indicada por Soham) |`] : []),
     `| Sesión | ${sesionId.slice(0, 8)} |`,
     '',
     `<!-- horas: ${JSON.stringify(datos)} -->`,
