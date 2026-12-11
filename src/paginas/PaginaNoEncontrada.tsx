@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { EncabezadoPublico } from '../components/landing/EncabezadoPublico';
 import { useSesion } from '../estado/useSesion';
 import { rutaDeRol, rutas } from '../rutas';
+import { useTituloPagina } from '../hooks/useTituloPagina';
 
 /**
  * Página 404 propia (ADR general/0006): bloque azul con el «404» y la barra negra que
@@ -15,11 +16,14 @@ const ENTRADA = 'motion-safe:animate-[entrada_700ms_var(--ease-key-salida)_both]
 export const PaginaNoEncontrada: React.FC = () => {
   const { usuario } = useSesion();
 
+  useTituloPagina('Página no encontrada');
   useEffect(() => {
-    const anterior = document.title;
-    document.title = 'Página no encontrada · K-Test';
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex';
+    document.head.appendChild(meta);
     return () => {
-      document.title = anterior;
+      meta.remove();
     };
   }, []);
 

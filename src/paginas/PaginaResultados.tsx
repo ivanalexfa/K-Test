@@ -8,6 +8,7 @@ import { apiFetchAttemptById } from '../services/api';
 import { preguntasDeIntento, preguntasDelExamen } from '../estado/banco';
 import { rutas } from '../rutas';
 import type { TestAttemptRecord } from '../types/exam';
+import { useTituloPagina } from '../hooks/useTituloPagina';
 
 /**
  * Resultados y solucionario de un intento: /resultados/<id>.
@@ -17,6 +18,7 @@ import type { TestAttemptRecord } from '../types/exam';
  * `/resultados/ultimo` muestra el examen recién entregado si no se pudo guardar.
  */
 export const PaginaResultados: React.FC = () => {
+  useTituloPagina('Resultado');
   const { intentoId = '' } = useParams();
   const { usuario, intentos } = useSesion();
   const { ultimoResultado } = useExamen();

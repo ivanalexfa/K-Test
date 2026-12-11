@@ -110,7 +110,7 @@ Plan para cerrar los issues abiertos de Soham, aprobado el 10 de diciembre. Cada
 | 1 | [#24](https://github.com/ivanalexfa/K-Test/issues/24) Colores y fuentes Key: manuales visuales de Key y de K-Test | `docs/manuales-marca` | — | 0,5 | En PR [#50](https://github.com/ivanalexfa/K-Test/pull/50) |
 | 2 | [#42](https://github.com/ivanalexfa/K-Test/issues/42) Página 404 (diseño B, bloque azul) | `feat/pagina-404` | — | 2 | En PR [#51](https://github.com/ivanalexfa/K-Test/pull/51) |
 | 3 | [#28](https://github.com/ivanalexfa/K-Test/issues/28) FAQ en la landing y landing interactiva | `feat/landing-faq` | preguntas y respuestas de Soham | 2 | En PR [#53](https://github.com/ivanalexfa/K-Test/pull/53) |
-| 4 | [#41](https://github.com/ivanalexfa/K-Test/issues/41) SEO | `feat/seo` | — | 3 | Pendiente |
+| 4 | [#41](https://github.com/ivanalexfa/K-Test/issues/41) SEO (imagen B, títulos y robots) | `feat/seo` | — | 3 | En PR |
 | 5 | [#44](https://github.com/ivanalexfa/K-Test/issues/44) Skills de diseño y revisión | `chore/skills-diseno`, `feat/pulido-diseno` | — | 6 | Pendiente |
 | 6 | [#25](https://github.com/ivanalexfa/K-Test/issues/25) Formato de pregunta con feedback | `feat/formato-feedback` | — | 3 | Pendiente |
 | 7 | [#46](https://github.com/ivanalexfa/K-Test/issues/46) 9 sprints con feedback | `feat/sprints-propios` | #25 | 12 | Pendiente |
