@@ -1,9 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, LazyMotion, MotionConfig, useReducedMotion } from 'motion/react';
 import { useLocation, useNavigationType, type Location } from 'react-router';
 import { ContextoMovimiento, type Movimiento } from './contexto';
 import { calcularDireccion, claveDeZona, SIN_DIRECCION, type Direccion } from './direccion';
-import { FantasmaOrigen } from './FantasmaOrigen';
 import { decidirOrigen, registrarOrigenes, type DecisionOrigen } from './origen';
 import { PantallaAnimada } from './PantallaAnimada';
 
@@ -48,14 +47,13 @@ export const TransicionRutas: React.FC<Props> = ({ children }) => {
 
   const pop = tipoNavegacion === 'POP';
   const { tipo, lado } = ultima.direccion;
-  // Con «reducir movimiento» no hay caja que crezca: queda el fundido corto.
+  // Con «reducir movimiento» la pantalla no crece ni se encoge: queda el fundido corto.
   const modoOrigen = reducir ? null : (ultima.origen?.modo ?? null);
+  const datosOrigen = reducir ? null : (ultima.origen?.origen ?? null);
   const movimiento = useMemo<Movimiento>(
-    () => ({ tipo, lado, reducir, pop, origen: modoOrigen }),
-    [tipo, lado, reducir, pop, modoOrigen],
+    () => ({ tipo, lado, reducir, pop, origen: modoOrigen, datosOrigen }),
+    [tipo, lado, reducir, pop, modoOrigen, datosOrigen],
   );
-  const [terminado, setTerminado] = useState('');
-  const alTerminarFantasma = useCallback(() => setTerminado(ubicacion.key), [ubicacion.key]);
   useEffect(() => registrarOrigenes(), []);
   const zona = claveDeZona(ubicacion.pathname);
 
@@ -77,14 +75,6 @@ export const TransicionRutas: React.FC<Props> = ({ children }) => {
               </PantallaAnimada>
             </AnimatePresence>
           </div>
-          {modoOrigen && ultima.origen && terminado !== ultima.key && (
-            <FantasmaOrigen
-              key={ultima.key}
-              modo={modoOrigen}
-              origen={ultima.origen.origen}
-              alTerminar={alTerminarFantasma}
-            />
-          )}
         </ContextoMovimiento.Provider>
       </MotionConfig>
     </LazyMotion>

@@ -204,14 +204,38 @@ test.describe('Transiciones entre pantallas', () => {
     });
   });
 
-  test.describe('Transformación de contenedor (desde lo que se toca)', () => {
-    const clipPath = (page: Page, modo: string) =>
-      page.evaluate(
-        (m) => getComputedStyle(document.querySelector(`[data-fantasma-origen="${m}"]`)!).clipPath,
-        modo,
-      );
+  test.describe('Transformación de contenedor (la pantalla real crece desde lo que se toca)', () => {
+    // Estas pruebas miden cuadros: si la máquina se atasca justo al animar, el resorte ya terminó.
+    test.describe.configure({ retries: 2 });
 
-    test('«Empezar simulacro» abre el examen desde el botón y «Volver» lo encoge hacia él', async ({ page }) => {
+    /** Mide cada cuadro la pantalla que `selector` señala: su transform y su recorte. */
+    async function medirPantalla(page: Page, selector: string) {
+      await page.evaluate((sel) => {
+        const w = window as unknown as { __pantalla: { escala: number; recorte: string; caja: DOMRect }[]; __midiendoP: boolean };
+        w.__pantalla = [];
+        w.__midiendoP = true;
+        const tomar = () => {
+          const el = document.querySelector(sel);
+          if (el) {
+            const estilo = getComputedStyle(el);
+            const matriz = estilo.transform === 'none' ? [1] : estilo.transform.replace(/matrix\(|\)/g, '').split(',').map(Number);
+            w.__pantalla.push({ escala: matriz[0], recorte: estilo.clipPath, caja: el.getBoundingClientRect() });
+          }
+          if (w.__midiendoP) requestAnimationFrame(tomar);
+        };
+        requestAnimationFrame(tomar);
+      }, selector);
+    }
+    async function pararPantalla(page: Page) {
+      return page.evaluate(() => {
+        const w = window as unknown as { __pantalla: { escala: number; recorte: string; caja: DOMRect }[]; __midiendoP: boolean };
+        w.__midiendoP = false;
+        return w.__pantalla;
+      });
+    }
+    const sinFantasma = (page: Page) => expect(page.locator('[data-fantasma-origen]')).toHaveCount(0);
+
+    test('«Empezar simulacro» abre el examen: la pantalla real crece desde el botón y «Volver» la encoge hacia él', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio');
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
@@ -219,48 +243,76 @@ test.describe('Transiciones entre pantallas', () => {
       const caja = (await boton.boundingBox())!;
 
       await empezarAMedir(page);
+      await medirPantalla(page, '[data-pantalla="examen"]');
       await boton.click();
       await expect(page).toHaveURL(/\/examen\/simulacro$/);
-      // El fantasma nace con el recorte de la caja tocada y no desliza nada en x.
-      const fantasma = page.locator('[data-fantasma-origen="desde-origen"]');
-      await expect(fantasma).toBeAttached();
-      expect(await clipPath(page, 'desde-origen')).toMatch(/inset/);
       await expect(page.locator('[data-pantalla="examen"]')).toHaveAttribute('data-transicion', 'desde-origen');
-      await expect(fantasma).toHaveCount(0, { timeout: 3000 });
+      await sinFantasma(page);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(0, { timeout: 3000 });
+      // Con la animación terminada la pantalla está en su sitio, sin recorte ni escala.
+      await expect
+        .poll(() => page.evaluate(() => getComputedStyle(document.querySelector('[data-pantalla="examen"]')!).clipPath), { timeout: 3000 })
+        .toBe('none');
+      const abre = await pararPantalla(page);
       const medidas = await terminarDeMedir(page);
       expect(medidas.every((m) => m.ancho <= 0)).toBe(true);
-      expect(medidas.every((m) => m.transforms.every(sinTransform))).toBe(true);
-      expect(caja.width).toBeGreaterThan(0);
-
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await expect(page.locator('main [data-pantalla], [data-pantalla="examen"]')).toHaveCount(1);
-      // Con la animación terminada nada tapa la página.
+      // Arrancó sobre la caja del botón: más chica y recortada con esquinas redondeadas.
+      expect(abre.length).toBeGreaterThan(3);
+      expect(abre.some((f) => f.escala < 0.9 && /inset/.test(f.recorte) && /round/.test(f.recorte))).toBe(true);
+      const primera = abre.find((f) => f.escala < 0.9)!;
+      expect(Math.abs(primera.caja.left - caja.x)).toBeLessThan(caja.width * 3 + 40);
+      expect((await page.locator('[data-pantalla="examen"]').boundingBox())!.width).toBeGreaterThan(300);
       await expect(page.getByRole('link', { name: 'Volver a mis pruebas' })).toBeVisible();
 
+      // Al volver, la misma pantalla del examen se encoge (ya no hay capa de color).
+      await medirPantalla(page, '[data-pantalla="examen"]');
       await page.goBack();
       await expect(page).toHaveURL(/\/inicio$/);
       await expect(page.locator('[data-pantalla="estudiante"]')).toHaveAttribute('data-transicion', 'hacia-origen');
-      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await sinFantasma(page);
+      await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(0, { timeout: 3000 });
+      const cierra = await pararPantalla(page);
+      expect(cierra.some((f) => f.escala < 0.9 && /inset/.test(f.recorte))).toBe(true);
       await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(1);
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
     });
 
-    test('al entregar un sprint la pantalla se encoge hacia «Empezar» y aparece el resultado', async ({ page }) => {
+    test('al entregar un sprint la pantalla real se encoge hacia «Empezar» y aparece el resultado', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio/pruebas');
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await page.getByRole('button', { name: /Números y operaciones/ }).first().click();
       await expect(page).toHaveURL(/\/examen\//);
-      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(0, { timeout: 3000 });
+      await expect
+        .poll(() => page.evaluate(() => getComputedStyle(document.querySelector('[data-pantalla="examen"]')!).clipPath), { timeout: 3000 })
+        .toBe('none');
       await empezarParte(page);
+      await medirPantalla(page, '[data-pantalla="examen"]');
       await terminarAhora(page);
       await expect(page).toHaveURL(/\/resultados\//);
       await expect(page.locator('[data-pantalla="resultados"]')).toHaveAttribute('data-transicion', 'hacia-origen');
-      await expect(page.locator('[data-fantasma-origen="hacia-origen"]')).toBeAttached();
-      expect(await clipPath(page, 'hacia-origen')).toMatch(/inset/);
-      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await sinFantasma(page);
+      await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(0, { timeout: 3000 });
+      const cierra = await pararPantalla(page);
+      expect(cierra.some((f) => f.escala < 0.9 && /inset/.test(f.recorte))).toBe(true);
       await expect(page.locator('[data-pantalla="resultados"]')).toHaveCount(1);
-      await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(0);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    });
+
+    test('la pantalla que sale queda inerte mientras se encoge', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto('/inicio');
+      await page.getByRole('button', { name: 'Empezar simulacro' }).click();
+      await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(0, { timeout: 3000 });
+      await page.goBack();
+      const saliendo = page.locator('[data-pantalla="examen"]');
+      if (await saliendo.count()) {
+        await expect(saliendo).toHaveAttribute('data-saliendo', 'hacia-origen');
+        await expect(saliendo).toHaveAttribute('aria-hidden', 'true');
+      }
+      await expect(saliendo).toHaveCount(0, { timeout: 3000 });
     });
 
     test('en la landing «Empezar a practicar» abre «Entrar» desde el botón y al volver se encoge', async ({ page }) => {
@@ -269,21 +321,43 @@ test.describe('Transiciones entre pantallas', () => {
       await page.goto('/');
       await page.getByRole('link', { name: /Empezar a practicar/ }).first().click();
       await expect(page).toHaveURL(/\/entrar$/);
-      await expect(page.locator('[data-fantasma-origen="desde-origen"]')).toBeAttached();
       await expect(page.locator('[data-pantalla="entrar"]')).toHaveAttribute('data-transicion', 'desde-origen');
-      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await expect(page.locator('[data-pantalla="landing"]')).toHaveCount(0, { timeout: 3000 });
+      await sinFantasma(page);
       await page.goBack();
       await expect(page).toHaveURL(/\/$/);
       await expect(page.locator('[data-pantalla="landing"]')).toHaveAttribute('data-transicion', 'hacia-origen');
-      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0, { timeout: 3000 });
+      await expect(page.locator('[data-pantalla="entrar"]')).toHaveCount(0, { timeout: 3000 });
+      await sinFantasma(page);
     });
 
-    test('sin origen (carga directa) no hay fantasma y vale la transición de siempre', async ({ page }) => {
+    test('si se interrumpe la apertura con «Atrás», la pantalla sigue desde donde iba sin saltos', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto('/inicio');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
+      await medirPantalla(page, '[data-pantalla="examen"]');
+      await page.getByRole('button', { name: 'Empezar simulacro' }).click();
+      await expect(page).toHaveURL(/\/examen\/simulacro$/);
+      await page.waitForTimeout(90);
+      await page.goBack();
+      await expect(page).toHaveURL(/\/inicio$/);
+      await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(0, { timeout: 3000 });
+      await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(1);
+      const cuadros = await pararPantalla(page);
+      // No llegó a abrirse del todo y, pasado el punto más alto, solo se encoge: sin saltos hacia arriba.
+      const escalas = cuadros.map((f) => f.escala);
+      const cima = escalas.indexOf(Math.max(...escalas));
+      expect(escalas[cima]).toBeLessThan(0.99);
+      for (let i = cima + 1; i < escalas.length; i += 1) expect(escalas[i]).toBeLessThanOrEqual(escalas[i - 1] + 0.05);
+    });
+
+    test('sin origen (carga directa) no hay recorte y vale la transición de siempre', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio');
       await page.getByRole('navigation', { name: 'Portal del estudiante' }).getByRole('link', { name: 'Pruebas' }).click();
       await expect(page).toHaveURL(/\/inicio\/pruebas$/);
-      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0);
+      await expect(page.locator('[data-pantalla][data-transicion]')).toHaveCount(0);
+      await sinFantasma(page);
     });
 
     test('con «reducir movimiento» no hay recorte ni escala: solo un fundido', async ({ page }) => {
@@ -291,12 +365,18 @@ test.describe('Transiciones entre pantallas', () => {
       await page.goto('/inicio');
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
       await empezarAMedir(page);
+      await medirPantalla(page, '[data-pantalla="examen"]');
       await page.getByRole('button', { name: 'Empezar simulacro' }).click();
       await expect(page).toHaveURL(/\/examen\/simulacro$/);
-      await expect(page.locator('[data-fantasma-origen]')).toHaveCount(0);
+      await sinFantasma(page);
       await expect(page.locator('[data-pantalla="examen"]')).not.toHaveAttribute('data-transicion', /.+/);
       const medidas = await terminarDeMedir(page);
       for (const m of medidas) expect(m.transforms.every(sinTransform)).toBe(true);
+      const cuadros = await pararPantalla(page);
+      for (const f of cuadros) {
+        expect(f.escala).toBe(1);
+        expect(f.recorte).toBe('none');
+      }
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
   });

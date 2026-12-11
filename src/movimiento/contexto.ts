@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { SIN_DIRECCION, type Direccion } from './direccion';
-import type { ModoOrigen } from './origen';
+import type { ModoOrigen, Origen } from './origen';
 
 /** Lo que las pantallas animadas necesitan saber del cambio de ruta en curso. */
 export interface Movimiento extends Direccion {
@@ -10,9 +10,11 @@ export interface Movimiento extends Direccion {
   pop: boolean;
   /** La pantalla se abre desde lo que se tocó (o vuelve hacia ello); sin x, sin deslizar. */
   origen: ModoOrigen | null;
+  /** La caja tocada (con su radio) a la que se abre o se vuelve. */
+  datosOrigen: Origen | null;
 }
 
-export const MOVIMIENTO_INICIAL: Movimiento = { ...SIN_DIRECCION, reducir: false, pop: false, origen: null };
+export const MOVIMIENTO_INICIAL: Movimiento = { ...SIN_DIRECCION, reducir: false, pop: false, origen: null, datosOrigen: null };
 
 export const ContextoMovimiento = createContext<Movimiento>(MOVIMIENTO_INICIAL);
 

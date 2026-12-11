@@ -109,7 +109,7 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
           {minutos}&nbsp;min · {preguntas} preguntas
         </span>
       </p>
-      <Pastilla variante="blanca" grande className="mt-6" onClick={onEmpezar} data-origen data-origen-color="#006dff">
+      <Pastilla variante="blanca" grande className="mt-6" onClick={onEmpezar} data-origen>
         Empezar simulacro
       </Pastilla>
     </section>

@@ -50,17 +50,16 @@ export const TRANSICION_REDUCIDA: Transition = {
 };
 
 /**
- * Transformación de contenedor (abrir desde lo que se tocó y volver hacia ello). El fantasma
- * crece o se encoge en `mover`; la pantalla aparece al final. Sin rebote: el borde no debe pasarse.
+ * Transformación de contenedor (abrir desde lo que se tocó y volver hacia ello). La pantalla
+ * real crece o se encoge con `RESORTE_LAYOUT` (el rebote de Key); la de atrás solo se atenúa.
  */
 export const ORIGEN = {
-  /** Lo que tarda la caja en ir de lo tocado a toda la ventana (o al revés). */
+  /** Lo que tarda en atenuarse la pantalla de la que se sale al abrir. */
   mover: 0.44,
-  /** Todo el fantasma, con su fundido final. */
-  total: 0.5,
-  /** Cuándo empieza a verse la pantalla nueva y cuánto dura su fundido. */
-  retraso: { desde: 0.28, hacia: 0.3 },
-  fundido: 0.2,
-  /** La pantalla de la que se sale se atenúa un poco al abrir; al volver se apaga rápido. */
+  /** La pantalla de la que se sale se atenúa un poco al abrir. */
   atenuada: 0.7,
+  /** Al volver, la pantalla de debajo aparece mientras la otra se encoge. */
+  aparece: 0.28,
+  /** Opacidad con la que arranca el contenido de la pantalla que crece. */
+  contenido: 0.6,
 } as const;
