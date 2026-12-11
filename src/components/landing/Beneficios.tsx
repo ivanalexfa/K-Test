@@ -24,8 +24,14 @@ const BENEFICIOS = [
   },
 ] as const;
 
+const conHover = () =>
+  typeof window === 'undefined' ||
+  typeof window.matchMedia !== 'function' ||
+  window.matchMedia('(hover: hover)').matches;
+
 export const Beneficios: React.FC = () => {
-  // Una vez abierta, la tarjeta se queda abierta (el estado solo pasa de falso a verdadero).
+  // En pantallas táctiles arranca abierto; en escritorio se queda abierto tras pasar el cursor o enfocar.
+  const [siempreAbierto] = useState(() => !conHover());
   const [abiertos, setAbiertos] = useState<ReadonlySet<string>>(new Set());
   const abrir = (titulo: string) =>
     setAbiertos((previos) => (previos.has(titulo) ? previos : new Set(previos).add(titulo)));
@@ -43,18 +49,20 @@ export const Beneficios: React.FC = () => {
 
       <ul className="mt-14 lg:mt-20 grid md:grid-cols-3 border-[0.8px] border-key-negro">
         {BENEFICIOS.map(({ titulo, texto }, i) => {
-          const abierto = abiertos.has(titulo);
+          const abierto = siempreAbierto || abiertos.has(titulo);
           return (
             <li
               key={titulo}
-              onPointerEnter={() => abrir(titulo)}
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') abrir(titulo);
+              }}
               className={`group relative isolate p-7 sm:p-9 lg:p-10 bg-key-blanco transition-[translate,color] duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-20 before:opacity-0 before:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:hover:z-10 has-[:focus-visible]:z-10 [@media(hover:hover)]:hover:before:opacity-100 has-[:focus-visible]:before:opacity-100 [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 has-[:focus-visible]:text-key-blanco [@media(hover:hover)]:hover:text-key-blanco ${i > 0 ? 'max-md:border-t-[0.8px] md:border-l-[0.8px] border-key-negro' : ''}`}
             >
               {/* Relleno azul que sube desde abajo al pasar el cursor o enfocar. */}
               <span aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-                <span className="absolute inset-0 translate-y-[101%] bg-key-azul transition-transform duration-300 ease-key-salida motion-reduce:translate-y-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 group-hover:translate-y-0 group-has-[:focus-visible]:translate-y-0 group-hover:motion-reduce:opacity-100 group-has-[:focus-visible]:motion-reduce:opacity-100" />
+                <span className="absolute inset-0 translate-y-[101%] bg-key-azul transition-transform duration-300 ease-key-salida motion-reduce:translate-y-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 [@media(hover:hover)]:group-hover:translate-y-0 group-has-[:focus-visible]:translate-y-0 [@media(hover:hover)]:group-hover:motion-reduce:opacity-100 group-has-[:focus-visible]:motion-reduce:opacity-100" />
               </span>
-              <h3 className="text-key-tinta group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-colors duration-200 font-medium text-xl leading-7 sm:text-2xl sm:leading-8">
+              <h3 className="text-key-tinta [@media(hover:hover)]:group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-colors duration-200 font-medium text-xl leading-7 sm:text-2xl sm:leading-8">
                 <button
                   type="button"
                   aria-expanded={abierto}
@@ -66,7 +74,7 @@ export const Beneficios: React.FC = () => {
                   {titulo}
                   <Plus
                     aria-hidden="true"
-                    className={`h-5 w-5 flex-none text-key-azul group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-[opacity,color] duration-300 ${abierto ? 'opacity-0' : 'opacity-100'} [@media(hover:none)]:opacity-0`}
+                    className={`h-5 w-5 flex-none text-key-azul [@media(hover:hover)]:group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-[opacity,color] duration-300 ${abierto ? 'opacity-0' : 'opacity-100'} [@media(hover:none)]:opacity-0`}
                   />
                 </button>
               </h3>
@@ -78,7 +86,7 @@ export const Beneficios: React.FC = () => {
                 className={`grid grid-rows-[1fr] transition-[opacity,translate,visibility] duration-300 ease-key-salida ${abierto ? 'opacity-100 translate-y-0' : '[@media(hover:hover)]:invisible [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:translate-y-1 motion-reduce:translate-y-0'}`}
               >
                 <div className="min-h-0 overflow-hidden">
-                  <p className="pt-3 max-w-[38ch] text-key-texto group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-colors duration-200 text-base leading-[26px] sm:text-lg sm:leading-7">
+                  <p className="pt-3 max-w-[38ch] text-key-texto [@media(hover:hover)]:group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-colors duration-200 text-base leading-[26px] sm:text-lg sm:leading-7">
                     {texto}
                   </p>
                 </div>

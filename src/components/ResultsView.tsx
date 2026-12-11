@@ -99,19 +99,21 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               </h1>
               <p className="mt-2 text-sm">
                 {esSimulacro
-                  ? textoMeta(puntaje)
+                  ? sinRespuestas
+                    ? 'Responde al menos una pregunta para conocer tu nivel.'
+                    : textoMeta(puntaje)
                   : 'No cuenta para tu progreso.'}
               </p>
             </div>
             <div className="shrink-0 md:text-right">
               <p className="text-sm font-medium">{esSimulacro ? 'Puntaje estimado' : 'Nivel estimado del tema'}</p>
-              {esSimulacro ? (
+              {esSimulacro && !sinRespuestas ? (
                 <p className="font-mono-num text-5xl font-bold leading-none mt-1">
                   {puntaje}
                   <span className="text-xl font-semibold"> / 1600</span>
                 </p>
               ) : null}
-              <p className={`font-semibold ${esSimulacro ? 'mt-2 text-lg' : 'mt-1 text-3xl'}`}>{nivel.nombre}</p>
+              <p className={`font-semibold ${esSimulacro && !sinRespuestas ? 'mt-2 text-lg' : 'mt-1 text-3xl'}`}>{nivel.nombre}</p>
               <p className="text-sm mt-1 font-mono-num">
                 {correctas} de {total} correctas
               </p>
@@ -119,7 +121,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
           </div>
 
           <div className="px-6 sm:px-9 py-5 border-t-[0.8px] border-key-negro">
-            <EscalaNiveles puntaje={puntaje} compacta />
+            <EscalaNiveles puntaje={sinRespuestas ? null : puntaje} compacta />
           </div>
 
           {esSimulacro && (

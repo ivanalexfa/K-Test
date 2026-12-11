@@ -86,7 +86,7 @@ const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, texto, enlace, destin
       ref={ref}
       onPointerMove={inclinar}
       onPointerLeave={soltar}
-      className={`${fondo} text-key-negro relative isolate transition-transform duration-200 ease-key-salida before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 hover:z-10 [@media(hover:hover)]:hover:before:opacity-100`}
+      className={`${fondo} text-key-negro relative isolate transition-transform duration-200 ease-key-salida before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 [@media(hover:hover)]:hover:z-10 [@media(hover:hover)]:hover:before:opacity-100`}
     >
       <a
         href={destino}
@@ -96,7 +96,7 @@ const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, texto, enlace, destin
       >
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-[6px] -z-10 border-[1.5px] border-key-negro opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100`}
+          className="pointer-events-none absolute inset-[6px] -z-10 border-[1.5px] border-key-negro opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100"
         />
         <span className="block text-xl leading-7 sm:text-2xl sm:leading-8 font-medium text-pretty">
           {texto}
@@ -106,7 +106,7 @@ const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, texto, enlace, destin
             {enlace}
             <ArrowUpRight
               aria-hidden="true"
-              className="mt-[3px] h-4 w-4 shrink-0 transition-transform duration-200 ease-key motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              className="mt-[3px] h-4 w-4 shrink-0 transition-transform duration-200 ease-key [@media(hover:hover)]:motion-safe:group-hover:translate-x-0.5 [@media(hover:hover)]:motion-safe:group-hover:-translate-y-0.5"
             />
             <span className="sr-only">(abre keyinstitute.com en otra pestaña)</span>
           </span>

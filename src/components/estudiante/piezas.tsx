@@ -5,7 +5,7 @@ import { entradaFila } from '../../hooks/useEntradaLista';
 import type { SprintConfig, TestAttemptRecord } from '../../types/exam';
 import { formatoFecha } from './formato';
 import { parteDe, simulacro } from '../../estado/banco';
-import { nivelDe, nombreNivelDeIntento, puntajeDeIntento } from '../../estado/puntaje';
+import { contestadas, nombreNivelDeIntento, puntajeDeIntento } from '../../estado/puntaje';
 import { rutas } from '../../rutas';
 
 /**
@@ -166,11 +166,12 @@ export const DatosEstudiante: React.FC<{ pruebas: number; ultimoSimulacro: TestA
   pruebas,
   ultimoSimulacro,
 }) => {
+  const sinNivel = ultimoSimulacro ? contestadas(ultimoSimulacro.answers) === 0 : false;
   // [etiqueta corta (celular), etiqueta completa, valor]: en celular las tres celdas no caben con las largas.
   const datos: [string, string, React.ReactNode][] = [
     ['Pruebas', 'Pruebas hechas', String(pruebas)],
-    ['Simulacro', 'Último simulacro', ultimoSimulacro ? String(ultimoSimulacro.scaledScore) : <SinDato />],
-    ['Nivel', 'Nivel', ultimoSimulacro ? nivelDe(ultimoSimulacro.scaledScore).nombre : <SinDato />],
+    ['Simulacro', 'Último simulacro', ultimoSimulacro && !sinNivel ? String(ultimoSimulacro.scaledScore) : <SinDato />],
+    ['Nivel', 'Nivel', ultimoSimulacro ? nombreNivelDeIntento(ultimoSimulacro) : <SinDato />],
   ];
   return (
   <dl className="grid grid-cols-[auto_auto_minmax(0,1fr)] sm:grid-cols-3 border-[0.8px] border-key-negro">
@@ -232,13 +233,14 @@ export const Vacio: React.FC<{ texto: string; accion?: React.ReactNode }> = ({ t
 /** Puntaje y nivel de un intento; en un sprint, el nivel es un estimado del tema. */
 export const NivelDeIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento }) => {
   const { puntaje, estimado } = puntajeDeIntento(intento);
+  const sinRespuestas = contestadas(intento.answers) === 0;
   return (
     <span className="shrink-0 text-right">
-      {!estimado && <span className="block text-lg font-semibold text-key-tinta font-mono-num">{puntaje}</span>}
+      {!estimado && !sinRespuestas && <span className="block text-lg font-semibold text-key-tinta font-mono-num">{puntaje}</span>}
       <span className={`block text-sm ${estimado ? 'font-semibold text-key-tinta' : 'text-key-texto-suave'}`}>
         {nombreNivelDeIntento(intento)}
       </span>
-      {estimado && <span className="block text-sm text-key-texto-suave">estimado del tema</span>}
+      {estimado && !sinRespuestas && <span className="block text-sm text-key-texto-suave">estimado del tema</span>}
     </span>
   );
 };

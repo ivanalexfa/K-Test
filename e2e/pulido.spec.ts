@@ -38,6 +38,7 @@ test.describe('Pulido de diseño', () => {
     await page.goto('/');
     await expect(page.getByText('Familiarízate con el formato')).toBeVisible();
     await expect(page.getByText('Accede a los simulacros')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Conoce la prueba' })).toHaveAttribute('aria-expanded', 'true');
   });
   test('un sprint sin respuestas dice «Aún sin nivel» y «Sin responder» no va en rojo', async ({ page }) => {
     await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
@@ -47,6 +48,7 @@ test.describe('Pulido de diseño', () => {
     await terminarAhora(page);
     await expect(page).toHaveURL(/\/resultados\//);
     await expect(page.getByText('Aún sin nivel')).toBeVisible();
+    await expect(page.locator('ol[aria-label="Niveles de la PAA"] [aria-current="step"]')).toHaveCount(0);
     const pastilla = page.getByText(/^Sin responder · Correcta/).first();
     await expect(pastilla).toBeVisible();
     await expect(pastilla).not.toHaveClass(/estado-error/);
@@ -74,5 +76,55 @@ test.describe('Pulido de diseño', () => {
     await expect(filas).toHaveCount(10);
     await page.getByRole('button', { name: 'Ver más' }).click();
     await expect(filas).toHaveCount(Math.min(20, total));
+  });
+
+  test('el filtro de intentos distingue «Aún sin nivel» de Emergente y Limpiar reinicia la paginación', async ({ page }) => {
+    await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'tch-1'));
+    await page.route('**/api/bootstrap**', async (ruta) => {
+      const respuesta = await ruta.fetch();
+      const datos = await respuesta.json();
+      const base = datos.attempts[0];
+      const extras = Array.from({ length: 11 }, (_, i) => ({
+        ...base,
+        id: `extra-${i}`,
+        userName: `Estudiante Prueba ${i + 1}`,
+        scaledScore: 1150,
+        answers: { 'read-1': 'B' },
+        completedAt: `2026-12-0${(i % 9) + 1}T10:00:00Z`,
+      }));
+      const sinRespuestas = {
+        ...base,
+        id: 'att-sin-respuestas',
+        userName: 'Intento Vacío',
+        mode: 'simulacro',
+        modeTitle: 'Simulacro completo PAA',
+        readingCorrect: 0,
+        mathCorrect: 0,
+        totalCorrect: 0,
+        percentage: 0,
+        scaledScore: 400,
+        answers: {},
+        completedAt: '2026-12-10T10:00:00Z',
+      };
+      await ruta.fulfill({
+        response: respuesta,
+        json: { ...datos, attempts: [sinRespuestas, ...extras] },
+      });
+    });
+
+    await page.goto('/docente/intentos');
+    const filas = page.locator('tbody tr');
+    await expect(filas).toHaveCount(10);
+    await page.getByRole('button', { name: 'Ver más' }).click();
+    await expect(filas).toHaveCount(12);
+
+    await page.getByLabel('Desempeño').selectOption('emergente');
+    await expect(page.getByText('Intento Vacío')).toHaveCount(0);
+
+    await page.getByLabel('Desempeño').selectOption('sin');
+    await expect(page.getByText('Intento Vacío')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Limpiar', exact: true }).click();
+    await expect(filas).toHaveCount(10);
   });
 });

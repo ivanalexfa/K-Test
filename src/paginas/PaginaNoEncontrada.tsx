@@ -68,7 +68,7 @@ export const PaginaNoEncontrada: React.FC = () => {
               className="h-8 w-8 sm:h-10 sm:w-10 transition-transform duration-200 ease-key motion-safe:group-hover:translate-x-3"
             />
             <span className="ml-auto hidden md:block text-base text-key-blanco/80 group-hover:text-key-blanco transition-colors">
-              Sigue practicando la PAA
+              {usuario?.role === 'teacher' ? 'Vuelve al portal docente' : 'Sigue practicando la PAA'}
             </span>
           </span>
           <span aria-hidden="true" className="block h-1.5 bg-[image:var(--key-degradado)]" />
