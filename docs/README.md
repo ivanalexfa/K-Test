@@ -11,7 +11,7 @@ docs/
 ├── entrega/               ← resumen de la entrega: capturas de antes y después y pendientes
 ├── plantilla-adr.md       ← copia esta plantilla para cada decisión nueva
 ├── general/decisiones/    ← flujo de trabajo, herramientas, arquitectura
-├── marca/                 ← DESIGN.md (sistema de diseño) y sus decisiones
+├── marca/                 ← DESIGN.md (sistema de diseño), manuales visuales y sus decisiones
 ├── landing/decisiones/
 ├── acceso/decisiones/     ← login y roles
 ├── estudiante/decisiones/ ← dashboard y portal del estudiante
@@ -37,13 +37,14 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 
 ### Marca
 
-[`marca/DESIGN.md`](marca/DESIGN.md) es el sistema de diseño vivo de K-test como producto de Key Institute. El origen de las fotos está en [`marca/fotos-originales/FUENTES.md`](marca/fotos-originales/FUENTES.md).
+[`marca/DESIGN.md`](marca/DESIGN.md) es el sistema de diseño vivo de K-test como producto de Key Institute. El origen de las fotos está en [`marca/fotos-originales/FUENTES.md`](marca/fotos-originales/FUENTES.md). Los [manuales visuales](marca/manuales/README.md) de Key y de K-Test lo muestran en vivo.
 
 | # | Decisión | Estado |
 | :--- | :--- | :--- |
 | [0001](marca/decisiones/0001-k-test-usa-la-identidad-de-key.md) | K-test usa la identidad de Key Institute, no una propia | Aceptada |
 | [0002](marca/decisiones/0002-tokens-y-colores-de-carrera.md) | Tokens en Tailwind 4 y colores de carrera solo en la landing | Aceptada |
 | [0003](marca/decisiones/0003-plataforma-interna-con-lineas-de-key.md) | La plataforma interna usa el estilo de líneas de Key | Aceptada |
+| [0004](marca/decisiones/0004-manuales-de-marca.md) | Dos manuales de marca visuales: el de Key y el de K-Test | Aceptada |
 
 ### Landing
 
