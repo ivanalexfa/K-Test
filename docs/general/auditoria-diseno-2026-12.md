@@ -59,7 +59,7 @@ La primera pasada descartó en bloque las skills de movimiento y solo usó lo qu
 - [Movimiento con las skills de Emil](auditoria-diseno-2026-12-movimiento.md): 39 puntos (lote A, piezas compartidas; lote B, páginas y examen).
 - [Impeccable, Taste, Web Interface Guidelines, design-system, brand y ui-ux-pro-max](auditoria-diseno-2026-12-skills.md): 36 puntos (O1 a O36).
 
-**Quedó fuera:** A15, la fuente de reserva con métricas calculadas, porque requiere una herramienta externa. Y de O15, la protección de los enlaces del menú en el formulario de material, porque las rutas son declarativas: solo se protegieron «Material», «Cancelar» y cerrar la pestaña.
+**Los dos pendientes también se hicieron:** A15, la fuente de reserva con las medidas de Albert Sans tomadas en el navegador (`src/index.css`), y O15, el aviso al salir con cambios desde cualquier enlace, «Salir» o «Atrás» (`src/hooks/useAvisoSalida.ts`).
 
 ## Descartado por la marca (DESIGN.md manda)
 

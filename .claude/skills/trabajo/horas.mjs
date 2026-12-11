@@ -50,6 +50,28 @@ function promptsHumanos(archivo) {
   return prompts.sort((a, b) => a - b);
 }
 
+// Pausas: un hueco de más de 30 min sin actividad en la conversación (ni prompts ni herramientas
+// ni agentes) no cuenta como trabajo. Se descuenta solo.
+const PAUSA_MIN = 30;
+function marcas(archivo) {
+  const t = [];
+  for (const linea of readFileSync(archivo, 'utf8').split('\n')) {
+    if (!linea.trim()) continue;
+    try { const e = JSON.parse(linea); if (e.timestamp) t.push(new Date(e.timestamp)); } catch { /* línea rota */ }
+  }
+  return t.sort((a, b) => a - b);
+}
+function tiempoActivo(archivo, inicio, fin) {
+  const t = [inicio, ...marcas(archivo).filter((d) => d > inicio && d < fin), fin];
+  let activo = 0;
+  for (let i = 1; i < t.length; i++) {
+    const hueco = (t[i] - t[i - 1]) / 60000;
+    if (hueco <= PAUSA_MIN) activo += hueco;
+  }
+  const total = (fin - inicio) / 60000;
+  return { minutos: Math.round(activo), pausa: Math.round(total - activo) };
+}
+
 const gh = (...a) => JSON.parse(execFileSync('gh', a, { encoding: 'utf8' }));
 const fmtFecha = (d) => d.toLocaleDateString('es-SV', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const fmtHora = (d) => d.toLocaleString('es-SV', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
@@ -111,7 +133,8 @@ function main() {
   if (modo === 'estado') {
     const ahora = new Date();
     const inicio = inicioDeTarea(prompts, ahora);
-    console.log(`Tarea actual: desde ${fmtHora(inicio)}, van ${fmtMin(Math.round((ahora - inicio) / 60000))} (sesión ${sesionId.slice(0, 8)}).`);
+    const { minutos, pausa } = tiempoActivo(archivo, inicio, ahora);
+    console.log(`Tarea actual: desde ${fmtHora(inicio)}, van ${fmtMin(minutos)}${pausa ? ` (sin ${fmtMin(pausa)} de pausa)` : ''} (sesión ${sesionId.slice(0, 8)}).`);
     return;
   }
   if (modo !== 'registrar' || !opciones.pr) {
@@ -128,9 +151,9 @@ function main() {
   const fin = new Date(pr.createdAt);
   const inicio = inicioDeTarea(prompts, fin, pr.number);
   if (inicio > fin) throw new Error(`El PR #${pr.number} se abrió antes de esta sesión; regístralo desde la sesión en que se abrió.`);
-  const minutos = Math.round((fin - inicio) / 60000);
+  const { minutos, pausa } = tiempoActivo(archivo, inicio, fin);
   const titulo = pr.title.replace(/\|/g, '/');
-  const datos = { pr: pr.number, titulo, rama: pr.headRefName, inicio: inicio.toISOString(), fin: fin.toISOString(), minutos, sesion: sesionId.slice(0, 8) };
+  const datos = { pr: pr.number, titulo, rama: pr.headRefName, inicio: inicio.toISOString(), fin: fin.toISOString(), minutos, pausa, sesion: sesionId.slice(0, 8) };
 
   mkdirSync(CARPETA, { recursive: true });
   writeFileSync(destino, [
@@ -143,6 +166,7 @@ function main() {
     `| Inicio | ${fmtHora(inicio)} |`,
     `| PR abierto | ${fmtHora(fin)} |`,
     `| Horas | ${fmtMin(minutos)} |`,
+    ...(pausa ? [`| Pausas descontadas | ${fmtMin(pausa)} (huecos de más de ${PAUSA_MIN} min sin actividad) |`] : []),
     `| Sesión | ${sesionId.slice(0, 8)} |`,
     '',
     `<!-- horas: ${JSON.stringify(datos)} -->`,

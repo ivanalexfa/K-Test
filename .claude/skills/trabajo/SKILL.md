@@ -6,7 +6,8 @@ argument-hint: "[registrar <n.º de PR> | estado | resumen]"
 
 # Trabajo: horas por PR
 
-Las horas de una tarea van **desde el primer prompt de la sesión hasta que se abre su PR**. Si en la misma sesión ya se registró un PR, la siguiente tarea empieza en el primer prompt que vino después de ese PR.
+Las horas de una tarea van **desde el primer prompt de la sesión hasta que se abre su PR**.
+Los huecos de más de 30 min sin actividad en la conversación cuentan como pausa y se descuentan solos. Si en la misma sesión ya se registró un PR, la siguiente tarea empieza en el primer prompt que vino después de ese PR.
 
 Las horas salen de las marcas de tiempo de la propia conversación (`~/.claude/projects/<proyecto>/<sesión>.jsonl`), así que no hay que acordarse de «marcar la entrada».
 
