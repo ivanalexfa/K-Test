@@ -204,14 +204,14 @@ export const PaginaFormularioMaterial: React.FC = () => {
           <button
             type="button"
             onClick={salir}
-            className={`h-[49px] px-6 rounded-full border-[0.8px] border-key-negro text-base font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
+            className={`h-[49px] px-6 rounded-full pulsa border-[0.8px] border-key-negro text-base font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={guardando}
-            className={`h-[49px] px-7 rounded-full bg-key-azul hover:bg-key-azul-hover text-base font-semibold text-key-blanco cursor-pointer disabled:opacity-60 ${foco}`}
+            className={`h-[49px] px-7 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-base font-semibold text-key-blanco cursor-pointer disabled:opacity-60 ${foco}`}
           >
             {guardando ? 'Guardando…' : existente ? 'Guardar cambios' : 'Publicar'}
           </button>
@@ -232,7 +232,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
             type="button"
             aria-pressed={vista === v}
             onClick={() => setVista(v)}
-            className={`h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+            className={`h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
               vista === v ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
             }`}
           >
@@ -276,7 +276,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
                       role="radio"
                       aria-checked={materia === m}
                       onClick={() => marcar(setMateria)(m)}
-                      className={`h-11 px-2 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+                      className={`h-11 px-2 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
                         materia === m ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
                       }`}
                     >
@@ -405,7 +405,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
                     setArchivo(null);
                     setCambios(true);
                   }}
-                  className={`inline-flex items-center gap-1 h-9 px-3.5 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer shrink-0 ${foco}`}
+                  className={`inline-flex items-center gap-1 h-9 px-3.5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer shrink-0 ${foco}`}
                 >
                   <X aria-hidden="true" className="w-4 h-4" />
                   Quitar

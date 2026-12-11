@@ -67,7 +67,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setModalAbierto(true)}
-                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border-[0.8px] border-key-blanco text-xs font-semibold text-key-blanco hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-blanco"
+                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full pulsa border-[0.8px] border-key-blanco text-xs font-semibold text-key-blanco hover:bg-white/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-blanco"
               >
                 <Pencil aria-hidden="true" className="w-3.5 h-3.5" />
                 Editar información
@@ -163,7 +163,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
                       <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                         <Link
                           to={rutas.resultados(a.id)}
-                          className="inline-flex items-center justify-center h-10 px-5 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                          className="inline-flex items-center justify-center h-10 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                         >
                           Ver solucionario
                         </Link>

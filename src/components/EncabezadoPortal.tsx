@@ -28,7 +28,7 @@ interface Props {
 
 const claseCelda = (activa: boolean) =>
   `flex items-center justify-center h-11 px-3 sm:px-5 text-sm sm:text-base whitespace-nowrap
-   border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 transition-colors duration-200
+   border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 pulsa-celda
    focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul
    ${activa ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'}`;
 
@@ -79,7 +79,7 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
             <button
               type="button"
               onClick={onSalir}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               <LogOut aria-hidden="true" className="h-4 w-4" />
               Salir

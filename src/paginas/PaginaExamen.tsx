@@ -75,7 +75,7 @@ const EmpezarExamen: React.FC<{
             <button
               type="button"
               onClick={onContinuar}
-              className="h-12 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="h-12 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               Continuar intento guardado
             </button>
@@ -85,15 +85,15 @@ const EmpezarExamen: React.FC<{
             onClick={onEmpezar}
             className={
               hayProgreso
-                ? 'h-12 rounded-full border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
-                : 'h-12 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
+                ? 'h-12 rounded-full pulsa border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
+                : 'h-12 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
             }
           >
             Empezar examen
           </button>
           <Link
             to={rutas.pruebas}
-            className="h-12 inline-flex items-center justify-center rounded-full border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="h-12 inline-flex items-center justify-center rounded-full pulsa border-[0.8px] border-key-negro text-key-tinta font-semibold hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Volver a mis pruebas
           </Link>
@@ -144,7 +144,7 @@ const InstruccionesParte: React.FC = () => {
           <button
             type="button"
             onClick={comenzarParte}
-            className="mt-8 h-[52px] px-8 rounded-full bg-key-azul hover:bg-key-azul-hover text-[17px] font-semibold text-key-blanco transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="mt-8 h-[52px] px-8 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-[17px] font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Empezar {sprint ? 'sprint' : parte.titulo}
           </button>
@@ -307,7 +307,7 @@ const ExamenEnCurso: React.FC = () => {
             type="button"
             disabled={indice === 0}
             onClick={() => irAPregunta(Math.max(0, indice - 1))}
-            className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta disabled:opacity-40 disabled:pointer-events-none"
+            className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta disabled:opacity-40 disabled:pointer-events-none"
           >
             <ChevronLeft aria-hidden="true" className="w-4 h-4" />
             <span className="max-[379px]:sr-only">Anterior</span>
@@ -330,7 +330,7 @@ const ExamenEnCurso: React.FC = () => {
             <button
               type="button"
               onClick={() => irAPregunta(Math.min(preguntas.length - 1, indice + 1))}
-              className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
+              className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
             >
               <span>Siguiente</span>
               <ChevronRight aria-hidden="true" className="w-4 h-4" />
@@ -339,7 +339,7 @@ const ExamenEnCurso: React.FC = () => {
             <button
               type="button"
               onClick={() => setCierreParte(true)}
-              className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
+              className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
             >
               <CheckCircle2 aria-hidden="true" className="w-4 h-4" />
               <span>{siguiente ? `Terminar ${parte.titulo}` : 'Entregar y Guardar'}</span>

@@ -65,7 +65,7 @@ export const PaginaMaterial: React.FC = () => {
               type="button"
               aria-pressed={activo}
               onClick={() => setFiltro(f.id)}
-              className={`h-11 px-4 sm:px-5 -ml-[0.8px] first:ml-0 border-[0.8px] border-key-negro text-sm sm:text-base cursor-pointer transition-colors
+              className={`h-11 px-4 sm:px-5 -ml-[0.8px] first:ml-0 border-[0.8px] border-key-negro text-sm sm:text-base cursor-pointer pulsa-celda
                 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul
                 ${activo ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'}`}
             >
@@ -90,7 +90,7 @@ export const PaginaMaterial: React.FC = () => {
                     type="button"
                     aria-current={activo ? 'true' : undefined}
                     onClick={() => abrir(m)}
-                    className={`w-full text-left px-5 sm:px-6 py-4 cursor-pointer transition-colors border-l-4
+                    className={`w-full text-left px-5 sm:px-6 py-4 cursor-pointer pulsa-celda border-l-4
                       focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul
                       ${activo ? 'bg-key-gris-claro border-key-azul' : 'border-transparent hover:bg-key-gris-claro'}`}
                   >
@@ -149,7 +149,7 @@ export const PaginaMaterial: React.FC = () => {
                     download={abierto.attachmentName}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
+                    className="inline-flex items-center gap-2 h-10 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
                   >
                     <Download aria-hidden="true" className="h-4 w-4" />
                     Descargar

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { Carrera } from '../brand/IconoCarrera';
 
@@ -53,24 +53,44 @@ const puedeInclinar = () =>
 const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, marco, texto, enlace, destino }) => {
   const ref = useRef<HTMLLIElement>(null);
 
+  const cuadro = useRef(0);
+  const ultimo = useRef<{ x: number; y: number } | null>(null);
+
+  const aplicar = () => {
+    cuadro.current = 0;
+    const el = ref.current;
+    const p = ultimo.current;
+    if (!el || !p) return;
+    const r = el.getBoundingClientRect();
+    const x = (p.x - r.left) / r.width - 0.5;
+    const y = (p.y - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${(-y * 2 * INCLINACION).toFixed(2)}deg) rotateY(${(x * 2 * INCLINACION).toFixed(2)}deg)`;
+  };
+  // Un solo cálculo por cuadro; mientras sigue al cursor la transición baja a 80 ms para no arrastrarse.
   const inclinar = (e: React.PointerEvent<HTMLLIElement>) => {
     const el = ref.current;
     if (!el || e.pointerType !== 'mouse' || !puedeInclinar()) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * 2 * INCLINACION).toFixed(2)}deg) rotateY(${(x * 2 * INCLINACION).toFixed(2)}deg)`;
+    ultimo.current = { x: e.clientX, y: e.clientY };
+    el.style.transitionDuration = '80ms';
+    if (!cuadro.current) cuadro.current = requestAnimationFrame(aplicar);
   };
   const soltar = () => {
-    if (ref.current) ref.current.style.transform = '';
+    cancelAnimationFrame(cuadro.current);
+    cuadro.current = 0;
+    ultimo.current = null;
+    if (ref.current) {
+      ref.current.style.transitionDuration = '';
+      ref.current.style.transform = '';
+    }
   };
+  useEffect(() => () => cancelAnimationFrame(cuadro.current), []);
 
   return (
     <li
       ref={ref}
       onPointerMove={inclinar}
       onPointerLeave={soltar}
-      className={`${fondo} text-key-negro transition-[transform,box-shadow] duration-200 ease-key-salida [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 hover:z-10 [@media(hover:hover)]:hover:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)]`}
+      className={`${fondo} text-key-negro relative isolate transition-transform duration-200 ease-key-salida before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 hover:z-10 [@media(hover:hover)]:hover:before:opacity-100`}
     >
       <a
         href={destino}

@@ -89,7 +89,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Cerrar mapa de preguntas"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             <X aria-hidden="true" className="w-5 h-5" />
           </button>
@@ -120,8 +120,8 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
               }`}
             >
               <span
-                className={`absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full transition-[left] ${
-                  autoAvance ? 'left-[20px] bg-key-blanco' : 'left-[3px] bg-key-tinta'
+                className={`absolute top-1/2 -translate-y-1/2 w-4 h-4 left-[3px] rounded-full transition-[translate,background-color] duration-200 ease-key motion-reduce:transition-[background-color] ${
+                  autoAvance ? 'translate-x-[17px] bg-key-blanco' : 'translate-x-0 bg-key-tinta'
                 }`}
               />
             </span>
@@ -145,11 +145,12 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
                 <button
                   key={q.id}
                   type="button"
+                  aria-current={isCurrent ? 'true' : undefined}
                   onClick={() => {
                     onSelectQuestionIndex(idx);
                     dialogRef.current?.close();
                   }}
-                  className={`relative h-16 -mt-[0.8px] -ml-[0.8px] border-[0.8px] border-key-negro flex flex-col items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+                  className={`relative h-16 -mt-[0.8px] -ml-[0.8px] border-[0.8px] border-key-negro flex flex-col items-center justify-center cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
                     isCurrent
                       ? 'bg-key-azul text-key-blanco'
                       : selectedOpt
@@ -179,7 +180,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Seguir respondiendo
           </button>
@@ -190,7 +191,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
               dialogRef.current?.close();
               onRequestFinishSection();
             }}
-            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Terminar esta parte
           </button>

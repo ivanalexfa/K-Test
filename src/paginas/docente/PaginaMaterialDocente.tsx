@@ -73,7 +73,7 @@ export const PaginaMaterialDocente: React.FC = () => {
                 <div className="flex gap-2 shrink-0">
                   <Link
                     to={rutas.editarMaterial(m.id)}
-                    className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro transition-colors ${foco}`}
+                    className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro ${foco}`}
                   >
                     <Pencil aria-hidden="true" className="w-4 h-4" />
                     Editar
@@ -82,7 +82,7 @@ export const PaginaMaterialDocente: React.FC = () => {
                     type="button"
                     onClick={() => setPorEliminar(m)}
                     aria-label={`Eliminar ${m.title}`}
-                    className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[0.8px] border-estado-error text-sm font-semibold text-estado-error hover:bg-estado-error-fondo transition-colors cursor-pointer ${foco}`}
+                    className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full pulsa border-[0.8px] border-estado-error text-sm font-semibold text-estado-error hover:bg-estado-error-fondo cursor-pointer ${foco}`}
                   >
                     <Trash2 aria-hidden="true" className="w-4 h-4" />
                     Eliminar
@@ -136,7 +136,7 @@ const ConfirmarEliminar: React.FC<{
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            className={`h-10 px-5 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
+            className={`h-10 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Cancelar
           </button>
@@ -151,7 +151,7 @@ const ConfirmarEliminar: React.FC<{
                 setBorrando(false);
               }
             }}
-            className={`h-10 px-5 rounded-full bg-estado-error text-sm font-semibold text-key-blanco hover:opacity-90 cursor-pointer disabled:opacity-60 ${foco}`}
+            className={`h-10 px-5 rounded-full pulsa bg-estado-error text-sm font-semibold text-key-blanco hover:opacity-90 cursor-pointer disabled:opacity-60 ${foco}`}
           >
             {borrando ? 'Eliminando…' : 'Eliminar'}
           </button>

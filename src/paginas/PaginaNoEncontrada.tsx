@@ -11,7 +11,8 @@ import { useTituloPagina } from '../hooks/useTituloPagina';
  * devuelve al inicio (el de su rol si hay sesión). Lo único que se mueve es la entrada,
  * en orden de lectura y solo si no se pidió reducir el movimiento.
  */
-const ENTRADA = 'motion-safe:animate-[entrada_700ms_var(--ease-key-salida)_both]';
+const ENTRADA =
+  'motion-safe:animate-[entrada_700ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_300ms_both]';
 
 export const PaginaNoEncontrada: React.FC = () => {
   const { usuario } = useSesion();
@@ -38,7 +39,7 @@ export const PaginaNoEncontrada: React.FC = () => {
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-28">
             <p
               aria-hidden="true"
-              className="font-mono font-semibold text-key-blanco text-[88px] leading-none sm:text-[140px] lg:text-[200px] motion-safe:animate-[entrada-izquierda_700ms_var(--ease-key-salida)_both]"
+              className="font-mono font-semibold text-key-blanco text-[88px] leading-none sm:text-[140px] lg:text-[200px] motion-safe:animate-[entrada-izquierda_700ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_300ms_both]"
             >
               404
             </p>

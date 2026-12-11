@@ -88,7 +88,7 @@ export const PaginaResultados: React.FC = () => {
           <p className="text-key-texto">El enlace no corresponde a ninguno de tus intentos.</p>
           <Link
             to={usuario?.role === 'teacher' ? rutas.docente : rutas.misResultados}
-            className="h-12 inline-flex w-full items-center justify-center rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="h-12 inline-flex w-full items-center justify-center rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Ver mis resultados
           </Link>

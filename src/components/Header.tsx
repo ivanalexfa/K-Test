@@ -81,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onToggleTimer}
             title={timerVisible ? 'Ocultar reloj' : 'Mostrar reloj'}
             aria-label={timerVisible ? 'Ocultar reloj' : 'Mostrar reloj'}
-            className="p-1 rounded-full hover:bg-key-gris-claro text-key-texto-suave hover:text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
+            className="p-1 rounded-full pulsa hover:bg-key-gris-claro text-key-texto-suave hover:text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
           >
             {timerVisible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenFormulaModal}
               aria-label="Fórmulas"
-              className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               <Sigma aria-hidden="true" className="w-4 h-4 text-key-azul" />
               <span className="hidden md:inline">Fórmulas</span>
@@ -104,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenNavigatorModal}
-            className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             title="Abrir mapa de preguntas"
             aria-label={`Mapa de preguntas, ${currentQuestionIndex + 1}/${totalQuestions}`}
           >
@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onTerminar}
-            className="inline-flex items-center h-10 px-3 sm:px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center h-10 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Terminar<span className="hidden md:inline">&nbsp;examen</span>
           </button>
@@ -132,8 +132,8 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Avance continuo */}
       <div className="w-full h-1 bg-key-gris overflow-hidden">
         <div
-          className="h-full bg-key-azul transition-[width] duration-300 ease-out"
-          style={{ width: `${progressPercentage}%` }}
+          className="h-full w-full origin-left bg-key-azul transition-transform duration-300 ease-key-salida"
+          style={{ transform: `scaleX(${progressPercentage / 100})` }}
           role="progressbar"
           aria-label="Avance de la sección"
           aria-valuenow={currentQuestionIndex + 1}

@@ -114,14 +114,14 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
           type="button"
           onClick={onCancelar}
           disabled={guardando}
-          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={guardando}
-          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-full bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco transition-colors cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
         >
           {guardando ? 'Guardando…' : 'Guardar cambios'}
         </button>

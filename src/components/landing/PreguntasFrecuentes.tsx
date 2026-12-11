@@ -117,7 +117,7 @@ const MapaFepade: React.FC = () => (
       href="https://www.google.com/maps/search/?api=1&query=13.68008%2C-89.25361"
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block border-[0.8px] border-key-negro transition-[transform,box-shadow] duration-200 ease-key motion-safe:hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
+      className="group relative isolate block border-[0.8px] border-key-negro transition-transform duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 motion-safe:hover:-translate-y-0.5 hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
     >
       <img
         src="/brand/mapa-fepade.webp"

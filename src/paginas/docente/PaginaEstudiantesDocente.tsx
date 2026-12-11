@@ -153,7 +153,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
             <button
               type="button"
               onClick={() => setParametros({}, { replace: true })}
-              className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               <X aria-hidden="true" className="w-4 h-4" />
               Limpiar
@@ -233,7 +233,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                         to={rutas.fichaEstudiante(r.estudiante.id)}
                         state={{ desde: search }}
                         aria-label={`Ver ficha de ${r.estudiante.name}`}
-                        className="inline-flex items-center justify-center h-10 px-5 rounded-full border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                        className="inline-flex items-center justify-center h-10 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                       >
                         Ver ficha
                       </Link>

@@ -48,14 +48,13 @@ export const Beneficios: React.FC = () => {
             <li
               key={titulo}
               onPointerEnter={() => abrir(titulo)}
-              className={`group relative isolate overflow-hidden p-7 sm:p-9 lg:p-10 bg-key-blanco transition-[translate,color,box-shadow] duration-200 ease-key [@media(hover:hover)]:hover:z-10 focus-within:z-10 [@media(hover:hover)]:hover:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] focus-within:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 focus-within:text-key-blanco [@media(hover:hover)]:hover:text-key-blanco ${i > 0 ? 'max-md:border-t-[0.8px] md:border-l-[0.8px] border-key-negro' : ''}`}
+              className={`group relative isolate p-7 sm:p-9 lg:p-10 bg-key-blanco transition-[translate,color] duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-20 before:opacity-0 before:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:hover:z-10 has-[:focus-visible]:z-10 [@media(hover:hover)]:hover:before:opacity-100 has-[:focus-visible]:before:opacity-100 [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 has-[:focus-visible]:text-key-blanco [@media(hover:hover)]:hover:text-key-blanco ${i > 0 ? 'max-md:border-t-[0.8px] md:border-l-[0.8px] border-key-negro' : ''}`}
             >
               {/* Relleno azul que sube desde abajo al pasar el cursor o enfocar. */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 -z-10 translate-y-[101%] bg-key-azul transition-transform duration-300 ease-key-salida motion-reduce:transition-none group-hover:translate-y-0 group-focus-within:translate-y-0"
-              />
-              <h3 className="text-key-tinta group-hover:text-key-blanco group-focus-within:text-key-blanco transition-colors duration-200 font-medium text-xl leading-7 sm:text-2xl sm:leading-8">
+              <span aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+                <span className="absolute inset-0 translate-y-[101%] bg-key-azul transition-transform duration-300 ease-key-salida motion-reduce:transition-none group-hover:translate-y-0 group-has-[:focus-visible]:translate-y-0" />
+              </span>
+              <h3 className="text-key-tinta group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-colors duration-200 font-medium text-xl leading-7 sm:text-2xl sm:leading-8">
                 <button
                   type="button"
                   aria-expanded={abierto}
@@ -67,7 +66,7 @@ export const Beneficios: React.FC = () => {
                   {titulo}
                   <Plus
                     aria-hidden="true"
-                    className={`h-5 w-5 flex-none text-key-azul group-hover:text-key-blanco group-focus-within:text-key-blanco transition-[opacity,color] duration-300 ${abierto ? 'opacity-0' : 'opacity-100'} [@media(hover:none)]:opacity-0`}
+                    className={`h-5 w-5 flex-none text-key-azul group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-[opacity,color] duration-300 ${abierto ? 'opacity-0' : 'opacity-100'} [@media(hover:none)]:opacity-0`}
                   />
                 </button>
               </h3>
@@ -77,7 +76,7 @@ export const Beneficios: React.FC = () => {
                 className={`grid grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-300 ease-key-salida motion-reduce:transition-none ${abierto ? '[@media(hover:hover)]:visible [@media(hover:hover)]:grid-rows-[1fr]' : '[@media(hover:hover)]:invisible [@media(hover:hover)]:grid-rows-[0fr]'}`}
               >
                 <div className="min-h-0 overflow-hidden">
-                  <p className="pt-3 max-w-[38ch] text-key-texto group-hover:text-key-blanco group-focus-within:text-key-blanco transition-colors duration-200 text-base leading-[26px] sm:text-lg sm:leading-7">
+                  <p className="pt-3 max-w-[38ch] text-key-texto group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-colors duration-200 text-base leading-[26px] sm:text-lg sm:leading-7">
                     {texto}
                   </p>
                 </div>

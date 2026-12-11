@@ -440,14 +440,14 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <button
                 type="button"
                 onClick={() => msDialogRef.current?.close()}
-                className="h-11 px-5 rounded-full border-[0.8px] border-key-negro text-sm font-semibold cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                className="h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={loadingMs}
-                className="h-11 px-6 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                className="h-11 px-6 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
               >
                 Entrar
               </button>

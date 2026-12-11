@@ -66,7 +66,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
           <button
             type="button"
             onClick={onBackToPortal}
-            className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta whitespace-nowrap transition-colors cursor-pointer shrink-0 ${foco}`}
+            className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta whitespace-nowrap cursor-pointer shrink-0 ${foco}`}
           >
             <ArrowLeft aria-hidden="true" className="w-4 h-4" />
             <span>Volver al Portal</span>
@@ -155,7 +155,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
                     type="button"
                     aria-pressed={filtro === id}
                     onClick={() => setFiltro(id)}
-                    className={`h-10 px-3.5 -ml-[0.8px] first:ml-0 border-[0.8px] text-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+                    className={`h-10 px-3.5 -ml-[0.8px] first:ml-0 border-[0.8px] text-sm pulsa-celda cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
                       filtro === id
                         ? 'bg-key-azul text-key-blanco border-key-azul'
                         : 'bg-key-blanco text-key-tinta border-key-negro hover:bg-key-gris-claro'

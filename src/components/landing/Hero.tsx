@@ -28,7 +28,7 @@ export const Hero: React.FC = () => (
     />
 
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-20 sm:py-28 lg:py-36 min-h-[min(78svh,760px)] flex items-end">
-      <div className="max-w-[820px] motion-safe:animate-[entrada_700ms_var(--ease-key-salida)_both]">
+      <div className="max-w-[820px] motion-safe:animate-[entrada_700ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_300ms_both]">
         <h1
           id="hero-titulo"
           className="text-key-blanco font-bold tracking-[-0.02em] text-balance text-[40px] leading-[44px] sm:text-[56px] sm:leading-[60px] lg:text-[72px] lg:leading-[76px]"
