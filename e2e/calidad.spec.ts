@@ -61,6 +61,48 @@ sinVigilancia.describe('Fallos del servidor se ven', () => {
   });
 });
 
+test.describe('Salir del formulario con cambios sin guardar', () => {
+  test.beforeEach(async ({ page }) => {
+    await entrarComo(page, 'tch-1');
+    await page.goto('/docente/material/nuevo');
+    await page.getByLabel('Título').fill('Borrador sin guardar');
+  });
+
+  test('un enlace del menú pregunta; «Seguir editando» se queda y «Salir sin guardar» navega', async ({ page }) => {
+    await page.getByRole('navigation').getByRole('link', { name: 'Estudiantes' }).first().click({ force: true });
+    const dialogo = page.getByRole('dialog');
+    await expect(dialogo.getByRole('button', { name: 'Salir sin guardar' })).toBeVisible();
+    await dialogo.getByRole('button', { name: 'Seguir editando' }).click();
+    await expect(page).toHaveURL(/\/docente\/material\/nuevo$/);
+    await expect(page.getByLabel('Título')).toHaveValue('Borrador sin guardar');
+
+    await page.getByRole('navigation').getByRole('link', { name: 'Estudiantes' }).first().click({ force: true });
+    await page.getByRole('dialog').getByRole('button', { name: 'Salir sin guardar' }).click();
+    await expect(page).not.toHaveURL(/\/material\/nuevo/);
+  });
+
+  test('el botón Atrás del navegador también pregunta', async ({ page }) => {
+    // Se llega al formulario desde la lista, para que Atrás tenga a dónde volver dentro de la app.
+    await page.goto('/docente/material');
+    await page.getByRole('link', { name: 'Publicar material' }).first().click();
+    await page.getByLabel('Título').fill('Borrador sin guardar');
+    await page.goBack();
+    await expect(page.getByRole('dialog').getByRole('button', { name: 'Seguir editando' })).toBeVisible();
+    await page.getByRole('dialog').getByRole('button', { name: 'Seguir editando' }).click();
+    await expect(page).toHaveURL(/\/docente\/material\/nuevo$/);
+    await page.goBack();
+    await page.getByRole('dialog').getByRole('button', { name: 'Salir sin guardar' }).click();
+    await expect(page).toHaveURL(/\/docente\/material$/);
+  });
+
+  test('«Salir» de la sesión también pregunta', async ({ page }) => {
+    await page.getByRole('button', { name: 'Salir', exact: true }).click();
+    await expect(page.getByRole('dialog').getByRole('button', { name: 'Salir sin guardar' })).toBeVisible();
+    await page.getByRole('dialog').getByRole('button', { name: 'Salir sin guardar' }).click();
+    await expect(page).toHaveURL(/\/entrar/);
+  });
+});
+
 test.describe('Solucionario y examen', () => {
   test.beforeEach(async ({ page }) => {
     await entrarComo(page, 'stu-1');

@@ -8,6 +8,7 @@ import { MATERIA } from '../../components/estudiante/formato';
 import { claseCampo, tamanoArchivo } from '../../components/docente/datos';
 import type { SectionType } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { useAvisoSalida } from '../../hooks/useAvisoSalida';
 
 const EXTENSIONES = '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg,.webp,.gif,.svg,.csv,.txt';
 const LIMITE = 3 * 1024 * 1024;
@@ -61,19 +62,13 @@ export const PaginaFormularioMaterial: React.FC = () => {
   const [arrastrando, setArrastrando] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [errorGuardado, setErrorGuardado] = useState(false);
-  const [confirmarSalida, setConfirmarSalida] = useState(false);
   const [vista, setVista] = useState<'editar' | 'previa'>('editar');
   const [cambios, setCambios] = useState(false);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
 
-  // Avisa antes de cerrar o recargar la pestaña con cambios sin guardar.
-  useEffect(() => {
-    if (!cambios) return;
-    const avisar = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener('beforeunload', avisar);
-    return () => window.removeEventListener('beforeunload', avisar);
-  }, [cambios]);
+  // Con cambios: aviso al cerrar la pestaña, al usar cualquier enlace, «Salir» o Atrás.
+  const aviso = useAvisoSalida(cambios && !guardando);
 
   if (id && !existente) return <Navigate to={rutas.materialDocente} replace />;
   if (!usuario) return null;
@@ -171,13 +166,9 @@ export const PaginaFormularioMaterial: React.FC = () => {
     }
   };
 
-  const salir = () => {
-    // Con cambios sin guardar, un diálogo propio (el menú de arriba no se puede proteger: ver ADR).
-    if (cambios) {
-      setConfirmarSalida(true);
-      return;
-    }
-    navigate(rutas.materialDocente);
+  const cancelar = () => {
+    if (cambios) aviso.pedir(() => navigate(rutas.materialDocente));
+    else navigate(rutas.materialDocente);
   };
 
   const errorDe = (k: keyof Errores) =>
@@ -195,10 +186,6 @@ export const PaginaFormularioMaterial: React.FC = () => {
     <form onSubmit={guardar} noValidate>
       <Link
         to={rutas.materialDocente}
-        onClick={(e) => {
-          e.preventDefault();
-          salir();
-        }}
         className={`inline-flex items-center gap-1.5 min-h-11 -my-2 text-sm font-semibold text-key-tinta hover:underline underline-offset-4 ${foco}`}
       >
         <ArrowLeft aria-hidden="true" className="w-4 h-4" />
@@ -215,7 +202,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={salir}
+            onClick={cancelar}
             className={`h-[49px] px-6 rounded-full pulsa border-[0.8px] border-key-negro text-base font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Cancelar
@@ -525,15 +512,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
           </div>
         </aside>
       </div>
-      <ConfirmarSalida
-        abierto={confirmarSalida}
-        onSeguir={() => setConfirmarSalida(false)}
-        onSalir={() => {
-          setConfirmarSalida(false);
-          setCambios(false);
-          navigate(rutas.materialDocente);
-        }}
-      />
+      <ConfirmarSalida abierto={aviso.abierto} onSeguir={aviso.seguir} onSalir={aviso.salir} />
     </form>
   );
 };
