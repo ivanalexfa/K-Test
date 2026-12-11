@@ -102,6 +102,8 @@ Con tiempo antes del jueves, se rehicieron las pantallas que solo tenían el est
 
 Plan para cerrar los issues abiertos de Soham, aprobado el 10 de diciembre. Cada issue tiene además su propio plan, que Soham aprueba antes de empezar (skill `trabajo`). Cada uno va en su rama desde `main`, con su PR y sus horas en [`HORAS-DE-TRABAJO.md`](HORAS-DE-TRABAJO.md). `feat/simulacro-real` se queda como está.
 
+**Una sola revisión para Iván:** los PR de esta fase apuntan a la rama de integración `entrega/diciembre` (como en ADR [general/0004](general/decisiones/0004-fases-por-rama-de-integracion.md)). Se fusionan ahí cuando pasa el CI, sin borrar ramas, y un solo PR `entrega/diciembre` → `main` es el que revisa Iván.
+
 | # | Issue | Rama | Depende de | Horas | Estado |
 | :-- | :--- | :--- | :--- | :---: | :--- |
 | 0 | Skill `trabajo` y horas | `chore/skill-trabajo` | — | 0,5 | En PR [#49](https://github.com/ivanalexfa/K-Test/pull/49) |
