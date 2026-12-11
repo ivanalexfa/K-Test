@@ -11,10 +11,25 @@
  * ============================================================================
  */
 
+/*
+ * Fuente de reserva con las medidas de Albert Sans: mientras carga la fuente de Google,
+ * Arial se ajusta al mismo ancho y alto de línea, así el texto no brinca al cambiar.
+ * Medido en el navegador (Albert Sans 400 contra Arial): ancho 103.89 %, ascenso 95 y
+ * descenso 25 por cada 100 px.
+ */
+@font-face {
+  font-family: 'Albert Sans Reserva';
+  src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 103.89%;
+  ascent-override: 91.44%;
+  descent-override: 24.06%;
+  line-gap-override: 0%;
+}
+
 @theme {
   /* Tipografía: Albert Sans en todo; JetBrains Mono solo para cifras y cronómetro. */
-  --font-sans: 'Albert Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Albert Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
+  --font-display: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Principales */
