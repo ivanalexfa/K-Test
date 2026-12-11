@@ -1,0 +1,9 @@
+# La línea «Sitemap:» se agregará cuando K-Test tenga dominio público.
+User-agent: *
+Allow: /$
+Allow: /entrar
+Disallow: /inicio
+Disallow: /docente
+Disallow: /examen
+Disallow: /resultados
+Disallow: /api

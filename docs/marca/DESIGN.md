@@ -17,6 +17,7 @@ K-test **no es una sub-marca**. Se ve y se siente como una extensión de [keyins
 | Voz | Directa, segura, de ingeniería: «Aprende haciendo», «Ingenieros para la vida» |
 | Tokens | `src/index.css` (`@theme`) |
 | Manuales visuales | [Key](manuales/key/index.html) y [K-Test](manuales/k-test/index.html) (ADR [marca/0004](decisiones/0004-manuales-de-marca.md)). Este documento sigue siendo la fuente técnica |
+| Imagen para compartir | `public/og/k-test.jpg` (1200 × 630, foto con el titular centrado). Fuente en `og/k-test.html` (ADR [general/0007](../general/decisiones/0007-seo-y-vista-previa.md)) |
 
 ## 1. Color
 
@@ -229,3 +230,4 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
 - **1.3 (2026-11-11):** sin íconos decorativos y una página por vista (Fase 8, `feat/rediseno-docente-examen`).
 - **1.4 (2026-12-10):** manuales visuales de Key y de K-Test en `manuales/`, que muestran este documento (#24, `docs/manuales-marca`).
 - **1.5 (2026-12-11):** landing que reacciona al cursor (con sombra al levantarse) y títulos de sección de la landing en 500 (#28, `feat/landing-faq`, ADR landing/0002).
+- **1.6 (2026-12-11):** imagen para compartir (Open Graph) con la foto de Key (#41, `feat/seo`).

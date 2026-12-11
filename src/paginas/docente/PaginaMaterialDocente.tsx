@@ -7,6 +7,7 @@ import { TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { MATERIA } from '../../components/estudiante/formato';
 import { BotonPastilla } from '../../components/landing/BotonPastilla';
 import type { StudyMaterial } from '../../types/exam';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
@@ -15,6 +16,7 @@ const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visib
  * protagonista. Editar abre su propia página; eliminar pide confirmación. ADR docente/0002.
  */
 export const PaginaMaterialDocente: React.FC = () => {
+  useTituloPagina('Material');
   const { materiales, eliminarMaterial } = useSesion();
   const [porEliminar, setPorEliminar] = useState<StudyMaterial | null>(null);
   const aviso = (useLocation().state as { aviso?: string } | null)?.aviso;

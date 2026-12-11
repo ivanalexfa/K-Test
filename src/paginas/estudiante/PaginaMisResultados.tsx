@@ -8,6 +8,7 @@ import { DatosEstudiante, TituloPagina, Vacio } from '../../components/estudiant
 import { formatoFecha } from '../../components/estudiante/formato';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
 import { nivelDe, puntajeDeIntento, ultimoSimulacro } from '../../estado/puntaje';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
  * Mis resultados (/inicio/resultados): tu nivel según el último simulacro y el historial en una tabla de líneas
@@ -20,6 +21,7 @@ function duracion(segundos: number): string {
 }
 
 export const PaginaMisResultados: React.FC = () => {
+  useTituloPagina('Mis resultados');
   const { usuario, intentos } = useSesion();
   const estudiante = usuario ? instantiateUserClass(usuario) : null;
   if (!(estudiante instanceof StudentUser)) return null;

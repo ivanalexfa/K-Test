@@ -4,6 +4,7 @@ import { AuthView } from '../components/AuthView';
 import { useSesion } from '../estado/useSesion';
 import { rutaDeRol } from '../rutas';
 import type { UserRecord } from '../types/exam';
+import { useTituloPagina } from '../hooks/useTituloPagina';
 
 /**
  * Acceso con Google o Microsoft. Si ya hay sesión, va directo a la pantalla del rol.
@@ -11,6 +12,7 @@ import type { UserRecord } from '../types/exam';
  * a /inicio/material), si era de su rol.
  */
 export const PaginaAcceso: React.FC = () => {
+  useTituloPagina('Entrar');
   const { usuario, usuarios, entrarConGoogle, entrarConMicrosoft, entrarComo } = useSesion();
   const navigate = useNavigate();
   const ubicacion = useLocation();

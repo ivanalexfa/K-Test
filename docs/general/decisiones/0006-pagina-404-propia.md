@@ -16,7 +16,7 @@ La ruta `*` muestra `PaginaNoEncontrada` (`src/paginas/PaginaNoEncontrada.tsx`),
 - **Diseño B, «bloque azul»,** como el cierre de la landing (`BloqueAdmisiones`): encabezado público solo con el logo (`EncabezadoPublico accion={false}`), un bloque azul con «404» y el titular «Esta página no existe», y la barra negra con la franja degradada como única acción.
 - **A dónde lleva la barra:** con sesión, «Volver a mi inicio» al inicio de su rol (`rutaDeRol`: `/inicio` o `/docente`). Sin sesión, «Ir al inicio» a la landing.
 - **Movimiento:** una sola entrada, en orden de lectura y en una dirección. El «404» llega desde la izquierda (keyframe `entrada-izquierda`), y después el titular, la línea y la barra (keyframe `entrada`). Solo con `motion-safe:`.
-- **Título de la pestaña:** «Página no encontrada · K-Test». Los títulos por pantalla de #41 lo pasarán a su hook común.
+- **Título de la pestaña:** «Página no encontrada · K-Test». Desde #41 lo pone el hook común `useTituloPagina`, y la página agrega `noindex` (ADR [0007](0007-seo-y-vista-previa.md)).
 
 ## Alternativas consideradas
 

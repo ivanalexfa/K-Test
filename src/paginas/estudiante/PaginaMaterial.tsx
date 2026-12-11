@@ -6,6 +6,7 @@ import { LatexRenderer } from '../../components/LatexRenderer';
 import { TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { MATERIA } from '../../components/estudiante/formato';
 import type { SectionType, StudyMaterial } from '../../types/exam';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
  * Material (/inicio/material): lista con filtro por materia y lector al lado, dentro del
@@ -33,6 +34,7 @@ function tamano(bytes?: number | null): string {
 }
 
 export const PaginaMaterial: React.FC = () => {
+  useTituloPagina('Material');
   const { materiales } = useSesion();
   const [parametros, setParametros] = useSearchParams();
   const [filtro, setFiltro] = useState<Filtro>('all');

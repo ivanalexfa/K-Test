@@ -13,6 +13,13 @@ async function entrarComo(page: Page, usuarioId: string) {
 }
 
 test.describe('Rutas sin sesión', () => {
+  test('cada pantalla pública tiene su título', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle('K-Test · Práctica PAA · Key Institute');
+    await page.goto('/entrar');
+    await expect(page).toHaveTitle('Entrar · K-Test');
+  });
+
   test('una ruta interna manda al acceso', async ({ page }) => {
     await page.goto('/inicio/material');
     await expect(page).toHaveURL(/\/entrar$/);
@@ -23,6 +30,8 @@ test.describe('Rutas sin sesión', () => {
     await page.goto('/no-existe');
     await expect(page).toHaveURL(/\/no-existe$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Esta página no existe' })).toBeVisible();
+    await expect(page).toHaveTitle('Página no encontrada · K-Test');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
     await page.getByRole('link', { name: 'Ir al inicio' }).click();
     await expect(page).toHaveURL(/\/$/);
   });
@@ -31,6 +40,13 @@ test.describe('Rutas sin sesión', () => {
 test.describe('Estudiante', () => {
   test.beforeEach(async ({ page }) => {
     await entrarComo(page, 'stu-1');
+  });
+
+  test('cada pantalla del portal tiene su título', async ({ page }) => {
+    await page.goto('/inicio');
+    await expect(page).toHaveTitle('Inicio · K-Test');
+    await page.goto('/inicio/resultados');
+    await expect(page).toHaveTitle('Mis resultados · K-Test');
   });
 
   test('el acceso con sesión lleva a su inicio', async ({ page }) => {
@@ -119,5 +135,6 @@ test.describe('Docente', () => {
     await entrarComo(page, 'tch-1');
     await page.goto('/inicio/pruebas');
     await expect(page).toHaveURL(/\/docente$/);
+    await expect(page).toHaveTitle('Estudiantes · K-Test');
   });
 });
