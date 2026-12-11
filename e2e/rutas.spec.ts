@@ -19,8 +19,11 @@ test.describe('Rutas sin sesión', () => {
     await expect(page.getByText('Continuar con Google')).toBeVisible();
   });
 
-  test('una ruta que no existe vuelve al inicio', async ({ page }) => {
+  test('una ruta que no existe muestra la 404 y lleva al inicio', async ({ page }) => {
     await page.goto('/no-existe');
+    await expect(page).toHaveURL(/\/no-existe$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Esta página no existe' })).toBeVisible();
+    await page.getByRole('link', { name: 'Ir al inicio' }).click();
     await expect(page).toHaveURL(/\/$/);
   });
 });
@@ -97,6 +100,12 @@ test.describe('Estudiante', () => {
     await expect(page).toHaveURL(/\/resultados\/att-[\w-]+$/);
     await page.getByRole('button', { name: /Volver al Portal/ }).click();
     await expect(page).toHaveURL(/\/inicio\/resultados$/);
+  });
+
+  test('la 404 con sesión lleva a su inicio', async ({ page }) => {
+    await page.goto('/no-existe');
+    await page.getByRole('link', { name: 'Volver a mi inicio' }).click();
+    await expect(page).toHaveURL(/\/inicio$/);
   });
 
   test('no puede entrar al portal del docente', async ({ page }) => {

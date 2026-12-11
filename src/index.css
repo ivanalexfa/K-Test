@@ -129,6 +129,18 @@ dialog.paa-dialog::backdrop {
   }
 }
 
+/* Entrada de la página 404: el «404» llega desde la izquierda (motion-safe:). */
+@keyframes entrada-izquierda {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Número de línea de las lecturas de la PAA (como el margen del folleto). Ver TextoPaa. */
 .marcador-linea {
   display: inline-block;

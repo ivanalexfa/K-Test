@@ -1,11 +1,12 @@
 import React from 'react';
-import { Navigate, Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router';
 import { SesionProvider } from './estado/SesionContext';
 import { useSesion } from './estado/useSesion';
 import { ExamenProvider } from './estado/ExamenContext';
 import { Cargando } from './paginas/Cargando';
 import { PaginaAcceso } from './paginas/PaginaAcceso';
 import { PaginaLanding } from './paginas/PaginaLanding';
+import { PaginaNoEncontrada } from './paginas/PaginaNoEncontrada';
 import { LayoutEstudiante } from './paginas/estudiante/LayoutEstudiante';
 import { PaginaInicioEstudiante } from './paginas/estudiante/PaginaInicioEstudiante';
 import { PaginaPruebas } from './paginas/estudiante/PaginaPruebas';
@@ -42,6 +43,7 @@ import { rutas } from './rutas';
  * | /docente/material       | Material publicado               | Docente      |
  * | /docente/material/nuevo | Publicar material                | Docente      |
  * | /docente/material/:id   | Editar material                  | Docente      |
+ * | *                       | Página no encontrada (404)       | Todos        |
  */
 const Rutas: React.FC = () => {
   const { cargando } = useSesion();
@@ -77,7 +79,7 @@ const Rutas: React.FC = () => {
         <Route path="/resultados/:intentoId" element={<PaginaResultados />} />
       </Route>
 
-      <Route path="*" element={<Navigate to={rutas.inicio} replace />} />
+      <Route path="*" element={<PaginaNoEncontrada />} />
     </Routes>
   );
 };

@@ -80,7 +80,7 @@ test.describe('Accesibilidad (axe, WCAG AA)', () => {
   test.describe.configure({ timeout: 90_000 });
 
   test('landing y acceso', async ({ page }) => {
-    for (const ruta of ['/', '/entrar']) {
+    for (const ruta of ['/', '/entrar', '/no-existe']) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       expect(await revisar(page), ruta).toEqual([]);
