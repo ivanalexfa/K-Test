@@ -18,7 +18,7 @@ K-test es la plataforma de práctica de la PAA (College Board) para los admitido
 | `frontend-design` | Dirección visual intencional, que no se vea genérica (Anthropic) |
 | `web-design-guidelines` | Revisión de UI contra las Web Interface Guidelines (copia fija en `guidelines.md`) |
 | `webapp-testing` | Probar la app en el navegador con Playwright (Anthropic) |
-| `trabajo` | Plan antes de cada issue y, al abrir cada PR, sus horas en `docs/horas/<n.º>.md` (resumen en `docs/HORAS-DE-TRABAJO.md`) |
+| `trabajo` | Plan antes de cada issue, siempre con la mejor skill (todo lo útil, preguntando a Soham) y, al abrir cada PR, sus horas en `docs/horas/<n.º>.md` (resumen en `docs/HORAS-DE-TRABAJO.md`) |
 | `improve-animations`, `review-animations`, `emil-design-eng`, `fix-layout-shift`, `animation-performance` | Auditar y revisar el movimiento, el diseño fino y los saltos de layout (Emil Kowalski, copia fija) |
 | `impeccable` | Auditoría y crítica de diseño: tipografía, espaciado, accesibilidad y lo que delata una web hecha con IA (copia fija, sin sus scripts; no correr `init`, `document` ni `new-work`) |
 | `design-taste-frontend` | Criterios de «buen gusto» para revisar páginas (Taste, copia fija, sin sus herramientas ni su hook) |

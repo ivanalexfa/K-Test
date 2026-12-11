@@ -1,6 +1,6 @@
 ---
 name: trabajo
-description: Registra las horas trabajadas en K-Test. Toma la hora del primer prompt de la sesión y la hora en que se abre el PR, calcula las horas y las guarda en docs/horas/<n.º de PR>.md (el resumen va en docs/HORAS-DE-TRABAJO.md). Úsala siempre justo después de abrir un PR (gh pr create), cuando Soham pida «registra las horas», «cuánto llevo», «/trabajo», o quiera ver el resumen de horas.
+description: Forma de trabajar en K-Test: plan antes de cada issue, siempre con la mejor skill para la tarea (tomar todo lo útil y preguntar a Soham antes de aplicarlo) y registro de horas por PR. Toma la hora del primer prompt de la sesión y la hora en que se abre el PR, calcula las horas y las guarda en docs/horas/<n.º de PR>.md (el resumen va en docs/HORAS-DE-TRABAJO.md). Úsala siempre justo después de abrir un PR (gh pr create), cuando Soham pida «registra las horas», «cuánto llevo», «/trabajo», o quiera ver el resumen de horas.
 argument-hint: "[registrar <n.º de PR> | estado | resumen]"
 ---
 
@@ -26,6 +26,16 @@ Ningún issue se empieza sin un plan que Soham apruebe.
 4. Presenta el plan con `ExitPlanMode` (o en el chat si no hay modo plan) y **espera su aprobación**. Si pide cambios, ajusta el plan y vuelve a presentarlo.
 5. Solo con el plan aprobado se crea la rama y se empieza.
 6. Agrega o actualiza el issue en la tabla de `docs/PLAN.md` (Fase 10 o la que corresponda).
+
+## Siempre con skills
+
+Toda tarea se hace con skills, no solo con criterio propio.
+
+1. **Busca la mejor skill para la tarea** antes de empezar. Revisa las del proyecto (`.claude/skills/`, tabla en `CLAUDE.md`), las de la sesión y, si ninguna cubre la tarea, busca otras (por ejemplo con `SearchSkills` o `SearchPlugins`). Diseño, movimiento, textos, pruebas, presentaciones: cada uno tiene la suya.
+2. **Léela completa y saca todo lo útil.** Haz una lista de los principios y consejos que sirven para K-Test y conviértelos en cambios concretos (archivo, problema, arreglo).
+3. **Descarta solo lo que choca con la marca** (`docs/marca/DESIGN.md` gana), punto por punto. No descartes una skill entera porque una parte no aplica.
+4. **Pregúntale a Soham antes de aplicar.** Muéstrale lo útil que encontraste, con capturas o videos si es visual, y lo que descartas y por qué. Él decide qué entra.
+5. Anota en el plan y en el PR qué skills se usaron.
 
 ## Ahorro de tókens: cada modelo en lo suyo
 
