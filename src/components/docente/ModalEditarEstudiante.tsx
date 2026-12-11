@@ -76,6 +76,8 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
         </label>
         <input
           id="edit-estudiante-nombre"
+          name="nombre"
+          autoComplete="off"
           type="text"
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}

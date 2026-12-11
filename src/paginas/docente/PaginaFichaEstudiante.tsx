@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
-import { ArrowLeft, Pencil } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
-import { Vacio } from '../../components/estudiante/piezas';
+import { SinDato, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
 import { desglosarPorTema, iniciales, nivelDeIntento, resumirEstudiante } from '../../components/docente/datos';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
@@ -41,7 +41,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
     <>
       <Link
         to={`${rutas.docente}${state?.desde ?? ''}`}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+        className="inline-flex items-center gap-1.5 min-h-11 -my-2 text-sm font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
       >
         <ArrowLeft aria-hidden="true" className="w-4 h-4" />
         Todos los estudiantes
@@ -56,7 +56,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
             {iniciales(estudiante.name)}
           </span>
           <div className="min-w-0 flex-1">
-            <h1 id="ficha-nombre" className="text-[28px] leading-9 sm:text-[32px] sm:leading-10 font-semibold text-balance">
+            <h1 id="ficha-nombre" className="text-h1-movil sm:text-h1 font-semibold text-balance">
               {estudiante.name}
             </h1>
             <p className="mt-1 text-sm break-all">
@@ -67,15 +67,14 @@ export const PaginaFichaEstudiante: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setModalAbierto(true)}
-                className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full pulsa border-[0.8px] border-key-blanco text-xs font-semibold text-key-blanco hover:bg-white/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-blanco"
+                className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full pulsa border-[0.8px] border-key-blanco text-sm font-semibold text-key-blanco hover:bg-key-blanco/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-blanco"
               >
-                <Pencil aria-hidden="true" className="w-3.5 h-3.5" />
                 Editar información
               </button>
               {/* Hueco siempre presente: el aviso entra y sale con opacidad sin mover la fila. */}
               <div className="min-h-6 flex items-center" role="status" aria-live="polite">
                 <span
-                  className={`text-xs bg-white/20 text-key-blanco px-2.5 py-1 rounded-full font-medium transition-opacity duration-200 ${mensajeExito ? 'opacity-100' : 'opacity-0'}`}
+                  className={`text-sm bg-key-blanco/20 text-key-blanco px-2.5 py-1 font-medium transition-opacity duration-200 ${mensajeExito ? 'opacity-100' : 'opacity-0'}`}
                 >
                   {mensajeExito}
                 </span>
@@ -84,18 +83,20 @@ export const PaginaFichaEstudiante: React.FC = () => {
           </div>
           <div className="shrink-0 sm:text-right">
             <p className="text-sm">Último simulacro</p>
-            <p className="font-mono-num text-5xl font-bold leading-none mt-1">{r.puntaje ?? '—'}</p>
+            <p className="font-mono-num text-5xl font-bold leading-none mt-1">{r.puntaje ?? <SinDato />}</p>
             <p className="mt-1 font-semibold">{r.puntaje === null ? 'Sin simulacro' : nivelDe(r.puntaje).nombre}</p>
           </div>
         </div>
 
         <dl className="grid grid-cols-2 lg:grid-cols-4">
-          {[
-            ['Pruebas', `${r.intentos.length}`, `${simulacros} ${simulacros === 1 ? 'simulacro' : 'simulacros'} · ${r.intentos.length - simulacros} ${r.intentos.length - simulacros === 1 ? 'sprint' : 'sprints'}`],
-            ['Lectura y Redacción', r.lectura === null ? '—' : String(r.lectura), 'Último simulacro, de 200 a 800'],
-            ['Matemáticas', r.matematicas === null ? '—' : String(r.matematicas), 'Último simulacro, de 200 a 800'],
-            ['Mejor simulacro', r.mejorSimulacro ? `${r.mejorSimulacro}` : '—', 'Puntaje de 400 a 1600'],
-          ].map(([termino, valor], i) => (
+          {(
+            [
+              ['Pruebas', `${r.intentos.length}`, `${simulacros} ${simulacros === 1 ? 'simulacro' : 'simulacros'} · ${r.intentos.length - simulacros} ${r.intentos.length - simulacros === 1 ? 'sprint' : 'sprints'}`],
+              ['Lectura y Redacción', r.lectura === null ? <SinDato /> : String(r.lectura), 'Último simulacro, de 200 a 800'],
+              ['Matemáticas', r.matematicas === null ? <SinDato /> : String(r.matematicas), 'Último simulacro, de 200 a 800'],
+              ['Mejor simulacro', r.mejorSimulacro ? `${r.mejorSimulacro}` : <SinDato />, 'Puntaje de 400 a 1600'],
+            ] as [string, React.ReactNode, string][]
+          ).map(([termino, valor, apoyo], i) => (
             <div
               key={termino}
               className={`px-6 py-4 border-t-[0.8px] border-key-negro ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
@@ -104,6 +105,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
             >
               <dt className="text-sm text-key-texto-suave">{termino}</dt>
               <dd className="mt-1 text-2xl font-semibold text-key-tinta font-mono-num">{valor}</dd>
+              {apoyo && <dd className="mt-0.5 text-sm text-key-texto-suave">{apoyo}</dd>}
             </div>
           ))}
         </dl>
@@ -148,25 +150,25 @@ export const PaginaFichaEstudiante: React.FC = () => {
                       </td>
                       <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
                         <span className="md:hidden text-key-texto-suave font-sans">Lectura </span>
-                        {a.readingTotal ? `${a.readingCorrect}/${a.readingTotal}` : '—'}
+                        {a.readingTotal ? `${a.readingCorrect}/${a.readingTotal}` : <SinDato />}
                       </td>
                       <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
                         <span className="md:hidden text-key-texto-suave font-sans">Matemáticas </span>
-                        {a.mathTotal ? `${a.mathCorrect}/${a.mathTotal}` : '—'}
+                        {a.mathTotal ? `${a.mathCorrect}/${a.mathTotal}` : <SinDato />}
                       </td>
                       <td className="md:px-4 md:py-4 md:text-right font-mono-num font-semibold max-md:text-sm">
                         <span className="md:hidden text-key-texto-suave font-sans font-normal">Puntaje </span>
-                        {a.mode === 'simulacro' ? a.scaledScore : '—'}
+                        {a.mode === 'simulacro' ? a.scaledScore : <SinDato />}
                       </td>
                       <td className="md:px-4 md:py-4 max-md:text-sm">
                         <span className="md:hidden text-key-texto-suave">Nivel </span>
                         {nivelDeIntento(a).nombre}
-                        {a.mode !== 'simulacro' && <span className="block text-xs text-key-texto-suave">estimado del tema</span>}
+                        {a.mode !== 'simulacro' && <span className="block text-sm text-key-texto-suave">estimado del tema</span>}
                       </td>
                       <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                         <Link
                           to={rutas.resultados(a.id)}
-                          className="inline-flex items-center justify-center h-10 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                          className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                         >
                           Ver solucionario
                         </Link>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Outlet, useNavigate } from 'react-router';
 import { EncabezadoPortal } from '../../components/EncabezadoPortal';
+import { useFocoAlNavegar } from '../../hooks/useFocoAlNavegar';
 import { useSesion } from '../../estado/useSesion';
 import { MENU_DOCENTE, rutas } from '../../rutas';
 
@@ -11,6 +12,7 @@ import { MENU_DOCENTE, rutas } from '../../rutas';
 export const LayoutDocente: React.FC = () => {
   const { usuario, salir } = useSesion();
   const navigate = useNavigate();
+  useFocoAlNavegar();
   if (!usuario) return null; // RequiereSesion ya filtró
 
   return (
@@ -32,7 +34,7 @@ export const LayoutDocente: React.FC = () => {
           navigate(rutas.entrar, { replace: true });
         }}
       />
-      <main id="contenido" className="flex-1">
+      <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
           <Outlet />
         </div>

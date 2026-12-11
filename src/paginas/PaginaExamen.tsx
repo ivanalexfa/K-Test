@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
-import { ChevronLeft, ChevronRight, LayoutGrid, CheckCircle2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react';
 import { Header } from '../components/Header';
 import { VistaPregunta } from '../components/examen/VistaPregunta';
 import { TextoPaa } from '../components/examen/TextoPaa';
@@ -33,6 +33,7 @@ export const PaginaExamen: React.FC = () => {
     return (
       <EmpezarExamen
         titulo={tituloDeExamen(clave)}
+        etiquetaEmpezar={definicion.sprint ? 'Empezar sprint' : 'Empezar simulacro'}
         borrador={borrador}
         onEmpezar={() => examen.iniciar(definicion.modo, definicion.sprint)}
         onContinuar={() => examen.reanudarBorrador(clave)}
@@ -44,10 +45,11 @@ export const PaginaExamen: React.FC = () => {
 
 const EmpezarExamen: React.FC<{
   titulo: string;
+  etiquetaEmpezar: string;
   borrador: BorradorExamen | null;
   onEmpezar: () => void;
   onContinuar: () => void;
-}> = ({ titulo, borrador, onEmpezar, onContinuar }) => {
+}> = ({ titulo, etiquetaEmpezar, borrador, onEmpezar, onContinuar }) => {
   const hayProgreso = Boolean(
     borrador && (!borrador.enIntro || Object.keys(borrador.respuestas).length > 0 || borrador.parteIdx > 0),
   );
@@ -56,7 +58,7 @@ const EmpezarExamen: React.FC<{
   return (
     <main className="min-h-dvh flex items-center justify-center bg-key-blanco px-5">
       <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-negro p-8 space-y-6 text-center">
-        <h1 className="text-2xl font-semibold text-key-tinta text-balance">{titulo}</h1>
+        <h1 className="text-h1-movil sm:text-h1 font-semibold text-key-tinta text-balance">{titulo}</h1>
         {hayProgreso ? (
           <div className="border-[0.8px] border-key-negro bg-key-gris-claro px-4 py-3 text-sm text-key-tinta">
             <p className="font-semibold">Tienes un intento guardado</p>
@@ -89,7 +91,7 @@ const EmpezarExamen: React.FC<{
                 : 'h-12 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul'
             }
           >
-            Empezar examen
+            {etiquetaEmpezar}
           </button>
           <Link
             to={rutas.pruebas}
@@ -120,13 +122,13 @@ const InstruccionesParte: React.FC = () => {
           <p className="text-sm text-key-texto-suave">
             {sprint ? `Sprint ${sprint.code}` : `Parte ${numeroParte} de ${totalPartes}`}
           </p>
-          <h1 className="mt-1 text-[32px] leading-10 font-semibold text-key-tinta">
+          <h1 className="mt-1 text-h1-movil sm:text-h1 font-semibold text-key-tinta">
             {sprint ? sprint.title : parte.titulo}
           </h1>
           <dl className="mt-6 grid grid-cols-2 max-w-sm border-[0.8px] border-key-negro">
             <div className="px-5 py-3">
               <dt className="text-sm text-key-texto-suave">Tiempo</dt>
-              <dd className="font-mono-num text-2xl font-semibold text-key-tinta">{minutos} min</dd>
+              <dd className="font-mono-num text-2xl font-semibold text-key-tinta">{minutos}&nbsp;min</dd>
             </div>
             <div className="px-5 py-3 border-l-[0.8px] border-key-negro">
               <dt className="text-sm text-key-texto-suave">Ejercicios</dt>
@@ -144,10 +146,21 @@ const InstruccionesParte: React.FC = () => {
           <button
             type="button"
             onClick={comenzarParte}
-            className="mt-8 h-[52px] px-8 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-[17px] font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="mt-8 h-[52px] px-8 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-boton-grande font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Empezar {sprint ? 'sprint' : parte.titulo}
           </button>
+          {/* Lo que el examen hace solo, dicho antes de que sorprenda (avance automático y atajos). */}
+          <div className="mt-6 max-w-prose space-y-1 text-sm text-key-texto-suave">
+            <p>Al responder pasas a la siguiente pregunta. Puedes apagarlo en el mapa de preguntas.</p>
+            <p className="max-lg:hidden">Atajos: A a D responde, flechas cambian de pregunta.</p>
+          </div>
+          <Link
+            to={rutas.pruebas}
+            className="mt-4 inline-flex items-center min-h-11 text-sm font-semibold text-key-tinta hover:underline underline-offset-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          >
+            Volver a mis pruebas
+          </Link>
         </div>
       </main>
     </div>
@@ -369,8 +382,7 @@ const ExamenEnCurso: React.FC = () => {
               onClick={() => setCierreParte(true)}
               className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
             >
-              <CheckCircle2 aria-hidden="true" className="w-4 h-4" />
-              <span>{siguiente ? `Terminar ${parte.titulo}` : 'Entregar y Guardar'}</span>
+              <span>{siguiente ? `Terminar ${parte.titulo}` : 'Entregar y guardar'}</span>
             </button>
           )}
         </div>
@@ -401,7 +413,7 @@ const ExamenEnCurso: React.FC = () => {
             ? `Después ya no podrás volver a ${parte.titulo}.`
             : 'Verás tu puntaje y el solucionario.'
         }
-        accion={siguiente ? `Pasar a ${siguiente.titulo}` : 'Guardar y Ver Resultados'}
+        accion={siguiente ? `Pasar a ${siguiente.titulo}` : 'Guardar y ver resultados'}
         respondidas={respondidas}
         total={preguntas.length}
         marcadas={marcadasCount}

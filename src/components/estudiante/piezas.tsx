@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Clock } from 'lucide-react';
+import { entradaFila } from '../../hooks/useEntradaLista';
 import type { SprintConfig, TestAttemptRecord } from '../../types/exam';
 import { formatoFecha } from './formato';
 import { parteDe, simulacro } from '../../estado/banco';
@@ -31,7 +32,7 @@ export const Pastilla: React.FC<
       {...resto}
       className={`inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap cursor-pointer
         transition-[background-color,transform] duration-200 ease-key motion-safe:active:scale-[0.97]
-        disabled:opacity-60 disabled:cursor-not-allowed ${grande ? 'h-[52px] px-8 text-[17px]' : 'h-10 px-5 text-sm'}
+        disabled:opacity-60 disabled:cursor-not-allowed ${grande ? 'h-[52px] px-8 text-boton-grande' : 'h-(--size-control) px-5 text-sm'}
         ${estilos} ${anilloFoco} ${className}`}
     >
       {children}
@@ -47,7 +48,7 @@ export const TituloPagina: React.FC<{ titulo: string; apoyo?: string; accion?: R
 }) => (
   <div className="flex flex-wrap items-end justify-between gap-4">
     <div>
-      <h1 className="text-key-tinta font-semibold text-[28px] leading-9 sm:text-[32px] sm:leading-10 tracking-[-0.01em]">
+      <h1 className="text-key-tinta font-semibold text-h1-movil sm:text-h1 tracking-[-0.01em]">
         {titulo}
       </h1>
       {apoyo && <p className="mt-1 text-key-texto text-base sm:text-lg">{apoyo}</p>}
@@ -105,7 +106,7 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
       <p className="mt-3 text-base">
         Lectura, Redacción y Matemáticas ·{' '}
         <span className="font-mono-num">
-          {minutos} min · {preguntas} preguntas
+          {minutos}&nbsp;min · {preguntas} preguntas
         </span>
       </p>
       <Pastilla variante="blanca" grande className="mt-6" onClick={onEmpezar}>
@@ -116,12 +117,16 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
 };
 
 /** Fila de un sprint: nombre, materia y minutos, con «Empezar» a un clic. */
-export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void; detalle?: boolean }> = ({
-  sprint,
-  onEmpezar,
-  detalle = false,
-}) => (
-  <li className="border-b-[0.8px] border-key-negro last:border-b-0">
+export const FilaSprint: React.FC<{
+  sprint: SprintConfig;
+  onEmpezar: () => void;
+  detalle?: boolean;
+  /** Entrada escalonada de la primera carga (useEntradaLista); sin ella, la fila aparece quieta. */
+  entrada?: { entrando: boolean; indice: number };
+}> = ({ sprint, onEmpezar, detalle = false, entrada }) => {
+  const anim = entrada ? entradaFila(entrada.entrando, entrada.indice) : { className: '' };
+  return (
+  <li style={anim.style} className={`${anim.className} border-b-[0.8px] border-key-negro last:border-b-0`}>
     <button
       type="button"
       onClick={onEmpezar}
@@ -137,7 +142,7 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1">
             <Clock aria-hidden="true" className="h-3.5 w-3.5" />
-            <span className="font-mono-num">{sprint.durationMinutes} min</span>
+            <span className="font-mono-num">{sprint.durationMinutes}&nbsp;min</span>
           </span>
           <span aria-hidden="true">·</span>
           <span>
@@ -150,7 +155,8 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
       </span>
     </button>
   </li>
-);
+  );
+};
 
 /**
  * Tres datos del estudiante en celdas con borde: pruebas hechas, puntaje del último simulacro y su
@@ -159,22 +165,29 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
 export const DatosEstudiante: React.FC<{ pruebas: number; ultimoSimulacro: TestAttemptRecord | null }> = ({
   pruebas,
   ultimoSimulacro,
-}) => (
+}) => {
+  // [etiqueta corta (celular), etiqueta completa, valor]: en celular las tres celdas no caben con las largas.
+  const datos: [string, string, React.ReactNode][] = [
+    ['Pruebas', 'Pruebas hechas', String(pruebas)],
+    ['Simulacro', 'Último simulacro', ultimoSimulacro ? String(ultimoSimulacro.scaledScore) : <SinDato />],
+    ['Nivel', 'Nivel', ultimoSimulacro ? nivelDe(ultimoSimulacro.scaledScore).nombre : <SinDato />],
+  ];
+  return (
   <dl className="grid grid-cols-[auto_auto_minmax(0,1fr)] sm:grid-cols-3 border-[0.8px] border-key-negro">
-    {[
-      ['Pruebas', String(pruebas)],
-      ['Simulacro', ultimoSimulacro ? String(ultimoSimulacro.scaledScore) : '—'],
-      ['Nivel', ultimoSimulacro ? nivelDe(ultimoSimulacro.scaledScore).nombre : '—'],
-    ].map(([termino, valor]) => (
+    {datos.map(([corto, termino, valor]) => (
       <div key={termino} className="px-2 min-[360px]:px-3 py-3 sm:p-4 border-l-[0.8px] border-key-negro first:border-l-0 min-w-0">
-        <dt className="text-[13px] min-[360px]:text-sm text-key-texto-suave">{termino}</dt>
+        <dt className="text-nota min-[360px]:text-sm leading-tight text-key-texto-suave">
+          <span className="sm:hidden">{corto}</span>
+          <span className="max-sm:hidden">{termino}</span>
+        </dt>
         <dd className={`mt-0.5 font-semibold text-key-tinta ${termino === 'Nivel' ? 'text-base sm:text-lg leading-7 sm:leading-8 break-words' : 'text-xl sm:text-2xl font-mono-num'}`}>
           {valor}
         </dd>
       </div>
     ))}
   </dl>
-);
+  );
+};
 
 /** Fila de un intento: abre su resultado y solucionario. */
 export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento }) => (
@@ -198,6 +211,14 @@ export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento 
       <NivelDeIntento intento={intento} />
     </Link>
   </li>
+);
+
+/** Celda sin dato: se ve «—», y el lector de pantalla dice «Sin dato» en vez de omitirla o leer «raya». */
+export const SinDato: React.FC = () => (
+  <>
+    <span aria-hidden="true">—</span>
+    <span className="sr-only">Sin dato</span>
+  </>
 );
 
 /** Estado vacío dentro de un bloque: una invitación a actuar, no una disculpa. */

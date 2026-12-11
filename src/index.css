@@ -45,6 +45,23 @@
   --color-estado-error: #c2261e;        /* 5.85:1 */
   --color-estado-error-fondo: #fdeceb;
 
+  /* Escala de texto de la plataforma (DESIGN §2): los tamaños sueltos de las pantallas salen de aquí.
+     h1: título de pantalla (32/40 en escritorio, 28/36 en celular). nota: 13 px solo para cifras y
+     etiquetas muy cortas. boton-grande: la acción protagonista. */
+  --text-h1: 2rem;
+  --text-h1--line-height: 2.5rem;
+  --text-h1-movil: 1.75rem;
+  --text-h1-movil--line-height: 2.25rem;
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.75rem;
+  --text-nota: 0.8125rem;
+  --text-nota--line-height: 1.5;
+  --text-boton-grande: 1.0625rem;
+  --text-boton-grande--line-height: 1.5;
+
+  /* Alto mínimo de un control táctil (DESIGN §1.7): 44 px aunque la marca se vea más chica. */
+  --size-control: 2.75rem;
+
   /* Forma y movimiento */
   --radius-pastilla: 100px;
   --ease-key: cubic-bezier(0.175, 0.885, 0.32, 1.275); /* hover con leve rebote */
@@ -58,7 +75,19 @@
   :root {
     /* Borde fino característico de Key (celdas del menú, campos, divisores). */
     --key-borde: 0.8px;
-    --key-degradado: linear-gradient(90deg, #006dff, #fbd2ff 63%, #f5f500);
+    --key-degradado: linear-gradient(90deg, var(--color-key-azul), #fbd2ff 63%, var(--color-carrera-industrial));
+  }
+
+  html {
+    /* Sin el retardo del doble toque en celular. */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Pantallas con encabezado fijo de 64–80 px (portales y resultados, marcadas con data-encabezado-fijo):
+     Tab no deja lo enfocado tapado. La landing queda fuera: allí cambiaría el scroll de sus anclajes. */
+  html:has([data-encabezado-fijo]) {
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -66,11 +95,18 @@
     background-color: var(--color-key-blanco);
     color: var(--color-key-texto);
     margin: 0;
-    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+  }
+
+  /* Títulos equilibrados y párrafos sin viudas. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 
   .font-mono-num {
@@ -83,6 +119,7 @@
    Entra en 260 ms y sale en 160 ms (la salida más corta). Origen al centro: los modales no
    tienen un disparador anclado. Sin allow-discrete el navegador se queda como antes. */
 dialog.paa-dialog {
+  overscroll-behavior: contain;
   border: none;
   padding: 0;
   background: transparent;
@@ -112,7 +149,7 @@ dialog.paa-dialog[open] {
 }
 
 dialog.paa-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  background: color-mix(in srgb, var(--color-key-negro) 60%, transparent);
   backdrop-filter: blur(4px);
   opacity: 0;
   transition:
@@ -146,6 +183,10 @@ dialog.paa-dialog[open]::backdrop {
 }
 
 /* Custom subtle scrollbars for reading split-pane */
+.custom-scrollbar {
+  overscroll-behavior: contain;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;

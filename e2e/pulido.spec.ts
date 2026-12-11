@@ -42,7 +42,7 @@ test.describe('Pulido de diseño', () => {
   test('un sprint sin respuestas dice «Aún sin nivel» y «Sin responder» no va en rojo', async ({ page }) => {
     await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
     await page.goto('/examen/sprint-m2');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     await terminarAhora(page);
     await expect(page).toHaveURL(/\/resultados\//);
@@ -56,7 +56,7 @@ test.describe('Pulido de diseño', () => {
     test.skip(info.project.name !== 'movil', 'Solo en el proyecto móvil');
     await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
     await page.goto('/examen/sprint-m2');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     await expect(page.getByRole('button', { name: /Mapa de preguntas, 1\// })).toBeVisible();
     const caja = await page.locator('footer [aria-live="polite"]').boundingBox();

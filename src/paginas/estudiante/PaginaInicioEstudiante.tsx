@@ -1,6 +1,7 @@
 import React from 'react';
 import { FileText } from 'lucide-react';
 import { Link } from 'react-router';
+import { BotonPastilla } from '../../components/landing/BotonPastilla';
 import { instantiateUserClass, StudentUser } from '../../models/UserClasses';
 import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
 import { useSesion } from '../../estado/useSesion';
@@ -19,6 +20,7 @@ import { MATERIA } from '../../components/estudiante/formato';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
 import { textoMeta, ultimoSimulacro } from '../../estado/puntaje';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { entradaFila, useEntradaLista } from '../../hooks/useEntradaLista';
 
 /**
  * Inicio del estudiante (/inicio), versión A1 (ADR estudiante/0001):
@@ -30,6 +32,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
   useTituloPagina('Inicio');
   const { usuario, materiales, intentos } = useSesion();
   const empezar = useEmpezarExamen();
+  const entrando = useEntradaLista();
 
   const estudiante = usuario ? instantiateUserClass(usuario) : null;
   if (!(estudiante instanceof StudentUser)) return null;
@@ -54,8 +57,13 @@ export const PaginaInicioEstudiante: React.FC = () => {
               enlace={{ texto: 'Ver todos', ruta: rutas.pruebas }}
             />
             <ul className="mt-2">
-              {SPRINTS_CATALOG.slice(0, 4).map((sprint) => (
-                <FilaSprint key={sprint.id} sprint={sprint} onEmpezar={() => empezar(sprint.mode, sprint)} />
+              {SPRINTS_CATALOG.slice(0, 4).map((sprint, i) => (
+                <FilaSprint
+                  key={sprint.id}
+                  sprint={sprint}
+                  entrada={{ entrando, indice: i }}
+                  onEmpezar={() => empezar(sprint.mode, sprint)}
+                />
               ))}
             </ul>
           </section>
@@ -82,7 +90,10 @@ export const PaginaInicioEstudiante: React.FC = () => {
             </div>
             {mios.length === 0 ? (
               <div className="mt-4">
-                <Vacio texto="Todavía no tienes resultados." />
+                <Vacio
+                  texto="Todavía no tienes resultados. Empieza con un sprint de 15 minutos."
+                  accion={<BotonPastilla to={rutas.pruebas}>Ir a pruebas</BotonPastilla>}
+                />
               </div>
             ) : (
               <ul className="mt-2">
@@ -101,8 +112,10 @@ export const PaginaInicioEstudiante: React.FC = () => {
               </div>
             ) : (
               <ul className="mt-2">
-                {materiales.slice(0, 3).map((m) => (
-                  <li key={m.id} className="border-b-[0.8px] border-key-negro last:border-b-0">
+                {materiales.slice(0, 3).map((m, i) => {
+                  const anim = entradaFila(entrando, i);
+                  return (
+                  <li key={m.id} style={anim.style} className={`${anim.className} border-b-[0.8px] border-key-negro last:border-b-0`}>
                     <Link
                       to={rutas.materialDe(m.id)}
                       className="group py-3 flex items-start gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
@@ -113,12 +126,13 @@ export const PaginaInicioEstudiante: React.FC = () => {
                           {m.title}
                         </span>
                         <span className="block text-sm text-key-texto-suave">
-                          {MATERIA[m.section]} · <span className="font-mono-num">{m.readingTimeMinutes} min</span>
+                          {MATERIA[m.section]} · <span className="font-mono-num">{m.readingTimeMinutes}&nbsp;min</span>
                         </span>
                       </span>
                     </Link>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             )}
           </section>

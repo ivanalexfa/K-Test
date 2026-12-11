@@ -19,15 +19,14 @@ export const BarraPregunta: React.FC<{
   onMarcar: () => void;
 }> = ({ pregunta, total, posicion, marcada, onMarcar }) => (
   <div className="flex items-center justify-between gap-4">
-    <div
-      data-titulo-pregunta
-      tabIndex={-1}
-      className="flex items-center gap-3 min-w-0 focus:outline-none"
-      aria-label={`Pregunta ${pregunta.numero}`}
-    >
-      <span data-numero-pregunta={pregunta.id} className="w-10 h-10 shrink-0 bg-key-tinta text-key-blanco flex items-center justify-center font-mono-num font-semibold">
-        {pregunta.numero}
-      </span>
+    <div className="flex items-center gap-3 min-w-0">
+      {/* El h1 de la pantalla del examen: el foco programado cae aquí al llegar a cada pregunta. */}
+      <h1 data-titulo-pregunta tabIndex={-1} className="m-0 shrink-0 focus:outline-none">
+        <span className="sr-only">Pregunta </span>
+        <span data-numero-pregunta={pregunta.id} className="w-10 h-10 shrink-0 bg-key-tinta text-key-blanco flex items-center justify-center font-mono-num font-semibold">
+          {pregunta.numero}
+        </span>
+      </h1>
       <span className="text-sm text-key-texto-suave max-sm:hidden">
         Pregunta <span className="font-mono-num">{posicion}</span> de <span className="font-mono-num">{total}</span>
       </span>
@@ -36,7 +35,7 @@ export const BarraPregunta: React.FC<{
       type="button"
       onClick={onMarcar}
       aria-pressed={marcada}
-      className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[0.8px] text-sm font-semibold transition-colors cursor-pointer shrink-0 ${foco} ${
+      className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full border-[0.8px] text-sm font-semibold transition-colors cursor-pointer shrink-0 ${foco} ${
         marcada
           ? 'bg-estado-alerta-fondo border-estado-alerta text-estado-alerta'
           : 'bg-key-blanco border-key-negro text-key-tinta hover:bg-key-gris-claro'
@@ -59,7 +58,21 @@ export const Opciones: React.FC<{
   onSeleccionar: (id: OptionId) => void;
   onTachar: (id: OptionId) => void;
   columnas?: 1 | 2;
-}> = ({ pregunta, seleccion, tachadas, onSeleccionar, onTachar, columnas = 1 }) => (
+}> = ({ pregunta, seleccion, tachadas, onSeleccionar, onTachar, columnas = 1 }) => {
+  // Patrón de radiogroup: solo una opción entra con Tab (la elegida o la primera); ↑ y ↓ mueven el
+  // foco. No eligen: con el avance automático, elegir con la flecha saltaría de pregunta.
+  const indiceTab = Math.max(0, pregunta.opciones.findIndex((o) => o.id === seleccion));
+  const moverFoco = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const grupo = e.currentTarget.closest('[role="radiogroup"]');
+    const radios = Array.from(grupo?.querySelectorAll<HTMLElement>('[role="radio"]') ?? []);
+    const actual = radios.indexOf(e.currentTarget);
+    if (actual === -1) return;
+    e.preventDefault();
+    const paso = e.key === 'ArrowDown' ? 1 : -1;
+    radios[(actual + paso + radios.length) % radios.length].focus();
+  };
+  return (
   <div
     role="radiogroup"
     aria-label={`Opciones de la pregunta ${pregunta.numero}`}
@@ -82,6 +95,8 @@ export const Opciones: React.FC<{
             type="button"
             role="radio"
             aria-checked={elegida}
+            tabIndex={i === indiceTab ? 0 : -1}
+            onKeyDown={moverFoco}
             onClick={() => onSeleccionar(opcion.id)}
             className="flex-1 min-w-0 flex items-center gap-4 px-4 py-3 lg:min-h-[72px] text-left cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
           >
@@ -118,4 +133,5 @@ export const Opciones: React.FC<{
       );
     })}
   </div>
-);
+  );
+};

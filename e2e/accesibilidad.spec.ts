@@ -61,7 +61,7 @@ test.describe('Teclado: todo lo que recibe foco lo muestra', () => {
     expect(await focoSinIndicador(page), '/inicio').toEqual([]);
 
     await page.goto('/examen/sprint-m1');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     expect(await focoSinIndicador(page, 25), 'examen').toEqual([]);
   });
@@ -100,7 +100,7 @@ test.describe('Accesibilidad (axe, WCAG AA)', () => {
     await entrarComo(page, 'stu-1');
     await page.goto('/examen/sprint-r1');
     expect(await revisar(page), 'empezar examen').toEqual([]);
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     expect(await revisar(page), 'instrucciones').toEqual([]);
     await empezarParte(page);
     expect(await revisar(page), 'examen').toEqual([]);

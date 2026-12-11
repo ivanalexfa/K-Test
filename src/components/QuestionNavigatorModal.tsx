@@ -89,7 +89,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Cerrar mapa de preguntas"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             <X aria-hidden="true" className="w-5 h-5" />
           </button>
@@ -111,7 +111,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
             role="switch"
             aria-checked={autoAvance}
             onClick={() => onCambiarAutoAvance(!autoAvance)}
-            className="inline-flex items-center gap-3 text-sm text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center gap-3 min-h-11 text-sm text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             <span
               aria-hidden="true"
@@ -127,7 +127,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
             </span>
             Avanzar al responder
           </button>
-          <p className="text-xs text-key-texto-suave max-sm:hidden">
+          <p className="text-sm text-key-texto-suave max-sm:hidden">
             Teclado: <kbd className="font-mono">A</kbd>–<kbd className="font-mono">D</kbd> responde ·{' '}
             <kbd className="font-mono">←</kbd> <kbd className="font-mono">→</kbd> cambia de pregunta
           </p>
@@ -165,7 +165,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
                     />
                   )}
                   <span className="font-mono-num font-semibold">{q.numero}</span>
-                  <span className={`text-xs ${isCurrent ? 'text-key-blanco' : 'text-key-texto-suave'}`}>
+                  <span className={`text-nota ${isCurrent ? 'text-key-blanco' : 'text-key-texto-suave'}`}>
                     {selectedOpt ?? 'Sin responder'}
                   </span>
                   {isFlagged && <span className="sr-only">, marcada</span>}
@@ -180,7 +180,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Seguir respondiendo
           </button>
@@ -191,7 +191,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
               dialogRef.current?.close();
               onRequestFinishSection();
             }}
-            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Terminar esta parte
           </button>

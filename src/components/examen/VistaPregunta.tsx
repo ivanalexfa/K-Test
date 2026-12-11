@@ -34,7 +34,7 @@ const Figura: React.FC<{ src: string; descripcion?: string }> = ({ src, descripc
 const TextoGrupo: React.FC<{ grupo: GrupoPaa; parte: PreguntaPaa['parte'] }> = ({ grupo, parte }) => {
   const marcadores = parte === 'redaccion' ? 'enunciados' : parte === 'lectura' ? 'lineas' : undefined;
   return (
-    <div className="text-[16px] leading-[1.8] text-key-texto">
+    <div className="text-base leading-[1.8] text-key-texto">
       {grupo.encabezado && <p className="text-sm font-semibold text-key-tinta mb-2">{grupo.encabezado}</p>}
       {grupo.introduccion && <p className="italic text-key-texto-suave mb-5">{grupo.introduccion}</p>}
       {grupo.cuerpo && <TextoPaa texto={grupo.cuerpo} marcadores={marcadores} />}
@@ -110,7 +110,7 @@ const RespuestaAbierta: React.FC<{
         className="mt-2 min-h-[4.25rem] text-sm leading-[22px] text-estado-error sm:min-h-[2.75rem]"
       >
         {invalida
-          ? 'Escribe hasta 4 caracteres positivos (números, punto decimal o fracción sin «/» al inicio), por ejemplo 2.5 o 7/12.'
+          ? 'Usa hasta 4 caracteres: números, punto decimal o una fracción como 7/12.'
           : ''}
       </p>
       {instrucciones && (

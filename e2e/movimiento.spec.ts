@@ -5,7 +5,7 @@ test.describe('Movimiento de los modales', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
     await page.goto('/examen/simulacro');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
   });
 
@@ -65,7 +65,7 @@ test.describe('Movimiento del examen', () => {
       document.addEventListener('animationstart', (e) => nombres.push((e as AnimationEvent).animationName), true);
     });
     await page.goto('/examen/simulacro');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
   });
 

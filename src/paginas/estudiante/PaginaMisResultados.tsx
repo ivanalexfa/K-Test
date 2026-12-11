@@ -4,7 +4,7 @@ import { instantiateUserClass, StudentUser } from '../../models/UserClasses';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
 import { BotonPastilla } from '../../components/landing/BotonPastilla';
-import { DatosEstudiante, TituloPagina, Vacio } from '../../components/estudiante/piezas';
+import { DatosEstudiante, SinDato, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
 import { nombreNivelDeIntento, ultimoSimulacro } from '../../estado/puntaje';
@@ -81,7 +81,7 @@ export const PaginaMisResultados: React.FC = () => {
                   </td>
                   <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
-                    {a.mode === 'simulacro' ? a.scaledScore : '—'}
+                    {a.mode === 'simulacro' ? a.scaledScore : <SinDato />}
                   </td>
                   <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
@@ -95,7 +95,7 @@ export const PaginaMisResultados: React.FC = () => {
                   <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                     <Link
                       to={rutas.resultados(a.id)}
-                      className="inline-flex items-center justify-center h-10 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                      className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                     >
                       Ver solucionario
                     </Link>

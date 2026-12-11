@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, Paperclip, Upload, X } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
@@ -40,7 +40,9 @@ export const PaginaFormularioMaterial: React.FC = () => {
   const [titulo, setTitulo] = useState(existente?.title ?? '');
   const [materia, setMateria] = useState<SectionType>(existente?.section ?? 'math');
   const [tema, setTema] = useState(existente?.category ?? '');
-  const [minutos, setMinutos] = useState(existente?.readingTimeMinutes ?? 6);
+  // Texto mientras se escribe (se puede borrar y teclear «20»); se limita a 1–120 al salir del campo.
+  const [minutosTxt, setMinutosTxt] = useState(String(existente?.readingTimeMinutes ?? 6));
+  const minutos = Math.min(120, Math.max(1, Math.round(Number(minutosTxt)) || 1));
   const [resumen, setResumen] = useState(existente?.summary ?? '');
   const [contenido, setContenido] = useState(existente?.content ?? '');
   const [archivo, setArchivo] = useState<{ nombre: string; tipo: string; tamano: number; datos: string | null } | null>(
@@ -58,6 +60,8 @@ export const PaginaFormularioMaterial: React.FC = () => {
   const [errores, setErrores] = useState<Errores>({});
   const [arrastrando, setArrastrando] = useState(false);
   const [guardando, setGuardando] = useState(false);
+  const [errorGuardado, setErrorGuardado] = useState(false);
+  const [confirmarSalida, setConfirmarSalida] = useState(false);
   const [vista, setVista] = useState<'editar' | 'previa'>('editar');
   const [cambios, setCambios] = useState(false);
   const areaRef = useRef<HTMLTextAreaElement>(null);
@@ -133,6 +137,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
       requestAnimationFrame(() => document.getElementById(`material-${primero}`)?.focus());
       return;
     }
+    setErrorGuardado(false);
     setGuardando(true);
     try {
       const adjunto = {
@@ -158,13 +163,20 @@ export const PaginaFormularioMaterial: React.FC = () => {
       navigate(rutas.materialDocente, {
         state: { aviso: existente ? 'Cambios guardados' : 'Material publicado' },
       });
+    } catch (error) {
+      console.error('Error guardando el material:', error);
+      setErrorGuardado(true);
     } finally {
       setGuardando(false);
     }
   };
 
   const salir = () => {
-    if (cambios && !window.confirm('Tienes cambios sin guardar. ¿Salir de todos modos?')) return;
+    // Con cambios sin guardar, un diálogo propio (el menú de arriba no se puede proteger: ver ADR).
+    if (cambios) {
+      setConfirmarSalida(true);
+      return;
+    }
     navigate(rutas.materialDocente);
   };
 
@@ -187,7 +199,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
           e.preventDefault();
           salir();
         }}
-        className={`inline-flex items-center gap-1.5 text-sm font-semibold text-key-tinta hover:underline underline-offset-4 ${foco}`}
+        className={`inline-flex items-center gap-1.5 min-h-11 -my-2 text-sm font-semibold text-key-tinta hover:underline underline-offset-4 ${foco}`}
       >
         <ArrowLeft aria-hidden="true" className="w-4 h-4" />
         Material
@@ -196,7 +208,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <h1
           ref={tituloRef}
-          className="text-key-tinta font-semibold text-[28px] leading-9 sm:text-[32px] sm:leading-10 tracking-[-0.01em]"
+          className="text-key-tinta font-semibold text-h1-movil sm:text-h1 tracking-[-0.01em]"
         >
           {existente ? 'Editar material' : 'Publicar material'}
         </h1>
@@ -221,6 +233,11 @@ export const PaginaFormularioMaterial: React.FC = () => {
       {Object.keys(errores).length > 0 && (
         <p role="alert" className="mt-4 bg-estado-error-fondo text-estado-error px-4 py-3 text-sm">
           Revisa los campos marcados antes de {existente ? 'guardar' : 'publicar'}.
+        </p>
+      )}
+      {errorGuardado && (
+        <p role="alert" className="mt-4 bg-estado-error-fondo text-estado-error px-4 py-3 text-sm">
+          No se pudo {existente ? 'guardar' : 'publicar'}. Tus cambios siguen aquí; revisa la conexión e inténtalo otra vez.
         </p>
       )}
 
@@ -254,6 +271,8 @@ export const PaginaFormularioMaterial: React.FC = () => {
             </label>
             <input
               id="material-titulo"
+              name="titulo"
+              autoComplete="off"
               value={titulo}
               onChange={(e) => marcar(setTitulo)(e.target.value)}
               placeholder="Fórmulas de volumen: cilindro y cono"
@@ -268,12 +287,25 @@ export const PaginaFormularioMaterial: React.FC = () => {
                 <span id="material-materia" className={etiqueta}>
                   Materia
                 </span>
-                <div role="radiogroup" aria-labelledby="material-materia" className="grid grid-cols-2">
+                <div
+                  role="radiogroup"
+                  aria-labelledby="material-materia"
+                  className="grid grid-cols-2"
+                >
                   {(['math', 'reading'] as const).map((m) => (
                     <button
                       key={m}
+                      id={`material-materia-${m}`}
                       type="button"
                       role="radio"
+                      tabIndex={materia === m ? 0 : -1}
+                      onKeyDown={(e) => {
+                        if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
+                        e.preventDefault();
+                        const otra = m === 'math' ? 'reading' : 'math';
+                        marcar(setMateria)(otra);
+                        requestAnimationFrame(() => document.getElementById(`material-materia-${otra}`)?.focus());
+                      }}
                       aria-checked={materia === m}
                       onClick={() => marcar(setMateria)(m)}
                       className={`h-11 px-2 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
@@ -291,6 +323,8 @@ export const PaginaFormularioMaterial: React.FC = () => {
                 </label>
                 <input
                   id="material-tema"
+                  name="tema"
+                  autoComplete="off"
                   value={tema}
                   onChange={(e) => marcar(setTema)(e.target.value)}
                   placeholder={materia === 'math' ? 'Geometría' : 'Comprensión de lectura'}
@@ -311,30 +345,39 @@ export const PaginaFormularioMaterial: React.FC = () => {
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-[8rem_minmax(0,1fr)] gap-4">
               <div>
                 <label htmlFor="material-minutos" className={etiqueta}>
-                  Minutos
+                  Minutos de lectura
                 </label>
                 <input
                   id="material-minutos"
+                  name="minutos"
                   type="number"
                   inputMode="numeric"
+                  autoComplete="off"
                   min={1}
                   max={120}
-                  value={minutos}
-                  onChange={(e) => marcar(setMinutos)(Math.min(120, Math.max(1, Number(e.target.value) || 1)))}
+                  value={minutosTxt}
+                  aria-describedby="ayuda-minutos"
+                  onChange={(e) => marcar(setMinutosTxt)(e.target.value)}
+                  onBlur={() => setMinutosTxt(String(minutos))}
                   className={`${claseCampo} font-mono-num`}
                 />
+                <p id="ayuda-minutos" className="mt-1.5 text-sm text-key-texto-suave">
+                  Entre 1 y 120
+                </p>
               </div>
               <div>
                 <div className="flex items-baseline justify-between">
                   <label htmlFor="material-resumen" className={etiqueta}>
                     Resumen
                   </label>
-                  <span className="text-xs text-key-texto-suave font-mono-num" aria-hidden="true">
+                  <span className="text-sm text-key-texto-suave font-mono-num" aria-hidden="true">
                     {resumen.length}/{MAX_RESUMEN}
                   </span>
                 </div>
                 <input
                   id="material-resumen"
+                  name="resumen"
+                  autoComplete="off"
                   value={resumen}
                   maxLength={MAX_RESUMEN}
                   onChange={(e) => marcar(setResumen)(e.target.value)}
@@ -362,7 +405,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
                   key={a.texto}
                   type="button"
                   onClick={() => insertar(a.fragmento, a.cursor)}
-                  className="h-9 px-3 border-r-[0.8px] border-key-negro text-sm text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
+                  className="h-11 px-3 border-r-[0.8px] border-key-negro text-sm text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
                 >
                   {a.texto}
                 </button>
@@ -371,6 +414,8 @@ export const PaginaFormularioMaterial: React.FC = () => {
             <textarea
               id="material-contenido"
               ref={areaRef}
+              name="contenido"
+              autoComplete="off"
               rows={10}
               value={contenido}
               onChange={(e) => marcar(setContenido)(e.target.value)}
@@ -405,7 +450,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
                     setArchivo(null);
                     setCambios(true);
                   }}
-                  className={`inline-flex items-center gap-1 h-9 px-3.5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer shrink-0 ${foco}`}
+                  className={`inline-flex items-center gap-1 h-11 px-3.5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer shrink-0 ${foco}`}
                 >
                   <X aria-hidden="true" className="w-4 h-4" />
                   Quitar
@@ -453,7 +498,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
             <article className="px-5 sm:px-7 py-6">
               <p className="text-sm text-key-texto-suave">
                 {MATERIA[materia]}
-                {tema ? ` · ${tema}` : ''} · <span className="font-mono-num">{minutos} min</span>
+                {tema ? ` · ${tema}` : ''} · <span className="font-mono-num">{minutos}&nbsp;min</span>
               </p>
               <h2 className="mt-1 text-2xl font-semibold text-key-tinta text-balance">
                 {titulo || 'Título del material'}
@@ -480,6 +525,59 @@ export const PaginaFormularioMaterial: React.FC = () => {
           </div>
         </aside>
       </div>
+      <ConfirmarSalida
+        abierto={confirmarSalida}
+        onSeguir={() => setConfirmarSalida(false)}
+        onSalir={() => {
+          setConfirmarSalida(false);
+          setCambios(false);
+          navigate(rutas.materialDocente);
+        }}
+      />
     </form>
+  );
+};
+
+/** Confirmación al salir con cambios sin guardar: los dos botones nombran lo que hacen. */
+const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSalir: () => void }> = ({
+  abierto,
+  onSeguir,
+  onSalir,
+}) => {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titulo = useId();
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (abierto && !d.open) d.showModal();
+    if (!abierto && d.open) d.close();
+  }, [abierto]);
+
+  return (
+    <dialog ref={ref} aria-labelledby={titulo} onClose={onSeguir} className="paa-dialog w-[92vw] max-w-md">
+      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6">
+        <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
+          ¿Salir sin guardar?
+        </h2>
+        <p className="mt-2 text-key-texto">Perderás los cambios que hiciste.</p>
+        <div className="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => ref.current?.close()}
+            className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
+          >
+            Seguir editando
+          </button>
+          <button
+            type="button"
+            onClick={onSalir}
+            className={`h-11 px-5 rounded-full pulsa bg-estado-error text-sm font-semibold text-key-blanco hover:opacity-90 cursor-pointer ${foco}`}
+          >
+            Salir sin guardar
+          </button>
+        </div>
+      </div>
+    </dialog>
   );
 };
