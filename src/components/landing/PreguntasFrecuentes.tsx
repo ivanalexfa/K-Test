@@ -256,22 +256,45 @@ export const PreguntasFrecuentes: React.FC = () => {
   const [fijadas, setFijadas] = useState<ReadonlySet<string>>(new Set());
   const [asomada, setAsomada] = useState<string | null>(null);
   const temporizador = useRef<number>(0);
+  // Pregunta con el retardo de hover en marcha, y pregunta recién cerrada con clic (no se reabre sola).
+  const pendiente = useRef<string | null>(null);
+  const cerradaPorClic = useRef<string | null>(null);
+  const ultimaPosicion = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => () => window.clearTimeout(temporizador.current), []);
 
-  const alEntrar = (id: string, e: React.PointerEvent) => {
+  /*
+   * Se abre solo con movimiento real del mouse. Cuando una respuesta se cierra y la siguiente sube
+   * bajo el cursor, el navegador dispara eventos de puntero sin movimiento: no deben abrirla (cascada
+   * que desplazaba la página sin que nadie tocara nada).
+   */
+  const alMover = (id: string, e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse' || !conHover()) return;
+    // Movimiento real: el puntero cambió de lugar. Los eventos que el navegador repite tras un
+    // reflujo traen las mismas coordenadas y movimiento 0.
+    const previa = ultimaPosicion.current;
+    ultimaPosicion.current = { x: e.clientX, y: e.clientY };
+    const seMovio = !previa || previa.x !== e.clientX || previa.y !== e.clientY || e.movementX !== 0 || e.movementY !== 0;
+    if (!seMovio) return;
+    if (asomada === id || pendiente.current === id || cerradaPorClic.current === id) return;
     window.clearTimeout(temporizador.current);
-    temporizador.current = window.setTimeout(() => setAsomada(id), RETARDO_HOVER_MS);
+    pendiente.current = id;
+    temporizador.current = window.setTimeout(() => {
+      pendiente.current = null;
+      setAsomada(id);
+    }, RETARDO_HOVER_MS);
   };
 
   const alSalir = (id: string) => {
     window.clearTimeout(temporizador.current);
+    if (pendiente.current === id) pendiente.current = null;
+    if (cerradaPorClic.current === id) cerradaPorClic.current = null;
     setAsomada((actual) => (actual === id ? null : actual));
   };
 
   const alternar = (id: string) => {
     window.clearTimeout(temporizador.current);
+    pendiente.current = null;
     const estaFijada = fijadas.has(id);
     setFijadas((previas) => {
       const nuevas = new Set(previas);
@@ -280,7 +303,10 @@ export const PreguntasFrecuentes: React.FC = () => {
       return nuevas;
     });
     // Al soltar la fijación se cierra aunque el cursor siga encima, hasta que salga y vuelva a entrar.
-    if (estaFijada) setAsomada(null);
+    if (estaFijada) {
+      setAsomada(null);
+      cerradaPorClic.current = id;
+    }
   };
 
   return (
@@ -300,7 +326,7 @@ export const PreguntasFrecuentes: React.FC = () => {
             return (
               <li
                 key={id}
-                onPointerEnter={(e) => alEntrar(id, e)}
+                onPointerMove={(e) => alMover(id, e)}
                 onPointerLeave={() => alSalir(id)}
                 className={`relative transition-colors duration-200 border-t-[0.8px] border-key-negro first:border-t-0 ${visible ? 'bg-key-gris-claro' : ''}`}
               >
@@ -315,7 +341,7 @@ export const PreguntasFrecuentes: React.FC = () => {
                     aria-expanded={visible}
                     aria-controls={`respuesta-${id}`}
                     onClick={() => alternar(id)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-5 px-6 py-[22px] text-left text-[19px] leading-[26px] font-semibold text-key-tinta hover:text-key-azul-hover sm:px-9 sm:py-[26px] sm:text-[22px] sm:leading-[30px] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
+                    className="flex w-full cursor-pointer pulsa-celda items-center justify-between gap-5 px-6 py-[22px] text-left text-[19px] leading-[26px] font-semibold text-key-tinta hover:text-key-azul-hover sm:px-9 sm:py-[26px] sm:text-[22px] sm:leading-[30px] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
                   >
                     <span>{pregunta}</span>
                     <Plus
@@ -328,7 +354,7 @@ export const PreguntasFrecuentes: React.FC = () => {
                   id={`respuesta-${id}`}
                   role="region"
                   aria-labelledby={`pregunta-${id}`}
-                  className={`grid transition-[grid-template-rows,visibility] duration-300 ease-key-salida motion-reduce:transition-none ${visible ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
+                  className={`grid transition-[grid-template-rows,visibility] duration-300 ease-key-salida motion-reduce:transition-[opacity,visibility] motion-reduce:duration-200 ${visible ? 'visible grid-rows-[1fr] motion-reduce:opacity-100' : 'invisible grid-rows-[0fr] motion-reduce:opacity-0'}`}
                 >
                   <div className="min-h-0 overflow-hidden">
                     <div className="px-6 pb-7 sm:px-9 sm:pb-8">{respuesta(visible)}</div>

@@ -47,7 +47,8 @@ export const PaginaMaterial: React.FC = () => {
     setParametros({ m: m.id }, { replace: true });
     // En celular el lector queda debajo de la lista: se lleva la vista hasta él.
     if (window.matchMedia('(max-width: 1023px)').matches) {
-      document.getElementById('lector')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('lector')?.scrollIntoView({ behavior: sinMovimiento ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
@@ -118,9 +119,10 @@ export const PaginaMaterial: React.FC = () => {
 
           {abierto && (
             <article
+              key={abierto.id}
               id="lector"
               aria-labelledby="lector-titulo"
-              className="min-w-0 max-lg:border-t-[0.8px] border-key-negro px-6 sm:px-9 py-7 scroll-mt-40"
+              className="min-w-0 max-lg:border-t-[0.8px] border-key-negro px-6 sm:px-9 py-7 scroll-mt-40 animate-[aparece_200ms_both]"
             >
               <p className="text-sm text-key-texto-suave">
                 {MATERIA[abierto.section]} · {abierto.category} · Por {abierto.authorName} ·{' '}

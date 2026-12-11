@@ -72,11 +72,14 @@ export const PaginaFichaEstudiante: React.FC = () => {
                 <Pencil aria-hidden="true" className="w-3.5 h-3.5" />
                 Editar información
               </button>
-              {mensajeExito && (
-                <span className="text-xs bg-white/20 text-key-blanco px-2.5 py-1 rounded-full font-medium" role="status">
+              {/* Hueco siempre presente: el aviso entra y sale con opacidad sin mover la fila. */}
+              <div className="min-h-6 flex items-center" role="status" aria-live="polite">
+                <span
+                  className={`text-xs bg-white/20 text-key-blanco px-2.5 py-1 rounded-full font-medium transition-opacity duration-200 ${mensajeExito ? 'opacity-100' : 'opacity-0'}`}
+                >
                   {mensajeExito}
                 </span>
-              )}
+              </div>
             </div>
           </div>
           <div className="shrink-0 sm:text-right">

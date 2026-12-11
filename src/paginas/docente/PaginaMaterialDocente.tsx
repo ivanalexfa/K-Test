@@ -33,11 +33,14 @@ export const PaginaMaterialDocente: React.FC = () => {
         }
       />
 
-      {aviso && (
-        <p role="status" className="mt-6 bg-estado-exito-fondo text-estado-exito px-4 py-3 text-sm font-semibold">
+      {/* Hueco reservado: el aviso no empuja la lista, solo cambia su opacidad. */}
+      <div className="mt-6 min-h-[3rem]" role="status" aria-live="polite">
+        <p
+          className={`bg-estado-exito-fondo text-estado-exito px-4 py-3 text-sm font-semibold transition-opacity duration-200 ${aviso ? 'opacity-100' : 'opacity-0'}`}
+        >
           {aviso}
         </p>
-      )}
+      </div>
 
       <div className="mt-8">
         {materiales.length === 0 ? (

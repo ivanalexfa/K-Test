@@ -26,9 +26,12 @@ export const PaginaIntentosDocente: React.FC = () => {
   const nivel = (parametros.get('nivel') ?? 'all') as Nivel;
 
   const [limite, setLimite] = useState(PAGINA);
+  // Desde qué fila son nuevas tras «Ver más»: solo esas entran con fundido escalonado.
+  const [nuevasDesde, setNuevasDesde] = useState<number | null>(null);
 
   const cambiar = (clave: string, valor: string) => {
     setLimite(PAGINA);
+    setNuevasDesde(null);
     const nuevos = new URLSearchParams(parametros);
     if (!valor || valor === 'all') nuevos.delete(clave);
     else nuevos.set(clave, valor);
@@ -123,6 +126,8 @@ export const PaginaIntentosDocente: React.FC = () => {
         {hayFiltros ? `${visibles.length} de ${ordenados.length} intentos` : `${ordenados.length} intentos`}
       </p>
 
+      {/* Alto mínimo: al filtrar, la página no encoge de golpe. */}
+      <div className="min-h-[24rem]">
       {visibles.length === 0 ? (
         <Vacio texto="Ningún intento coincide con los filtros." />
       ) : (
@@ -140,10 +145,13 @@ export const PaginaIntentosDocente: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {mostrados.map((a) => (
+              {mostrados.map((a, i) => {
+                const nueva = nuevasDesde !== null && i >= nuevasDesde;
+                return (
                 <tr
                   key={a.id}
-                  className="border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4"
+                  style={nueva ? { animationDelay: `${Math.min(i - nuevasDesde, 8) * 30}ms` } : undefined}
+                  className={`${nueva ? 'motion-safe:animate-[opcion-entra_200ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both] ' : ''}border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4`}
                 >
                   <th scope="row" className="md:px-6 md:py-4 font-normal max-md:col-span-2">
                     <Link
@@ -180,11 +188,13 @@ export const PaginaIntentosDocente: React.FC = () => {
                     </Link>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
       )}
+      </div>
       {visibles.length > mostrados.length && (
         <div className="mt-6 flex flex-col items-center gap-2">
           <p className="text-sm text-key-texto-suave">
@@ -192,7 +202,10 @@ export const PaginaIntentosDocente: React.FC = () => {
           </p>
           <button
             type="button"
-            onClick={() => setLimite((n) => n + PAGINA)}
+            onClick={() => {
+              setNuevasDesde(mostrados.length);
+              setLimite((n) => n + PAGINA);
+            }}
             className="inline-flex items-center justify-center h-11 px-6 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Ver más

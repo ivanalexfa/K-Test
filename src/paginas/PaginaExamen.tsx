@@ -212,10 +212,28 @@ const ExamenEnCurso: React.FC = () => {
     [pregunta.id],
   );
 
+  /*
+   * Cambio de pregunta: con «Anterior» y «Siguiente» la nueva entra con fundido y un desplazamiento
+   * corto hacia el lado del avance; con teclado, avance automático o mapa, solo fundido (Emil: lo que
+   * se hace por teclado no debe moverse). `dir` lo lee la pregunta al montarse.
+   */
+  const [dir, setDir] = useState<-1 | 0 | 1>(0);
+  const irFundido = useCallback(
+    (i: number) => {
+      setDir(0);
+      irAPregunta(i);
+    },
+    [irAPregunta],
+  );
+  const irDeslizando = (i: number) => {
+    setDir(i > indice ? 1 : i < indice ? -1 : 0);
+    irAPregunta(i);
+  };
+
   const avanzar = useCallback(() => {
-    if (indice < preguntas.length - 1) irAPregunta(indice + 1);
+    if (indice < preguntas.length - 1) irFundido(indice + 1);
     else setCierreParte(true);
-  }, [indice, preguntas.length, irAPregunta]);
+  }, [indice, preguntas.length, irFundido]);
 
   const responderYAvanzar = useCallback(
     (respuesta: string) => {
@@ -249,15 +267,15 @@ const ExamenEnCurso: React.FC = () => {
         responderYAvanzar(letra);
       } else if (e.key === 'ArrowRight' && indice < preguntas.length - 1) {
         e.preventDefault();
-        irAPregunta(indice + 1);
+        irFundido(indice + 1);
       } else if (e.key === 'ArrowLeft' && indice > 0) {
         e.preventDefault();
-        irAPregunta(indice - 1);
+        irFundido(indice - 1);
       }
     };
     window.addEventListener('keydown', alPresionar);
     return () => window.removeEventListener('keydown', alPresionar);
-  }, [pregunta.tipo, indice, preguntas.length, irAPregunta, responderYAvanzar, avanzar]);
+  }, [pregunta.tipo, indice, preguntas.length, irFundido, responderYAvanzar, avanzar]);
 
   const respondidas = preguntas.filter((q) => Boolean(respuestas[q.id])).length;
   const marcadasCount = preguntas.filter((q) => Boolean(marcadas[q.id])).length;
@@ -289,16 +307,26 @@ const ExamenEnCurso: React.FC = () => {
       />
 
       <main className="flex-1 min-h-0">
-        <VistaPregunta
+        <div
           key={pregunta.id}
-          pregunta={pregunta}
-          posicion={indice + 1}
-          total={preguntas.length}
-          respuesta={respuestas[pregunta.id]}
-          marcada={Boolean(marcadas[pregunta.id])}
-          onResponder={responderYAvanzar}
-          onMarcar={alternarMarca}
-        />
+          data-entrada-pregunta
+          style={{ '--dx': `${dir * 16}px` } as React.CSSProperties}
+          className={`h-full ${
+            dir === 0
+              ? 'animate-[aparece_200ms_both]'
+              : 'motion-safe:animate-[pregunta-entra_220ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both]'
+          }`}
+        >
+          <VistaPregunta
+            pregunta={pregunta}
+            posicion={indice + 1}
+            total={preguntas.length}
+            respuesta={respuestas[pregunta.id]}
+            marcada={Boolean(marcadas[pregunta.id])}
+            onResponder={responderYAvanzar}
+            onMarcar={alternarMarca}
+          />
+        </div>
       </main>
 
       <footer className="shrink-0 bg-key-blanco border-t-[0.8px] border-key-negro">
@@ -306,7 +334,7 @@ const ExamenEnCurso: React.FC = () => {
           <button
             type="button"
             disabled={indice === 0}
-            onClick={() => irAPregunta(Math.max(0, indice - 1))}
+            onClick={() => irDeslizando(Math.max(0, indice - 1))}
             className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta disabled:opacity-40 disabled:pointer-events-none"
           >
             <ChevronLeft aria-hidden="true" className="w-4 h-4" />
@@ -329,7 +357,7 @@ const ExamenEnCurso: React.FC = () => {
           {!esUltima ? (
             <button
               type="button"
-              onClick={() => irAPregunta(Math.min(preguntas.length - 1, indice + 1))}
+              onClick={() => irDeslizando(Math.min(preguntas.length - 1, indice + 1))}
               className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
             >
               <span>Siguiente</span>
@@ -358,7 +386,7 @@ const ExamenEnCurso: React.FC = () => {
         currentQuestionIndex={indice}
         answers={respuestas}
         flaggedQuestions={marcadas}
-        onSelectQuestionIndex={irAPregunta}
+        onSelectQuestionIndex={irFundido}
         onRequestFinishSection={() => setCierreParte(true)}
         autoAvance={autoAvance}
         onCambiarAutoAvance={cambiarAutoAvance}

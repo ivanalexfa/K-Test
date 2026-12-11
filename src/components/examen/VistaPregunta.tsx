@@ -94,7 +94,7 @@ const RespuestaAbierta: React.FC<{
           {casillas.map((ch, idx) => (
             <div
               key={idx}
-              className={`flex items-center justify-center font-mono-num text-lg ${
+              className={`flex items-center justify-center font-mono-num text-lg transition-colors duration-200 ${
                 idx > 0 ? 'border-l-[0.8px] border-key-negro' : ''
               } ${ch ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-texto-suave'}`}
             >
@@ -103,11 +103,16 @@ const RespuestaAbierta: React.FC<{
           ))}
         </div>
       </div>
-      {invalida && (
-        <p id={`${id}-error`} className="mt-2 text-sm text-estado-error">
-          Escribe hasta 4 caracteres positivos (números, punto decimal o fracción sin «/» al inicio), por ejemplo 2.5 o 7/12.
-        </p>
-      )}
+      {/* El espacio del aviso está siempre reservado: al escribir, lo de abajo no se mueve. */}
+      <p
+        id={`${id}-error`}
+        aria-live="polite"
+        className="mt-2 min-h-[4.25rem] text-sm leading-[22px] text-estado-error sm:min-h-[2.75rem]"
+      >
+        {invalida
+          ? 'Escribe hasta 4 caracteres positivos (números, punto decimal o fracción sin «/» al inicio), por ejemplo 2.5 o 7/12.'
+          : ''}
+      </p>
       {instrucciones && (
         <details className="mt-4 text-sm text-key-texto">
           <summary className="cursor-pointer font-semibold text-key-tinta">Reglas para escribir la respuesta</summary>
@@ -196,14 +201,14 @@ export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, resp
           tabIndex={0}
           aria-label={etiquetaTexto}
           className={`min-h-0 overflow-y-auto custom-scrollbar px-5 sm:px-7 py-6 lg:border-r-[0.8px] border-key-negro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
-            vista === 'texto' ? 'block' : 'hidden lg:block'
+            vista === 'texto' ? 'block max-lg:animate-[aparece_200ms_both]' : 'hidden lg:block'
           }`}
         >
           <TextoGrupo grupo={grupo} parte={pregunta.parte} />
         </section>
         <section
           aria-label={`Pregunta ${pregunta.numero}`}
-          className={`min-h-0 overflow-y-auto custom-scrollbar px-5 sm:px-7 py-6 ${vista === 'pregunta' ? 'block' : 'hidden lg:block'}`}
+          className={`min-h-0 overflow-y-auto custom-scrollbar px-5 sm:px-7 py-6 ${vista === 'pregunta' ? 'block max-lg:animate-[aparece_200ms_both]' : 'hidden lg:block'}`}
         >
           {columnaPregunta}
         </section>

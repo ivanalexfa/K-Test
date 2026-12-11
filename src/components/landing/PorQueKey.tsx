@@ -100,11 +100,11 @@ const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, marco, texto, enlace,
       >
         <span
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-key-negro translate-y-full transition-transform duration-300 ease-key-salida group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
+          className="absolute inset-0 -z-10 bg-key-negro translate-y-full transition-transform duration-300 ease-key-salida group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:translate-y-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 group-hover:motion-reduce:opacity-100 group-focus-visible:motion-reduce:opacity-100"
         />
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-[6px] -z-10 border-[1.5px] ${marco} opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none`}
+          className={`pointer-events-none absolute inset-[6px] -z-10 border-[1.5px] ${marco} opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100`}
         />
         <span className="block text-xl leading-7 sm:text-2xl sm:leading-8 font-medium text-pretty">
           {texto}

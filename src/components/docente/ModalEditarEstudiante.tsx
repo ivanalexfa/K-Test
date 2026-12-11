@@ -61,11 +61,14 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
         </h2>
       </div>
 
-      {error && (
-        <p role="alert" className="p-3 border-[0.8px] border-estado-error bg-estado-error-fondo text-estado-error text-sm font-medium">
-          {error}
-        </p>
-      )}
+      {/* Franja reservada: el error aparece sin mover el formulario ni los botones. */}
+      <div className="min-h-[3.25rem]" aria-live="polite">
+        {error && (
+          <p role="alert" className="p-3 border-[0.8px] border-estado-error bg-estado-error-fondo text-estado-error text-sm font-medium">
+            {error}
+          </p>
+        )}
+      </div>
 
       <div>
         <label htmlFor="edit-estudiante-nombre" className="block text-sm font-medium text-key-tinta mb-1.5">

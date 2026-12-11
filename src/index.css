@@ -252,6 +252,74 @@ dialog.paa-dialog[open]::backdrop {
   }
 }
 
+/* Examen (lote B). Cambio de pregunta: entra con fundido y, solo si se pulsó «Anterior» o
+   «Siguiente», un desplazamiento corto (--dx). Con teclado o desde el mapa, solo fundido. */
+@keyframes pregunta-entra {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dx, 0px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Opciones A–D: entran escalonadas (40 ms entre una y otra, 120 ms en total, sin bloquear clics). */
+@keyframes opcion-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Letra de la opción elegida: un golpe corto de escala. */
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* La diagonal que tacha una fórmula se dibuja de izquierda a derecha. */
+@keyframes trazo {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opcion-tachada .katex::after {
+    animation: trazo 200ms var(--ease-key-salida) both;
+  }
+}
+
+/* «Reglas para escribir la respuesta»: abre y cierra con la altura animada (CSS progresivo;
+   sin soporte queda el comportamiento de siempre). */
+@media (prefers-reduced-motion: no-preference) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 250ms var(--ease-key-salida),
+      content-visibility 250ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
 /* Utilidades de pulsación (DESIGN §9, Emil: la interfaz «oye» el toque).
    pulsa: pastillas y botones, se encoge a 0.97. pulsa-celda: celdas con borde compartido
    (sin escala, para no separar los bordes de 0.8 px), solo pasan a gris. */

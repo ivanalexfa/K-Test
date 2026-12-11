@@ -166,6 +166,8 @@ export const PaginaEstudiantesDocente: React.FC = () => {
         {hayFiltros ? `${visibles.length} de ${resumenes.length} estudiantes` : `${resumenes.length} estudiantes`}
       </p>
 
+      {/* Alto mínimo: al filtrar, la página no encoge de golpe. */}
+      <div className="min-h-[24rem]">
       {visibles.length === 0 ? (
         <Vacio texto="Ningún estudiante coincide con la búsqueda." />
       ) : (
@@ -245,6 +247,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
           </table>
         </div>
       )}
+      </div>
     </>
   );
 };

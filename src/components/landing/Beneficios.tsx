@@ -52,7 +52,7 @@ export const Beneficios: React.FC = () => {
             >
               {/* Relleno azul que sube desde abajo al pasar el cursor o enfocar. */}
               <span aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-                <span className="absolute inset-0 translate-y-[101%] bg-key-azul transition-transform duration-300 ease-key-salida motion-reduce:transition-none group-hover:translate-y-0 group-has-[:focus-visible]:translate-y-0" />
+                <span className="absolute inset-0 translate-y-[101%] bg-key-azul transition-transform duration-300 ease-key-salida motion-reduce:translate-y-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-200 group-hover:translate-y-0 group-has-[:focus-visible]:translate-y-0 group-hover:motion-reduce:opacity-100 group-has-[:focus-visible]:motion-reduce:opacity-100" />
               </span>
               <h3 className="text-key-tinta group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-colors duration-200 font-medium text-xl leading-7 sm:text-2xl sm:leading-8">
                 <button
@@ -71,9 +71,11 @@ export const Beneficios: React.FC = () => {
                 </button>
               </h3>
               {/* En pantallas táctiles (sin hover) el texto se muestra abierto desde el inicio. */}
+              {/* El alto del texto está siempre reservado: al abrir solo cambia la opacidad y un
+                  desplazamiento de 4 px, así la sección no crece ni empuja lo de abajo. */}
               <div
                 id={`beneficio-${i}`}
-                className={`grid grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-300 ease-key-salida motion-reduce:transition-none ${abierto ? '[@media(hover:hover)]:visible [@media(hover:hover)]:grid-rows-[1fr]' : '[@media(hover:hover)]:invisible [@media(hover:hover)]:grid-rows-[0fr]'}`}
+                className={`grid grid-rows-[1fr] transition-[opacity,translate,visibility] duration-300 ease-key-salida ${abierto ? 'opacity-100 translate-y-0' : '[@media(hover:hover)]:invisible [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:translate-y-1 motion-reduce:translate-y-0'}`}
               >
                 <div className="min-h-0 overflow-hidden">
                   <p className="pt-3 max-w-[38ch] text-key-texto group-hover:text-key-blanco group-has-[:focus-visible]:text-key-blanco transition-colors duration-200 text-base leading-[26px] sm:text-lg sm:leading-7">
