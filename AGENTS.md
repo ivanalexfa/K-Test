@@ -13,6 +13,11 @@ These rules apply to every agent on the team (Antigravity, Claude Code, …). `C
 - **Do not commit `data/paa_platform.sqlite`** changes made by running the app locally (`git restore data/paa_platform.sqlite`). Tests use temporary databases (`SQLITE_DB_PATH`).
 - **Local URL:** open the app at `http://localhost:5173`, not `127.0.0.1`: Google and Microsoft sign-in only accept the registered origin.
 
+## Design skills and browser testing
+
+- Third-party design skills live as pinned copies in `.claude/skills/` (Emil Kowalski's animation skills, Impeccable, Taste). Each has an `ORIGEN.md` with its repo, commit and what was left out. Update them only by re-downloading a new commit and reviewing it (ADR `general/0008`). **Key's brand (`docs/marca/DESIGN.md`) wins** over any of them.
+- `.mcp.json` declares **Playwright MCP** (`@playwright/mcp`, pinned) so an agent can open K-Test, click through it and take screenshots. Each person approves it the first time. CI keeps using the Playwright e2e suite.
+
 ## Commands
 
 | Command | What it does |

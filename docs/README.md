@@ -9,6 +9,7 @@ docs/
 ├── README.md              ← este índice
 ├── PLAN.md                ← plan del rediseño del frontend, por fases
 ├── HORAS-DE-TRABAJO.md    ← resumen de horas; cada PR trae docs/horas/<n.º>.md (skill trabajo)
+├── general/auditoria-diseno-2026-12.md ← auditoría de diseño del #44 (hallazgos para elegir)
 ├── entrega/               ← resumen de la entrega: capturas de antes y después y pendientes
 ├── plantilla-adr.md       ← copia esta plantilla para cada decisión nueva
 ├── general/decisiones/    ← flujo de trabajo, herramientas, arquitectura
@@ -37,6 +38,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0005](general/decisiones/0005-react-router-y-estado.md) | React Router, una URL por pantalla y el estado en dos contextos | Aceptada; la ruta `*` la precisa 0006 |
 | [0006](general/decisiones/0006-pagina-404-propia.md) | Página 404 propia con el bloque azul de Key | Aceptada |
 | [0007](general/decisiones/0007-seo-y-vista-previa.md) | SEO: vista previa al compartir, títulos por pantalla y robots.txt | Aceptada |
+| [0008](general/decisiones/0008-skills-de-diseno-y-pruebas-en-navegador.md) | Skills de diseño de terceros y pruebas en el navegador | Aceptada |
 
 ### Marca
 
