@@ -106,7 +106,7 @@ Plan para cerrar los issues abiertos de Soham, aprobado el 10 de diciembre. Cada
 | :-- | :--- | :--- | :--- | :---: | :--- |
 | 0 | Skill `trabajo` y horas | `chore/skill-trabajo` | — | 0,5 | En PR [#49](https://github.com/ivanalexfa/K-Test/pull/49) |
 | 1 | [#24](https://github.com/ivanalexfa/K-Test/issues/24) Colores y fuentes Key: manuales visuales de Key y de K-Test | `docs/manuales-marca` | — | 0,5 | En PR [#50](https://github.com/ivanalexfa/K-Test/pull/50) |
-| 2 | [#42](https://github.com/ivanalexfa/K-Test/issues/42) Página 404 | `feat/pagina-404` | — | 2 | Pendiente |
+| 2 | [#42](https://github.com/ivanalexfa/K-Test/issues/42) Página 404 (diseño B, bloque azul) | `feat/pagina-404` | — | 2 | En PR [#51](https://github.com/ivanalexfa/K-Test/pull/51) |
 | 3 | [#28](https://github.com/ivanalexfa/K-Test/issues/28) FAQ en la landing | `feat/landing-faq` | preguntas y respuestas de Soham | 2 | Pendiente |
 | 4 | [#41](https://github.com/ivanalexfa/K-Test/issues/41) SEO | `feat/seo` | — | 3 | Pendiente |
 | 5 | [#44](https://github.com/ivanalexfa/K-Test/issues/44) Skills de diseño y revisión | `chore/skills-diseno`, `feat/pulido-diseno` | — | 6 | Pendiente |
