@@ -36,6 +36,7 @@ K-test es la plataforma de práctica de la PAA para los admitidos de Key Institu
 | 7 · Revisión y entrega del jueves | `chore/revision-final`, luego `rediseno/estudiante` → `main` | ~4 | Hecha (PR #17); la entrega a `main` es el PR #18 |
 | 8 · Rediseño del docente y del examen | `feat/rediseno-docente-examen` | ~5 | En `main` (PR #18) |
 | 9 · Simulacro real y niveles por competencias | `feat/simulacro-real` | ~8 | En revisión |
+| 10 · Issues de diciembre (una rama por issue) | ver abajo | ~60 | En curso |
 
 Total: unas 31 horas. Si algo se atrasa, la Fase 6 es la primera que se recorta.
 
@@ -96,6 +97,35 @@ Con tiempo antes del jueves, se rehicieron las pantallas que solo tenían el est
 - Puntaje estimado de 400 a 1600 y niveles Emergente, En desarrollo, Satisfactorio y Competente en lugar de porcentajes; el progreso es el último simulacro (ADR [examen/0004](examen/decisiones/0004-niveles-por-competencias.md)).
 - CI: el paso que instala el navegador reintenta si falla la red del runner.
 - Menos clics: avance automático al responder, teclado y foco en la pregunta; el simulacro baja de 257 a 142 clics (ADR [examen/0005](examen/decisiones/0005-menos-clics-al-responder.md)).
+
+### 10 · Issues de diciembre
+
+Plan para cerrar los issues abiertos de Soham, aprobado el 10 de diciembre. Cada issue tiene además su propio plan, que Soham aprueba antes de empezar (skill `trabajo`). Cada uno va en su rama desde `main`, con su PR y sus horas en [`HORAS-DE-TRABAJO.md`](HORAS-DE-TRABAJO.md). `feat/simulacro-real` se queda como está.
+
+**Una sola revisión para Iván:** los PR de esta fase apuntan a la rama de integración `entrega/diciembre` (como en ADR [general/0004](general/decisiones/0004-fases-por-rama-de-integracion.md)). Se fusionan ahí cuando pasa el CI, sin borrar ramas, y un solo PR `entrega/diciembre` → `main` es el que revisa Iván.
+
+| # | Issue | Rama | Depende de | Horas | Estado |
+| :-- | :--- | :--- | :--- | :---: | :--- |
+| 0 | Skill `trabajo` y horas | `chore/skill-trabajo` | — | 0,5 | En PR [#49](https://github.com/ivanalexfa/K-Test/pull/49) |
+| 1 | [#24](https://github.com/ivanalexfa/K-Test/issues/24) Colores y fuentes Key: manuales visuales de Key y de K-Test | `docs/manuales-marca` | — | 0,5 | En PR [#50](https://github.com/ivanalexfa/K-Test/pull/50) |
+| 2 | [#42](https://github.com/ivanalexfa/K-Test/issues/42) Página 404 (diseño B, bloque azul) | `feat/pagina-404` | — | 2 | En PR [#51](https://github.com/ivanalexfa/K-Test/pull/51) |
+| 3 | [#28](https://github.com/ivanalexfa/K-Test/issues/28) FAQ en la landing | `feat/landing-faq` | preguntas y respuestas de Soham | 2 | Pendiente |
+| 4 | [#41](https://github.com/ivanalexfa/K-Test/issues/41) SEO | `feat/seo` | — | 3 | Pendiente |
+| 5 | [#44](https://github.com/ivanalexfa/K-Test/issues/44) Skills de diseño y revisión | `chore/skills-diseno`, `feat/pulido-diseno` | — | 6 | Pendiente |
+| 6 | [#25](https://github.com/ivanalexfa/K-Test/issues/25) Formato de pregunta con feedback | `feat/formato-feedback` | — | 3 | Pendiente |
+| 7 | [#46](https://github.com/ivanalexfa/K-Test/issues/46) 9 sprints con feedback | `feat/sprints-propios` | #25 | 12 | Pendiente |
+| 8 | [#48](https://github.com/ivanalexfa/K-Test/issues/48) Simulacro propio con feedback | `feat/simulacro-propio` | #25 y #46 | 20+ | Pendiente |
+| 9 | [#39](https://github.com/ivanalexfa/K-Test/issues/39) Aviso de puntaje y licencias | `docs/aviso-y-licencias` | después de #48 | 3 | Pendiente |
+| 10 | [#37](https://github.com/ivanalexfa/K-Test/issues/37) Términos y privacidad (con Iván) | `feat/legal-terminos` | reunión con Key del lunes 14 de diciembre | 6 | Pendiente |
+
+Ya decidido:
+- **#42:** el botón de la 404 lleva al inicio del rol si hay sesión; si no, a la landing.
+- **#28:** las preguntas y respuestas las da Soham. Van en una lista desplegable como la del sitio de Key, arriba del bloque de admisiones.
+- **#41:** lo hace Claude (antes lo iba a hacer Soham).
+- **#24:** en vez de esperar el manual de Key, dos manuales visuales en `docs/marca/manuales/` (ADR marca/0004). El producto se escribe **K-Test**.
+- **Horas:** un archivo por PR en `docs/horas/`, para que los PR no choquen.
+
+Por decidir al empezar cada issue (con opciones y capturas): el diseño de la 404, la imagen para compartir y los títulos, qué skills de diseño se instalan, el formato del feedback y qué pasa con los 8 sprints actuales.
 
 ## Análisis de marca (resumen)
 

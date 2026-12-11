@@ -18,6 +18,7 @@ K-test es la plataforma de práctica de la PAA (College Board) para los admitido
 | `frontend-design` | Dirección visual intencional, que no se vea genérica (Anthropic) |
 | `web-design-guidelines` | Revisión de UI contra las Web Interface Guidelines (copia fija en `guidelines.md`) |
 | `webapp-testing` | Probar la app en el navegador con Playwright (Anthropic) |
+| `trabajo` | Plan antes de cada issue y, al abrir cada PR, sus horas en `docs/horas/<n.º>.md` (resumen en `docs/HORAS-DE-TRABAJO.md`) |
 
 Precedencia cuando chocan: **marca de Key (`docs/marca/DESIGN.md`) > skills > preferencias generales.** La accesibilidad (WCAG AA) no se negocia.
 
