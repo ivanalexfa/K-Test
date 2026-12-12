@@ -9,21 +9,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />
-    <!-- Tema antes del primer pintado, sin parpadeo. Misma lógica que src/tema/tema.ts (clave, valores, colores y rutas públicas siempre claras). -->
-    <script>
-      (function () {
-        try {
-          var p = localStorage.getItem('ktest_tema');
-          var c = location.pathname.replace(/\/+$/, '') || '/';
-          var portal = /^\/(inicio|docente|examen|resultados)(\/|$)/.test(c);
-          var o = portal && (p === 'oscuro' || (p !== 'claro' && window.matchMedia('(prefers-color-scheme: dark)').matches));
-          var r = document.documentElement;
-          r.setAttribute('data-tema', o ? 'oscuro' : 'claro');
-          r.style.colorScheme = o ? 'dark' : 'light';
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', o ? '#0b0b0c' : '#ffffff');
-        } catch (e) {}
-      })();
-    </script>
+    <!-- Tema antes del primer pintado, sin parpadeo: script normal (bloqueante) y en archivo propio por la CSP.
+         Misma lógica que src/tema/tema.ts (clave, valores, colores y rutas públicas siempre claras). -->
+    <script src="/tema-inicial.js"></script>
     <!-- Respaldo del fondo mientras llega la hoja de estilos: sin destello claro en oscuro. -->
     <style>html[data-tema='oscuro']{background:#0b0b0c}html[data-tema='claro']{background:#fff}</style>
     <title>K-Test · Práctica PAA · Key Institute</title>
@@ -46,12 +34,6 @@
     <meta name="twitter:title" content="K-Test · Práctica PAA · Key Institute" />
     <meta name="twitter:description" content="Practica la Prueba de Aptitud Académica (PAA) gratis, a tu ritmo, con los simulacros y sprints de Key Institute." />
     <meta name="twitter:image" content="%VITE_SITIO_URL%/og/k-test.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body class="bg-key-blanco text-key-texto antialiased selection:bg-key-azul/15 selection:text-key-tinta oscuro:selection:bg-key-azul/45">
     <div id="root"></div>

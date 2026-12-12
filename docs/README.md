@@ -9,6 +9,7 @@ docs/
 ├── README.md              ← este índice
 ├── PLAN.md                ← plan del rediseño del frontend, por fases
 ├── HORAS-DE-TRABAJO.md    ← resumen de horas; cada PR trae docs/horas/<n.º>.md (skill trabajo)
+├── seguridad.md           ← auditoría de seguridad previa al lanzamiento (#40)
 ├── general/auditoria-diseno-2026-12.md ← auditoría de diseño del #44 (hallazgos para elegir)
 ├── entrega/               ← resumen de la entrega: capturas de antes y después y pendientes
 ├── plantilla-adr.md       ← copia esta plantilla para cada decisión nueva
@@ -42,6 +43,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0009](general/decisiones/0009-transiciones-entre-pantallas.md) | Transiciones entre pantallas con Motion | Aceptada |
 | [0010](general/decisiones/0010-modo-oscuro.md) | Modo oscuro con apariencia Claro, Oscuro y Automático | Aceptada |
 | [0011](general/decisiones/0011-endurecimiento-api-seguridad.md) | Endurecimiento de la API: contraseñas, CORS, límite de peticiones y pruebas | Aceptada |
+| [0012](general/decisiones/0012-encabezados-ci-y-auditoria-seguridad.md) | Encabezados HTTP de seguridad, fuentes locales, CI y auditoría | Aceptada |
 
 ### Marca
 
