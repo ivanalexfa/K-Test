@@ -207,14 +207,14 @@ export const PaginaFormularioMaterial: React.FC = () => {
           <button
             type="button"
             onClick={cancelar}
-            className={`h-[49px] px-6 rounded-full pulsa border-[0.8px] border-key-negro text-base font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
+            className={`h-[49px] px-6 rounded-full pulsa border-[0.8px] border-key-linea text-base font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={guardando}
-            className={`h-[49px] px-7 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-base font-semibold text-key-blanco cursor-pointer disabled:opacity-60 ${foco}`}
+            className={`h-[49px] px-7 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-base font-semibold text-key-fijo-blanco cursor-pointer disabled:opacity-60 ${foco}`}
           >
             {guardando ? 'Guardando…' : existente ? 'Guardar cambios' : 'Publicar'}
           </button>
@@ -241,8 +241,8 @@ export const PaginaFormularioMaterial: React.FC = () => {
             type="button"
             aria-pressed={vista === v}
             onClick={() => setVista(v)}
-            className={`relative isolate h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
-              vista === v ? 'bg-key-blanco text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
+            className={`relative isolate h-11 border-[0.8px] border-key-linea -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+              vista === v ? 'bg-key-blanco text-key-fijo-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
             }`}
           >
             {vista === v && <FondoActivo id="fondo-vista-material" />}
@@ -252,9 +252,9 @@ export const PaginaFormularioMaterial: React.FC = () => {
       </div>
       </LayoutGroup>
 
-      <div className="mt-6 max-lg:mt-0 max-lg:border-t-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] border-[0.8px] border-key-negro">
+      <div className="mt-6 max-lg:mt-0 max-lg:border-t-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] border-[0.8px] border-key-linea">
         {/* Campos */}
-        <div className={`min-w-0 lg:border-r-[0.8px] border-key-negro ${vista === 'previa' ? 'max-lg:hidden' : ''}`}>
+        <div className={`min-w-0 lg:border-r-[0.8px] border-key-linea ${vista === 'previa' ? 'max-lg:hidden' : ''}`}>
           <fieldset className="px-5 sm:px-7 py-6">
             <legend className="sr-only">Lo básico</legend>
             <h2 aria-hidden="true" className="text-lg font-semibold text-key-tinta mb-4">
@@ -302,8 +302,8 @@ export const PaginaFormularioMaterial: React.FC = () => {
                       }}
                       aria-checked={materia === m}
                       onClick={() => marcar(setMateria)(m)}
-                      className={`h-11 px-2 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
-                        materia === m ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
+                      className={`h-11 px-2 border-[0.8px] border-key-linea -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+                        materia === m ? 'bg-key-azul text-key-fijo-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
                       }`}
                     >
                       {m === 'math' ? 'Matemáticas' : 'Lectura'}
@@ -385,7 +385,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
             </div>
           </fieldset>
 
-          <fieldset className="px-5 sm:px-7 py-6 border-t-[0.8px] border-key-negro">
+          <fieldset className="px-5 sm:px-7 py-6 border-t-[0.8px] border-key-linea">
             <legend className="sr-only">Contenido</legend>
             <h2 aria-hidden="true" className="text-lg font-semibold text-key-tinta mb-4">
               2 · Contenido
@@ -393,13 +393,13 @@ export const PaginaFormularioMaterial: React.FC = () => {
             <label htmlFor="material-contenido" className={etiqueta}>
               Guía para el estudiante
             </label>
-            <div role="toolbar" aria-label="Insertar en la guía" className="flex flex-wrap border-[0.8px] border-b-0 border-key-negro">
+            <div role="toolbar" aria-label="Insertar en la guía" className="flex flex-wrap border-[0.8px] border-b-0 border-key-linea">
               {ATAJOS.map((a) => (
                 <button
                   key={a.texto}
                   type="button"
                   onClick={() => insertar(a.fragmento, a.cursor)}
-                  className="h-11 px-3 border-r-[0.8px] border-key-negro text-sm text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
+                  className="h-11 px-3 border-r-[0.8px] border-key-linea text-sm text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
                 >
                   {a.texto}
                 </button>
@@ -421,13 +421,13 @@ export const PaginaFormularioMaterial: React.FC = () => {
             {errorDe('contenido')}
           </fieldset>
 
-          <fieldset className="px-5 sm:px-7 py-6 border-t-[0.8px] border-key-negro">
+          <fieldset className="px-5 sm:px-7 py-6 border-t-[0.8px] border-key-linea">
             <legend className="sr-only">Archivo</legend>
             <h2 aria-hidden="true" className="text-lg font-semibold text-key-tinta mb-4">
               3 · Archivo <span className="font-normal text-key-texto-suave">(opcional)</span>
             </h2>
             {archivo && !quitarArchivo ? (
-              <div className="flex items-center justify-between gap-3 border-[0.8px] border-key-negro px-4 py-3">
+              <div className="flex items-center justify-between gap-3 border-[0.8px] border-key-linea px-4 py-3">
                 <span className="flex items-center gap-2 min-w-0">
                   <Paperclip aria-hidden="true" className="w-4 h-4 text-key-texto-suave shrink-0" />
                   <span className="truncate text-key-tinta">{archivo.nombre}</span>
@@ -444,7 +444,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
                     setArchivo(null);
                     setCambios(true);
                   }}
-                  className={`inline-flex items-center gap-1 h-11 px-3.5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer shrink-0 ${foco}`}
+                  className={`inline-flex items-center gap-1 h-11 px-3.5 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer shrink-0 ${foco}`}
                 >
                   <X aria-hidden="true" className="w-4 h-4" />
                   Quitar
@@ -462,11 +462,11 @@ export const PaginaFormularioMaterial: React.FC = () => {
                   setArrastrando(false);
                   leerArchivo(e.dataTransfer.files?.[0]);
                 }}
-                className={`flex flex-col items-center justify-center gap-1 px-4 py-8 border-[0.8px] border-solid border-key-negro text-center cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-key-azul ${
+                className={`flex flex-col items-center justify-center gap-1 px-4 py-8 border-[0.8px] border-solid border-key-linea text-center cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-key-azul ${
                   arrastrando ? 'bg-key-gris-claro' : 'hover:bg-key-gris-claro'
                 }`}
               >
-                <Upload aria-hidden="true" className="w-5 h-5 text-key-azul" />
+                <Upload aria-hidden="true" className="w-5 h-5 text-key-azul-texto" />
                 <span className="font-semibold text-key-tinta">Arrastra un archivo o elígelo</span>
                 <span className="text-sm text-key-texto-suave">PDF, Word, PowerPoint, Excel o imagen, hasta 3 MB</span>
                 <input type="file" accept={EXTENSIONES} onChange={(e) => leerArchivo(e.target.files?.[0])} className="sr-only" />
@@ -483,10 +483,10 @@ export const PaginaFormularioMaterial: React.FC = () => {
         {/* Vista previa: como la verá el estudiante en Material */}
         <aside
           aria-label="Vista previa"
-          className={`min-w-0 bg-key-blanco border-[0.8px] border-key-negro ${vista === 'editar' ? 'max-lg:hidden' : ''}`}
+          className={`min-w-0 bg-key-blanco border-[0.8px] border-key-linea ${vista === 'editar' ? 'max-lg:hidden' : ''}`}
         >
           <div className="lg:sticky lg:top-24">
-            <p className="px-5 sm:px-7 py-4 border-b-[0.8px] border-key-negro font-semibold text-key-tinta">
+            <p className="px-5 sm:px-7 py-4 border-b-[0.8px] border-key-linea font-semibold text-key-tinta">
               Así lo verá el estudiante
             </p>
             <article className="px-5 sm:px-7 py-6">
@@ -535,7 +535,7 @@ const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSali
   return (
     <Hoja abierta={abierto} onCerrar={onSeguir} etiquetadaPor={titulo} ancho="md:max-w-md">
       {({ cerrar }) => (
-      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6 pt-8 md:pt-6">
+      <div className="bg-key-blanco border-[0.8px] border-key-linea p-6 pt-8 md:pt-6">
         <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
           ¿Salir sin guardar?
         </h2>
@@ -544,7 +544,7 @@ const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSali
           <button
             type="button"
             onClick={() => cerrar()}
-            className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
+            className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Seguir editando
           </button>

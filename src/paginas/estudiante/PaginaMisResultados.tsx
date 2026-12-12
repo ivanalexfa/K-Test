@@ -42,11 +42,11 @@ export const PaginaMisResultados: React.FC = () => {
           />
         </div>
       ) : (
-        <div className="mt-6 border-[0.8px] border-key-negro">
+        <div className="mt-6 border-[0.8px] border-key-linea">
           <table className="w-full text-left text-base">
             <caption className="sr-only">Historial de intentos</caption>
             <thead className="max-md:hidden">
-              <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
+              <tr className="border-b-[0.8px] border-key-linea text-sm text-key-texto-suave">
                 <th scope="col" className="px-6 py-3 font-medium">Prueba</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Puntaje</th>
                 <th scope="col" className="px-4 py-3 font-medium">Nivel</th>

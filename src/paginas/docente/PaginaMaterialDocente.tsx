@@ -41,11 +41,11 @@ export const PaginaMaterialDocente: React.FC = () => {
             accion={<BotonPastilla to={rutas.materialNuevo}>Publicar material</BotonPastilla>}
           />
         ) : (
-          <ul aria-label="Material publicado" className="border-[0.8px] border-key-negro">
+          <ul aria-label="Material publicado" className="border-[0.8px] border-key-linea">
             {materiales.map((m) => (
               <li
                 key={m.id}
-                className="border-b-[0.8px] border-key-negro last:border-b-0 px-5 sm:px-6 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6"
+                className="border-b-[0.8px] border-key-linea last:border-b-0 px-5 sm:px-6 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6"
               >
                 <div className="min-w-0 flex-1">
                   <Link
@@ -70,7 +70,7 @@ export const PaginaMaterialDocente: React.FC = () => {
                   <Link
                     to={rutas.editarMaterial(m.id)}
                     data-origen
-                    className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro ${foco}`}
+                    className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro ${foco}`}
                   >
                     Editar
                   </Link>
@@ -125,7 +125,7 @@ const ConfirmarEliminar: React.FC<{
       ancho="md:max-w-md"
     >
       {({ cerrar }) => (
-      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6 pt-8 md:pt-6">
+      <div className="bg-key-blanco border-[0.8px] border-key-linea p-6 pt-8 md:pt-6">
         <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
           ¿Eliminar este material?
         </h2>
@@ -141,7 +141,7 @@ const ConfirmarEliminar: React.FC<{
           <button
             type="button"
             onClick={() => cerrar()}
-            className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
+            className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Cancelar
           </button>

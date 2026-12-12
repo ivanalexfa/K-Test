@@ -71,7 +71,7 @@ export const PanelAtajos: React.FC = () => {
       onClose={() => setAbierto(false)}
       className="paa-dialog w-[92vw] max-w-lg overflow-hidden"
     >
-      <div className="bg-key-blanco text-key-tinta border-[0.8px] border-key-negro p-6">
+      <div className="bg-key-blanco text-key-tinta border-[0.8px] border-key-linea p-6">
         <div className="flex items-start justify-between gap-4">
           <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
             Atajos de teclado
@@ -88,7 +88,7 @@ export const PanelAtajos: React.FC = () => {
         {grupos(mando).map((g) => (
           <section key={g.titulo} className="mt-5">
             <h3 className="text-sm font-semibold text-key-texto-suave">{g.titulo}</h3>
-            <ul className="mt-2 border-t-[0.8px] border-key-negro">
+            <ul className="mt-2 border-t-[0.8px] border-key-linea">
               {g.filas.map((f) => (
                 <li key={f.texto} className="flex items-center justify-between gap-4 py-2.5 border-b-[0.8px] border-key-gris">
                   <span className="text-sm text-key-texto">{f.texto}</span>

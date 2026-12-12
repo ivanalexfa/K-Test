@@ -6,7 +6,7 @@ export const Tecla: React.FC<{ children: React.ReactNode; oscura?: boolean }> = 
     className={`inline-flex min-w-[1.75rem] h-7 items-center justify-center rounded-md px-1.5 font-sans text-xs font-semibold leading-none border-[0.8px] border-b-[2px] ${
       oscura
         ? 'border-key-blanco/40 bg-key-blanco/10 text-key-blanco'
-        : 'border-key-negro/60 bg-key-gris-claro text-key-tinta'
+        : 'border-key-linea/60 bg-key-gris-claro text-key-tinta'
     }`}
   >
     {children}

@@ -20,7 +20,7 @@ export const PaginaPruebas: React.FC = () => {
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
       <TituloPagina titulo="Pruebas" />
 
-      <div className="mt-6 border-[0.8px] border-key-negro">
+      <div className="mt-6 border-[0.8px] border-key-linea">
         <BloqueSimulacro onEmpezar={() => empezar('simulacro')} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3">
@@ -30,7 +30,7 @@ export const PaginaPruebas: React.FC = () => {
               <section
                 key={materia}
                 aria-labelledby={`sprints-${materia}`}
-                className={`min-w-0 px-6 sm:px-9 py-6 ${i > 0 ? 'max-lg:border-t-[0.8px] lg:border-l-[0.8px] border-key-negro' : ''}`}
+                className={`min-w-0 px-6 sm:px-9 py-6 ${i > 0 ? 'max-lg:border-t-[0.8px] lg:border-l-[0.8px] border-key-linea' : ''}`}
               >
                 <EncabezadoBloque id={`sprints-${materia}`} titulo={`Sprints de ${parteDe(materia).titulo}`} />
                 <p className="mt-1 text-sm text-key-texto-suave">

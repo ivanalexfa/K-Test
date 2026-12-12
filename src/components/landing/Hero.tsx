@@ -24,18 +24,18 @@ export const Hero: React.FC = () => (
     {/* Velo para asegurar el contraste del texto blanco sobre la foto. */}
     <div
       aria-hidden="true"
-      className="absolute inset-0 -z-10 bg-linear-to-r from-key-negro/85 via-key-negro/60 to-key-negro/10 max-md:bg-key-negro/65"
+      className="absolute inset-0 -z-10 bg-linear-to-r from-key-fijo-negro/85 via-key-fijo-negro/60 to-key-fijo-negro/10 max-md:bg-key-fijo-negro/65"
     />
 
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-20 sm:py-28 lg:py-36 min-h-[min(78svh,760px)] flex items-end">
       <div className="max-w-[820px] motion-safe:animate-[entrada_700ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_300ms_both]">
         <h1
           id="hero-titulo"
-          className="text-key-blanco font-bold tracking-[-0.02em] text-balance text-[40px] leading-[44px] sm:text-[56px] sm:leading-[60px] lg:text-[72px] lg:leading-[76px]"
+          className="text-key-fijo-blanco font-bold tracking-[-0.02em] text-balance text-[40px] leading-[44px] sm:text-[56px] sm:leading-[60px] lg:text-[72px] lg:leading-[76px]"
         >
           Practica y prepárate para tu prueba de admisión
         </h1>
-        <p className="mt-6 max-w-[640px] text-key-blanco/90 text-xl leading-[30px] sm:text-[22px]">
+        <p className="mt-6 max-w-[640px] text-key-fijo-blanco/90 text-xl leading-[30px] sm:text-[22px]">
           Simulacros y sprints de la Prueba de Aptitud Académica (PAA), hechos por Key Institute.
           Gratis y a tu ritmo.
         </p>

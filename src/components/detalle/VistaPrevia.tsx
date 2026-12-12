@@ -240,7 +240,7 @@ export const VistaPrevia: React.FC<Props> = ({ caja, titulo, devolverFoco, onCer
         onPointerMove={alMover}
         onPointerUp={alSoltar}
         onPointerCancel={alSoltar}
-        className="relative w-full max-w-[26rem] touch-none border-[0.8px] border-key-negro bg-key-blanco outline-none"
+        className="relative w-full max-w-[26rem] touch-none border-[0.8px] border-key-linea bg-key-blanco outline-none"
       >
         <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-key-gris" />
         <div className="px-6 pb-6 pt-3">

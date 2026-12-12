@@ -3,6 +3,7 @@ import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'motion/react'
 import type { LucideIcon } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { LogoKey } from './brand/LogoKey';
+import { BotonApariencia } from '../tema/SelectorApariencia';
 import { useTituloGrande } from '../movimiento/tituloGrande';
 import { fondoPestanaDeslizado } from '../movimiento/deslizar';
 import { EASE_KEY_SALIDA, RESORTE_LAYOUT } from '../movimiento/transiciones';
@@ -133,10 +134,10 @@ const PestanasPortal: React.FC<{
                 onKeyDown={(e) => {
                   if (e.key === 'Escape') ocultar();
                 }}
-                className={`relative z-10 flex flex-1 items-center border-[0.8px] border-key-negro justify-center gap-2 whitespace-nowrap pulsa-celda
+                className={`relative z-10 flex flex-1 items-center border-[0.8px] border-key-linea justify-center gap-2 whitespace-nowrap pulsa-celda
                   ${movil ? 'px-1 text-nota min-[380px]:text-sm' : (esActiva ? 'px-4' : 'px-0') + ' text-base'}
                   focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul
-                  ${esActiva ? 'text-key-blanco font-semibold delay-75' : 'text-key-tinta hover:bg-key-gris-claro'}`}
+                  ${esActiva ? 'text-key-fijo-blanco font-semibold delay-75' : 'text-key-tinta hover:bg-key-gris-claro'}`}
               >
                 <m.span layout="position" transition={RESORTE_LAYOUT} className="flex shrink-0">
                   <Icono className="size-5 sm:size-[22px]" strokeWidth={1.75} aria-hidden />
@@ -187,9 +188,9 @@ const PestanasPortal: React.FC<{
 export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nombre, detalle, onSalir }) => {
   const { texto, opacidad, y } = useTituloGrande();
   return (
-    <header data-encabezado-fijo className="sticky top-0 z-40 bg-key-blanco border-b-[0.8px] border-key-negro">
+    <header data-encabezado-fijo className="sticky top-0 z-40 bg-key-blanco border-b-[0.8px] border-key-linea">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-        <div className="h-16 lg:h-20 flex items-center justify-between gap-4">
+        <div className="h-16 lg:h-20 flex items-center justify-between gap-2 sm:gap-4">
           <Link
             to={inicio}
             aria-label="K-Test, inicio"
@@ -216,16 +217,17 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
           {/* Menú en escritorio: al centro del encabezado. */}
           <PestanasPortal menu={menu} etiqueta={etiqueta} grupo="escritorio" className="hidden lg:flex" />
 
-          <div className="flex items-center gap-4 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <div className="hidden md:block text-right min-w-0">
               <p className="text-sm font-semibold text-key-tinta truncate max-w-[220px]">{nombre}</p>
               {detalle && <p className="text-sm text-key-texto-suave truncate max-w-[220px]">{detalle}</p>}
             </div>
+            <BotonApariencia />
             <button
               type="button"
               onClick={onSalir}
               data-aviso-salida
-              className="inline-flex items-center gap-2 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center gap-2 h-11 px-3 min-[380px]:px-4 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               Salir
             </button>
@@ -241,7 +243,7 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
         menu={menu}
         etiqueta={etiqueta}
         grupo="barra"
-        className="md:hidden fixed inset-x-0 bottom-0 z-40 flex bg-key-blanco px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t-[0.8px] border-key-negro"
+        className="md:hidden fixed inset-x-0 bottom-0 z-40 flex bg-key-blanco px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t-[0.8px] border-key-linea"
         movil
         barra
       />

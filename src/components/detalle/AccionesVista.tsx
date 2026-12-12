@@ -9,8 +9,8 @@ import { Link } from 'react-router';
 const base =
   'inline-flex h-(--size-control) items-center justify-center rounded-full px-5 text-sm font-semibold whitespace-nowrap cursor-pointer ' +
   'pulsa focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul';
-const azul = `${base} bg-key-azul text-key-blanco hover:bg-key-azul-hover`;
-const borde = `${base} border-[0.8px] border-key-negro bg-key-blanco text-key-tinta hover:bg-key-gris-claro`;
+const azul = `${base} bg-key-azul text-key-fijo-blanco hover:bg-key-azul-hover`;
+const borde = `${base} border-[0.8px] border-key-linea bg-key-blanco text-key-tinta hover:bg-key-gris-claro`;
 
 export const BotonVista: React.FC<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { variante?: 'azul' | 'borde' }

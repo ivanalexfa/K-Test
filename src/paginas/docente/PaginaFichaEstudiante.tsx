@@ -47,11 +47,11 @@ export const PaginaFichaEstudiante: React.FC = () => {
         Todos los estudiantes
       </Link>
 
-      <section aria-labelledby="ficha-nombre" className="mt-4 border-[0.8px] border-key-negro">
-        <div className="bg-key-azul text-key-blanco px-6 sm:px-9 py-7 flex flex-col sm:flex-row sm:items-center gap-5">
+      <section aria-labelledby="ficha-nombre" className="mt-4 border-[0.8px] border-key-linea">
+        <div className="bg-key-azul text-key-fijo-blanco px-6 sm:px-9 py-7 flex flex-col sm:flex-row sm:items-center gap-5">
           <span
             aria-hidden="true"
-            className="w-16 h-16 shrink-0 border-[0.8px] border-key-blanco flex items-center justify-center text-2xl font-semibold"
+            className="w-16 h-16 shrink-0 border-[0.8px] border-key-fijo-blanco flex items-center justify-center text-2xl font-semibold"
           >
             {iniciales(estudiante.name)}
           </span>
@@ -67,14 +67,14 @@ export const PaginaFichaEstudiante: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setModalAbierto(true)}
-                className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full pulsa border-[0.8px] border-key-blanco text-sm font-semibold text-key-blanco hover:bg-key-blanco/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-blanco"
+                className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full pulsa border-[0.8px] border-key-fijo-blanco text-sm font-semibold text-key-fijo-blanco hover:bg-key-fijo-blanco/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-fijo-blanco"
               >
                 Editar información
               </button>
               {/* Hueco siempre presente: el aviso entra y sale con opacidad sin mover la fila. */}
               <div className="min-h-6 flex items-center" role="status" aria-live="polite">
                 <span
-                  className={`text-sm bg-key-blanco/20 text-key-blanco px-2.5 py-1 font-medium transition-opacity duration-200 ${mensajeExito ? 'opacity-100' : 'opacity-0'}`}
+                  className={`text-sm bg-key-fijo-blanco/20 text-key-fijo-blanco px-2.5 py-1 font-medium transition-opacity duration-200 ${mensajeExito ? 'opacity-100' : 'opacity-0'}`}
                 >
                   {mensajeExito}
                 </span>
@@ -99,7 +99,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
           ).map(([termino, valor, apoyo], i) => (
             <div
               key={termino}
-              className={`px-6 py-4 border-t-[0.8px] border-key-negro ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
+              className={`px-6 py-4 border-t-[0.8px] border-key-linea ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
                 i === 2 ? 'lg:border-l-[0.8px]' : ''
               }`}
             >
@@ -109,7 +109,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
             </div>
           ))}
         </dl>
-        <div className="px-6 py-4 border-t-[0.8px] border-key-negro">
+        <div className="px-6 py-4 border-t-[0.8px] border-key-linea">
           <EscalaNiveles puntaje={r.puntaje} compacta />
         </div>
       </section>
@@ -122,11 +122,11 @@ export const PaginaFichaEstudiante: React.FC = () => {
           {r.intentos.length === 0 ? (
             <Vacio texto="Este estudiante todavía no ha hecho pruebas." />
           ) : (
-            <div className="border-[0.8px] border-key-negro">
+            <div className="border-[0.8px] border-key-linea">
               <table className="w-full text-left text-base">
                 <caption className="sr-only">Intentos de {estudiante.name}</caption>
                 <thead className="max-md:hidden">
-                  <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
+                  <tr className="border-b-[0.8px] border-key-linea text-sm text-key-texto-suave">
                     <th scope="col" className="px-6 py-3 font-medium">Prueba</th>
                     <th scope="col" className="px-4 py-3 font-medium">Fecha</th>
                     <th scope="col" className="px-4 py-3 font-medium text-right">Lectura</th>
@@ -140,7 +140,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
                   {r.intentos.map((a) => (
                     <tr
                       key={a.id}
-                      className="border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4"
+                      className="border-b-[0.8px] border-key-linea last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4"
                     >
                       <th scope="row" className="md:px-6 md:py-4 font-medium text-key-tinta max-md:col-span-2">
                         {a.modeTitle}
@@ -169,7 +169,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
                         <Link
                           to={rutas.resultados(a.id)}
                       data-origen
-                          className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                          className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                         >
                           Ver solucionario
                         </Link>
@@ -192,11 +192,11 @@ export const PaginaFichaEstudiante: React.FC = () => {
             {desgloseTemas.length === 0 ? (
               <Vacio texto="Estos intentos pertenecen a un formato anterior sin desglose por tema." />
             ) : (
-              <div className="border-[0.8px] border-key-negro">
+              <div className="border-[0.8px] border-key-linea">
                 <table className="w-full text-left text-base">
                   <caption className="sr-only">Desempeño por tema de {estudiante.name}</caption>
                   <thead className="max-md:hidden">
-                    <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
+                    <tr className="border-b-[0.8px] border-key-linea text-sm text-key-texto-suave">
                       <th scope="col" className="px-6 py-3 font-medium">Tema</th>
                       <th scope="col" className="px-4 py-3 font-medium">Área</th>
                       <th scope="col" className="px-4 py-3 font-medium text-right">Respondidas</th>
@@ -208,7 +208,7 @@ export const PaginaFichaEstudiante: React.FC = () => {
                     {desgloseTemas.map((t) => (
                       <tr
                         key={t.clave}
-                        className="border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4"
+                        className="border-b-[0.8px] border-key-linea last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4"
                       >
                         <th scope="row" className="md:px-6 md:py-4 font-medium text-key-tinta max-md:col-span-2">
                           {t.tema}

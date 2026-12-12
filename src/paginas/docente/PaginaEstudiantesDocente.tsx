@@ -80,7 +80,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
         titulo={`Hola, ${saludo(usuario?.name ?? '')}`}
       />
 
-      <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 border-[0.8px] border-key-negro">
+      <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 border-[0.8px] border-key-linea">
         {(
           [
           ['Estudiantes', String(resumenes.length)],
@@ -91,7 +91,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
         ).map(([termino, valor, apoyo], i) => (
           <div
             key={termino}
-            className={`px-5 py-4 border-key-negro ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
+            className={`px-5 py-4 border-key-linea ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
               i >= 2 ? 'max-lg:border-t-[0.8px]' : ''
             } ${i === 2 ? 'lg:border-l-[0.8px]' : ''}`}
           >
@@ -157,7 +157,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
             <button
               type="button"
               onClick={() => setParametros({}, { replace: true })}
-              className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               Limpiar
             </button>
@@ -181,11 +181,11 @@ export const PaginaEstudiantesDocente: React.FC = () => {
           }
         />
       ) : (
-        <div className="border-[0.8px] border-key-negro">
+        <div className="border-[0.8px] border-key-linea">
           <table className="w-full text-left text-base">
             <caption className="sr-only">Estudiantes y su desempeño</caption>
             <thead className="max-md:hidden">
-              <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
+              <tr className="border-b-[0.8px] border-key-linea text-sm text-key-texto-suave">
                 <th scope="col" className="px-6 py-3 font-medium">Estudiante</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Simulacro</th>
                 <th scope="col" className="px-4 py-3 font-medium">Nivel</th>

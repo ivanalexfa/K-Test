@@ -69,12 +69,12 @@ const PARTES = [
   { parte: '5 · Inglés', preguntas: 50, tiempo: '40 min' },
 ] as const;
 
-const celda = 'border-[0.8px] border-key-negro px-3.5 py-2.5 text-key-tinta';
+const celda = 'border-[0.8px] border-key-linea px-3.5 py-2.5 text-key-tinta';
 
 const TablaPrueba: React.FC = () => (
   <>
     <div className="max-w-[720px] overflow-x-auto">
-      <table className="w-full min-w-[440px] border-collapse border-[0.8px] border-key-negro bg-key-blanco text-base leading-6">
+      <table className="w-full min-w-[440px] border-collapse border-[0.8px] border-key-linea bg-key-blanco text-base leading-6">
         <caption className="sr-only">Preguntas y tiempo por parte de la prueba</caption>
         <thead>
           <tr>
@@ -122,7 +122,7 @@ const MapaFepade: React.FC = () => (
       href="https://www.google.com/maps/search/?api=1&query=13.68008%2C-89.25361"
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative isolate block border-[0.8px] border-key-negro transition-transform duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5 [@media(hover:hover)]:hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
+      className="group relative isolate block border-[0.8px] border-key-linea transition-transform duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5 [@media(hover:hover)]:hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
     >
       <img
         src="/brand/mapa-fepade.webp"
@@ -222,7 +222,7 @@ const PREGUNTAS: Pregunta[] = [
     id: 'puntos',
     pregunta: '¿Cuántos puntos necesito?',
     respuesta: (visible) => (
-      <div className="grid max-w-[880px] border-[0.8px] border-key-negro bg-key-blanco md:grid-cols-3 [&>*+*]:max-md:border-t-[0.8px] [&>*+*]:md:border-l-[0.8px] [&>*+*]:border-key-negro">
+      <div className="grid max-w-[880px] border-[0.8px] border-key-linea bg-key-blanco md:grid-cols-3 [&>*+*]:max-md:border-t-[0.8px] [&>*+*]:md:border-l-[0.8px] [&>*+*]:border-key-linea">
         <Puntos etiqueta="Para aprobar" meta={1100} activo={visible} />
         <Puntos etiqueta="Para tener beca" meta={1300} activo={visible} />
         <Puntos etiqueta="Puntaje máximo" meta={1600} activo={visible} />
@@ -324,7 +324,7 @@ export const PreguntasFrecuentes: React.FC = () => {
           Preguntas frecuentes
         </h2>
 
-        <ul className="border-[0.8px] border-key-negro">
+        <ul className="border-[0.8px] border-key-linea">
           {PREGUNTAS.map(({ id, pregunta, respuesta }) => {
             const fijada = fijadas.has(id);
             const visible = fijada || asomada === id;
@@ -333,7 +333,7 @@ export const PreguntasFrecuentes: React.FC = () => {
                 key={id}
                 onPointerMove={(e) => alMover(id, e)}
                 onPointerLeave={() => alSalir(id)}
-                className={`relative transition-colors duration-200 border-t-[0.8px] border-key-negro first:border-t-0 ${visible ? 'bg-key-gris-claro' : ''}`}
+                className={`relative transition-colors duration-200 border-t-[0.8px] border-key-linea first:border-t-0 ${visible ? 'bg-key-gris-claro' : ''}`}
               >
                 <span
                   aria-hidden="true"

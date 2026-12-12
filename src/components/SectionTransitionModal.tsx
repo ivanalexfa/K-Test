@@ -35,19 +35,19 @@ export const SectionTransitionModal: React.FC<Props> = ({
   return (
     <Hoja abierta={isOpen} onCerrar={onClose} etiquetadaPor={titleId} ancho="md:max-w-md">
       {({ cerrar }) => (
-      <div className="bg-key-blanco text-key-tinta border-[0.8px] border-key-negro p-6 pt-8 md:pt-6">
+      <div className="bg-key-blanco text-key-tinta border-[0.8px] border-key-linea p-6 pt-8 md:pt-6">
         <h2 id={titleId} className="text-xl font-semibold text-key-tinta">
           {titulo}
         </h2>
         <p className="mt-2 text-key-texto leading-relaxed">{mensaje}</p>
 
-        <dl className="mt-5 grid grid-cols-3 border-[0.8px] border-key-negro">
+        <dl className="mt-5 grid grid-cols-3 border-[0.8px] border-key-linea">
           {[
             ['Respondidas', `${respondidas} de ${total}`],
             ['Sin responder', String(sinResponder)],
             ['Marcadas', String(marcadas)],
           ].map(([termino, valor], i) => (
-            <div key={termino} className={`p-3 ${i > 0 ? 'border-l-[0.8px] border-key-negro' : ''}`}>
+            <div key={termino} className={`p-3 ${i > 0 ? 'border-l-[0.8px] border-key-linea' : ''}`}>
               <dt className="text-sm text-key-texto-suave">{termino}</dt>
               <dd className="mt-0.5 font-mono-num font-semibold text-key-tinta">{valor}</dd>
             </div>
@@ -58,7 +58,7 @@ export const SectionTransitionModal: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => cerrar()}
-            className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Volver al examen
           </button>
@@ -68,7 +68,7 @@ export const SectionTransitionModal: React.FC<Props> = ({
               cerrar();
               onConfirmar();
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-fijo-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             {accion}
           </button>

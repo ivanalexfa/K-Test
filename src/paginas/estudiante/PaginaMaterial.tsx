@@ -72,9 +72,9 @@ export const PaginaMaterial: React.FC = () => {
               type="button"
               aria-pressed={activo}
               onClick={() => setFiltro(f.id)}
-              className={`relative isolate h-11 px-4 sm:px-5 -ml-[0.8px] first:ml-0 border-[0.8px] border-key-negro text-sm sm:text-base cursor-pointer pulsa-celda
+              className={`relative isolate h-11 px-4 sm:px-5 -ml-[0.8px] first:ml-0 border-[0.8px] border-key-linea text-sm sm:text-base cursor-pointer pulsa-celda
                 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul
-                ${activo ? 'bg-key-blanco text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'}`}
+                ${activo ? 'bg-key-blanco text-key-fijo-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'}`}
             >
               {activo && <FondoActivo id="fondo-filtro-material" />}
               {f.texto} <span className="font-mono-num">({n})</span>
@@ -107,8 +107,8 @@ export const PaginaMaterial: React.FC = () => {
           />
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] border-[0.8px] border-key-negro">
-          <ul aria-label="Materiales" className="min-w-0 lg:border-r-[0.8px] border-key-negro">
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] border-[0.8px] border-key-linea">
+          <ul aria-label="Materiales" className="min-w-0 lg:border-r-[0.8px] border-key-linea">
             {visibles.map((m, i) => (
               <FilaMaterialLista
                 key={m.id}
@@ -125,7 +125,7 @@ export const PaginaMaterial: React.FC = () => {
               key={abierto.id}
               id="lector"
               aria-labelledby="lector-titulo"
-              className="min-w-0 max-lg:border-t-[0.8px] border-key-negro px-6 sm:px-9 py-7 scroll-mt-40 animate-[aparece_200ms_both]"
+              className="min-w-0 max-lg:border-t-[0.8px] border-key-linea px-6 sm:px-9 py-7 scroll-mt-40 animate-[aparece_200ms_both]"
             >
               <p className="text-sm text-key-texto-suave">
                 {MATERIA[abierto.section]} · {abierto.category} · Por {abierto.authorName} ·{' '}
@@ -137,9 +137,9 @@ export const PaginaMaterial: React.FC = () => {
               <p className="mt-3 text-lg leading-7 text-key-texto">{abierto.summary}</p>
 
               {abierto.attachmentUrl && abierto.attachmentName && (
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-[0.8px] border-key-negro p-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-[0.8px] border-key-linea p-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="shrink-0 border-[0.8px] border-key-negro px-2 py-1 text-sm font-bold font-mono-num">
+                    <span className="shrink-0 border-[0.8px] border-key-linea px-2 py-1 text-sm font-bold font-mono-num">
                       {extension(abierto.attachmentName)}
                     </span>
                     <span className="min-w-0">
@@ -154,7 +154,7 @@ export const PaginaMaterial: React.FC = () => {
                     download={abierto.attachmentName}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 h-11 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
+                    className="inline-flex items-center gap-2 h-11 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-fijo-blanco text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
                   >
                     <Download aria-hidden="true" className="h-4 w-4" />
                     Descargar
@@ -166,18 +166,18 @@ export const PaginaMaterial: React.FC = () => {
                 <img
                   src={abierto.attachmentUrl}
                   alt={abierto.attachmentName || 'Imagen adjunta del material'}
-                  className="mt-6 w-full border-[0.8px] border-key-negro"
+                  className="mt-6 w-full border-[0.8px] border-key-linea"
                 />
               )}
               {abierto.attachmentUrl && abierto.attachmentMime === 'application/pdf' && (
                 <iframe
                   src={abierto.attachmentUrl}
                   title={abierto.attachmentName || 'Vista previa del PDF'}
-                  className="mt-6 w-full h-[520px] border-[0.8px] border-key-negro"
+                  className="mt-6 w-full h-[520px] border-[0.8px] border-key-linea"
                 />
               )}
 
-              <div className="mt-7 border-t-[0.8px] border-key-negro pt-6 text-base leading-[28px] text-key-texto max-w-[72ch] whitespace-normal">
+              <div className="mt-7 border-t-[0.8px] border-key-linea pt-6 text-base leading-[28px] text-key-texto max-w-[72ch] whitespace-normal">
                 <LatexRenderer content={abierto.content} />
               </div>
             </article>

@@ -13,7 +13,7 @@ export const BloqueAdmisiones: React.FC = () => (
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-28">
         <h2
           id="admisiones-titulo"
-          className="max-w-[1000px] text-key-blanco font-semibold tracking-[-0.02em] text-balance text-[34px] leading-[40px] sm:text-[52px] sm:leading-[58px] lg:text-[72px] lg:leading-[76px]"
+          className="max-w-[1000px] text-key-fijo-blanco font-semibold tracking-[-0.02em] text-balance text-[34px] leading-[40px] sm:text-[52px] sm:leading-[58px] lg:text-[72px] lg:leading-[76px]"
         >
           Una universidad para ingenieros con una misión. Para los que imaginan, y hacen.
         </h2>
@@ -24,7 +24,7 @@ export const BloqueAdmisiones: React.FC = () => (
       href={URL_ADMISIONES}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block bg-key-negro text-key-blanco focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-blanco"
+      className="group block bg-key-fijo-negro text-key-fijo-blanco focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-fijo-blanco"
     >
       <span className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 h-28 sm:h-[150px] flex items-center gap-6">
         <span className="text-2xl sm:text-[32px] font-bold">Admisiones 2027</span>
@@ -33,7 +33,7 @@ export const BloqueAdmisiones: React.FC = () => (
           strokeWidth={1.5}
           className="h-8 w-8 sm:h-10 sm:w-10 transition-transform duration-200 ease-key motion-safe:group-hover:translate-x-3"
         />
-        <span className="ml-auto hidden md:block text-base text-key-blanco/80 group-hover:text-key-blanco transition-colors">
+        <span className="ml-auto hidden md:block text-base text-key-fijo-blanco/80 group-hover:text-key-fijo-blanco transition-colors">
           Conoce el proceso de admisión de Key
         </span>
         <span className="sr-only">(abre el portal de admisiones en otra pestaña)</span>

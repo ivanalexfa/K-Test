@@ -10,7 +10,7 @@ type Variante = 'principal' | 'secundario';
 type Tamano = 'normal' | 'grande';
 
 const VARIANTES: Record<Variante, string> = {
-  principal: 'bg-key-azul text-key-blanco hover:bg-key-azul-hover',
+  principal: 'bg-key-azul text-key-fijo-blanco hover:bg-key-azul-hover',
   secundario: 'bg-key-negro text-key-blanco hover:bg-key-tinta',
 };
 
