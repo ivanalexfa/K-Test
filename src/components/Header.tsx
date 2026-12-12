@@ -1,12 +1,9 @@
 import React from 'react';
-import {
-  Clock,
-  Eye,
-  EyeOff,
-  Sigma,
-  LayoutGrid,
-} from 'lucide-react';
+import { Keyboard, Sigma, LayoutGrid } from 'lucide-react';
 import { LogoKey } from './brand/LogoKey';
+import { RelojIsla, type SeccionReloj } from './examen/RelojIsla';
+import { etiquetaMando, mandoAria } from '../atajos/plataforma';
+import { abrirPanelAtajos } from '../atajos/eventos';
 
 interface HeaderProps {
   /** En Matemáticas aparece «Fórmulas» (la hoja de referencia de la prueba). */
@@ -23,6 +20,8 @@ interface HeaderProps {
   flaggedCount: number;
   /** Abre la confirmación para entregar ya, aunque falten preguntas. */
   onTerminar: () => void;
+  /** Las partes del examen con su estado, para el detalle del reloj. */
+  secciones: SeccionReloj[];
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -35,14 +34,11 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleTimer,
   onOpenFormulaModal,
   onOpenNavigatorModal,
-  answeredCount: _answeredCount,
+  answeredCount,
   flaggedCount,
   onTerminar,
+  secciones,
 }) => {
-  const minutes = Math.floor(secondsRemaining / 60);
-  const seconds = secondsRemaining % 60;
-  const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-  const isLowTime = secondsRemaining <= 120;
   // Aviso para lectores de pantalla: solo cambia al cruzar 5, 2 y 1 minuto (no cada segundo).
   const avisoTiempo =
     secondsRemaining <= 0
@@ -75,35 +71,28 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Reloj: celda con línea fina; en los últimos 2 minutos, en color de alerta */}
-        <div
-          role="timer"
-          aria-label="Tiempo restante"
-          aria-live="off"
-          className={`flex items-center gap-1.5 h-11 px-2 sm:px-3 border-[0.8px] shrink-0 ${
-            isLowTime ? 'border-estado-alerta bg-estado-alerta-fondo text-estado-alerta' : 'border-key-negro'
-          }`}
-        >
-          <Clock aria-hidden="true" className={`w-4 h-4 shrink-0 max-[379px]:hidden ${isLowTime ? 'motion-safe:animate-pulse' : 'text-key-azul'}`} />
-          {timerVisible ? (
-            <span className="font-mono-num text-sm font-semibold">{formattedTime}</span>
-          ) : (
-            <span className="text-sm text-key-texto-suave font-medium px-0.5">Oculto</span>
-          )}
-          {isLowTime && <span className="text-sm font-semibold max-[379px]:sr-only">Poco tiempo</span>}
-          <button
-            type="button"
-            onClick={onToggleTimer}
-            title={timerVisible ? 'Ocultar reloj' : 'Mostrar reloj'}
-            aria-label={timerVisible ? 'Ocultar reloj' : 'Mostrar reloj'}
-            className="inline-flex h-11 w-11 -mx-2.5 -my-2 items-center justify-center rounded-full pulsa hover:bg-key-gris-claro text-key-texto-suave hover:text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
-          >
-            {timerVisible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          </button>
-        </div>
+        {/* Reloj tipo isla: pastilla negra arriba al centro; al tocarla muestra el detalle */}
+        <RelojIsla
+          segundosRestantes={secondsRemaining}
+          visible={timerVisible}
+          onAlternar={onToggleTimer}
+          secciones={secciones}
+          porResponder={totalQuestions - answeredCount}
+          marcadas={flaggedCount}
+        />
 
         {/* Fórmulas y mapa de preguntas */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={abrirPanelAtajos}
+            title="Atajos de teclado (?)"
+            aria-label="Atajos de teclado"
+            aria-keyshortcuts="Shift+/"
+            className="max-lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full pulsa hover:bg-key-gris-claro text-key-texto-suave hover:text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
+          >
+            <Keyboard aria-hidden="true" className="w-4 h-4" />
+          </button>
           {esMatematicas && (
             <button
               type="button"
@@ -137,6 +126,8 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onTerminar}
+            title={`Terminar el examen (${etiquetaMando()} + Enter)`}
+            aria-keyshortcuts={`${mandoAria()}+Enter`}
             className="inline-flex items-center h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Terminar

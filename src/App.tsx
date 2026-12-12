@@ -24,6 +24,8 @@ import { PaginaExamen } from './paginas/PaginaExamen';
 import { PaginaResultados } from './paginas/PaginaResultados';
 import { RequiereCualquierSesion, RequiereSesion } from './paginas/RequiereSesion';
 import { TransicionRutas } from './movimiento/TransicionRutas';
+import { AvisosProvider } from './components/Avisos';
+import { PanelAtajos } from './atajos/PanelAtajos';
 import { rutas } from './rutas';
 
 /**
@@ -104,11 +106,14 @@ const Rutas: React.FC = () => {
 
 export const App: React.FC = () => (
   <ErrorBoundary>
-    <SesionProvider>
-      <ExamenProvider>
-        <Rutas />
-      </ExamenProvider>
-    </SesionProvider>
+    <AvisosProvider>
+      <SesionProvider>
+        <ExamenProvider>
+          <Rutas />
+          <PanelAtajos />
+        </ExamenProvider>
+      </SesionProvider>
+    </AvisosProvider>
   </ErrorBoundary>
 );
 
