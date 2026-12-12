@@ -4080,7 +4080,7 @@ async function initializeSchemaAndSeed() {
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         email TEXT UNIQUE NOT NULL,
-        password TEXT NOT NULL,
+        password TEXT NOT NULL DEFAULT '',
         role TEXT NOT NULL CHECK(role IN ('student', 'teacher')),
         cohort TEXT NOT NULL,
         microsoft_oid TEXT,
@@ -4144,6 +4144,13 @@ async function initializeSchemaAndSeed() {
       )`
     },
     {
+      sql: `CREATE TABLE IF NOT EXISTS rate_limits (
+        key TEXT PRIMARY KEY,
+        count INTEGER NOT NULL,
+        reset_at INTEGER NOT NULL
+      )`
+    },
+    {
       sql: `CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)`
     },
     {
@@ -4151,6 +4158,9 @@ async function initializeSchemaAndSeed() {
     },
     {
       sql: `CREATE INDEX IF NOT EXISTS idx_materials_section_created ON study_materials(section, created_at DESC)`
+    },
+    {
+      sql: `CREATE INDEX IF NOT EXISTS idx_rate_limits_reset ON rate_limits(reset_at)`
     }
   ]);
   const mig = await dbGet(
@@ -4177,6 +4187,16 @@ async function initializeSchemaAndSeed() {
       [(/* @__PURE__ */ new Date()).toISOString()]
     );
   }
+  const migClearPw = await dbGet(
+    `SELECT version FROM schema_migrations WHERE version = 'v2_clear_passwords'`
+  );
+  if (!migClearPw) {
+    await dbRun(`UPDATE users SET password = '' WHERE password != ''`);
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v2_clear_passwords', ?)`,
+      [(/* @__PURE__ */ new Date()).toISOString()]
+    );
+  }
   if (isTursoConfigured()) {
     return;
   }
@@ -4191,7 +4211,7 @@ var INITIAL_FACULTY_TEACHERS = [
     "tch-1",
     "Dr. Roberto M\xE9ndez",
     "roberto.mendez@keyinstitute.edu.sv",
-    "MICROSOFT_SSO",
+    "",
     "teacher",
     "Departamento de Matem\xE1ticas y F\xEDsica Aplicada",
     "ms-oid-roberto-101",
@@ -4202,7 +4222,7 @@ var INITIAL_FACULTY_TEACHERS = [
     "tch-2",
     "Mtra. Elena Valladares",
     "elena.valladares@keyinstitute.edu.sv",
-    "MICROSOFT_SSO",
+    "",
     "teacher",
     "Coordinaci\xF3n de Lectura Cr\xEDtica y Comunicaci\xF3n Cient\xEDfica",
     "ms-oid-elena-102",
@@ -4302,7 +4322,7 @@ async function seedDatabaseIfEmpty() {
       "stu-1",
       "Sof\xEDa Mart\xEDnez",
       "sofia.martinez@keyinstitute.edu.sv",
-      "LOCAL_DEMO_ONLY",
+      "",
       "student",
       "Ingenier\xEDa en Ciencias de la Computaci\xF3n \xB7 Admisi\xF3n 2027",
       "ms-oid-sofia-001",
@@ -4313,7 +4333,7 @@ async function seedDatabaseIfEmpty() {
       "stu-2",
       "Diego Alejandro Rivas",
       "diego.rivas@keyinstitute.edu.sv",
-      "LOCAL_DEMO_ONLY",
+      "",
       "student",
       "Ingenier\xEDa Mecatr\xF3nica y Rob\xF3tica \xB7 Admisi\xF3n 2027",
       "ms-oid-diego-002",
@@ -4324,7 +4344,7 @@ async function seedDatabaseIfEmpty() {
       "stu-3",
       "Valeria C\xE1ceres",
       "valeria.caceres@keyinstitute.edu.sv",
-      "LOCAL_DEMO_ONLY",
+      "",
       "student",
       "Ingenier\xEDa Aeroespacial y Ciencias Aplicadas \xB7 Admisi\xF3n 2027",
       "ms-oid-valeria-003",
@@ -4593,7 +4613,7 @@ async function ensureScaleSampleData() {
   for (const s of extraStudents) {
     statements.push({
       sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-            VALUES (?, ?, ?, 'MICROSOFT_SSO', 'student', ?, ?, 'microsoft', ?)`,
+            VALUES (?, ?, ?, '', 'student', ?, ?, 'microsoft', ?)`,
       args: s
     });
   }
@@ -4795,7 +4815,7 @@ async function authenticateMicrosoftUser(payload) {
       const cohort = "C\xE1tedra Key Institute \xB7 Microsoft 365";
       await dbRun(
         `INSERT INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-         VALUES (?, ?, ?, 'MICROSOFT_SSO', 'teacher', ?, ?, 'microsoft', ?)`,
+         VALUES (?, ?, ?, '', 'teacher', ?, ?, 'microsoft', ?)`,
         [id, verifiedName, verifiedEmail, cohort, verifiedOid || `ms-${id}`, createdAt]
       );
     }
@@ -4818,7 +4838,7 @@ async function authenticateMicrosoftUser(payload) {
       const cohort = payload.cohort?.trim() || "";
       await dbRun(
         `INSERT INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-         VALUES (?, ?, ?, 'MICROSOFT_SSO', 'student', ?, ?, 'microsoft', ?)`,
+         VALUES (?, ?, ?, '', 'student', ?, ?, 'microsoft', ?)`,
         [id, verifiedName, verifiedEmail, cohort, verifiedOid || `ms-${id}`, createdAt]
       );
     }
@@ -4926,7 +4946,7 @@ async function authenticateGoogleUser(payload) {
     const cohort = payload.cohort?.trim() || "";
     await dbRun(
       `INSERT INTO users (id, name, email, password, role, cohort, google_id, auth_provider, created_at)
-       VALUES (?, ?, ?, 'GOOGLE_OAUTH', 'student', ?, ?, 'google', ?)`,
+       VALUES (?, ?, ?, '', 'student', ?, ?, 'google', ?)`,
       [id, verifiedName, verifiedEmail, cohort, verifiedGoogleId || `goog-${id}`, createdAt]
     );
   }
@@ -4941,48 +4961,6 @@ async function authenticateGoogleUser(payload) {
      WHERE LOWER(email) = ?`,
     [verifiedEmail]
   );
-}
-async function loginUser(email, password) {
-  await ensureDbReady();
-  const normalized = email.trim().toLowerCase();
-  const user = await dbGet(
-    `SELECT
-       id, name, email, password, role, cohort,
-       microsoft_oid as microsoftOid,
-       google_id as googleId,
-       auth_provider as authProvider,
-       created_at as createdAt
-     FROM users
-     WHERE LOWER(email) = ?`,
-    [normalized]
-  );
-  if (!user) return null;
-  if (password !== void 0 && password !== "" && user.password !== password) {
-    return null;
-  }
-  const { password: _pw, ...safeUser } = user;
-  return safeUser;
-}
-async function registerUser(payload) {
-  await ensureDbReady();
-  const id = `${payload.role === "teacher" ? "tch" : "stu"}-${crypto2.randomUUID().slice(0, 8)}`;
-  const createdAt = (/* @__PURE__ */ new Date()).toISOString();
-  const email = payload.email.trim().toLowerCase();
-  const password = payload.password?.trim() || "LOCAL_DEMO_ONLY";
-  await dbRun(
-    `INSERT INTO users (id, name, email, password, role, cohort, auth_provider, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, 'local', ?)`,
-    [id, payload.name.trim(), email, password, payload.role, payload.cohort.trim(), createdAt]
-  );
-  return {
-    id,
-    name: payload.name.trim(),
-    email,
-    role: payload.role,
-    cohort: payload.cohort.trim(),
-    authProvider: "local",
-    createdAt
-  };
 }
 async function getAllStudyMaterials() {
   await ensureDbReady();
@@ -5334,6 +5312,29 @@ async function createTestAttempt(payload) {
   const all = await getAllTestAttempts(payload.userId);
   return all.find((item) => item.id === id);
 }
+async function consumeRateLimit(key, limit, windowMs) {
+  await ensureDbReady();
+  const now = Date.now();
+  const nextReset = now + windowMs;
+  const row = await dbGet(
+    `INSERT INTO rate_limits (key, count, reset_at)
+     VALUES (?, 1, ?)
+     ON CONFLICT(key) DO UPDATE SET
+       count = CASE WHEN rate_limits.reset_at <= ? THEN 1 ELSE rate_limits.count + 1 END,
+       reset_at = CASE WHEN rate_limits.reset_at <= ? THEN ? ELSE rate_limits.reset_at END
+     RETURNING count, reset_at as resetAt`,
+    [key, nextReset, now, now, nextReset]
+  );
+  const count = Number(row?.count ?? 1);
+  const resetAt = Number(row?.resetAt ?? nextReset);
+  const allowed = count <= limit;
+  const retryAfterSeconds = Math.max(1, Math.ceil((resetAt - now) / 1e3));
+  if (Math.random() < 0.05) {
+    void dbRun(`DELETE FROM rate_limits WHERE reset_at <= ?`, [now]).catch(() => {
+    });
+  }
+  return { allowed, count, retryAfterSeconds };
+}
 
 // server/apiPlugin.ts
 function createApiError(message, statusCode, code) {
@@ -5411,6 +5412,39 @@ function getHeaderString(req, key) {
   if (Array.isArray(val) && typeof val[0] === "string") return val[0];
   return "";
 }
+function getClientIp(req) {
+  const forwarded = getHeaderString(req, "x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  const realIp = getHeaderString(req, "x-real-ip").trim();
+  if (realIp) return realIp;
+  const remote = req.socket?.remoteAddress?.trim();
+  return remote || "unknown";
+}
+function normalizeOrigin(origin) {
+  return origin.trim().replace(/\/+$/, "");
+}
+function getAllowedOrigins(prodEnforced) {
+  const allowed = /* @__PURE__ */ new Set();
+  const rawList = process.env.ALLOWED_ORIGINS || "";
+  for (const item of rawList.split(",")) {
+    const clean = normalizeOrigin(item);
+    if (clean) allowed.add(clean);
+  }
+  const siteUrl = process.env.VITE_SITIO_URL ? normalizeOrigin(process.env.VITE_SITIO_URL) : "";
+  if (siteUrl) allowed.add(siteUrl);
+  const prodUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (prodUrl) allowed.add(normalizeOrigin(`https://${prodUrl}`));
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) allowed.add(normalizeOrigin(`https://${vercelUrl}`));
+  if (!prodEnforced) {
+    allowed.add("http://localhost:5173");
+    allowed.add("http://localhost:5174");
+  }
+  return allowed;
+}
 function getMimeTypeByExtension(filename) {
   const ext = path3.extname(filename).toLowerCase();
   const map = {
@@ -5461,21 +5495,25 @@ async function handleApiRequest(req, res) {
     pathname = "/api";
   }
   const method = (req.method || "GET").toUpperCase();
+  const prodEnforced = isProdAuthEnforced();
   if (typeof res.setHeader === "function") {
-    const requestOrigin = getHeaderString(req, "origin");
-    res.setHeader("Access-Control-Allow-Origin", requestOrigin || "*");
+    const requestOrigin = normalizeOrigin(getHeaderString(req, "origin"));
     if (requestOrigin) {
-      res.setHeader("Access-Control-Allow-Credentials", "true");
+      res.setHeader("Vary", "Origin");
+      if (getAllowedOrigins(prodEnforced).has(requestOrigin)) {
+        res.setHeader("Access-Control-Allow-Origin", requestOrigin);
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+        res.setHeader(
+          "Access-Control-Allow-Methods",
+          "GET, POST, PUT, DELETE, OPTIONS"
+        );
+        res.setHeader(
+          "Access-Control-Allow-Headers",
+          getHeaderString(req, "access-control-request-headers") || "Content-Type, Authorization, X-Requested-With, Accept, X-KTest-Dev-User"
+        );
+        res.setHeader("Access-Control-Max-Age", "86400");
+      }
     }
-    res.setHeader(
-      "Access-Control-Allow-Methods",
-      "GET, POST, PUT, DELETE, OPTIONS"
-    );
-    res.setHeader(
-      "Access-Control-Allow-Headers",
-      getHeaderString(req, "access-control-request-headers") || "Content-Type, Authorization, X-Requested-With, Accept, X-KTest-Dev-User"
-    );
-    res.setHeader("Access-Control-Max-Age", "86400");
   }
   if (method === "OPTIONS") {
     res.statusCode = 204;
@@ -5494,7 +5532,62 @@ async function handleApiRequest(req, res) {
       });
       return true;
     }
+    let session = readSessionFromRequest(req);
+    if (!session && !prodEnforced) {
+      const devUserId = getHeaderString(req, "x-ktest-dev-user").trim();
+      if (devUserId) {
+        const devUser = await getUserById(devUserId);
+        if (devUser) {
+          session = {
+            userId: devUser.id,
+            role: devUser.role,
+            email: devUser.email,
+            exp: Date.now() + 864e5
+          };
+          res.setHeader(
+            "Set-Cookie",
+            createSessionCookieHeader({
+              userId: devUser.id,
+              role: devUser.role,
+              email: devUser.email
+            })
+          );
+        }
+      }
+    }
+    const requireAuth = () => {
+      if (prodEnforced && !session) {
+        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      return false;
+    };
+    const requireTeacher = () => {
+      if (requireAuth()) return true;
+      if (session && session.role !== "teacher") {
+        sendJson(res, 403, {
+          error: "Solo los docentes pueden modificar el material de estudio.",
+          code: "FORBIDDEN_ROLE"
+        });
+        return true;
+      }
+      return false;
+    };
+    const enforceRateLimit = async (bucket, identifier, limit, windowMs) => {
+      const result = await consumeRateLimit(`${bucket}:${identifier}`, limit, windowMs);
+      if (!result.allowed) {
+        res.setHeader("Retry-After", String(result.retryAfterSeconds));
+        sendJson(res, 429, {
+          error: "Demasiadas solicitudes. Intenta de nuevo en un momento.",
+          code: "RATE_LIMIT_EXCEEDED",
+          retryAfterSeconds: result.retryAfterSeconds
+        });
+        return true;
+      }
+      return false;
+    };
     if (method === "GET" && pathname.startsWith("/api/uploads/")) {
+      if (requireAuth()) return true;
       const encodedName = pathname.replace("/api/uploads/", "").trim();
       if (!encodedName) {
         sendJson(res, 400, { error: "Nombre de archivo requerido" });
@@ -5548,48 +5641,6 @@ async function handleApiRequest(req, res) {
       res.end(dbFile.buffer);
       return true;
     }
-    const prodEnforced = isProdAuthEnforced();
-    let session = readSessionFromRequest(req);
-    if (!session && !prodEnforced) {
-      const devUserId = getHeaderString(req, "x-ktest-dev-user").trim();
-      if (devUserId) {
-        const devUser = await getUserById(devUserId);
-        if (devUser) {
-          session = {
-            userId: devUser.id,
-            role: devUser.role,
-            email: devUser.email,
-            exp: Date.now() + 864e5
-          };
-          res.setHeader(
-            "Set-Cookie",
-            createSessionCookieHeader({
-              userId: devUser.id,
-              role: devUser.role,
-              email: devUser.email
-            })
-          );
-        }
-      }
-    }
-    const requireAuth = () => {
-      if (prodEnforced && !session) {
-        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
-        return true;
-      }
-      return false;
-    };
-    const requireTeacher = () => {
-      if (requireAuth()) return true;
-      if (session && session.role !== "teacher") {
-        sendJson(res, 403, {
-          error: "Solo los docentes pueden modificar el material de estudio.",
-          code: "FORBIDDEN_ROLE"
-        });
-        return true;
-      }
-      return false;
-    };
     if (method === "GET" && pathname === "/api/bootstrap") {
       const authConfig = {
         alwaysRequireTeacherPin: (process.env.ALWAYS_REQUIRE_TEACHER_PIN || "false").trim().toLowerCase() === "true",
@@ -5651,6 +5702,7 @@ async function handleApiRequest(req, res) {
       return true;
     }
     if (method === "POST" && pathname === "/api/auth/microsoft") {
+      if (await enforceRateLimit("auth", getClientIp(req), 10, 6e4)) return true;
       const body = await readJsonBody(req);
       const user = await authenticateMicrosoftUser({
         name: body.name || "",
@@ -5673,6 +5725,7 @@ async function handleApiRequest(req, res) {
       return true;
     }
     if (method === "POST" && pathname === "/api/auth/google") {
+      if (await enforceRateLimit("auth", getClientIp(req), 10, 6e4)) return true;
       const body = await readJsonBody(req);
       const user = await authenticateGoogleUser({
         name: body.name || "",
@@ -5694,53 +5747,18 @@ async function handleApiRequest(req, res) {
       sendJson(res, 200, { user, users });
       return true;
     }
-    if (method === "POST" && pathname === "/api/auth/login") {
-      if (prodEnforced) {
-        sendJson(res, 403, {
-          error: "El acceso por contrase\xF1a local est\xE1 deshabilitado en producci\xF3n.",
-          code: "LOCAL_AUTH_DISABLED"
-        });
-        return true;
-      }
-      const body = await readJsonBody(req);
-      const user = await loginUser(body.email || "", body.password);
-      if (!user) {
-        sendJson(res, 401, {
-          error: "Credenciales inv\xE1lidas o usuario no encontrado."
-        });
-        return true;
-      }
-      sendJson(res, 200, { user });
-      return true;
-    }
-    if (method === "POST" && pathname === "/api/auth/register") {
-      if (prodEnforced) {
-        sendJson(res, 403, {
-          error: "El acceso por contrase\xF1a local est\xE1 deshabilitado en producci\xF3n.",
-          code: "LOCAL_AUTH_DISABLED"
-        });
-        return true;
-      }
-      const body = await readJsonBody(req);
-      if (!body.name || !body.email || !body.role) {
-        sendJson(res, 400, {
-          error: "Nombre, correo y clase de usuario son obligatorios."
-        });
-        return true;
-      }
-      const user = await registerUser({
-        name: body.name,
-        email: body.email,
-        password: body.password,
-        role: body.role === "teacher" ? "teacher" : "student",
-        cohort: body.cohort || (body.role === "teacher" ? "C\xE1tedra Key Institute" : "Cohorte Admisi\xF3n Ingenier\xEDa 2027")
+    if (method === "POST" && (pathname === "/api/auth/login" || pathname === "/api/auth/register")) {
+      sendJson(res, 403, {
+        error: "El acceso por contrase\xF1a local est\xE1 deshabilitado. Usa Google o Microsoft.",
+        code: "LOCAL_AUTH_DISABLED"
       });
-      const users = await getAllUsers();
-      sendJson(res, 201, { user, users });
       return true;
     }
     if (method === "PUT" && pathname.startsWith("/api/users/") && pathname.endsWith("/cohort")) {
       if (requireAuth()) return true;
+      if (await enforceRateLimit("write:users", session?.userId || getClientIp(req), 30, 6e4)) {
+        return true;
+      }
       const match = pathname.match(/^\/api\/users\/(.+)\/cohort$/);
       let userId = "";
       if (match && match[1]) {
@@ -5784,13 +5802,20 @@ async function handleApiRequest(req, res) {
       return true;
     }
     if (method === "GET" && pathname === "/api/materials") {
+      if (requireAuth()) return true;
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
       return true;
     }
     if (method === "POST" && pathname === "/api/materials") {
       if (requireTeacher()) return true;
+      if (await enforceRateLimit("write:materials", session?.userId || getClientIp(req), 30, 6e4)) {
+        return true;
+      }
       const body = await readJsonBody(req);
+      if (body.attachmentDataBase64 && await enforceRateLimit("write:uploads", session?.userId || getClientIp(req), 10, 6e4)) {
+        return true;
+      }
       if (isAttachmentTooLarge(body)) {
         sendJson(res, 413, {
           error: "El archivo adjunto supera el l\xEDmite permitido de 3 MB.",
@@ -5821,6 +5846,9 @@ async function handleApiRequest(req, res) {
     }
     if (method === "PUT" && pathname.startsWith("/api/materials/")) {
       if (requireTeacher()) return true;
+      if (await enforceRateLimit("write:materials", session?.userId || getClientIp(req), 30, 6e4)) {
+        return true;
+      }
       let id = "";
       try {
         id = decodeURIComponent(pathname.replace("/api/materials/", "")).trim();
@@ -5832,6 +5860,9 @@ async function handleApiRequest(req, res) {
         return true;
       }
       const body = await readJsonBody(req);
+      if (body.attachmentDataBase64 && await enforceRateLimit("write:uploads", session?.userId || getClientIp(req), 10, 6e4)) {
+        return true;
+      }
       if (isAttachmentTooLarge(body)) {
         sendJson(res, 413, {
           error: "El archivo adjunto supera el l\xEDmite permitido de 3 MB.",
@@ -5862,6 +5893,9 @@ async function handleApiRequest(req, res) {
     }
     if (method === "DELETE" && pathname.startsWith("/api/materials/")) {
       if (requireTeacher()) return true;
+      if (await enforceRateLimit("write:materials", session?.userId || getClientIp(req), 30, 6e4)) {
+        return true;
+      }
       let id = "";
       try {
         id = decodeURIComponent(pathname.replace("/api/materials/", "")).trim();
@@ -5925,6 +5959,9 @@ async function handleApiRequest(req, res) {
     }
     if (method === "POST" && pathname === "/api/attempts") {
       if (requireAuth()) return true;
+      if (await enforceRateLimit("write:attempts", session?.userId || getClientIp(req), 30, 6e4)) {
+        return true;
+      }
       const body = await readJsonBody(req);
       const mode = body.mode === "sprint_reading" || body.mode === "sprint_math" ? body.mode : "simulacro";
       const targetUserId = session && session.role === "student" ? session.userId : body.userId || session?.userId || "";
