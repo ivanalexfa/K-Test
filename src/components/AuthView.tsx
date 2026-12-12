@@ -3,7 +3,6 @@ import { Link } from 'react-router';
 import { ArrowLeft, ChevronDown, ChevronUp, AlertCircle, X } from 'lucide-react';
 import { UserRecord, UserRole } from '../types/exam';
 import { LogoKey } from './brand/LogoKey';
-import { BotonApariencia } from '../tema/SelectorApariencia';
 import { rutas } from '../rutas';
 import {
   isDemoAccountsEnabled,
@@ -279,7 +278,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
               >
                 <LogoKey theme="light" variant="mark-only" />
               </Link>
-              <BotonApariencia />
             </div>
 
             <h1 className="mt-9 text-h1-movil sm:text-h1 font-semibold tracking-[-0.01em] text-balance">

@@ -98,13 +98,13 @@ export const SelectorApariencia: React.FC<{ className?: string }> = ({ className
             data-apariencia={o.valor}
             onClick={() => elegir(o.valor)}
             onKeyDown={(e) => alTeclear(e, i)}
-            className={`relative isolate flex min-h-11 cursor-pointer flex-col items-center gap-2 px-2 pb-2.5 pt-2.5 pulsa
+            className={`relative isolate flex min-h-11 cursor-pointer flex-col items-center gap-2 px-1 pb-2.5 pt-2.5 pulsa
               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul
               ${activa ? 'text-key-tinta font-semibold' : 'text-key-texto-suave hover:text-key-tinta'}`}
           >
             {activa && <FondoActivo id={idFondo} className="bg-key-azul/10 border-[0.8px] border-key-azul" />}
             <Miniatura valor={o.valor} />
-            <span className="text-sm leading-5">{o.texto}</span>
+            <span className="text-nota min-[380px]:text-sm leading-5">{o.texto}</span>
           </button>
         );
       })}

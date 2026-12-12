@@ -29,6 +29,8 @@ interface Props {
   inicio: string;
   nombre: string;
   detalle?: string;
+  /** Botón compacto de apariencia. Solo el docente (aún sin perfil); el estudiante la cambia en su perfil. */
+  conApariencia?: boolean;
   onSalir: () => void;
 }
 
@@ -185,7 +187,7 @@ const PestanasPortal: React.FC<{
   );
 };
 
-export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nombre, detalle, onSalir }) => {
+export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nombre, detalle, conApariencia = false, onSalir }) => {
   const { texto, opacidad, y } = useTituloGrande();
   return (
     <header data-encabezado-fijo className="sticky top-0 z-40 bg-key-blanco border-b-[0.8px] border-key-linea">
@@ -222,7 +224,7 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
               <p className="text-sm font-semibold text-key-tinta truncate max-w-[220px]">{nombre}</p>
               {detalle && <p className="text-sm text-key-texto-suave truncate max-w-[220px]">{detalle}</p>}
             </div>
-            <BotonApariencia />
+            {conApariencia && <BotonApariencia />}
             <button
               type="button"
               onClick={onSalir}

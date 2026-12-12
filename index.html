@@ -9,12 +9,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />
-    <!-- Tema antes del primer pintado, sin parpadeo. Misma lógica que src/tema/tema.ts (clave, valores y colores). -->
+    <!-- Tema antes del primer pintado, sin parpadeo. Misma lógica que src/tema/tema.ts (clave, valores, colores y rutas públicas siempre claras). -->
     <script>
       (function () {
         try {
           var p = localStorage.getItem('ktest_tema');
-          var o = p === 'oscuro' || (p !== 'claro' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var c = location.pathname.replace(/\/+$/, '') || '/';
+          var portal = /^\/(inicio|docente|examen|resultados)(\/|$)/.test(c);
+          var o = portal && (p === 'oscuro' || (p !== 'claro' && window.matchMedia('(prefers-color-scheme: dark)').matches));
           var r = document.documentElement;
           r.setAttribute('data-tema', o ? 'oscuro' : 'claro');
           r.style.colorScheme = o ? 'dark' : 'light';

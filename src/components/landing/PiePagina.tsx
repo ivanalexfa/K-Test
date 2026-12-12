@@ -1,6 +1,5 @@
 import React from 'react';
 import { LogoKey } from '../brand/LogoKey';
-import { BotonApariencia } from '../../tema/SelectorApariencia';
 
 /** Pie de la landing: gris de Key, logo, enlaces útiles y redes oficiales. */
 const ENLACES = [
@@ -66,8 +65,6 @@ export const PiePagina: React.FC = () => (
           © {ANIO} Key Institute. <span className="whitespace-nowrap">K-Test</span> es la plataforma de práctica de la PAA
           de Key Institute.
         </p>
-        {/* Apariencia también al pie, como en los sitios de Apple (y la única en teléfonos de 320 px). */}
-        <BotonApariencia className="shrink-0" />
       </div>
     </div>
   </footer>
