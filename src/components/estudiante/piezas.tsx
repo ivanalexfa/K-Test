@@ -24,9 +24,9 @@ export const Pastilla: React.FC<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { variante?: 'azul' | 'blanca' | 'borde'; grande?: boolean }
 > = ({ variante = 'azul', grande = false, className = '', children, ...resto }) => {
   const estilos = {
-    azul: 'bg-key-azul text-key-blanco hover:bg-key-azul-hover',
+    azul: 'bg-key-azul text-key-fijo-blanco hover:bg-key-azul-hover',
     blanca: 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro',
-    borde: 'bg-key-blanco text-key-tinta border-[0.8px] border-key-negro hover:bg-key-gris-claro',
+    borde: 'bg-key-blanco text-key-tinta border-[0.8px] border-key-linea hover:bg-key-gris-claro',
   }[variante];
   return (
     <button
@@ -75,7 +75,7 @@ export const EncabezadoBloque: React.FC<{
       {enlace && (
         <Link
           to={enlace.ruta}
-          className={`inline-flex items-center gap-1 min-h-11 -my-3 text-sm font-semibold text-key-azul hover:underline underline-offset-4 rounded-sm ${anilloFoco}`}
+          className={`inline-flex items-center gap-1 min-h-11 -my-3 text-sm font-semibold text-key-azul-texto hover:underline underline-offset-4 rounded-sm ${anilloFoco}`}
         >
           {enlace.texto}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -97,7 +97,7 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
   const preguntas = Object.keys(simulacro.preguntas).length;
   const Titulo = titulo;
   return (
-    <section aria-labelledby="bloque-simulacro" className="bg-key-azul text-key-blanco px-6 py-8 sm:px-9 sm:py-9">
+    <section aria-labelledby="bloque-simulacro" className="bg-key-azul text-key-fijo-blanco px-6 py-8 sm:px-9 sm:py-9">
       <p className="text-base">Simulacro completo</p>
       <Titulo
         id="bloque-simulacro"
@@ -163,7 +163,7 @@ export const FilaSprint: React.FC<{
   <li
     style={anim.style}
     {...d.propsFila}
-    className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-negro last:border-b-0`}
+    className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-linea last:border-b-0`}
   >
     <button
       type="button"
@@ -176,7 +176,7 @@ export const FilaSprint: React.FC<{
         <span title={sprint.title} className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta">{sprint.title}</span>
         {d.linea}
       </span>
-      <span className="shrink-0 text-sm font-semibold text-key-azul group-hover:underline underline-offset-4">
+      <span className="shrink-0 text-sm font-semibold text-key-azul-texto group-hover:underline underline-offset-4">
         Empezar
       </span>
     </button>
@@ -201,9 +201,9 @@ export const DatosEstudiante: React.FC<{ pruebas: number; ultimoSimulacro: TestA
     ['Nivel', 'Nivel', ultimoSimulacro ? nombreNivelDeIntento(ultimoSimulacro) : <SinDato />],
   ];
   return (
-  <dl className="grid grid-cols-[auto_auto_minmax(0,1fr)] sm:grid-cols-3 border-[0.8px] border-key-negro">
+  <dl className="grid grid-cols-[auto_auto_minmax(0,1fr)] sm:grid-cols-3 border-[0.8px] border-key-linea">
     {datos.map(([corto, termino, valor]) => (
-      <div key={termino} className="px-2 min-[360px]:px-3 py-3 sm:p-4 border-l-[0.8px] border-key-negro first:border-l-0 min-w-0">
+      <div key={termino} className="px-2 min-[360px]:px-3 py-3 sm:p-4 border-l-[0.8px] border-key-linea first:border-l-0 min-w-0">
         <dt className="text-nota min-[360px]:text-sm leading-tight text-key-texto-suave">
           <span className="sm:hidden">{corto}</span>
           <span className="max-sm:hidden">{termino}</span>
@@ -246,7 +246,7 @@ export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento 
     ),
   });
   return (
-  <li {...d.propsFila} className={`${claseFilaDetalle} border-b-[0.8px] border-key-negro last:border-b-0`}>
+  <li {...d.propsFila} className={`${claseFilaDetalle} border-b-[0.8px] border-key-linea last:border-b-0`}>
     <Link
       to={rutas.resultados(intento.id)}
       aria-describedby={d.idDetalle}

@@ -123,7 +123,7 @@ export const PaginaIntentosDocente: React.FC = () => {
             <button
               type="button"
               onClick={limpiar}
-              className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               Limpiar
             </button>
@@ -147,11 +147,11 @@ export const PaginaIntentosDocente: React.FC = () => {
           }
         />
       ) : (
-        <div className="border-[0.8px] border-key-negro">
+        <div className="border-[0.8px] border-key-linea">
           <table className="w-full text-left text-base">
             <caption className="sr-only">Intentos de los estudiantes</caption>
             <thead className="max-md:hidden">
-              <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
+              <tr className="border-b-[0.8px] border-key-linea text-sm text-key-texto-suave">
                 <th scope="col" className="px-6 py-3 font-medium">Estudiante</th>
                 <th scope="col" className="px-4 py-3 font-medium">Prueba</th>
                 <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
@@ -188,7 +188,7 @@ export const PaginaIntentosDocente: React.FC = () => {
               setNuevasDesde(mostrados.length);
               setLimite((n) => n + PAGINA);
             }}
-            className="inline-flex items-center justify-center h-11 px-6 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center justify-center h-11 px-6 rounded-full pulsa border-[0.8px] border-key-linea bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Ver más
           </button>

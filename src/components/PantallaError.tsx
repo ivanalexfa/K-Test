@@ -14,7 +14,7 @@ export const PantallaError: React.FC<{
   onAccion: () => void;
 }> = ({ titulo, mensaje, accion, onAccion }) => (
   <main className="min-h-dvh flex items-center justify-center bg-key-blanco px-5">
-    <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-negro p-8 space-y-5">
+    <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-linea p-8 space-y-5">
       <LogoKey theme="light" variant="full" />
       <h1 className="text-h1-movil sm:text-h1 font-semibold text-key-tinta text-balance">{titulo}</h1>
       <p role="alert" className="text-key-texto">

@@ -223,7 +223,7 @@ export const VistaPrevia: React.FC<Props> = ({ caja, titulo, devolverFoco, onCer
     >
       <m.div
         aria-hidden="true"
-        className="absolute inset-0 touch-none bg-key-negro/55"
+        className="absolute inset-0 touch-none bg-key-fijo-negro/55 oscuro:bg-key-fijo-negro/75"
         style={{ opacity: opacidadFondo }}
         onPointerDown={() => {
           if (performance.now() - abiertaEn.current > GRACIA_MS) cerrar();
@@ -240,7 +240,7 @@ export const VistaPrevia: React.FC<Props> = ({ caja, titulo, devolverFoco, onCer
         onPointerMove={alMover}
         onPointerUp={alSoltar}
         onPointerCancel={alSoltar}
-        className="relative w-full max-w-[26rem] touch-none border-[0.8px] border-key-negro bg-key-blanco outline-none"
+        className="relative w-full max-w-[26rem] touch-none border-[0.8px] border-key-linea bg-key-blanco oscuro:bg-[#1b1c1f] outline-none"
       >
         <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-key-gris" />
         <div className="px-6 pb-6 pt-3">

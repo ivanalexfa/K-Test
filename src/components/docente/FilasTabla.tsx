@@ -16,9 +16,9 @@ import { nivelDeIntento, type ResumenEstudiante } from './datos';
  */
 
 const claseFila =
-  'border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4';
+  'border-b-[0.8px] border-key-linea last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4';
 const claseAccion =
-  'inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
+  'inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
 /** Una fila de «Intentos»: estudiante, prueba, nivel y «Ver solucionario». */
 export const FilaIntentoDocente: React.FC<{

@@ -39,17 +39,17 @@ export const PaginaNoEncontrada: React.FC = () => {
           <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-28">
             <p
               aria-hidden="true"
-              className="font-mono font-semibold text-key-blanco text-[88px] leading-none sm:text-[140px] lg:text-[200px] motion-safe:animate-[entrada-izquierda_700ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_300ms_both]"
+              className="font-mono font-semibold text-key-fijo-blanco text-[88px] leading-none sm:text-[140px] lg:text-[200px] motion-safe:animate-[entrada-izquierda_700ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_300ms_both]"
             >
               404
             </p>
             <h1
-              className={`mt-6 sm:mt-8 max-w-[1000px] text-key-blanco font-semibold tracking-[-0.02em] text-balance text-[34px] leading-[40px] sm:text-[52px] sm:leading-[58px] lg:text-[72px] lg:leading-[76px] ${ENTRADA} motion-safe:[animation-delay:80ms]`}
+              className={`mt-6 sm:mt-8 max-w-[1000px] text-key-fijo-blanco font-semibold tracking-[-0.02em] text-balance text-[34px] leading-[40px] sm:text-[52px] sm:leading-[58px] lg:text-[72px] lg:leading-[76px] ${ENTRADA} motion-safe:[animation-delay:80ms]`}
             >
               Esta página no existe
             </h1>
             <p
-              className={`mt-5 max-w-[640px] text-key-blanco text-lg sm:text-xl ${ENTRADA} motion-safe:[animation-delay:160ms]`}
+              className={`mt-5 max-w-[640px] text-key-fijo-blanco text-lg sm:text-xl ${ENTRADA} motion-safe:[animation-delay:160ms]`}
             >
               Puede que el enlace sea viejo o que tenga un error al escribirlo.
             </p>
@@ -58,7 +58,7 @@ export const PaginaNoEncontrada: React.FC = () => {
 
         <Link
           to={destino}
-          className={`group block bg-key-negro text-key-blanco focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-blanco ${ENTRADA} motion-safe:[animation-delay:240ms]`}
+          className={`group block bg-key-fijo-negro text-key-fijo-blanco focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-fijo-blanco ${ENTRADA} motion-safe:[animation-delay:240ms]`}
         >
           <span className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 h-28 sm:h-[150px] flex items-center gap-6">
             <span className="text-2xl sm:text-[32px] font-bold">{texto}</span>
@@ -67,7 +67,7 @@ export const PaginaNoEncontrada: React.FC = () => {
               strokeWidth={1.5}
               className="h-8 w-8 sm:h-10 sm:w-10 transition-transform duration-200 ease-key motion-safe:group-hover:translate-x-3"
             />
-            <span className="ml-auto hidden md:block text-base text-key-blanco/80 group-hover:text-key-blanco transition-colors">
+            <span className="ml-auto hidden md:block text-base text-key-fijo-blanco/80 group-hover:text-key-fijo-blanco transition-colors">
               {usuario?.role === 'teacher' ? 'Vuelve al portal docente' : 'Sigue practicando la PAA'}
             </span>
           </span>

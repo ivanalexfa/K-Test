@@ -4,6 +4,7 @@ import { LogoKey } from './brand/LogoKey';
 import { RelojIsla, type SeccionReloj } from './examen/RelojIsla';
 import { etiquetaMando, mandoAria } from '../atajos/plataforma';
 import { abrirPanelAtajos } from '../atajos/eventos';
+import { BotonApariencia } from '../tema/SelectorApariencia';
 
 interface HeaderProps {
   /** En Matemáticas aparece «Fórmulas» (la hoja de referencia de la prueba). */
@@ -53,7 +54,7 @@ export const Header: React.FC<HeaderProps> = ({
   const progressPercentage = ((currentQuestionIndex + 1) / totalQuestions) * 100;
 
   return (
-    <header className="shrink-0 z-30 bg-key-blanco text-key-tinta border-b-[0.8px] border-key-negro">
+    <header className="shrink-0 z-30 bg-key-blanco text-key-tinta border-b-[0.8px] border-key-linea">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
         {/* Logo y sección activa */}
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -66,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          <div className="max-sm:hidden flex items-center gap-2 min-w-0 pl-4 border-l-[0.8px] border-key-negro">
+          <div className="max-sm:hidden flex items-center gap-2 min-w-0 pl-4 border-l-[0.8px] border-key-linea">
             <span className="text-sm font-semibold text-key-tinta truncate">{sectionTitle}</span>
           </div>
         </div>
@@ -93,14 +94,15 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Keyboard aria-hidden="true" className="w-4 h-4" />
           </button>
+          <BotonApariencia className="max-[479px]:hidden" />
           {esMatematicas && (
             <button
               type="button"
               onClick={onOpenFormulaModal}
               aria-label="Fórmulas"
-              className="inline-flex items-center gap-1.5 h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center gap-1.5 h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-linea bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
-              <Sigma aria-hidden="true" className="w-4 h-4 text-key-azul" />
+              <Sigma aria-hidden="true" className="w-4 h-4 text-key-azul-texto" />
               <span className="hidden md:inline">Fórmulas</span>
             </button>
           )}
@@ -108,11 +110,11 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenNavigatorModal}
-            className="inline-flex items-center gap-1.5 h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center gap-1.5 h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-linea bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             title="Abrir mapa de preguntas"
             aria-label={`Mapa de preguntas, ${currentQuestionIndex + 1}/${totalQuestions}`}
           >
-            <LayoutGrid aria-hidden="true" className="w-4 h-4 text-key-azul max-[379px]:hidden" />
+            <LayoutGrid aria-hidden="true" className="w-4 h-4 text-key-azul-texto max-[379px]:hidden" />
             <span className="font-mono-num">
               {currentQuestionIndex + 1}/{totalQuestions}
             </span>
@@ -128,7 +130,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onTerminar}
             title={`Terminar el examen (${etiquetaMando()} + Enter)`}
             aria-keyshortcuts={`${mandoAria()}+Enter`}
-            className="inline-flex items-center h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="inline-flex items-center h-11 px-3 sm:px-4 rounded-full pulsa border-[0.8px] border-key-linea bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             Terminar
           </button>

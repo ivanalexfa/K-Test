@@ -54,7 +54,7 @@ export const PantallaAnimada = React.forwardRef<
   const bajoSaliendo = !presente && movimiento.origen === 'desde-origen' && movimiento.datosOrigen !== null;
   const [fondo] = useState(() => {
     const c = typeof document === 'undefined' ? '' : getComputedStyle(document.body).backgroundColor;
-    return !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c) ? '#ffffff' : c;
+    return !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c) ? (document.documentElement.dataset.tema === 'oscuro' ? '#0b0b0c' : '#ffffff') : c;
   });
   // Señal estable para pruebas y lectores: la entrada ya terminó y la pantalla está en su sitio.
   const [lista, setLista] = useState(false);

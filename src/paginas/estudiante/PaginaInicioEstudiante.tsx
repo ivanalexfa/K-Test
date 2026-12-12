@@ -44,9 +44,9 @@ export const PaginaInicioEstudiante: React.FC = () => {
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:pt-7 lg:pb-6">
       <TituloPagina titulo={`Hola, ${estudiante.name.split(' ')[0]}`} />
 
-      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] border-[0.8px] border-key-negro">
+      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] border-[0.8px] border-key-linea">
         {/* Izquierda: la acción protagonista y los sprints */}
-        <div className="min-w-0 lg:border-r-[0.8px] border-key-negro">
+        <div className="min-w-0 lg:border-r-[0.8px] border-key-linea">
           <BloqueSimulacro onEmpezar={() => empezar('simulacro')} />
           <section aria-labelledby="inicio-sprints" className="px-6 sm:px-9 py-5">
             <EncabezadoBloque
@@ -68,8 +68,8 @@ export const PaginaInicioEstudiante: React.FC = () => {
         </div>
 
         {/* Derecha: lo que acompaña */}
-        <div className="min-w-0 max-lg:border-t-[0.8px] border-key-negro">
-          <section aria-labelledby="inicio-resultados" className="px-6 sm:px-7 py-6 border-b-[0.8px] border-key-negro">
+        <div className="min-w-0 max-lg:border-t-[0.8px] border-key-linea">
+          <section aria-labelledby="inicio-resultados" className="px-6 sm:px-7 py-6 border-b-[0.8px] border-key-linea">
             <EncabezadoBloque
               id="inicio-resultados"
               titulo="Mis resultados"

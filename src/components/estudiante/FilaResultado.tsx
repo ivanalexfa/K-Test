@@ -39,7 +39,7 @@ export const FilaResultado: React.FC<{ intento: TestAttemptRecord }> = ({ intent
   return (
     <tr
       {...d.propsFila}
-      className={`${claseFilaDetalle} border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4`}
+      className={`${claseFilaDetalle} border-b-[0.8px] border-key-linea last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4`}
     >
       <th scope="row" className="relative md:px-6 md:py-4 font-medium text-key-tinta max-md:col-span-2">
         {a.modeTitle}
@@ -62,7 +62,7 @@ export const FilaResultado: React.FC<{ intento: TestAttemptRecord }> = ({ intent
           to={rutas.resultados(a.id)}
           data-origen
           aria-describedby={d.idDetalle}
-          className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
         >
           Ver solucionario
         </Link>

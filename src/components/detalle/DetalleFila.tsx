@@ -119,7 +119,7 @@ export function useDetalleFila({ titulo, resumen, descripcion, datos, acciones }
           const fila = e.currentTarget.closest<HTMLElement>('[data-fila-detalle]');
           if (fila) abrirVista(fila, e.currentTarget);
         }}
-        className="pointer-events-none absolute right-1 top-1 z-10 grid h-8 w-8 place-items-center border-[0.8px] border-key-negro bg-key-blanco text-key-tinta opacity-0
+        className="pointer-events-none absolute right-1 top-1 z-10 grid h-8 w-8 place-items-center border-[0.8px] border-key-linea bg-key-blanco text-key-tinta opacity-0
           focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
       >
         <Info aria-hidden="true" className="h-4 w-4" />
@@ -135,7 +135,7 @@ export function useDetalleFila({ titulo, resumen, descripcion, datos, acciones }
         >
           <p className="mt-1 text-sm text-key-texto-suave">{resumen}</p>
           {datos && datos.length > 0 && (
-            <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-t-[0.8px] border-key-negro pt-4 text-sm">
+            <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-t-[0.8px] border-key-linea pt-4 text-sm">
               {datos.map(([etiqueta, valor]) => (
                 <React.Fragment key={etiqueta}>
                   <dt className="text-key-texto-suave">{etiqueta}</dt>

@@ -56,7 +56,7 @@ export const FilaMaterialInicio: React.FC<{ material: StudyMaterial; entrada: { 
     <li
       style={anim.style}
       {...d.propsFila}
-      className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-negro last:border-b-0`}
+      className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-linea last:border-b-0`}
     >
       <Link
         to={rutas.materialDe(m.id)}
@@ -64,7 +64,7 @@ export const FilaMaterialInicio: React.FC<{ material: StudyMaterial; entrada: { 
         aria-describedby={d.idDetalle}
         className="group min-h-14 py-3 flex items-start gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
       >
-        <FileText aria-hidden="true" strokeWidth={1.5} className="mt-0.5 h-5 w-5 shrink-0 text-key-azul" />
+        <FileText aria-hidden="true" strokeWidth={1.5} className="mt-0.5 h-5 w-5 shrink-0 text-key-azul-texto" />
         <span className="min-w-0 flex-1">
           <span className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
             {m.title}
@@ -99,7 +99,7 @@ export const FilaMaterialLista: React.FC<{
     <li
       style={anim.style}
       {...d.propsFila}
-      className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-negro last:border-b-0`}
+      className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-linea last:border-b-0`}
     >
       <button
         type="button"

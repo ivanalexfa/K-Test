@@ -75,7 +75,7 @@ export const RelojIsla: React.FC<Props> = ({ segundosRestantes, visible, onAlter
           layout
           transition={{ layout: transicion }}
           style={{ borderRadius: abierta ? 26 : 22 }}
-          className={`relative z-40 shrink-0 overflow-hidden bg-key-negro text-key-blanco ${
+          className={`relative z-40 shrink-0 overflow-hidden bg-key-fijo-negro text-key-fijo-blanco oscuro:ring-1 oscuro:ring-key-linea ${
             abierta ? 'w-[min(20rem,calc(100vw-1.5rem))] shadow-[0_18px_36px_-12px_rgb(0_0_0/0.45)]' : 'w-full'
           }`}
         >
@@ -87,7 +87,7 @@ export const RelojIsla: React.FC<Props> = ({ segundosRestantes, visible, onAlter
             aria-expanded={abierta}
             aria-controls={panel}
             aria-label={`Detalle del tiempo: ${visible ? formatear(segundosRestantes) : 'oculto'}`}
-            className="flex h-11 w-full items-center justify-center gap-2 px-2 sm:px-3 cursor-pointer pulsa focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-blanco"
+            className="flex h-11 w-full items-center justify-center gap-2 px-2 sm:px-3 cursor-pointer pulsa focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-fijo-blanco"
           >
             <span
               role="timer"
@@ -103,7 +103,7 @@ export const RelojIsla: React.FC<Props> = ({ segundosRestantes, visible, onAlter
               {visible ? (
                 <span className="font-mono-num text-sm font-semibold">{formatear(segundosRestantes)}</span>
               ) : (
-                <span className="text-sm font-medium text-key-blanco/70">Oculto</span>
+                <span className="text-sm font-medium text-key-fijo-blanco/70">Oculto</span>
               )}
               {poco && <span className="sr-only">Poco tiempo</span>}
             </span>
@@ -119,10 +119,10 @@ export const RelojIsla: React.FC<Props> = ({ segundosRestantes, visible, onAlter
                 exit={{ opacity: 0, transition: { duration: 0.1 } }}
                 className="px-4 pb-4 pt-1"
               >
-                <ul className="divide-y divide-key-blanco/15 border-y border-key-blanco/15">
+                <ul className="divide-y divide-key-fijo-blanco/15 border-y border-key-fijo-blanco/15">
                   {secciones.map((s) => (
                     <li key={s.titulo} className="flex items-center justify-between gap-3 py-2 text-sm">
-                      <span className={s.estado === 'pendiente' ? 'text-key-blanco/60' : 'font-semibold'}>{s.titulo}</span>
+                      <span className={s.estado === 'pendiente' ? 'text-key-fijo-blanco/60' : 'font-semibold'}>{s.titulo}</span>
                       <span className="font-mono-num inline-flex items-center gap-1.5">
                         {s.estado === 'hecha' && (
                           <>
@@ -131,7 +131,7 @@ export const RelojIsla: React.FC<Props> = ({ segundosRestantes, visible, onAlter
                           </>
                         )}
                         {s.estado === 'actual' && (visible ? formatear(segundosRestantes) : 'Oculto')}
-                        {s.estado === 'pendiente' && <span className="text-key-blanco/60">{s.minutos}&nbsp;min</span>}
+                        {s.estado === 'pendiente' && <span className="text-key-fijo-blanco/60">{s.minutos}&nbsp;min</span>}
                       </span>
                     </li>
                   ))}
@@ -140,18 +140,18 @@ export const RelojIsla: React.FC<Props> = ({ segundosRestantes, visible, onAlter
                 <button
                   type="button"
                   onClick={onAlternar}
-                  className="min-[380px]:hidden mt-3 inline-flex h-11 items-center gap-2 rounded-full border border-key-blanco/30 px-4 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-key-blanco"
+                  className="min-[380px]:hidden mt-3 inline-flex h-11 items-center gap-2 rounded-full border border-key-fijo-blanco/30 px-4 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-key-fijo-blanco"
                 >
                   {visible ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />}
                   {visible ? 'Ocultar reloj' : 'Mostrar reloj'}
                 </button>
                 <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
                   <div>
-                    <dt className="text-key-blanco/60">Por responder</dt>
+                    <dt className="text-key-fijo-blanco/60">Por responder</dt>
                     <dd className="font-mono-num text-lg font-semibold">{porResponder}</dd>
                   </div>
                   <div>
-                    <dt className="text-key-blanco/60">Marcadas</dt>
+                    <dt className="text-key-fijo-blanco/60">Marcadas</dt>
                     <dd className="font-mono-num text-lg font-semibold">{marcadas}</dd>
                   </div>
                 </dl>

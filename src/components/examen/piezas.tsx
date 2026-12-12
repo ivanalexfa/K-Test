@@ -26,7 +26,7 @@ export const BarraPregunta: React.FC<{
       {/* El h1 de la pantalla del examen: el foco programado cae aquí al llegar a cada pregunta. */}
       <h1 data-titulo-pregunta tabIndex={-1} className="m-0 shrink-0 focus:outline-none">
         <span className="sr-only">Pregunta </span>
-        <span data-numero-pregunta={pregunta.id} className="w-10 h-10 shrink-0 bg-key-tinta text-key-blanco flex items-center justify-center font-mono-num font-semibold">
+        <span data-numero-pregunta={pregunta.id} className="w-10 h-10 shrink-0 bg-key-tinta text-key-blanco oscuro:bg-key-gris oscuro:text-key-tinta flex items-center justify-center font-mono-num font-semibold">
           {pregunta.numero}
         </span>
       </h1>
@@ -43,7 +43,7 @@ export const BarraPregunta: React.FC<{
       className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full border-[0.8px] text-sm font-semibold transition-colors cursor-pointer shrink-0 ${foco} ${
         marcada
           ? 'bg-estado-alerta-fondo border-estado-alerta text-estado-alerta'
-          : 'bg-key-blanco border-key-negro text-key-tinta hover:bg-key-gris-claro'
+          : 'bg-key-blanco border-key-linea text-key-tinta hover:bg-key-gris-claro'
       }`}
     >
       <Golpe activo={marcada} desde={0.6} giro={-28}>
@@ -85,7 +85,7 @@ export const Opciones: React.FC<{
   <div
     role="radiogroup"
     aria-label={`Opciones de la pregunta ${pregunta.numero}`}
-    className={`grid border-t-[0.8px] border-l-[0.8px] border-key-negro ${columnas === 2 ? 'sm:grid-cols-2' : ''}`}
+    className={`grid border-t-[0.8px] border-l-[0.8px] border-key-linea ${columnas === 2 ? 'sm:grid-cols-2' : ''}`}
   >
     {pregunta.opciones.map((opcion, i) => {
       const elegida = seleccion === opcion.id;
@@ -96,7 +96,7 @@ export const Opciones: React.FC<{
           // Entrada escalonada solo al montar la pregunta (opacity y transform: no bloquea clics).
           style={{ animationDelay: `${i * 40}ms` }}
           // El anillo azul es un solo elemento (`layoutId`) que se desliza de una opción a otra.
-          className={`relative flex items-stretch border-r-[0.8px] border-b-[0.8px] border-key-negro transition-colors duration-200 motion-safe:animate-[opcion-entra_220ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both] ${
+          className={`relative flex items-stretch border-r-[0.8px] border-b-[0.8px] border-key-linea transition-colors duration-200 motion-safe:animate-[opcion-entra_220ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both] ${
             elegida ? 'bg-key-gris-claro' : 'bg-key-blanco hover:bg-key-gris-claro'
           }`}
         >
@@ -114,7 +114,7 @@ export const Opciones: React.FC<{
             <Golpe activo={elegida} desde={0.74} className="shrink-0">
               <span
                 className={`w-9 h-9 shrink-0 flex items-center justify-center font-semibold border-[0.8px] transition-colors duration-200 ${
-                  elegida ? 'bg-key-azul border-key-azul text-key-blanco' : 'border-key-negro text-key-tinta'
+                  elegida ? 'bg-key-azul border-key-azul text-key-fijo-blanco' : 'border-key-linea text-key-tinta'
                 }`}
               >
                 {opcion.id}
@@ -135,8 +135,8 @@ export const Opciones: React.FC<{
             title={tachada ? 'Restaurar' : 'Descartar'}
             aria-pressed={tachada}
             data-peso="celda"
-            className={`w-12 shrink-0 flex items-center justify-center border-l-[0.8px] border-key-negro cursor-pointer pulsa-celda transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
-              tachada ? 'bg-key-tinta text-key-blanco' : 'text-key-texto-suave hover:text-key-tinta hover:bg-key-gris'
+            className={`w-12 shrink-0 flex items-center justify-center border-l-[0.8px] border-key-linea cursor-pointer pulsa-celda transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+              tachada ? 'bg-key-tinta text-key-blanco oscuro:bg-key-gris oscuro:text-key-tinta' : 'text-key-texto-suave hover:text-key-tinta hover:bg-key-gris'
             }`}
           >
             <Golpe activo={tachada} desde={0.6} giro={-20}>
