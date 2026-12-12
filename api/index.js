@@ -5379,6 +5379,28 @@ function getHeaderString(req, key) {
   if (Array.isArray(val) && typeof val[0] === "string") return val[0];
   return "";
 }
+function normalizeOrigin(origin) {
+  return origin.trim().replace(/\/+$/, "");
+}
+function getAllowedOrigins(prodEnforced) {
+  const allowed = /* @__PURE__ */ new Set();
+  const rawList = process.env.ALLOWED_ORIGINS || "";
+  for (const item of rawList.split(",")) {
+    const clean = normalizeOrigin(item);
+    if (clean) allowed.add(clean);
+  }
+  const siteUrl = process.env.VITE_SITIO_URL ? normalizeOrigin(process.env.VITE_SITIO_URL) : "";
+  if (siteUrl) allowed.add(siteUrl);
+  const prodUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (prodUrl) allowed.add(normalizeOrigin(`https://${prodUrl}`));
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) allowed.add(normalizeOrigin(`https://${vercelUrl}`));
+  if (!prodEnforced) {
+    allowed.add("http://localhost:5173");
+    allowed.add("http://localhost:5174");
+  }
+  return allowed;
+}
 function getMimeTypeByExtension(filename) {
   const ext = path3.extname(filename).toLowerCase();
   const map = {
@@ -5429,21 +5451,25 @@ async function handleApiRequest(req, res) {
     pathname = "/api";
   }
   const method = (req.method || "GET").toUpperCase();
+  const prodEnforced = isProdAuthEnforced();
   if (typeof res.setHeader === "function") {
-    const requestOrigin = getHeaderString(req, "origin");
-    res.setHeader("Access-Control-Allow-Origin", requestOrigin || "*");
+    const requestOrigin = normalizeOrigin(getHeaderString(req, "origin"));
     if (requestOrigin) {
-      res.setHeader("Access-Control-Allow-Credentials", "true");
+      res.setHeader("Vary", "Origin");
+      if (getAllowedOrigins(prodEnforced).has(requestOrigin)) {
+        res.setHeader("Access-Control-Allow-Origin", requestOrigin);
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+        res.setHeader(
+          "Access-Control-Allow-Methods",
+          "GET, POST, PUT, DELETE, OPTIONS"
+        );
+        res.setHeader(
+          "Access-Control-Allow-Headers",
+          getHeaderString(req, "access-control-request-headers") || "Content-Type, Authorization, X-Requested-With, Accept, X-KTest-Dev-User"
+        );
+        res.setHeader("Access-Control-Max-Age", "86400");
+      }
     }
-    res.setHeader(
-      "Access-Control-Allow-Methods",
-      "GET, POST, PUT, DELETE, OPTIONS"
-    );
-    res.setHeader(
-      "Access-Control-Allow-Headers",
-      getHeaderString(req, "access-control-request-headers") || "Content-Type, Authorization, X-Requested-With, Accept, X-KTest-Dev-User"
-    );
-    res.setHeader("Access-Control-Max-Age", "86400");
   }
   if (method === "OPTIONS") {
     res.statusCode = 204;
@@ -5516,7 +5542,6 @@ async function handleApiRequest(req, res) {
       res.end(dbFile.buffer);
       return true;
     }
-    const prodEnforced = isProdAuthEnforced();
     let session = readSessionFromRequest(req);
     if (!session && !prodEnforced) {
       const devUserId = getHeaderString(req, "x-ktest-dev-user").trim();
