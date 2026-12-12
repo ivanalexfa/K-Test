@@ -61,6 +61,33 @@ La primera pasada descartó en bloque las skills de movimiento y solo usó lo qu
 
 **Los dos pendientes también se hicieron:** A15, la fuente de reserva con las medidas de Albert Sans tomadas en el navegador (`src/index.css`), y O15, el aviso al salir con cambios desde cualquier enlace, «Salir» o «Atrás» (`src/hooks/useAvisoSalida.ts`).
 
+## Tercera pasada: pantallas nuevas y detector
+
+Revisión final de todo lo que llegó después de las dos auditorías grandes (#56 a #59): transiciones, peso al presionar, deslizar entre pestañas, barra inferior, título grande, volver desde el borde, hojas, vista previa, isla del reloj, avisos, atajos y modo oscuro.
+
+**El detector corrió desde sus reglas, no desde su binario.** Las reglas de Impeccable se leyeron como texto de su fuente (no se compiló ni se ejecutó nada, ni `npx`) y se escribieron como un script propio de Node con Playwright: 25 pantallas y estados abiertos (hoja, vista previa, isla expandida, aviso, panel de atajos, selector de apariencia) en claro y oscuro, a 1280×800 y 390×844 (100 pantallas). Implementa franjas laterales, gris sobre color, contraste (con el margen de aviso), degradados morados, texto con degradado, brillo en oscuro, tarjetas anidadas, íconos en baldosa, kickers y etiquetas numeradas, jerarquía plana, tracking, rebote, rayas y relleno en los textos, más las reglas de la marca (14 px, 44 px, mayúsculas, sombras).
+
+**Qué encontró.** 2 974 coincidencias en bruto; 2 770 se descartan con razón (rebote de `--ease-key`, franja de Key, KaTeX, pestaña activa, celdas «—»). Quedaron 204 reales, que son 9 problemas distintos:
+
+| Qué | Arreglo |
+| :--- | :--- |
+| Texto de 12 px en teclas y separadores de atajos, en la segunda línea de los avisos y en los números de línea de la lectura | 14 px y 13 px |
+| Avisos que desaparecían a los 4 s aunque dijeran «Sin conexión» o fueran un error | 4 s, 6 s con segunda línea, 8 s si informan, y los errores se quedan hasta cerrarlos |
+| Botones de título de «Beneficios» de 28 px en celular, enlace del logo de 36 a 43 px, botón «π» de 35 px | Área de 44 px o más sin mover el diseño |
+| Sombra negra de aviso e isla invisible en oscuro | Sin sombra en oscuro |
+| Asa de la vista previa casi invisible | Mismo color que la de la hoja |
+
+Después de arreglar, el detector da 6 coincidencias reales (0 fallos, 6 avisos de sombra en claro, descartados abajo). Cero huellas de IA, cero saltos de encabezados y cero desbordes. Las pruebas siguen verdes.
+
+**Descartado y por qué:**
+- Sombra suave de avisos, isla y hojas en claro: separa una capa flotante; DESIGN §9 ya pide sombra a lo que se levanta.
+- Teclas con esquinas redondeadas: son una tecla, no un bloque (estilo Mac, decisión de Soham).
+- Franja `--key-degradado` y su rosa atenuado en oscuro: es el degradado de Key (DESIGN §1), aunque el detector lo lea como morado.
+- Curva con rebote `--ease-key` (aviso de rebote): es la curva de la marca.
+- Enlace «Saltar al contenido» en acceso, 404 e instrucciones del examen: páginas de una sola acción.
+- Pista visible para mantener presionado: decisión de producto, queda anotada para probar con estudiantes.
+- Falsos positivos del script (KaTeX, pestaña activa sobre un azul hermano, botón deshabilitado, anillo `auto`).
+
 ## Descartado por la marca (DESIGN.md manda)
 
 - **Solo el movimiento «sobrio, rápido y casi invisible» de Emil:** no se quitan animaciones de hover, no se bajan las duraciones a menos de 200 ms y no se quita el rebote. Todo lo demás de sus skills sí se aplicó (ver «Segunda pasada»).
