@@ -30,7 +30,7 @@
 - [ ] Sigue `docs/marca/DESIGN.md` (tokens, sin hex sueltos)
 - [ ] Probado de 320 a 1440 px, con teclado y con `prefers-reduced-motion`
 - [ ] Una pantalla o un flujo nuevo lleva su prueba en `e2e/`
-- [ ] Sin cambios en `data/paa_platform.sqlite`
+- [ ] Sin bases de datos ni datos de personas en el cambio
 
 ## Pendientes
 

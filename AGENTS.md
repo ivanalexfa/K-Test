@@ -10,7 +10,7 @@ These rules apply to every agent on the team (Antigravity, Claude Code, …). `C
 - **Before opening a PR:** `npm run verificar` must pass (lint, types, component tests, API tests and e2e). CI (`.github/workflows/verificar.yml`) runs the same checks on every PR.
 - **Decisions:** every design or architecture decision gets an ADR in `docs/<module>/decisiones/NNNN-titulo.md` (template in `docs/plantilla-adr.md`). Index in `docs/README.md`.
 - **Brand:** K-test is a Key Institute product. Visual rules, tokens and assets live in `docs/marca/DESIGN.md`; new screens follow it. No loose hex colors in components once the tokens exist.
-- **Do not commit `data/paa_platform.sqlite`** changes made by running the app locally (`git restore data/paa_platform.sqlite`). Tests use temporary databases (`SQLITE_DB_PATH`).
+- **The local database is never committed.** `data/*.sqlite` is git-ignored; the app creates it with sample data on first run. Never force-add it. Tests use temporary databases (`SQLITE_DB_PATH`).
 - **Local URL:** open the app at `http://localhost:5173`, not `127.0.0.1`: Google and Microsoft sign-in only accept the registered origin.
 
 ## Design skills and browser testing
