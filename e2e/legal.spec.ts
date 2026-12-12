@@ -18,12 +18,13 @@ test.describe('Aceptación al primer ingreso', () => {
     await expect(page.getByRole('navigation', { name: 'Portal del estudiante' })).toHaveCount(0);
 
     const terminos = page.getByRole('checkbox', { name: /Acepto los/ });
-    const edad = page.getByRole('checkbox', { name: /18 años/ });
+    const edad = page.getByRole('radio', { name: 'Tengo 18 años o más.' });
     await expect(terminos).not.toBeChecked();
     await expect(edad).not.toBeChecked();
+    await expect(page.getByRole('radio', { name: /Tengo menos de 18/ })).not.toBeChecked();
 
     await page.getByRole('button', { name: 'Aceptar y continuar' }).click();
-    await expect(page.getByRole('alert')).toHaveText('Marca las dos casillas para continuar.');
+    await expect(page.getByRole('alert')).toHaveText('Marca la casilla y elige tu edad para continuar.');
     await terminos.check();
     await page.getByRole('button', { name: 'Aceptar y continuar' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Antes de empezar' })).toBeVisible();
@@ -35,6 +36,16 @@ test.describe('Aceptación al primer ingreso', () => {
     await page.reload();
     await expect(page.getByRole('navigation', { name: 'Portal del estudiante' }).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Antes de empezar' })).toHaveCount(0);
+  });
+});
+
+test.describe('No aceptar', () => {
+  test('«No acepto» borra la cuenta recién creada y vuelve a la página de inicio', async ({ page }, info) => {
+    await entrarComoNuevo(page, `rechazo-${info.project.name}-${Date.now()}`);
+    await page.goto('/inicio');
+    await page.getByRole('button', { name: 'No acepto' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    expect((await page.request.get('/api/me/export')).status()).toBe(401);
   });
 });
 

@@ -12,8 +12,10 @@ K-Test guarda nombre, correo y resultados, y hay aspirantes menores de edad (#37
 ## Decisión
 
 - El texto vive en `docs/legal/*.md` y es la única fuente: `/privacidad` y `/terminos` lo pintan tal cual. Corto y en lenguaje claro, como pide el art. 5 (transparencia).
-- La primera vez que alguien entra, antes de ver el portal, marca las casillas (sin marcar de entrada): aceptar los dos documentos, incluido el envío de datos fuera del país (art. 44), y, si es estudiante, «soy mayor de 18 o mi madre, padre o tutor está de acuerdo».
-- Se guardan `terms_version` y `terms_accepted_at` en `users`. Con `VERSION_LEGAL` nueva se vuelve a pedir.
+- La primera vez que alguien entra, antes de ver el portal, marca las casillas (sin marcar de entrada): aceptar los dos documentos, incluido el envío de datos fuera del país (art. 44), y, si es estudiante, elige su edad: «Tengo 18 años o más» o «Tengo menos de 18 y mi madre, padre o tutor leyó esto y está de acuerdo».
+- Se guardan `terms_version`, `terms_accepted_at` y la edad declarada (`terms_age`) en `users`. Con `VERSION_LEGAL` nueva se vuelve a pedir.
+- Entrar con Google o Microsoft crea la cuenta antes de aceptar. Por eso, la primera vez, «No acepto» la borra en el acto; si solo se cierra la página, se borra a los 7 días (ADR general/0013). Quien ya aceptó una versión anterior ve «Salir» y conserva su historial.
+- Las letras (Albert Sans y JetBrains Mono) se sirven desde K-Test y no desde Google Fonts: nadie recibe la IP de quien visita antes de aceptar.
 - El servidor también lo exige: sin aceptar, un estudiante no puede guardar intentos ni leer material.
 - Sin banner de cookies: solo hay cookie de sesión y almacenamiento necesario para el examen y la apariencia.
 
@@ -26,7 +28,9 @@ K-Test guarda nombre, correo y resultados, y hay aspirantes menores de edad (#37
 ## Consecuencias
 
 - La declaración del tutor **no verifica** que el permiso exista (arts. 26, 27 y 42). Es el riesgo que se acepta en la beta; Key debe confirmarlo antes de abrir K-Test al público.
-- Los documentos nombran como responsable a «Key Institute» y dan `admisiones@keyinstitute.com`: Key debe confirmar la razón social y el correo.
+- Responsable: Instituto Kriete de Ingeniería y Ciencias (Key Institute); contacto `admisiones@keyinstitute.edu.sv`. Los dio Soham el 12 de diciembre de 2026.
+- Los resultados de K-Test no se usan para decidir la admisión (Soham, 12 de diciembre de 2026). Los textos lo dicen.
+- Cuando Key apruebe el texto, se quita «Borrador» y se cambia `VERSION_LEGAL`, para que todos acepten el texto final.
 - Al cambiar un texto hay que cambiar `src/legal/version.ts`.
 
 ## Cómo se investigó

@@ -15,7 +15,7 @@ import {
 import { isProdAuthEnforced, verifyTeacherPinConstantTime } from './auth.ts';
 import simulacroRaw from '../src/data/simulacroPaa.json' with { type: 'json' };
 import { SPRINTS_CATALOG } from '../src/data/sprintsCatalog.ts';
-import { VERSION_LEGAL } from '../src/legal/version.ts';
+import { MESES_DE_CONSERVACION, VERSION_LEGAL } from '../src/legal/version.ts';
 
 export const UPLOADS_DIR = getUploadsDir();
 
@@ -121,6 +121,7 @@ async function initializeSchemaAndSeed(): Promise<void> {
         auth_provider TEXT DEFAULT 'local',
         terms_version TEXT,
         terms_accepted_at TEXT,
+        terms_age TEXT,
         created_at TEXT NOT NULL
       )`,
     },
@@ -258,6 +259,21 @@ async function initializeSchemaAndSeed(): Promise<void> {
     );
   }
 
+  const migEdad = await dbGet<{ version: string }>(
+    `SELECT version FROM schema_migrations WHERE version = 'v4_terms_age'`
+  );
+  if (!migEdad) {
+    try {
+      await dbRun(`ALTER TABLE users ADD COLUMN terms_age TEXT`);
+    } catch {
+      // La columna ya existe
+    }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v4_terms_age', ?)`,
+      [new Date().toISOString()]
+    );
+  }
+
   // En TursoDB producción nunca sembramos usuarios ni intentos ficticios automáticamente.
   if (isTursoConfigured()) {
     return;
@@ -281,12 +297,17 @@ async function initializeSchemaAndSeed(): Promise<void> {
   }
 }
 
-/** Guarda qué versión de los términos aceptó un usuario y cuándo. */
-export async function acceptTerms(userId: string, version: string): Promise<DbUserRow | undefined> {
+/** Guarda qué versión de los términos aceptó un usuario, cuándo y qué declaró de su edad. */
+export async function acceptTerms(
+  userId: string,
+  version: string,
+  edad: string | null = null
+): Promise<DbUserRow | undefined> {
   await ensureDbReady();
-  await dbRun(`UPDATE users SET terms_version = ?, terms_accepted_at = ? WHERE id = ?`, [
+  await dbRun(`UPDATE users SET terms_version = ?, terms_accepted_at = ?, terms_age = ? WHERE id = ?`, [
     version,
     new Date().toISOString(),
+    edad,
     userId,
   ]);
   return getUserById(userId);
@@ -1776,9 +1797,6 @@ export async function consumeRateLimit(
   return { allowed, count, retryAfterSeconds };
 }
 
-/** Meses que se conserva la cuenta de un estudiante desde que se crea (decisión de Soham, 9 dic 2026). */
-export const MESES_DE_CONSERVACION = 4;
-
 /** Borra a un estudiante y sus intentos. Devuelve false si no existe o no es estudiante. */
 export async function deleteStudentAccount(userId: string): Promise<boolean> {
   await ensureDbReady();
@@ -1796,26 +1814,42 @@ export async function exportUserData(userId: string) {
   await ensureDbReady();
   const usuario = await getUserById(userId);
   if (!usuario) return null;
-  const aceptacion = await dbGet<{ fecha: string | null }>(
-    `SELECT terms_accepted_at as fecha FROM users WHERE id = ?`,
+  const aceptacion = await dbGet<{ fecha: string | null; edad: string | null }>(
+    `SELECT terms_accepted_at as fecha, terms_age as edad FROM users WHERE id = ?`,
     [userId]
   );
   return {
     generado: new Date().toISOString(),
     usuario,
-    terminos: { version: usuario.termsVersion ?? null, aceptadosEl: aceptacion?.fecha ?? null },
+    terminos: {
+      version: usuario.termsVersion ?? null,
+      aceptadosEl: aceptacion?.fecha ?? null,
+      edadDeclarada: aceptacion?.edad ?? null,
+    },
     intentos: await getAllTestAttempts(userId),
   };
 }
 
-/** Borra las cuentas de estudiantes (y sus intentos) creadas hace más de 4 meses. */
+/** Días que se guarda una cuenta que entró pero nunca aceptó los términos. */
+const DIAS_SIN_ACEPTAR = 7;
+/** Desde aquí se pide aceptar al entrar: las cuentas anteriores solo siguen la regla de 4 meses. */
+const INICIO_DEL_CONSENTIMIENTO = '2026-12-12T00:00:00Z';
+
+/**
+ * Borra las cuentas de estudiantes (y sus intentos) creadas hace más de 4 meses, y las que
+ * entraron hace más de 7 días sin aceptar nunca los términos (ADR general/0013).
+ */
 export async function purgeExpiredStudents(ahora: Date = new Date()): Promise<number> {
   await ensureDbReady();
   const limite = new Date(ahora);
   limite.setUTCMonth(limite.getUTCMonth() - MESES_DE_CONSERVACION);
+  const sinAceptar = new Date(ahora.getTime() - DIAS_SIN_ACEPTAR * 86_400_000);
   const vencidos = await dbAll<{ id: string }>(
-    `SELECT id FROM users WHERE role = 'student' AND datetime(created_at) < datetime(?)`,
-    [limite.toISOString()]
+    `SELECT id FROM users WHERE role = 'student' AND (
+       datetime(created_at) < datetime(?)
+       OR (terms_version IS NULL AND datetime(created_at) < datetime(?) AND datetime(created_at) >= datetime(?))
+     )`,
+    [limite.toISOString(), sinAceptar.toISOString(), INICIO_DEL_CONSENTIMIENTO]
   );
   for (const { id } of vencidos) await deleteStudentAccount(id);
   return vencidos.length;

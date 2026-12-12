@@ -1130,13 +1130,13 @@ async function runTests() {
     const versionVieja = await llamar('/api/consent', {
       method: 'POST',
       cookie: galleta,
-      body: { version: '2000-01-01', acepta: true, mayorOConPermiso: true },
+      body: { version: '2000-01-01', acepta: true, edad: 'mayor' },
     });
     const sinSesion = await llamar('/api/consent', { method: 'POST', body: { version: VERSION_LEGAL, acepta: true } });
     const aceptado = await llamar('/api/consent', {
       method: 'POST',
       cookie: galleta,
-      body: { version: VERSION_LEGAL, acepta: true, mayorOConPermiso: true },
+      body: { version: VERSION_LEGAL, acepta: true, edad: 'mayor' },
     });
     const despues = await llamar('/api/attempts', { method: 'POST', cookie: galleta, body: { mode: 'simulacro' } });
     const estados = [antes, sinCasillaEdad, versionVieja, sinSesion, aceptado, despues].map((r) => r.statusCode);
@@ -1154,7 +1154,12 @@ async function runTests() {
     console.log('--- Section 8: Datos propios, eliminación y borrado a los 4 meses ---');
     const exportado = await llamar('/api/me/export', { cookie: galleta });
     const copia = JSON.parse(exportado.body);
-    if (exportado.statusCode !== 200 || copia.intentos.length !== 1 || !copia.terminos.aceptadosEl) {
+    if (
+      exportado.statusCode !== 200 ||
+      copia.intentos.length !== 1 ||
+      !copia.terminos.aceptadosEl ||
+      copia.terminos.edadDeclarada !== 'mayor'
+    ) {
       throw new Error('La descarga de datos no trae la cuenta, la aceptación y los intentos');
     }
     const docente = await llamar('/api/auth/microsoft', {
@@ -1186,20 +1191,23 @@ async function runTests() {
     const restos = await dbGet('SELECT COUNT(*) as n FROM test_attempts WHERE user_id = ?', [copia.usuario.id]);
     if (Number(restos.n) !== 0) throw new Error('Quedaron intentos de una cuenta eliminada');
 
-    const insertar = (id, rol, fecha) =>
+    const insertar = (id, rol, fecha, terminos = '2026-12-12') =>
       dbRun(
-        "INSERT INTO users (id, name, email, password, role, cohort, created_at) VALUES (?, 'P', ?, '', ?, '', ?)",
-        [id, `${id}@x.sv`, rol, fecha]
+        "INSERT INTO users (id, name, email, password, role, cohort, created_at, terms_version) VALUES (?, 'P', ?, '', ?, '', ?, ?)",
+        [id, `${id}@x.sv`, rol, fecha, terminos]
       );
     const hoy = new Date('2027-06-15T00:00:00Z');
     await insertar('vencido', 'student', '2027-02-14T00:00:00Z');
     await insertar('vigente', 'student', '2027-02-16T00:00:00Z');
     await insertar('docente-viejo', 'teacher', '2026-01-01T00:00:00Z');
+    await insertar('sin-aceptar', 'student', '2027-06-01T00:00:00Z', null);
+    await insertar('sin-aceptar-reciente', 'student', '2027-06-12T00:00:00Z', null);
+    await insertar('sin-aceptar-antiguo', 'student', '2026-11-01T00:00:00Z', null);
     process.env.CRON_SECRET = 'secreto-de-prueba';
     const { purgeExpiredStudents } = await import('../server/database.ts');
     await purgeExpiredStudents(hoy);
     const quedan = [];
-    for (const id of ['vencido', 'vigente', 'docente-viejo']) {
+    for (const id of ['vencido', 'vigente', 'docente-viejo', 'sin-aceptar', 'sin-aceptar-reciente']) {
       if (await dbGet('SELECT id FROM users WHERE id = ?', [id])) quedan.push(id);
     }
     const cron = await invokeHandler(indexHandler, {
@@ -1209,7 +1217,7 @@ async function runTests() {
     });
     delete process.env.CRON_SECRET;
     console.log('  8.2 Borrado a los 4 meses, quedan:', quedan.join(', '), '| tarea:', cron.statusCode);
-    if (quedan.join() !== 'vigente,docente-viejo' || cron.statusCode !== 200) {
+    if (quedan.join() !== 'vigente,docente-viejo,sin-aceptar-reciente' || cron.statusCode !== 200) {
       throw new Error('El borrado a los 4 meses no funciona como debe');
     }
 

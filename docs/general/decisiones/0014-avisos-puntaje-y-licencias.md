@@ -11,7 +11,10 @@ K-Test muestra un puntaje de 400 a 1600 para un examen del College Board y lo pu
 
 ## Decisión
 
-- El pie de la landing y la pantalla de resultados dicen que el puntaje es estimado, que no significa admisión, que la PAA se presenta en persona y que no hay afiliación con el College Board. Las preguntas frecuentes lo repiten donde se habla de puntos.
+- El pie de la landing, la pantalla de resultados y el Perfil dicen que el puntaje de K-Test no es oficial, que no significa admisión ni se usa para decidirla y que la PAA se presenta en persona; el pie y los resultados también, que no hay afiliación con el College Board. Las preguntas frecuentes lo repiten donde se habla de puntos.
+- No se le dice «estimado»: es el puntaje real que se obtiene en K-Test (Soham, 12 de diciembre de 2026). Lo que se aclara es que no es oficial ni de admisión.
+- El bloque del inicio se llama «Tu nivel», no «Mis resultados»: los resultados viven en el Perfil.
+- El pie de la landing da el correo y el teléfono de contacto (#38).
 - Las frases viven en `src/legal/avisos.ts`, para que no se contradigan entre pantallas.
 - El inicio ya no dice «hechos por Key Institute» de los simulacros, porque el contenido actual no lo es.
 - El origen y la licencia de cada recurso quedan en `docs/legal/licencias.md`.

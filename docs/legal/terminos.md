@@ -5,17 +5,18 @@ Versión del 12 de diciembre de 2026. Borrador pendiente de aprobación de Key I
 ## En pocas palabras
 
 - K-Test es gratis y sirve para practicar. Es una versión beta.
-- El puntaje es estimado: no es oficial y no significa que estés admitido.
+- Tu puntaje en K-Test no es oficial y no significa que estés admitido.
 - No estamos afiliados a College Board.
 
 ## Qué es K-Test
 
-K-Test es la plataforma de práctica para la Prueba de Aptitud Académica (PAA) de **Key Institute**, pensada para sus aspirantes. Al usarla aceptas estos términos y la [Política de privacidad](/privacidad).
+K-Test es la plataforma de práctica para la Prueba de Aptitud Académica (PAA) del **Instituto Kriete de Ingeniería y Ciencias** (Key Institute), pensada para sus aspirantes. Al usarla aceptas estos términos y la [Política de privacidad](/privacidad).
 
 ## Puntaje y admisión
 
-- El puntaje y el nivel que ves son **estimados**. No son una calificación oficial de la PAA.
+- El puntaje y el nivel que ves son los que obtienes en K-Test. **No son una calificación oficial de la PAA.**
 - Un puntaje en K-Test **no significa que estés admitido** ni asegura ningún resultado, beca o cupo.
+- Tus resultados en K-Test no se usan para decidir tu admisión.
 - Para ser admitido tienes que **presentar la prueba en persona** y completar el proceso de admisión de Key.
 
 ## Marcas y afiliación
@@ -43,7 +44,7 @@ El material, el diseño y las marcas que aparecen en K-Test pertenecen a sus due
 
 ## Versión beta
 
-K-Test está en prueba. Puede tener errores, cambiar o dejar de estar disponible sin aviso. Haremos lo posible por cuidar tus resultados, pero no podemos garantizar que no se pierdan. En lo que la ley lo permita, Key Institute no responde por daños causados por usar o no poder usar la plataforma. Esto no limita los derechos que la ley te da.
+K-Test está en prueba. Puede tener errores, cambiar o dejar de estar disponible sin aviso. Haremos lo posible por cuidar tus resultados, pero no podemos garantizar que no se pierdan. En lo que la ley lo permita, el Instituto Kriete de Ingeniería y Ciencias no responde por daños causados por usar o no poder usar la plataforma. Esto no limita los derechos que la ley te da.
 
 ## Cambios y ley aplicable
 
@@ -51,4 +52,4 @@ Si cambiamos estos términos, K-Test te pedirá aceptarlos de nuevo. Se aplican 
 
 ## Contacto
 
-Key Institute, Complejo FEPADE, Antiguo Cuscatlán, El Salvador. Correo: admisiones@keyinstitute.com. Teléfono: +503 2500-3904.
+Instituto Kriete de Ingeniería y Ciencias (Key Institute), Complejo FEPADE, Antiguo Cuscatlán, El Salvador. Correo: admisiones@keyinstitute.edu.sv. Teléfono: +503 2500-3904.

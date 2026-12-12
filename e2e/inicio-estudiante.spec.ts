@@ -14,7 +14,7 @@ test.describe('Inicio del estudiante', () => {
   test('el simulacro es la acción protagonista; sprints, resultados y material acompañan', async ({ page }) => {
     await page.goto('/inicio');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
-    for (const titulo of ['Haz la prueba como el día del examen', 'Sprints por materia', 'Mis resultados', 'Material']) {
+    for (const titulo of ['Haz la prueba como el día del examen', 'Sprints por materia', 'Tu nivel', 'Material']) {
       await expect(page.getByRole('heading', { level: 2, name: titulo })).toBeVisible();
     }
     await expect(
@@ -25,7 +25,7 @@ test.describe('Inicio del estudiante', () => {
   test('en escritorio las tres secciones caben sin scroll (1440×900)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/inicio');
-    await expect(page.getByRole('heading', { level: 2, name: 'Mis resultados' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Tu nivel' })).toBeVisible();
 
     const { altoPagina, alto } = await page.evaluate(() => ({
       altoPagina: document.documentElement.scrollHeight,

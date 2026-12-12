@@ -44,7 +44,7 @@ export const Beneficios: React.FC = () => {
       </h2>
       <p className="max-w-[940px] text-key-tinta font-light text-[28px] leading-[36px] sm:text-[36px] sm:leading-[44px] lg:text-[45px] lg:leading-[54px] text-pretty">
         K-Test es la práctica de Key Institute para la PAA: preguntas como las del examen, con
-        cronómetro y tu puntaje estimado en la escala de 400 a 1600.
+        cronómetro y tu puntaje en la escala de 400 a 1600.
       </p>
 
       <ul className="mt-14 lg:mt-20 grid md:grid-cols-3 border-[0.8px] border-key-linea">

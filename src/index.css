@@ -12,7 +12,7 @@
  */
 
 /*
- * Fuente de reserva con las medidas de Albert Sans: mientras carga la fuente de Google,
+ * Fuente de reserva con las medidas de Albert Sans: mientras carga Albert Sans,
  * Arial se ajusta al mismo ancho y alto de línea, así el texto no brinca al cambiar.
  * Medido en el navegador (Albert Sans 400 contra Arial): ancho 103.89 %, ascenso 95 y
  * descenso 25 por cada 100 px.
@@ -35,9 +35,9 @@
 
 @theme {
   /* Tipografía: Albert Sans en todo; JetBrains Mono solo para cifras y cronómetro. */
-  --font-sans: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
-  --font-display: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Albert Sans Variable', 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
+  --font-display: 'Albert Sans Variable', 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 
   /* Colores semánticos: los valores de abajo son los del tema claro y el bloque
      html[data-tema="oscuro"] (más abajo) los cambia. Mismos nombres de clase en los dos temas:
