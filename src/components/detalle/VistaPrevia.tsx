@@ -242,7 +242,7 @@ export const VistaPrevia: React.FC<Props> = ({ caja, titulo, devolverFoco, onCer
         onPointerCancel={alSoltar}
         className="relative w-full max-w-[26rem] touch-none border-[0.8px] border-key-linea bg-key-blanco oscuro:bg-[#1b1c1f] outline-none"
       >
-        <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-key-gris" />
+        <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-key-negro/25" />
         <div className="px-6 pb-6 pt-3">
           <h2 id={idTitulo} className="text-xl font-semibold leading-7 text-key-tinta text-balance">
             {titulo}

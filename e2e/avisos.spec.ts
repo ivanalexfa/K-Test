@@ -41,6 +41,15 @@ test.describe('Avisos', () => {
   test('se desliza hacia arriba para quitarlo', async ({ page, isMobile }, info) => {
     await publicar(page, `Deslizar e2e ${info.project.name} ${Date.now()}`, isMobile);
     const aviso = page.locator('[data-aviso]');
+    // Espera a que termine de bajar con su resorte: en CI, medir a medio camino arrastra desde otro punto.
+    await expect(aviso).toBeVisible();
+    await expect
+      .poll(async () => {
+        const a = (await aviso.boundingBox())!.y;
+        await page.waitForTimeout(100);
+        return Math.abs((await aviso.boundingBox())!.y - a);
+      })
+      .toBeLessThan(0.5);
     const caja = (await aviso.boundingBox())!;
     const x = caja.x + caja.width / 2;
     const y = caja.y + caja.height / 2;
