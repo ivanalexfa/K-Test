@@ -8,12 +8,15 @@ import { FormulaModal } from '../components/FormulaModal';
 import { QuestionNavigatorModal } from '../components/QuestionNavigatorModal';
 import { SectionTransitionModal } from '../components/SectionTransitionModal';
 import { LogoKey } from '../components/brand/LogoKey';
+import type { SeccionReloj } from '../components/examen/RelojIsla';
 import { useExamen } from '../estado/useExamen';
 import type { BorradorExamen } from '../estado/persistenciaExamen';
 import { examenDeClave, tituloDeExamen } from '../estado/examenes';
 import { ORDEN_PARTES, parteDe, preguntasDelExamen } from '../estado/banco';
 import { rutas } from '../rutas';
 import { useTituloPagina } from '../hooks/useTituloPagina';
+import { escribiendoEn, interpretarTecla } from '../atajos/teclas';
+import { etiquetaMando } from '../atajos/plataforma';
 
 /**
  * Examen en curso: /examen/simulacro o /examen/<id de sprint>. ADR examen/0003.
@@ -153,7 +156,10 @@ const InstruccionesParte: React.FC = () => {
           {/* Lo que el examen hace solo, dicho antes de que sorprenda (avance automático y atajos). */}
           <div className="mt-6 max-w-prose space-y-1 text-sm text-key-texto-suave">
             <p>Al responder pasas a la siguiente pregunta. Puedes apagarlo en el mapa de preguntas.</p>
-            <p className="max-lg:hidden">Atajos: A a D responde, flechas cambian de pregunta.</p>
+            <p className="max-lg:hidden">
+              Atajos: A a D responde, las flechas cambian de pregunta, R marca para revisar y {etiquetaMando()} + Enter termina.
+              Con ? ves todos.
+            </p>
           </div>
           <Link
             to={rutas.pruebas}
@@ -261,34 +267,49 @@ const ExamenEnCurso: React.FC = () => {
     [responder, autoAvance, pregunta.tipo, mostrada.vacia, avanzar],
   );
 
-  // Teclado: A–D (o 1–4) responde, ← y → cambian de pregunta, Enter en la respuesta abierta sigue.
+  // Teclado (src/atajos/teclas.ts): A–D o 1–4 responden, ← y → cambian de pregunta, R marca,
+  // Cmd/Ctrl + Enter abre «Terminar» y Enter en la respuesta abierta sigue. Un solo escucha.
   useEffect(() => {
-    const LETRAS: Record<string, string> = { a: 'A', b: 'B', c: 'C', d: 'D', '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
     const alPresionar = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
-      const destino = e.target as HTMLElement;
-      if (destino.closest('input, textarea, select, [contenteditable="true"]')) {
-        if (e.key === 'Enter' && destino.tagName === 'INPUT') {
+      if (document.querySelector('dialog[open]')) return;
+      if (escribiendoEn(e.target)) {
+        if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey && (e.target as HTMLElement).tagName === 'INPUT') {
           e.preventDefault();
           avanzar();
         }
         return;
       }
-      const letra = LETRAS[e.key.toLowerCase()];
-      if (letra && pregunta.tipo === 'opcion') {
-        e.preventDefault();
-        responderYAvanzar(letra);
-      } else if (e.key === 'ArrowRight' && indice < preguntas.length - 1) {
-        e.preventDefault();
-        irFundido(indice + 1);
-      } else if (e.key === 'ArrowLeft' && indice > 0) {
-        e.preventDefault();
-        irFundido(indice - 1);
+      const accion = interpretarTecla(e);
+      if (!accion) return;
+      switch (accion.tipo) {
+        case 'responder':
+          if (pregunta.tipo !== 'opcion') return;
+          e.preventDefault();
+          responderYAvanzar(accion.letra);
+          break;
+        case 'siguiente':
+          if (indice >= preguntas.length - 1) return;
+          e.preventDefault();
+          irFundido(indice + 1);
+          break;
+        case 'anterior':
+          if (indice <= 0) return;
+          e.preventDefault();
+          irFundido(indice - 1);
+          break;
+        case 'marcar':
+          e.preventDefault();
+          alternarMarca();
+          break;
+        case 'entregar':
+          e.preventDefault();
+          setTerminarAbierto(true);
+          break;
       }
     };
     window.addEventListener('keydown', alPresionar);
     return () => window.removeEventListener('keydown', alPresionar);
-  }, [pregunta.tipo, indice, preguntas.length, irFundido, responderYAvanzar, avanzar]);
+  }, [pregunta.tipo, indice, preguntas.length, irFundido, responderYAvanzar, avanzar, alternarMarca]);
 
   const respondidas = preguntas.filter((q) => Boolean(respuestas[q.id])).length;
   const marcadasCount = preguntas.filter((q) => Boolean(marcadas[q.id])).length;
@@ -299,6 +320,14 @@ const ExamenEnCurso: React.FC = () => {
   const todas = preguntasDelExamen(modo, sprint);
   const respondidasExamen = todas.filter((q) => Boolean(respuestas[q.id])).length;
   const marcadasExamen = todas.filter((q) => Boolean(marcadas[q.id])).length;
+
+  const secciones: SeccionReloj[] = sprint
+    ? [{ titulo: sprint.title, minutos: sprint.durationMinutes, estado: 'actual' }]
+    : ORDEN_PARTES.map((id, i) => ({
+        titulo: parteDe(id).titulo,
+        minutos: parteDe(id).minutos,
+        estado: i + 1 < numeroParte ? 'hecha' : i + 1 === numeroParte ? 'actual' : 'pendiente',
+      }));
 
   const titulo = sprint ? `Sprint ${sprint.code} · ${sprint.title}` : `Parte ${numeroParte} · ${parte.titulo}`;
 
@@ -317,6 +346,7 @@ const ExamenEnCurso: React.FC = () => {
         answeredCount={respondidas}
         flaggedCount={marcadasCount}
         onTerminar={() => setTerminarAbierto(true)}
+        secciones={secciones}
       />
 
       <main className="flex-1 min-h-0">
@@ -348,6 +378,8 @@ const ExamenEnCurso: React.FC = () => {
             type="button"
             disabled={indice === 0}
             onClick={() => irDeslizando(Math.max(0, indice - 1))}
+            title="Pregunta anterior (←)"
+            aria-keyshortcuts="ArrowLeft"
             className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-key-tinta disabled:opacity-40 disabled:pointer-events-none"
           >
             <ChevronLeft aria-hidden="true" className="w-4 h-4" />
@@ -371,6 +403,8 @@ const ExamenEnCurso: React.FC = () => {
             <button
               type="button"
               onClick={() => irDeslizando(Math.min(preguntas.length - 1, indice + 1))}
+              title="Pregunta siguiente (→)"
+              aria-keyshortcuts="ArrowRight"
               className="inline-flex items-center gap-1.5 h-11 px-4 sm:px-5 rounded-full pulsa text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul bg-key-azul hover:bg-key-azul-hover text-key-blanco"
             >
               <span>Siguiente</span>

@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import { Paperclip } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
@@ -8,6 +8,7 @@ import { MATERIA } from '../../components/estudiante/formato';
 import { BotonPastilla } from '../../components/landing/BotonPastilla';
 import type { StudyMaterial } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { useAvisos } from '../../hooks/useAvisos';
 
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
@@ -19,7 +20,7 @@ export const PaginaMaterialDocente: React.FC = () => {
   useTituloPagina('Material');
   const { materiales, eliminarMaterial } = useSesion();
   const [porEliminar, setPorEliminar] = useState<StudyMaterial | null>(null);
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso;
+  const avisos = useAvisos();
 
   return (
     <>
@@ -31,15 +32,6 @@ export const PaginaMaterialDocente: React.FC = () => {
           </BotonPastilla>
         }
       />
-
-      {/* Hueco reservado: el aviso no empuja la lista, solo cambia su opacidad. */}
-      <div className="mt-6 min-h-[3rem]" role="status" aria-live="polite">
-        <p
-          className={`bg-estado-exito-fondo text-estado-exito px-4 py-3 text-sm font-semibold transition-opacity duration-200 ${aviso ? 'opacity-100' : 'opacity-0'}`}
-        >
-          {aviso}
-        </p>
-      </div>
 
       <div className="mt-8">
         {materiales.length === 0 ? (
@@ -100,7 +92,10 @@ export const PaginaMaterialDocente: React.FC = () => {
         material={porEliminar}
         onCancelar={() => setPorEliminar(null)}
         onConfirmar={async () => {
-          if (porEliminar) await eliminarMaterial(porEliminar.id);
+          if (porEliminar) {
+            await eliminarMaterial(porEliminar.id);
+            avisos.mostrar('Material eliminado');
+          }
           setPorEliminar(null);
         }}
       />

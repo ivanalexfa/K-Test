@@ -38,6 +38,8 @@ export const BarraPregunta: React.FC<{
       type="button"
       onClick={onMarcar}
       aria-pressed={marcada}
+      title="Marcar para revisar (R)"
+      aria-keyshortcuts="R"
       className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full border-[0.8px] text-sm font-semibold transition-colors cursor-pointer shrink-0 ${foco} ${
         marcada
           ? 'bg-estado-alerta-fondo border-estado-alerta text-estado-alerta'
@@ -102,6 +104,8 @@ export const Opciones: React.FC<{
             type="button"
             role="radio"
             aria-checked={elegida}
+            aria-keyshortcuts={opcion.id}
+            title={`Elegir ${opcion.id} (${opcion.id} o ${'ABCD'.indexOf(opcion.id) + 1})`}
             tabIndex={i === indiceTab ? 0 : -1}
             onKeyDown={moverFoco}
             onClick={() => onSeleccionar(opcion.id)}

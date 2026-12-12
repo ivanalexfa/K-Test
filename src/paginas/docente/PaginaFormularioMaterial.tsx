@@ -9,6 +9,7 @@ import { claseCampo, tamanoArchivo } from '../../components/docente/datos';
 import type { SectionType } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { useAvisoSalida } from '../../hooks/useAvisoSalida';
+import { useAvisos } from '../../hooks/useAvisos';
 import { LayoutGroup } from 'motion/react';
 import { FondoActivo } from '../../movimiento/FondoActivo';
 
@@ -37,6 +38,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
   const { id } = useParams();
   const { usuario, materiales, crearMaterial, editarMaterial } = useSesion();
   const navigate = useNavigate();
+  const avisos = useAvisos();
   const existente = id ? materiales.find((m) => m.id === id) : undefined;
   useTituloPagina(existente ? 'Editar material' : 'Publicar material');
 
@@ -157,9 +159,8 @@ export const PaginaFormularioMaterial: React.FC = () => {
         await crearMaterial({ ...base, ...adjunto, authorId: usuario.id, authorName: usuario.name });
       }
       setCambios(false);
-      navigate(rutas.materialDocente, {
-        state: { aviso: existente ? 'Cambios guardados' : 'Material publicado' },
-      });
+      avisos.mostrar(existente ? 'Cambios guardados' : 'Material publicado');
+      navigate(rutas.materialDocente);
     } catch (error) {
       console.error('Error guardando el material:', error);
       setErrorGuardado(true);
