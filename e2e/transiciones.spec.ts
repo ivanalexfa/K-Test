@@ -211,7 +211,7 @@ test.describe('Transiciones entre pantallas', () => {
     /** Mide cada cuadro la pantalla que `selector` señala: su transform y su recorte. */
     async function medirPantalla(page: Page, selector: string) {
       await page.evaluate((sel) => {
-        const w = window as unknown as { __pantalla: { escala: number; recorte: string; caja: DOMRect }[]; __midiendoP: boolean };
+        const w = window as unknown as { __pantalla: { escala: number; recorte: string; caja: DOMRect; superficie: boolean; velo: boolean; debajo: number[] }[]; __midiendoP: boolean };
         w.__pantalla = [];
         w.__midiendoP = true;
         const tomar = () => {
@@ -219,7 +219,18 @@ test.describe('Transiciones entre pantallas', () => {
           if (el) {
             const estilo = getComputedStyle(el);
             const matriz = estilo.transform === 'none' ? [1] : estilo.transform.replace(/matrix\(|\)/g, '').split(',').map(Number);
-            w.__pantalla.push({ escala: matriz[0], recorte: estilo.clipPath, caja: el.getBoundingClientRect() });
+            const escalaDe = (n: Element) => {
+              const t = getComputedStyle(n).transform;
+              return t === 'none' ? 1 : Number(t.replace(/matrix\(|\)/g, '').split(',')[0]);
+            };
+            w.__pantalla.push({
+              escala: matriz[0],
+              recorte: estilo.clipPath,
+              caja: el.getBoundingClientRect(),
+              superficie: Boolean(el.querySelector('[data-superficie-origen]')),
+              velo: Boolean(document.querySelector('[data-velo-profundidad]')),
+              debajo: [...document.querySelectorAll('[data-pantalla]')].filter((n) => n !== el).map(escalaDe),
+            });
           }
           if (w.__midiendoP) requestAnimationFrame(tomar);
         };
@@ -228,14 +239,18 @@ test.describe('Transiciones entre pantallas', () => {
     }
     async function pararPantalla(page: Page) {
       return page.evaluate(() => {
-        const w = window as unknown as { __pantalla: { escala: number; recorte: string; caja: DOMRect }[]; __midiendoP: boolean };
+        const w = window as unknown as { __pantalla: { escala: number; recorte: string; caja: DOMRect; superficie: boolean; velo: boolean; debajo: number[] }[]; __midiendoP: boolean };
         w.__midiendoP = false;
         return w.__pantalla;
       });
     }
+    type Cuadro = Awaited<ReturnType<typeof pararPantalla>>[number];
+    /** iOS (táctil): marco redondeado recortado; macOS (puntero fino): pantalla entera achicada, sin recorte. */
+    const esVentana = (f: Cuadro, estilo: string) => f.escala < 0.9 && (estilo === 'ios' ? /inset/.test(f.recorte) : f.recorte === 'none');
     const sinFantasma = (page: Page) => expect(page.locator('[data-fantasma-origen]')).toHaveCount(0);
 
-    test('«Empezar simulacro» abre el examen: la pantalla real crece desde el botón y «Volver» la encoge hacia él', async ({ page }) => {
+    test('«Empezar simulacro» abre el examen: la pantalla real crece desde el botón y «Volver» la encoge hacia él', async ({ page, isMobile }) => {
+      const estilo = isMobile ? 'ios' : 'macos';
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio');
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
@@ -247,6 +262,7 @@ test.describe('Transiciones entre pantallas', () => {
       await boton.click();
       await expect(page).toHaveURL(/\/examen\/simulacro$/);
       await expect(page.locator('[data-pantalla="examen"]')).toHaveAttribute('data-transicion', 'desde-origen');
+      await expect(page.locator('[data-pantalla="examen"]')).toHaveAttribute('data-estilo', estilo);
       await sinFantasma(page);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(0, { timeout: 3000 });
@@ -259,9 +275,18 @@ test.describe('Transiciones entre pantallas', () => {
       expect(medidas.every((m) => m.ancho <= 0)).toBe(true);
       // Arrancó sobre la caja del botón: más chica y recortada con esquinas redondeadas.
       expect(abre.length).toBeGreaterThan(3);
-      expect(abre.some((f) => f.escala < 0.9 && /inset/.test(f.recorte) && /round/.test(f.recorte))).toBe(true);
+      expect(abre.some((f) => esVentana(f, estilo))).toBe(true);
+      // Profundidad: la pantalla de debajo se oscurece (y en iOS se achica) mientras la ventana se abre.
+      expect(abre.some((f) => f.velo)).toBe(true);
+      if (estilo === 'ios') {
+        expect(abre.some((f) => f.superficie)).toBe(true);
+        expect(abre.some((f) => f.debajo.some((d) => d < 0.99))).toBe(true);
+      } else {
+        expect(abre.every((f) => !f.superficie)).toBe(true);
+        expect(abre.every((f) => f.debajo.every((d) => d === 1))).toBe(true);
+      }
       const primera = abre.find((f) => f.escala < 0.9)!;
-      expect(Math.abs(primera.caja.left - caja.x)).toBeLessThan(caja.width * 3 + 40);
+      expect(Math.abs(primera.caja.left + primera.caja.width / 2 - (caja.x + caja.width / 2))).toBeLessThan(estilo === 'ios' ? 400 : 60);
       expect((await page.locator('[data-pantalla="examen"]').boundingBox())!.width).toBeGreaterThan(300);
       await expect(page.getByRole('link', { name: 'Volver a mis pruebas' })).toBeVisible();
 
@@ -273,12 +298,14 @@ test.describe('Transiciones entre pantallas', () => {
       await sinFantasma(page);
       await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(0, { timeout: 3000 });
       const cierra = await pararPantalla(page);
-      expect(cierra.some((f) => f.escala < 0.9 && /inset/.test(f.recorte))).toBe(true);
+      expect(cierra.some((f) => esVentana(f, estilo))).toBe(true);
+      if (estilo === 'ios') expect(cierra.some((f) => f.superficie)).toBe(true);
       await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(1);
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
     });
 
-    test('al entregar un sprint la pantalla real se encoge hacia «Empezar» y aparece el resultado', async ({ page }) => {
+    test('al entregar un sprint la pantalla real se encoge hacia «Empezar» y aparece el resultado', async ({ page, isMobile }) => {
+      const estilo = isMobile ? 'ios' : 'macos';
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio/pruebas');
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -296,7 +323,7 @@ test.describe('Transiciones entre pantallas', () => {
       await sinFantasma(page);
       await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(0, { timeout: 3000 });
       const cierra = await pararPantalla(page);
-      expect(cierra.some((f) => f.escala < 0.9 && /inset/.test(f.recorte))).toBe(true);
+      expect(cierra.some((f) => esVentana(f, estilo))).toBe(true);
       await expect(page.locator('[data-pantalla="resultados"]')).toHaveCount(1);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });

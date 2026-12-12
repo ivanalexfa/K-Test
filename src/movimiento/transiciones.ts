@@ -56,10 +56,26 @@ export const TRANSICION_REDUCIDA: Transition = {
 export const ORIGEN = {
   /** Lo que tarda en atenuarse la pantalla de la que se sale al abrir. */
   mover: 0.44,
-  /** La pantalla de la que se sale se atenúa un poco al abrir. */
-  atenuada: 0.7,
+  /** La de debajo no se atenúa por opacidad: su profundidad (escala y velo) la lleva PantallaAnimada. */
+  atenuada: 1,
   /** Al volver, la pantalla de debajo aparece mientras la otra se encoge. */
   aparece: 0.28,
   /** Opacidad con la que arranca el contenido de la pantalla que crece. */
   contenido: 0.6,
 } as const;
+
+/**
+ * Resortes con peso (skills `apple-design` §4 y `emil-design-eng`). El rebote es el de Key;
+ * la pulsación en sí vive en `peso.ts`.
+ */
+/** Algo que se elige: la letra, la bandera, el tachado. Llega con un golpe y rebota. */
+export const RESORTE_GOLPE: Transition = { type: 'spring', stiffness: 520, damping: 15, mass: 1 };
+/** La perilla de un interruptor: lleva la velocidad del toque y rebota al llegar. */
+export const RESORTE_INTERRUPTOR: Transition = { type: 'spring', stiffness: 560, damping: 24, mass: 1 };
+/** Un número que cambia: rueda sin rebote para que se lea. */
+export const RESORTE_NUMERO = { stiffness: 220, damping: 28, mass: 1 } as const;
+
+/** Ventana que se abre como una app en iOS: respuesta ~0,5 s y amortiguamiento ~0,85 (rebote mínimo de Key). */
+export const RESORTE_VENTANA_IOS: Transition = { type: 'spring', visualDuration: 0.5, bounce: 0.15 };
+/** Ventana de macOS saliendo del Dock: más seca, se asienta en ~0,35-0,4 s. */
+export const RESORTE_VENTANA_MACOS: Transition = { type: 'spring', visualDuration: 0.35, bounce: 0.2 };

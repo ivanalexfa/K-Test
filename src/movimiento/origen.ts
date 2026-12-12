@@ -1,4 +1,5 @@
 import { profundidad } from './direccion';
+import { escalaActual } from './peso';
 
 /**
  * Registro de orígenes para la transformación de contenedor (como al abrir una app en iOS):
@@ -12,6 +13,17 @@ export interface Origen {
   rect: { top: number; left: number; width: number; height: number };
   /** Radio de las esquinas en px. */
   radio: number;
+  /** Cómo se ve lo tocado: la superficie con la que arranca la ventana («el botón se vuelve la pantalla»). */
+  aspecto: {
+    fondo: string;
+    color: string;
+    /** Etiqueta del botón; vacía si lo tocado no es un botón corto. */
+    texto: string;
+    tamano: string;
+    peso: string;
+    familia: string;
+    espaciado: string;
+  };
 }
 
 export interface DecisionOrigen {
@@ -29,15 +41,45 @@ let activo: { origen: Origen; abre: string; desde: string } | null = null;
 /** La decisión por ubicación, para que repetir el render (StrictMode) dé el mismo resultado. */
 const decisiones = new Map<string, DecisionOrigen | null>();
 
+/** La caja del elemento sin el hundimiento de la pulsación (`peso.ts`), que sigue soltándose al hacer clic. */
+function cajaSinPulsacion(el: HTMLElement): DOMRect {
+  const c = el.getBoundingClientRect();
+  const s = escalaActual(el);
+  if (s === 1) return c;
+  const ancho = c.width / s;
+  const alto = c.height / s;
+  return new DOMRect(c.left + (c.width - ancho) / 2, c.top + (c.height - alto) / 2, ancho, alto);
+}
+
 function alHacerClic(e: MouseEvent): void {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-origen]');
   if (!el) return;
-  const caja = el.getBoundingClientRect();
+  const caja = cajaSinPulsacion(el);
   if (caja.width === 0 || caja.height === 0) return;
   const radio = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, Math.min(caja.width, caja.height) / 2);
+  const estilo = getComputedStyle(el);
+  const texto = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
+  const transparente = (c: string) => c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c);
+  const fondo = transparente(estilo.backgroundColor)
+    ? transparente(getComputedStyle(document.body).backgroundColor)
+      ? '#ffffff'
+      : getComputedStyle(document.body).backgroundColor
+    : estilo.backgroundColor;
   pendiente = {
-    origen: { rect: { top: caja.top, left: caja.left, width: caja.width, height: caja.height }, radio },
+    origen: {
+      rect: { top: caja.top, left: caja.left, width: caja.width, height: caja.height },
+      radio,
+      aspecto: {
+        fondo,
+        color: estilo.color,
+        texto: texto.length <= 40 ? texto : '',
+        tamano: estilo.fontSize,
+        peso: estilo.fontWeight,
+        familia: estilo.fontFamily,
+        espaciado: estilo.letterSpacing,
+      },
+    },
     usado: false,
   };
   clearTimeout(temporizador);
