@@ -192,6 +192,19 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
   - **Hover:** el efecto al pasar el cursor va solo con `(hover: hover)`, así que en celular no se dispara con el primer toque.
   - **Reducir movimiento:** todo lo que se desplaza pasa a un fundido. Nada desaparece sin reemplazo.
   - **Sin saltos de layout:** se reserva espacio para los avisos y los textos que se abren.
+- **Decisión K-test, transiciones entre pantallas** (ADR general/0009, desde 1.9): la pantalla se mueve desde donde viene y vuelve a ese lugar. Se hace con Motion, no con View Transitions nativas, para que funcione en iPhones viejos. Nunca hay una capa de color.
+
+  | Tipo | Cuándo | Cómo se mueve | Duración o resorte |
+  | :--- | :--- | :--- | :--- |
+  | Lateral | Cambiar de pestaña del portal | Se desliza hacia el lado de la pestaña, según su orden, y la otra sale al lado contrario | Salida 150 ms, entrada 210 ms, movimiento 400 ms con `--ease-key` |
+  | Jerarquía | Entrar a un detalle y volver | Entra desde la derecha y sale hacia ella | Salida 150 ms, entrada 210 ms |
+  | Crece desde el botón | Examen, sprints, material, fichas y solucionario | La pantalla real crece desde la caja del botón con las esquinas redondeadas que se enderezan; la de atrás se atenúa. Al cerrar vuelve por el mismo camino y se encoge hasta el botón | Resorte de layout (rigidez 380, amortiguación 34); la de atrás, 440 ms |
+  | Pulsación con peso | Todo lo interactivo, al bajar el puntero | Se hunde (celdas 0,92, botones 0,96, filas 0,985) y se oscurece un poco. Vuelve con rebote al soltar y se cancela si el puntero se aleja más de 10 px | Resorte que baja sin rebote y sube con el de Key |
+  | Deslizar entre pestañas | Celular, gesto horizontal | La pantalla sigue al dedo 1:1 desde unos 10 px. Cambia si pasas del 40 % o con un gesto rápido; si no, regresa. Banda elástica en los bordes | Resorte al soltar |
+  | Detalle al seleccionar | Filas con mucha información | En computadora se despliega al pasar el cursor o con el foco. En el celular, al mantener presionado unos 450 ms, sale una vista previa con el fondo oscurecido | 150 ms de espera con cursor |
+  | Pestañas con íconos | Navegación del portal | La activa se ensancha y muestra su nombre; las demás son solo ícono | Resorte de layout |
+
+  Con «reducir movimiento» todo pasa a un fundido de 150 ms. El detalle oculto siempre está disponible para lectores de pantalla.
 - **Decisión K-Test, landing** (ADR landing/0002): la landing reacciona al cursor y al foco, nunca sola al hacer scroll.
   - «Empezar a practicar» crece con rebote y muestra una flecha que empuja a la derecha (`BotonPastilla flecha`, keyframe `empujon`).
   - Las celdas y fichas se levantan 6 px **siempre con sombra** (`0 18px 36px -12px rgb(0 0 0 / .35)`) y se llenan de color desde abajo. Las fichas de Key además se inclinan siguiendo el cursor, hasta unos 6°, solo con cursor y sin «reducir movimiento».
@@ -246,3 +259,4 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
   - «Sin responder» va en gris y no en rojo. Un intento sin respuestas dice «Aún sin nivel».
   - Nada de bordes punteados: la zona para subir archivos también lleva línea continua.
 - **1.8 (2026-12-11):** movimiento con las skills de Emil (ver §9), mejoras de Impeccable, Taste y las demás skills (estados de error visibles, «Correcta» y «Tu respuesta» en texto, escala de texto y `--size-control` de 44 px en `@theme`, textos de la interfaz en frase) y fichas de «¿Por qué estudiar en Key?» que conservan su color al pasar el cursor (#44, `feat/movimiento-emil`). Fuente de reserva «Albert Sans Reserva» (Arial ajustada a las medidas de Albert Sans) para que el texto no brinque mientras carga.
+- **1.9 (2026-12-11):** transiciones entre pantallas con Motion (ver §9 y ADR general/0009): pestañas que se deslizan de lado, la pantalla real que crece desde el botón y vuelve a él, pulsación con peso al bajar el puntero, deslizar entre pestañas en el celular, detalle al pasar el cursor o al mantener presionado, y pestañas del portal con íconos (#44, `feat/transiciones`).
