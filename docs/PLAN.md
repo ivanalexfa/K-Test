@@ -115,7 +115,7 @@ Plan para cerrar los issues abiertos de Soham, aprobado el 10 de diciembre. Cada
 | 5b | Perfil del estudiante, apariencia solo en el perfil y tarjetas centradas (revisión de Soham al PR #62) | `feat/perfil-estudiante` | — | 4 | En revisión (ADR estudiante/0002) |
 | L1 | Legal: términos, privacidad y aceptación al primer ingreso (#37) | `feat/legal-terminos` → `feat/legal` | — | 5 | En PR [#65](https://github.com/ivanalexfa/K-Test/pull/65) (ADR general/0012) |
 | L2 | Legal: borrar la cuenta desde el perfil, descargar los datos y borrado a los 4 meses (#38) | `feat/legal-datos` → `feat/legal` | — | 5 | En PR (ADR general/0013) |
-| L3 | Legal: aviso de puntaje estimado y revisión de licencias (#39) | `feat/legal-avisos` → `feat/legal` | — | 3 | Pendiente |
+| L3 | Legal: aviso de puntaje estimado y revisión de licencias (#39) | `feat/legal-avisos` → `feat/legal` | — | 3 | En PR (ADR general/0014) |
 | 6 | [#25](https://github.com/ivanalexfa/K-Test/issues/25) Formato de pregunta con feedback | `feat/formato-feedback` | — | 3 | Pendiente |
 | 7 | [#46](https://github.com/ivanalexfa/K-Test/issues/46) 9 sprints con feedback | `feat/sprints-propios` | #25 | 12 | Pendiente |
 | 8 | [#48](https://github.com/ivanalexfa/K-Test/issues/48) Simulacro propio con feedback | `feat/simulacro-propio` | #25 y #46 | 20+ | Pendiente |

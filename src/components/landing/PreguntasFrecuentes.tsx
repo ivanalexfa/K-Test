@@ -145,7 +145,14 @@ const MapaFepade: React.FC = () => (
       <span className="sr-only">(abre Google Maps en otra pestaña)</span>
     </a>
     <figcaption className="mt-1 text-sm leading-5 text-key-texto-suave">
-      © Colaboradores de OpenStreetMap
+      <a
+        href="https://www.openstreetmap.org/copyright"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+      >
+        © Colaboradores de OpenStreetMap
+      </a>
     </figcaption>
   </figure>
 );
@@ -224,11 +231,16 @@ const PREGUNTAS: Pregunta[] = [
     id: 'puntos',
     pregunta: '¿Cuántos puntos necesito?',
     respuesta: (visible) => (
+      <>
       <div className="grid max-w-[880px] border-[0.8px] border-key-linea bg-key-blanco md:grid-cols-3 [&>*+*]:max-md:border-t-[0.8px] [&>*+*]:md:border-l-[0.8px] [&>*+*]:border-key-linea">
         <Puntos etiqueta="Para aprobar" meta={1100} activo={visible} />
         <Puntos etiqueta="Para tener beca" meta={1300} activo={visible} />
         <Puntos etiqueta="Puntaje máximo" meta={1600} activo={visible} />
       </div>
+      <p className={`${parrafo} mt-3`}>
+        Cuentan los puntos de la PAA oficial. Llegar a ellos practicando en K-Test no significa que estés admitido.
+      </p>
+      </>
     ),
   },
   {
@@ -236,7 +248,7 @@ const PREGUNTAS: Pregunta[] = [
     pregunta: '¿El puntaje de K-Test es oficial?',
     respuesta: () => (
       <p className={parrafo}>
-        No. Es un puntaje estimado para que sepas cómo vas. El oficial solo lo da la PAA.
+        No. Es un puntaje estimado para que sepas cómo vas. El oficial solo lo da la PAA, que se presenta en persona. Sacar buen puntaje en K-Test no significa que estés admitido, y K-Test no está afiliado al College Board.
       </p>
     ),
   },
