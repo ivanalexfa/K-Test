@@ -22,6 +22,8 @@
         } catch (e) {}
       })();
     </script>
+    <!-- Respaldo del fondo mientras llega la hoja de estilos: sin destello claro en oscuro. -->
+    <style>html[data-tema='oscuro']{background:#0b0b0c}html[data-tema='claro']{background:#fff}</style>
     <title>K-Test · Práctica PAA · Key Institute</title>
     <meta
       name="description"
@@ -49,7 +51,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-key-blanco text-key-texto antialiased selection:bg-key-azul/15 selection:text-key-tinta">
+  <body class="bg-key-blanco text-key-texto antialiased selection:bg-key-azul/15 selection:text-key-tinta oscuro:selection:bg-key-azul/45">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

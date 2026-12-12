@@ -136,6 +136,8 @@ html[data-tema='oscuro'] dialog.paa-dialog {
 @layer base {
   :root {
     color-scheme: light;
+    /* Casillas, radios y controles nativos con el azul de Key. */
+    accent-color: var(--color-key-azul);
     /* Borde fino característico de Key (celdas del menú, campos, divisores). */
     --key-borde: 0.8px;
     --key-degradado: linear-gradient(90deg, var(--color-key-azul), #fbd2ff 63%, var(--color-carrera-industrial));
@@ -346,6 +348,10 @@ dialog.paa-hoja[data-arrastrando]::backdrop {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--color-key-texto-suave);
+}
+/* En oscuro el pulgar gris casi no se distingue de la pista: sube a la línea (≥3:1). */
+html[data-tema='oscuro'] .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-key-linea);
 }
 
 /* Smooth KaTeX overflow handling on narrow mobile viewports */

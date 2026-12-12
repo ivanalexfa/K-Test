@@ -189,7 +189,7 @@ export const BotonApariencia: React.FC<{ className?: string }> = ({ className = 
             animate={{ opacity: 1, scale: 1, transition: { duration: 0.18, ease: EASE_KEY_SALIDA } }}
             exit={{ opacity: 0, transition: { duration: 0.1 } }}
             style={{ transformOrigin: 'top right' }}
-            className="absolute right-0 top-full z-50 mt-2 w-[312px] max-w-[calc(100vw-1.5rem)] border-[0.8px] border-key-linea bg-key-blanco p-3 text-key-tinta oscuro:bg-key-gris-claro"
+            className="absolute right-0 top-full z-50 mt-2 w-[312px] max-w-[calc(100vw-1.5rem)] border-[0.8px] border-key-linea bg-key-blanco p-3 text-key-tinta oscuro:bg-[#1b1c1f]"
           >
             <p className="px-2 pb-1 text-sm font-semibold">Apariencia</p>
             <SelectorApariencia />

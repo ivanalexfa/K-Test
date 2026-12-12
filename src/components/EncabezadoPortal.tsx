@@ -170,7 +170,7 @@ const PestanasPortal: React.FC<{
                       animate={{ opacity: 1, scale: 1, transition: { duration: 0.14, ease: EASE_KEY_SALIDA } }}
                       exit={{ opacity: 0, transition: { duration: 0.08 } }}
                       style={{ transformOrigin: 'top center' }}
-                      className="whitespace-nowrap bg-key-negro px-2.5 py-1.5 text-nota font-semibold text-key-blanco"
+                      className="whitespace-nowrap bg-key-negro px-2.5 py-1.5 text-nota font-semibold text-key-blanco oscuro:border oscuro:border-key-linea oscuro:bg-key-gris oscuro:text-key-tinta"
                     >
                       {item.texto}
                     </m.span>

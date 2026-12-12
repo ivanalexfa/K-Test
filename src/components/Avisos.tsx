@@ -119,19 +119,19 @@ const Aviso = React.forwardRef<HTMLDivElement, { item: Item; reducir: boolean; o
       onPointerCancel={() => reanudar('toque')}
       onFocus={() => pausar('foco')}
       onBlur={() => reanudar('foco')}
-      className="pointer-events-auto flex w-full max-w-sm cursor-grab items-center gap-3 rounded-3xl bg-key-negro py-2.5 pl-4 pr-2 text-key-blanco shadow-[0_18px_36px_-12px_rgb(0_0_0/0.45)] active:cursor-grabbing"
+      className="pointer-events-auto flex w-full max-w-sm cursor-grab items-center gap-3 rounded-3xl bg-key-fijo-negro py-2.5 pl-4 pr-2 text-key-fijo-blanco oscuro:border oscuro:border-key-linea oscuro:bg-[#232428] shadow-[0_18px_36px_-12px_rgb(0_0_0/0.45)] active:cursor-grabbing"
       data-aviso={item.tipo}
     >
-      <Icono aria-hidden="true" className="h-5 w-5 shrink-0 text-key-blanco" />
+      <Icono aria-hidden="true" className="h-5 w-5 shrink-0 text-key-fijo-blanco" />
       <p className="min-w-0 flex-1 text-sm font-semibold leading-snug">
         {item.texto}
-        {item.detalle && <span className="mt-0.5 block text-xs font-normal text-key-blanco/70">{item.detalle}</span>}
+        {item.detalle && <span className="mt-0.5 block text-xs font-normal text-key-fijo-blanco/70">{item.detalle}</span>}
       </p>
       <button
         type="button"
         onClick={() => onCerrar(id)}
         aria-label="Cerrar aviso"
-        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full pulsa text-key-blanco/80 hover:bg-key-blanco/10 hover:text-key-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-key-blanco"
+        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full pulsa text-key-fijo-blanco/80 hover:bg-key-fijo-blanco/10 hover:text-key-fijo-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-key-fijo-blanco"
       >
         <X aria-hidden="true" className="h-4 w-4" />
       </button>

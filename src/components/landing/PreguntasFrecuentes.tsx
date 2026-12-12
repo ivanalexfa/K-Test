@@ -134,7 +134,7 @@ const MapaFepade: React.FC = () => (
         loading="lazy"
         className="block h-auto w-full oscuro:brightness-[0.8] oscuro:contrast-[0.95]"
       />
-      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-key-negro px-4 py-2 text-sm font-semibold text-key-blanco">
+      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-key-fijo-negro px-4 py-2 text-sm font-semibold text-key-fijo-blanco oscuro:ring-1 oscuro:ring-key-linea">
         <MapPin aria-hidden="true" className="h-4 w-4" />
         Ver en el mapa
         <ArrowUpRight

@@ -26,7 +26,7 @@ export const BarraPregunta: React.FC<{
       {/* El h1 de la pantalla del examen: el foco programado cae aquí al llegar a cada pregunta. */}
       <h1 data-titulo-pregunta tabIndex={-1} className="m-0 shrink-0 focus:outline-none">
         <span className="sr-only">Pregunta </span>
-        <span data-numero-pregunta={pregunta.id} className="w-10 h-10 shrink-0 bg-key-tinta text-key-blanco flex items-center justify-center font-mono-num font-semibold">
+        <span data-numero-pregunta={pregunta.id} className="w-10 h-10 shrink-0 bg-key-tinta text-key-blanco oscuro:bg-key-gris oscuro:text-key-tinta flex items-center justify-center font-mono-num font-semibold">
           {pregunta.numero}
         </span>
       </h1>
@@ -136,7 +136,7 @@ export const Opciones: React.FC<{
             aria-pressed={tachada}
             data-peso="celda"
             className={`w-12 shrink-0 flex items-center justify-center border-l-[0.8px] border-key-linea cursor-pointer pulsa-celda transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
-              tachada ? 'bg-key-tinta text-key-blanco' : 'text-key-texto-suave hover:text-key-tinta hover:bg-key-gris'
+              tachada ? 'bg-key-tinta text-key-blanco oscuro:bg-key-gris oscuro:text-key-tinta' : 'text-key-texto-suave hover:text-key-tinta hover:bg-key-gris'
             }`}
           >
             <Golpe activo={tachada} desde={0.6} giro={-20}>
