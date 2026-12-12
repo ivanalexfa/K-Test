@@ -21,10 +21,13 @@ const Puntos: React.FC<{ meta: number; activo: boolean; etiqueta: string }> = ({
   activo,
   etiqueta,
 }) => {
-  const [valor, setValor] = useState(meta);
+  const [valor, setValor] = useState(0);
 
   useEffect(() => {
-    if (!activo || sinMovimiento()) return;
+    if (!activo || sinMovimiento()) {
+      const cuadro = requestAnimationFrame(() => setValor(0));
+      return () => cancelAnimationFrame(cuadro);
+    }
     let cuadro = 0;
     const inicio = performance.now();
     const paso = (ahora: number) => {
@@ -37,6 +40,8 @@ const Puntos: React.FC<{ meta: number; activo: boolean; etiqueta: string }> = ({
     return () => cancelAnimationFrame(cuadro);
   }, [activo, meta]);
 
+  const mostrado = sinMovimiento() ? meta : activo ? valor : 0;
+
   return (
     <div className="min-w-0 p-5 sm:p-6">
       <p className="text-base leading-6 text-key-texto">{etiqueta}</p>
@@ -45,7 +50,7 @@ const Puntos: React.FC<{ meta: number; activo: boolean; etiqueta: string }> = ({
           aria-hidden="true"
           className="font-mono font-bold tabular-nums text-key-tinta text-[52px] leading-none tracking-tight md:text-[44px] lg:text-[56px]"
         >
-          {valor}
+          {mostrado}
         </span>
         <span aria-hidden="true" className="text-base text-key-texto">
           puntos
@@ -73,13 +78,13 @@ const TablaPrueba: React.FC = () => (
         <caption className="sr-only">Preguntas y tiempo por parte de la prueba</caption>
         <thead>
           <tr>
-            <th scope="col" className={`${celda} bg-key-tinta text-left font-semibold !text-key-blanco`}>
+            <th scope="col" className={`${celda} bg-key-tinta text-left font-semibold text-key-blanco!`}>
               Parte
             </th>
-            <th scope="col" className={`${celda} bg-key-tinta text-right font-semibold !text-key-blanco`}>
+            <th scope="col" className={`${celda} bg-key-tinta text-right font-semibold text-key-blanco!`}>
               Preguntas
             </th>
-            <th scope="col" className={`${celda} bg-key-tinta text-right font-semibold !text-key-blanco`}>
+            <th scope="col" className={`${celda} bg-key-tinta text-right font-semibold text-key-blanco!`}>
               Tiempo
             </th>
           </tr>
@@ -117,7 +122,7 @@ const MapaFepade: React.FC = () => (
       href="https://www.google.com/maps/search/?api=1&query=13.68008%2C-89.25361"
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative isolate block border-[0.8px] border-key-negro transition-transform duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 motion-safe:hover:-translate-y-0.5 hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
+      className="group relative isolate block border-[0.8px] border-key-negro transition-transform duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5 [@media(hover:hover)]:hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
     >
       <img
         src="/brand/mapa-fepade.webp"
@@ -132,7 +137,7 @@ const MapaFepade: React.FC = () => (
         Ver en el mapa
         <ArrowUpRight
           aria-hidden="true"
-          className="h-4 w-4 transition-transform duration-200 ease-key motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+          className="h-4 w-4 transition-transform duration-200 ease-key [@media(hover:hover)]:motion-safe:group-hover:translate-x-0.5 [@media(hover:hover)]:motion-safe:group-hover:-translate-y-0.5"
         />
       </span>
       <span className="sr-only">(abre Google Maps en otra pestaña)</span>
@@ -171,7 +176,7 @@ const PREGUNTAS: Pregunta[] = [
           Solo tienes que llevar tu <strong className="text-key-tinta">documento de identificación</strong>.
         </p>
         <p className={`${parrafo} mt-2`}>Si quieres, puedes traer agua y algo de comer.</p>
-        <p className={`${parrafo} mt-4 border-l-2 border-key-tinta py-1 pl-4 !text-base !leading-[25px]`}>
+        <p className={`${parrafo} mt-4 border-l-2 border-key-tinta py-1 pl-4 text-base! leading-[25px]!`}>
           Ahí te dan lápiz, borrador y sacapuntas. No se usa lapicero.
         </p>
       </>

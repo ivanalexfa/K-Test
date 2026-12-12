@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import type { CSSProperties } from 'react';
 import type { TestAttemptRecord } from '../../types/exam';
 import { rutas } from '../../rutas';
-import { nivelDe } from '../../estado/puntaje';
+import { contestadas, nivelDe } from '../../estado/puntaje';
 import { claseFilaDetalle, useDetalleFila } from '../detalle/DetalleFila';
 import { BotonVista, EnlaceVista } from '../detalle/AccionesVista';
 import { SinDato } from '../estudiante/piezas';
@@ -30,13 +30,13 @@ export const FilaIntentoDocente: React.FC<{
   const tipo = a.mode === 'simulacro' ? 'Simulacro completo' : 'Sprint';
   const d = useDetalleFila({
     titulo: `${a.userName}: ${a.modeTitle}`,
-    resumen: `${fecha} · ${a.mode === 'simulacro' ? `Puntaje ${a.scaledScore}` : 'Sin puntaje (sprint)'} · ${duracion(a.durationSeconds)}`,
+    resumen: `${fecha} · ${a.mode !== 'simulacro' ? 'Sin puntaje (sprint)' : contestadas(a.answers) > 0 ? `Puntaje ${a.scaledScore}` : 'Sin respuestas'} · ${duracion(a.durationSeconds)}`,
     datos: [
       ['Estudiante', a.userName],
       ['Prueba', `${a.modeTitle} (${tipo})`],
       ['Fecha', fecha],
       ['Correctas', `${a.totalCorrect}/${a.totalQuestions}`],
-      ['Puntaje', a.mode === 'simulacro' ? String(a.scaledScore) : 'Solo en el simulacro'],
+      ['Puntaje', a.mode !== 'simulacro' ? 'Solo en el simulacro' : contestadas(a.answers) > 0 ? String(a.scaledScore) : 'Sin respuestas'],
       ['Nivel', nivelDeIntento(a).nombre],
       ['Tiempo', duracion(a.durationSeconds)],
     ],
@@ -57,7 +57,7 @@ export const FilaIntentoDocente: React.FC<{
         <Link
           to={rutas.fichaEstudiante(a.userId)}
           data-origen
-          className="font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
+          className="inline-flex items-center min-h-11 -my-2.5 font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
         >
           {a.userName}
         </Link>
@@ -71,7 +71,9 @@ export const FilaIntentoDocente: React.FC<{
       <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
         <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
         {nivelDeIntento(a).nombre}
-        {a.mode !== 'simulacro' && <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>}
+        {a.mode !== 'simulacro' && contestadas(a.answers) > 0 && (
+          <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>
+        )}
       </td>
       <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
         <Link to={rutas.resultados(a.id)} data-origen aria-describedby={d.idDetalle} className={claseAccion}>

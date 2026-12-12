@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import type { TestAttemptRecord } from '../../types/exam';
 import { rutas } from '../../rutas';
-import { nombreNivelDeIntento } from '../../estado/puntaje';
+import { contestadas, nombreNivelDeIntento } from '../../estado/puntaje';
 import { claseFilaDetalle, useDetalleFila } from '../detalle/DetalleFila';
 import { BotonVista, EnlaceVista } from '../detalle/AccionesVista';
 import { SinDato } from './piezas';
@@ -21,7 +21,7 @@ export const FilaResultado: React.FC<{ intento: TestAttemptRecord }> = ({ intent
     datos: [
       ['Fecha', fecha],
       ['Correctas', correctas],
-      ['Puntaje', a.mode === 'simulacro' ? String(a.scaledScore) : 'Solo en el simulacro'],
+      ['Puntaje', a.mode !== 'simulacro' ? 'Solo en el simulacro' : contestadas(a.answers) > 0 ? String(a.scaledScore) : 'Sin respuestas'],
       ['Nivel', nombreNivelDeIntento(a)],
       ['Tiempo', duracion(a.durationSeconds)],
     ],
@@ -48,12 +48,14 @@ export const FilaResultado: React.FC<{ intento: TestAttemptRecord }> = ({ intent
       </th>
       <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
         <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
-        {a.mode === 'simulacro' ? a.scaledScore : <SinDato />}
+        {a.mode === 'simulacro' && contestadas(a.answers) > 0 ? a.scaledScore : <SinDato />}
       </td>
       <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
         <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
         {nombreNivelDeIntento(a)}
-        {a.mode !== 'simulacro' && <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>}
+        {a.mode !== 'simulacro' && contestadas(a.answers) > 0 && (
+          <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>
+        )}
       </td>
       <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
         <Link
