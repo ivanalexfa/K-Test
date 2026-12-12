@@ -5532,60 +5532,6 @@ async function handleApiRequest(req, res) {
       });
       return true;
     }
-    if (method === "GET" && pathname.startsWith("/api/uploads/")) {
-      const encodedName = pathname.replace("/api/uploads/", "").trim();
-      if (!encodedName) {
-        sendJson(res, 400, { error: "Nombre de archivo requerido" });
-        return true;
-      }
-      let decodedName;
-      try {
-        decodedName = decodeURIComponent(encodedName);
-      } catch {
-        decodedName = encodedName;
-      }
-      const fileName = path3.basename(decodedName).trim();
-      if (!fileName || fileName === "." || fileName === "..") {
-        sendJson(res, 400, { error: "Nombre de archivo inv\xE1lido" });
-        return true;
-      }
-      const filePath = path3.join(UPLOADS_DIR, fileName);
-      if (fs3.existsSync(filePath)) {
-        const mime2 = getMimeTypeByExtension(fileName);
-        const stat = fs3.statSync(filePath);
-        res.statusCode = 200;
-        res.setHeader("Content-Type", mime2);
-        res.setHeader("Content-Length", stat.size);
-        const isInlinePreviewable2 = mime2 === "application/pdf" || mime2.startsWith("image/");
-        res.setHeader(
-          "Content-Disposition",
-          `${isInlinePreviewable2 ? "inline" : "attachment"}; filename="${encodeURIComponent(
-            fileName
-          )}"`
-        );
-        const stream = fs3.createReadStream(filePath);
-        stream.pipe(res);
-        return true;
-      }
-      const dbFile = await getUploadedFileFromDb(fileName);
-      if (!dbFile) {
-        sendJson(res, 404, { error: "Archivo adjunto no encontrado" });
-        return true;
-      }
-      const mime = dbFile.mimeType || getMimeTypeByExtension(fileName);
-      res.statusCode = 200;
-      res.setHeader("Content-Type", mime);
-      res.setHeader("Content-Length", dbFile.buffer.length);
-      const isInlinePreviewable = mime === "application/pdf" || mime.startsWith("image/");
-      res.setHeader(
-        "Content-Disposition",
-        `${isInlinePreviewable ? "inline" : "attachment"}; filename="${encodeURIComponent(
-          fileName
-        )}"`
-      );
-      res.end(dbFile.buffer);
-      return true;
-    }
     let session = readSessionFromRequest(req);
     if (!session && !prodEnforced) {
       const devUserId = getHeaderString(req, "x-ktest-dev-user").trim();
@@ -5640,6 +5586,61 @@ async function handleApiRequest(req, res) {
       }
       return false;
     };
+    if (method === "GET" && pathname.startsWith("/api/uploads/")) {
+      if (requireAuth()) return true;
+      const encodedName = pathname.replace("/api/uploads/", "").trim();
+      if (!encodedName) {
+        sendJson(res, 400, { error: "Nombre de archivo requerido" });
+        return true;
+      }
+      let decodedName;
+      try {
+        decodedName = decodeURIComponent(encodedName);
+      } catch {
+        decodedName = encodedName;
+      }
+      const fileName = path3.basename(decodedName).trim();
+      if (!fileName || fileName === "." || fileName === "..") {
+        sendJson(res, 400, { error: "Nombre de archivo inv\xE1lido" });
+        return true;
+      }
+      const filePath = path3.join(UPLOADS_DIR, fileName);
+      if (fs3.existsSync(filePath)) {
+        const mime2 = getMimeTypeByExtension(fileName);
+        const stat = fs3.statSync(filePath);
+        res.statusCode = 200;
+        res.setHeader("Content-Type", mime2);
+        res.setHeader("Content-Length", stat.size);
+        const isInlinePreviewable2 = mime2 === "application/pdf" || mime2.startsWith("image/");
+        res.setHeader(
+          "Content-Disposition",
+          `${isInlinePreviewable2 ? "inline" : "attachment"}; filename="${encodeURIComponent(
+            fileName
+          )}"`
+        );
+        const stream = fs3.createReadStream(filePath);
+        stream.pipe(res);
+        return true;
+      }
+      const dbFile = await getUploadedFileFromDb(fileName);
+      if (!dbFile) {
+        sendJson(res, 404, { error: "Archivo adjunto no encontrado" });
+        return true;
+      }
+      const mime = dbFile.mimeType || getMimeTypeByExtension(fileName);
+      res.statusCode = 200;
+      res.setHeader("Content-Type", mime);
+      res.setHeader("Content-Length", dbFile.buffer.length);
+      const isInlinePreviewable = mime === "application/pdf" || mime.startsWith("image/");
+      res.setHeader(
+        "Content-Disposition",
+        `${isInlinePreviewable ? "inline" : "attachment"}; filename="${encodeURIComponent(
+          fileName
+        )}"`
+      );
+      res.end(dbFile.buffer);
+      return true;
+    }
     if (method === "GET" && pathname === "/api/bootstrap") {
       const authConfig = {
         alwaysRequireTeacherPin: (process.env.ALWAYS_REQUIRE_TEACHER_PIN || "false").trim().toLowerCase() === "true",
@@ -5801,6 +5802,7 @@ async function handleApiRequest(req, res) {
       return true;
     }
     if (method === "GET" && pathname === "/api/materials") {
+      if (requireAuth()) return true;
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
       return true;

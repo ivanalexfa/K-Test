@@ -22,4 +22,13 @@ describe('LatexRenderer', () => {
 
     expect(container.textContent).toBe('');
   });
+
+  it('escapa etiquetas script como texto sin ejecutar HTML ni XSS', () => {
+    const { container } = render(
+      <LatexRenderer content={'Texto <script>window.__xss=1</script> y $<script>x</script>$'} />
+    );
+
+    expect(container.querySelectorAll('script')).toHaveLength(0);
+    expect(container).toHaveTextContent('<script>window.__xss=1</script>');
+  });
 });

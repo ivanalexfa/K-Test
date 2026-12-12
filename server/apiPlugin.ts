@@ -346,69 +346,6 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return true;
     }
 
-    // Serve uploaded study material files: GET /api/uploads/:filename
-    if (method === 'GET' && pathname.startsWith('/api/uploads/')) {
-      const encodedName = pathname.replace('/api/uploads/', '').trim();
-      if (!encodedName) {
-        sendJson(res, 400, { error: 'Nombre de archivo requerido' });
-        return true;
-      }
-      let decodedName: string;
-      try {
-        decodedName = decodeURIComponent(encodedName);
-      } catch {
-        decodedName = encodedName;
-      }
-      const fileName = path.basename(decodedName).trim();
-      if (!fileName || fileName === '.' || fileName === '..') {
-        sendJson(res, 400, { error: 'Nombre de archivo inválido' });
-        return true;
-      }
-      const filePath = path.join(UPLOADS_DIR, fileName);
-
-      if (fs.existsSync(filePath)) {
-        const mime = getMimeTypeByExtension(fileName);
-        const stat = fs.statSync(filePath);
-        res.statusCode = 200;
-        res.setHeader('Content-Type', mime);
-        res.setHeader('Content-Length', stat.size);
-        const isInlinePreviewable =
-          mime === 'application/pdf' || mime.startsWith('image/');
-        res.setHeader(
-          'Content-Disposition',
-          `${isInlinePreviewable ? 'inline' : 'attachment'}; filename="${encodeURIComponent(
-            fileName
-          )}"`
-        );
-
-        const stream = fs.createReadStream(filePath);
-        stream.pipe(res);
-        return true;
-      }
-
-      // Fallback: Read from Turso / SQLite persistent table (essential on Vercel Serverless)
-      const dbFile = await getUploadedFileFromDb(fileName);
-      if (!dbFile) {
-        sendJson(res, 404, { error: 'Archivo adjunto no encontrado' });
-        return true;
-      }
-
-      const mime = dbFile.mimeType || getMimeTypeByExtension(fileName);
-      res.statusCode = 200;
-      res.setHeader('Content-Type', mime);
-      res.setHeader('Content-Length', dbFile.buffer.length);
-      const isInlinePreviewable =
-        mime === 'application/pdf' || mime.startsWith('image/');
-      res.setHeader(
-        'Content-Disposition',
-        `${isInlinePreviewable ? 'inline' : 'attachment'}; filename="${encodeURIComponent(
-          fileName
-        )}"`
-      );
-      res.end(dbFile.buffer);
-      return true;
-    }
-
     let session: SessionPayload | null = readSessionFromRequest(req);
     if (!session && !prodEnforced) {
       const devUserId = getHeaderString(req, 'x-ktest-dev-user').trim();
@@ -471,6 +408,70 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       }
       return false;
     };
+
+    // Serve uploaded study material files: GET /api/uploads/:filename
+    if (method === 'GET' && pathname.startsWith('/api/uploads/')) {
+      if (requireAuth()) return true;
+      const encodedName = pathname.replace('/api/uploads/', '').trim();
+      if (!encodedName) {
+        sendJson(res, 400, { error: 'Nombre de archivo requerido' });
+        return true;
+      }
+      let decodedName: string;
+      try {
+        decodedName = decodeURIComponent(encodedName);
+      } catch {
+        decodedName = encodedName;
+      }
+      const fileName = path.basename(decodedName).trim();
+      if (!fileName || fileName === '.' || fileName === '..') {
+        sendJson(res, 400, { error: 'Nombre de archivo inválido' });
+        return true;
+      }
+      const filePath = path.join(UPLOADS_DIR, fileName);
+
+      if (fs.existsSync(filePath)) {
+        const mime = getMimeTypeByExtension(fileName);
+        const stat = fs.statSync(filePath);
+        res.statusCode = 200;
+        res.setHeader('Content-Type', mime);
+        res.setHeader('Content-Length', stat.size);
+        const isInlinePreviewable =
+          mime === 'application/pdf' || mime.startsWith('image/');
+        res.setHeader(
+          'Content-Disposition',
+          `${isInlinePreviewable ? 'inline' : 'attachment'}; filename="${encodeURIComponent(
+            fileName
+          )}"`
+        );
+
+        const stream = fs.createReadStream(filePath);
+        stream.pipe(res);
+        return true;
+      }
+
+      // Fallback: Read from Turso / SQLite persistent table (essential on Vercel Serverless)
+      const dbFile = await getUploadedFileFromDb(fileName);
+      if (!dbFile) {
+        sendJson(res, 404, { error: 'Archivo adjunto no encontrado' });
+        return true;
+      }
+
+      const mime = dbFile.mimeType || getMimeTypeByExtension(fileName);
+      res.statusCode = 200;
+      res.setHeader('Content-Type', mime);
+      res.setHeader('Content-Length', dbFile.buffer.length);
+      const isInlinePreviewable =
+        mime === 'application/pdf' || mime.startsWith('image/');
+      res.setHeader(
+        'Content-Disposition',
+        `${isInlinePreviewable ? 'inline' : 'attachment'}; filename="${encodeURIComponent(
+          fileName
+        )}"`
+      );
+      res.end(dbFile.buffer);
+      return true;
+    }
 
     // GET /api/bootstrap
     if (method === 'GET' && pathname === '/api/bootstrap') {
@@ -668,6 +669,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // GET /api/materials
     if (method === 'GET' && pathname === '/api/materials') {
+      if (requireAuth()) return true;
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
       return true;
