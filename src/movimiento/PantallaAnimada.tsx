@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, m, useMotionValue, usePresence, type AnimationPlaybackControls } from 'motion/react';
 import { useMovimiento } from './contexto';
 import { entradaTerminada } from './foco';
@@ -45,6 +45,8 @@ export const PantallaAnimada = React.forwardRef<
   const [origenEntrada] = useState(movimiento.datosOrigen);
   const desde = alEntrar === 'desde-origen' && origenEntrada !== null;
   const [encima, setEncima] = useState(desde);
+  // Señal estable para pruebas y lectores: la entrada ya terminó y la pantalla está en su sitio.
+  const [lista, setLista] = useState(false);
 
   const el = useRef<HTMLDivElement | null>(null);
   const ponerRef = (nodo: HTMLDivElement | null) => {
@@ -102,6 +104,7 @@ export const PantallaAnimada = React.forwardRef<
           window.clearTimeout(seguro);
           p.set(1);
           setEncima(false);
+          setLista(true);
           entradaTerminada();
         },
       });
@@ -154,12 +157,21 @@ export const PantallaAnimada = React.forwardRef<
     if (!presente && !volviendo) quitar?.();
   }, [presente, volviendo, quitar]);
 
+  // Si la variante no llega a animar (p. ej. un diseño que ya está en su sitio al cargar) no hay
+  // `onAnimationComplete`: pasado el margen de seguridad la pantalla se da por lista.
+  useEffect(() => {
+    if (desde) return;
+    const id = window.setTimeout(() => setLista(true), SEGURO_MS);
+    return () => window.clearTimeout(id);
+  }, [desde]);
+
   const saliendo = presente ? {} : { inert: '', 'aria-hidden': true };
 
   return (
     <m.div
       ref={ponerRef}
       data-pantalla={zona}
+      data-transicion-estado={!presente ? 'saliendo' : lista ? 'listo' : 'entrando'}
       data-transicion={alEntrar ?? undefined}
       data-saliendo={!presente ? (movimiento.origen ?? undefined) : undefined}
       custom={movimiento}
@@ -168,7 +180,10 @@ export const PantallaAnimada = React.forwardRef<
       animate="visible"
       exit="salir"
       onAnimationComplete={(definicion) => {
-        if (definicion === 'visible' && !desde) entradaTerminada();
+        if (definicion === 'visible' && !desde) {
+          setLista(true);
+          entradaTerminada();
+        }
       }}
       style={{
         originX: 0,

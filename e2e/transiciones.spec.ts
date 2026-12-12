@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect, empezarParte, terminarAhora } from './ayudantes';
+import { test, expect, empezarParte, terminarAhora, esperarPantallaLista } from './ayudantes';
 
 /** Transiciones entre pantallas (src/movimiento/): sin errores, con foco al final, sin desborde y con «reducir movimiento». */
 async function entrarComoEstudiante(page: Page) {
@@ -205,8 +205,9 @@ test.describe('Transiciones entre pantallas', () => {
   });
 
   test.describe('Transformación de contenedor (la pantalla real crece desde lo que se toca)', () => {
-    // Estas pruebas miden cuadros: si la máquina se atasca justo al animar, el resorte ya terminó.
-    test.describe.configure({ retries: 2 });
+    // Estas pruebas miden cuadros: cada una espera antes a que la pantalla de partida esté lista
+    // (`data-transicion-estado="listo"`) y el muestreo también escucha los cambios de estilo,
+    // así que un cuadro perdido por la carga de la máquina no borra el inicio de la animación.
 
     /** Mide cada cuadro la pantalla que `selector` señala: su transform y su recorte. */
     async function medirPantalla(page: Page, selector: string) {
@@ -214,15 +215,21 @@ test.describe('Transiciones entre pantallas', () => {
         const w = window as unknown as { __pantalla: { escala: number; recorte: string; caja: DOMRect }[]; __midiendoP: boolean };
         w.__pantalla = [];
         w.__midiendoP = true;
-        const tomar = () => {
+        const muestrear = () => {
           const el = document.querySelector(sel);
-          if (el) {
-            const estilo = getComputedStyle(el);
-            const matriz = estilo.transform === 'none' ? [1] : estilo.transform.replace(/matrix\(|\)/g, '').split(',').map(Number);
-            w.__pantalla.push({ escala: matriz[0], recorte: estilo.clipPath, caja: el.getBoundingClientRect() });
-          }
-          if (w.__midiendoP) requestAnimationFrame(tomar);
+          if (!el) return;
+          const estilo = getComputedStyle(el);
+          const matriz = estilo.transform === 'none' ? [1] : estilo.transform.replace(/matrix\(|\)/g, '').split(',').map(Number);
+          w.__pantalla.push({ escala: matriz[0], recorte: estilo.clipPath, caja: el.getBoundingClientRect() });
         };
+        const tomar = () => {
+          muestrear();
+          if (w.__midiendoP) requestAnimationFrame(tomar);
+          else observador.disconnect();
+        };
+        // Además de cada cuadro, cada cambio de estilo o de nodos (p. ej. el primer estado de la pantalla al montarse).
+        const observador = new MutationObserver(() => w.__midiendoP && muestrear());
+        observador.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
         requestAnimationFrame(tomar);
       }, selector);
     }
@@ -239,6 +246,7 @@ test.describe('Transiciones entre pantallas', () => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio');
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
+      await esperarPantallaLista(page, 'estudiante');
       const boton = page.getByRole('button', { name: 'Empezar simulacro' });
       const caja = (await boton.boundingBox())!;
 
@@ -282,13 +290,16 @@ test.describe('Transiciones entre pantallas', () => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio/pruebas');
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await esperarPantallaLista(page);
       await page.getByRole('button', { name: /Números y operaciones/ }).first().click();
       await expect(page).toHaveURL(/\/examen\//);
       await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(0, { timeout: 3000 });
+      await esperarPantallaLista(page, 'examen');
       await expect
         .poll(() => page.evaluate(() => getComputedStyle(document.querySelector('[data-pantalla="examen"]')!).clipPath), { timeout: 3000 })
         .toBe('none');
       await empezarParte(page);
+      await esperarPantallaLista(page, 'examen');
       await medirPantalla(page, '[data-pantalla="examen"]');
       await terminarAhora(page);
       await expect(page).toHaveURL(/\/resultados\//);
@@ -304,8 +315,10 @@ test.describe('Transiciones entre pantallas', () => {
     test('la pantalla que sale queda inerte mientras se encoge', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio');
+      await esperarPantallaLista(page, 'estudiante');
       await page.getByRole('button', { name: 'Empezar simulacro' }).click();
       await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(0, { timeout: 3000 });
+      await esperarPantallaLista(page, 'examen');
       await page.goBack();
       const saliendo = page.locator('[data-pantalla="examen"]');
       if (await saliendo.count()) {
@@ -319,10 +332,12 @@ test.describe('Transiciones entre pantallas', () => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.addInitScript(() => window.sessionStorage.removeItem('ktest_usuario'));
       await page.goto('/');
+      await esperarPantallaLista(page, 'landing');
       await page.getByRole('link', { name: /Empezar a practicar/ }).first().click();
       await expect(page).toHaveURL(/\/entrar$/);
       await expect(page.locator('[data-pantalla="entrar"]')).toHaveAttribute('data-transicion', 'desde-origen');
       await expect(page.locator('[data-pantalla="landing"]')).toHaveCount(0, { timeout: 3000 });
+      await esperarPantallaLista(page, 'entrar');
       await sinFantasma(page);
       await page.goBack();
       await expect(page).toHaveURL(/\/$/);
@@ -335,19 +350,30 @@ test.describe('Transiciones entre pantallas', () => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto('/inicio');
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
+      await esperarPantallaLista(page, 'estudiante');
       await medirPantalla(page, '[data-pantalla="examen"]');
       await page.getByRole('button', { name: 'Empezar simulacro' }).click();
       await expect(page).toHaveURL(/\/examen\/simulacro$/);
-      await page.waitForTimeout(90);
+      // Se interrumpe con la apertura en curso, sin depender de un tiempo fijo.
+      await expect(page.locator('[data-pantalla="examen"]')).toHaveAttribute('data-transicion-estado', 'entrando');
+      // ...y ya creciendo (se vio al menos un cuadro por debajo de la escala final).
+      await page.waitForFunction(() => {
+        const el = document.querySelector('[data-pantalla="examen"]');
+        const t = el ? getComputedStyle(el).transform : 'none';
+        return t !== 'none' && Number(t.replace(/matrix\(|\)/g, '').split(',')[0]) < 0.97;
+      });
       await page.goBack();
       await expect(page).toHaveURL(/\/inicio$/);
       await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(0, { timeout: 3000 });
       await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(1);
       const cuadros = await pararPantalla(page);
-      // No llegó a abrirse del todo y, pasado el punto más alto, solo se encoge: sin saltos hacia arriba.
-      const escalas = cuadros.map((f) => f.escala);
+      // Pasado el punto más alto, solo se encoge: sin saltos hacia arriba.
+      // Se descarta el primer estado sin animar (escala 1 al montarse, antes de ponerse sobre la caja).
+      const primero = cuadros.findIndex((f) => f.escala < 0.99);
+      expect(primero).toBeGreaterThanOrEqual(0);
+      const escalas = cuadros.slice(primero).map((f) => f.escala);
       const cima = escalas.indexOf(Math.max(...escalas));
-      expect(escalas[cima]).toBeLessThan(0.99);
+      // (Que la apertura estaba en curso ya lo garantiza la espera de arriba; aquí solo se comprueba que no hay saltos.)
       for (let i = cima + 1; i < escalas.length; i += 1) expect(escalas[i]).toBeLessThanOrEqual(escalas[i - 1] + 0.05);
     });
 

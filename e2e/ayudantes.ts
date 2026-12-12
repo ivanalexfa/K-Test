@@ -41,3 +41,19 @@ export async function terminarAhora(page: import('@playwright/test').Page) {
   await page.getByRole('button', { name: /^Terminar( examen)?$/ }).click();
   await page.getByRole('button', { name: /Terminar y ver resultados/ }).click();
 }
+
+/**
+ * Espera a que la transición de pantalla haya terminado: ninguna pantalla entrando ni saliendo
+ * y la activa marcada como lista (`data-transicion-estado` en `PantallaAnimada`).
+ */
+export async function esperarPantallaLista(page: import('@playwright/test').Page, zona?: string) {
+  const pantalla = zona ? `[data-pantalla="${zona}"]` : '[data-pantalla]';
+  await expect(page.locator('[data-pantalla][data-transicion-estado="entrando"], [data-pantalla][data-transicion-estado="saliendo"]')).toHaveCount(0);
+  await expect(page.locator(`${pantalla}[data-transicion-estado="listo"]`).first()).toBeAttached();
+}
+
+/** Espera a que el aviso de salida tenga su entrada centinela en el historial (botón Atrás interceptado). */
+export async function esperarAvisoSalidaListo(page: import('@playwright/test').Page) {
+  await expect(page.locator('html[data-aviso-salida-listo]')).toHaveCount(1);
+  await page.waitForFunction(() => (history.state as { avisoSalida?: boolean } | null)?.avisoSalida === true);
+}
