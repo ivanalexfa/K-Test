@@ -70,7 +70,7 @@ test.describe('Inicio del estudiante', () => {
   });
 });
 
-test.describe('Pruebas, Material y Mis resultados', () => {
+test.describe('Pruebas, Material y Perfil', () => {
   test.beforeEach(async ({ page }) => {
     await entrarComoEstudiante(page);
   });
@@ -87,7 +87,7 @@ test.describe('Pruebas, Material y Mis resultados', () => {
   test('Material filtra por materia y abre el material de la URL con sus fórmulas', async ({ page }) => {
     await page.goto('/inicio/material');
     const primero = page.getByRole('list', { name: 'Materiales' }).getByRole('button').first();
-    const titulo = (await primero.locator('span').nth(1).textContent())!.trim();
+    const titulo = (await primero.locator('span[title]').first().getAttribute('title'))!.trim();
     await primero.click();
     await expect(page.getByRole('heading', { level: 2, name: titulo })).toBeVisible();
 
@@ -100,8 +100,8 @@ test.describe('Pruebas, Material y Mis resultados', () => {
     }
   });
 
-  test('Mis resultados lista los intentos y cada uno abre su solucionario', async ({ page }) => {
-    await page.goto('/inicio/resultados');
+  test('el perfil lista los intentos y cada uno abre su solucionario', async ({ page }) => {
+    await page.goto('/inicio/perfil');
     const verSolucionario = page.getByRole('link', { name: 'Ver solucionario' }).first();
     await expect(verSolucionario).toBeVisible();
     await verSolucionario.click();
@@ -110,7 +110,7 @@ test.describe('Pruebas, Material y Mis resultados', () => {
 
   test('ninguna de las tres pantallas se sale a 320 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    for (const ruta of ['/inicio/pruebas', '/inicio/material', '/inicio/resultados']) {
+    for (const ruta of ['/inicio/pruebas', '/inicio/material', '/inicio/perfil']) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       const problemas = await page.evaluate(() => ({

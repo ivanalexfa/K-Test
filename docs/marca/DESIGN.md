@@ -205,7 +205,7 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
 
 - Hover de botones: 0.2 s, `cubic-bezier(0.175, 0.885, 0.32, 1.275)` (`--ease-key`), leve rebote.
 - Cambios de fondo: 0.2–0.3 s.
-- **Cambio de tema** (desde 2.0): fundido de ~250 ms con View Transitions donde existan; si no, instantáneo. Con «reducir movimiento», sin animación. El indicador del selector «Apariencia» se desliza con el resorte de Key.
+- **Cambio de tema** (desde 2.0): fundido de ~250 ms con View Transitions donde existan, solo cuando la persona elige; si no, instantáneo. Con «reducir movimiento», sin animación. El indicador del selector «Apariencia» se desliza con el resorte de Key. Desde 2.2 el selector está solo en el perfil y la landing, la entrada y la 404 siempre son claras (el paso a ellas no tiene fundido).
 - **Decisión K-test** (skills de Emil Kowalski, desde 1.8): el movimiento es vivo, pero cada movimiento tiene una razón.
   - **Al presionar:** todo lo que se toca se hunde un poco (utilidades `pulsa` y `pulsa-celda`) y vuelve con el rebote de Key.
   - **Ventanas:** los modales salen del centro con escala y opacidad. Entran en 260 ms y salen en 160 ms, más rápido de lo que entran.
@@ -226,6 +226,8 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
   | Deslizar entre pestañas | Celular, gesto horizontal | La pantalla sigue al dedo 1:1 desde unos 10 px. Cambia si pasas del 40 % o con un gesto rápido; si no, regresa. Banda elástica en los bordes | Resorte al soltar |
   | Detalle al seleccionar | Filas con mucha información | En computadora se despliega al pasar el cursor o con el foco. En el celular, al mantener presionado unos 450 ms, sale una vista previa con el fondo oscurecido | 150 ms de espera con cursor |
   | Pestañas con íconos | Navegación del portal | La activa se ensancha y muestra su nombre; las demás son solo ícono | Resorte de layout |
+  | Tarjeta que sube (2.2) | Tarjetas de sprints y material, con ratón | Tras la intención de hover (150 ms; instantáneo entre tarjetas) o con el foco, el bloque central sube 24 px y la descripción entra desde abajo con opacidad. La tarjeta no cambia de tamaño. En táctil, la descripción queda en la vista previa | `RESORTE_TARJETA` (rigidez 420, amortiguación 32) |
+  | Ruta de niveles (2.2) | Perfil, al entrar | La línea recorrida se llena de izquierda a derecha hasta tu nivel. Con «reducir movimiento» aparece llena | Resorte de layout |
 
   Con «reducir movimiento» todo pasa a un fundido de 150 ms. El detalle oculto siempre está disponible para lectores de pantalla.
 - **Decisión K-Test, landing** (ADR landing/0002): la landing reacciona al cursor y al foco, nunca sola al hacer scroll.
@@ -264,7 +266,9 @@ Todo lo que ve un usuario con sesión (estudiante y, desde la Fase 6, docente, e
 | Páginas | Cada vista con su URL; el detalle de algo (la ficha de un estudiante, un formulario) es una página propia con «← Volver», no un bloque encima de la lista (ADR docente/0002) |
 | Sin | Sombras, degradados, tarjetas flotantes ni etiquetas en mayúsculas |
 
-Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`, `FilaSprint`, `FilaIntento`, `DatosEstudiante`, `EncabezadoBloque`, `TituloPagina`, `Pastilla` y `Vacio`. El encabezado de los dos portales es `EncabezadoPortal`. El examen usa `src/components/examen/piezas.tsx` (`BarraPregunta`, `Pista`, `Opciones`).
+**Perfil y tarjetas (2.2, ADR estudiante/0002).** `/inicio/perfil` agrupa en un marco la cabecera (círculo azul de 72 px con la inicial), cuatro datos en líneas finas, la ruta de niveles (`RutaNiveles`: nodos circulares, línea recorrida en azul y halo en tu nivel) y la línea de puntajes (`LineaPuntajes`, SVG propio con franjas suaves por nivel). Los sprints y el material son tarjetas centradas de 176 px en una cuadrícula de líneas finas (`Tarjeta.tsx`), con radio 0; los círculos y las pastillas son las únicas formas redondeadas.
+
+Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`, `FilaSprint` (tarjeta), `FilaIntento`, `EncabezadoBloque`, `TituloPagina`, `Pastilla` y `Vacio`. El encabezado de los dos portales es `EncabezadoPortal`. El examen usa `src/components/examen/piezas.tsx` (`BarraPregunta`, `Pista`, `Opciones`).
 
 ## Historial
 
@@ -285,3 +289,4 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
 - **1.9 (2026-12-11):** transiciones entre pantallas con Motion (ver §9 y ADR general/0009): pestañas que se deslizan de lado, la pantalla real que crece desde el botón y vuelve a él, pulsación con peso al bajar el puntero, deslizar entre pestañas en el celular, detalle al pasar el cursor o al mantener presionado, pestañas del portal con íconos, apertura como Mac en computadora y como iPhone en el celular, barra de pestañas abajo en el celular, título grande que se encoge, deslizar desde el borde para volver, hojas que se arrastran, reloj tipo Dynamic Island, avisos desde arriba y atajos de teclado (#44, `feat/transiciones`).
 - **2.0 (2026-12-11):** modo oscuro con apariencia «Claro», «Oscuro» y «Automático» como en Apple (ver §1 «Modo oscuro», §9 y ADR general/0010): tokens semánticos, `key-azul-texto`, `key-fijo-*`, selector con miniaturas y cambio sin parpadeo (#44, `feat/modo-oscuro`).
 - **2.1 (2026-12-11):** tercera pasada de la auditoría con el detector de Impeccable corrido desde sus reglas (#44, `feat/pendientes-diseno`): los números de línea de las lecturas, las teclas del panel de atajos y la segunda línea de los avisos pasan a 13 y 14 px; los avisos duran 4 s (6 con segunda línea, 8 los informativos) y los errores se quedan hasta cerrarlos; en oscuro el aviso y la isla no llevan sombra; áreas táctiles de 44 px en el logo, los títulos de «Beneficios» y «π».
+- **2.2 (2026-12-12):** perfil del estudiante en `/inicio/perfil` (antes «Mis resultados»), con ruta de niveles y línea de puntajes; tarjetas centradas que suben al acercar el cursor en sprints y material; el selector de apariencia vive solo en el perfil y la landing, la entrada y la 404 siempre son claras (`feat/perfil-estudiante`, ADR estudiante/0002).

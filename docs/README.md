@@ -72,6 +72,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | # | Decisión | Estado |
 | :--- | :--- | :--- |
 | [0001](estudiante/decisiones/0001-inicio-con-todo-a-la-vista.md) | Inicio del estudiante: el simulacro como acción protagonista y todo a un clic | Aceptada (A1) |
+| [0002](estudiante/decisiones/0002-perfil-del-estudiante.md) | Perfil del estudiante, apariencia solo ahí y tarjetas centradas | Aceptada |
 
 ### Docente
 

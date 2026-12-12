@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowLeft, Check, X } from 'lucide-react';
 import type { ParteId, PreguntaPaa, Respuesta, TestAttemptRecord, TestMode } from '../types/exam';
 import { LogoKey } from './brand/LogoKey';
-import { BotonApariencia } from '../tema/SelectorApariencia';
 import { TextoPaa } from './examen/TextoPaa';
 import { EscalaNiveles } from './progreso/EscalaNiveles';
 import { esCorrecta, parteDe } from '../estado/banco';
@@ -73,7 +72,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-          <BotonApariencia />
           <button
             type="button"
             onClick={onBackToPortal}

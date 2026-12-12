@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen, PenLine, Sigma } from 'lucide-react';
 import { entradaFila } from '../../hooks/useEntradaLista';
 import type { SprintConfig, TestAttemptRecord } from '../../types/exam';
 import { duracion, formatoFecha } from './formato';
@@ -9,6 +9,7 @@ import { BotonVista, EnlaceVista } from '../detalle/AccionesVista';
 import { parteDe, simulacro } from '../../estado/banco';
 import { contestadas, nombreNivelDeIntento, puntajeDeIntento } from '../../estado/puntaje';
 import { rutas } from '../../rutas';
+import { ContenidoTarjeta, claseCeldaTarjeta, claseControlTarjeta } from './Tarjeta';
 
 /**
  * Piezas del portal del estudiante con el estilo de Key para la plataforma interna
@@ -119,8 +120,8 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
 };
 
 /**
- * Fila de un sprint: solo el nombre y «Empezar» a un clic. Materia, minutos, preguntas y la
- * descripción son el detalle (al pasar el cursor, o con la vista previa al mantener presionado).
+ * Tarjeta de un sprint, centrada: ícono de la materia, nombre y minutos; un clic empieza. La
+ * descripción entra al pasar el cursor o con el foco, o en la vista previa al mantener presionado.
  */
 export const FilaSprint: React.FC<{
   sprint: SprintConfig;
@@ -160,61 +161,40 @@ export const FilaSprint: React.FC<{
     ),
   });
   return (
-  <li
-    style={anim.style}
-    {...d.propsFila}
-    className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-linea last:border-b-0`}
-  >
-    <button
-      type="button"
-      onClick={onEmpezar}
-      data-origen
-      aria-describedby={d.idDetalle}
-      className="group w-full min-h-14 py-3.5 flex items-center gap-4 text-left cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
-    >
-      <span className="min-w-0 flex-1">
-        <span title={sprint.title} className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta">{sprint.title}</span>
-        {d.linea}
-      </span>
-      <span className="shrink-0 text-sm font-semibold text-key-azul-texto group-hover:underline underline-offset-4">
-        Empezar
-      </span>
-    </button>
-    {d.elementos}
-  </li>
+    <li style={anim.style} {...d.propsFila} className={`${anim.className} ${claseFilaDetalle} ${claseCeldaTarjeta}`}>
+      <button
+        type="button"
+        onClick={onEmpezar}
+        data-origen
+        data-peso="fila"
+        aria-describedby={d.idDetalle}
+        className={claseControlTarjeta}
+      >
+        <ContenidoTarjeta
+          abierto={d.abierto}
+          icono={<IconoMateria parte={sprint.parte} />}
+          titulo={sprint.title}
+          meta={
+            <>
+              <span className="font-mono-num">{sprint.durationMinutes}</span> min ·{' '}
+              <span className="font-mono-num">{preguntas}</span> preguntas
+            </>
+          }
+          descripcion={sprint.description}
+        />
+        {d.lineaSr}
+      </button>
+      {d.elementos}
+    </li>
   );
 };
 
-/**
- * Tres datos del estudiante en celdas con borde: pruebas hechas, puntaje del último simulacro y su
- * nivel. El progreso se mide solo con el simulacro (ADR examen/0004).
- */
-export const DatosEstudiante: React.FC<{ pruebas: number; ultimoSimulacro: TestAttemptRecord | null }> = ({
-  pruebas,
-  ultimoSimulacro,
-}) => {
-  const sinNivel = ultimoSimulacro ? contestadas(ultimoSimulacro.answers) === 0 : false;
-  // [etiqueta corta (celular), etiqueta completa, valor]: en celular las tres celdas no caben con las largas.
-  const datos: [string, string, React.ReactNode][] = [
-    ['Pruebas', 'Pruebas hechas', String(pruebas)],
-    ['Simulacro', 'Último simulacro', ultimoSimulacro && !sinNivel ? String(ultimoSimulacro.scaledScore) : <SinDato />],
-    ['Nivel', 'Nivel', ultimoSimulacro ? nombreNivelDeIntento(ultimoSimulacro) : <SinDato />],
-  ];
-  return (
-  <dl className="grid grid-cols-[auto_auto_minmax(0,1fr)] sm:grid-cols-3 border-[0.8px] border-key-linea">
-    {datos.map(([corto, termino, valor]) => (
-      <div key={termino} className="px-2 min-[360px]:px-3 py-3 sm:p-4 border-l-[0.8px] border-key-linea first:border-l-0 min-w-0">
-        <dt className="text-nota min-[360px]:text-sm leading-tight text-key-texto-suave">
-          <span className="sm:hidden">{corto}</span>
-          <span className="max-sm:hidden">{termino}</span>
-        </dt>
-        <dd className={`mt-0.5 font-semibold text-key-tinta ${termino === 'Nivel' ? 'text-base sm:text-lg leading-7 sm:leading-8 break-words' : 'text-xl sm:text-2xl font-mono-num'}`}>
-          {valor}
-        </dd>
-      </div>
-    ))}
-  </dl>
-  );
+const ICONOS_MATERIA = { lectura: BookOpen, redaccion: PenLine, matematicas: Sigma } as const;
+
+/** Ícono de la materia de un sprint. */
+const IconoMateria: React.FC<{ parte: SprintConfig['parte'] }> = ({ parte }) => {
+  const Icono = ICONOS_MATERIA[parte];
+  return <Icono aria-hidden="true" strokeWidth={1.5} className="size-6" />;
 };
 
 /**

@@ -4,7 +4,6 @@ import { LogoKey } from './brand/LogoKey';
 import { RelojIsla, type SeccionReloj } from './examen/RelojIsla';
 import { etiquetaMando, mandoAria } from '../atajos/plataforma';
 import { abrirPanelAtajos } from '../atajos/eventos';
-import { BotonApariencia } from '../tema/SelectorApariencia';
 
 interface HeaderProps {
   /** En Matemáticas aparece «Fórmulas» (la hoja de referencia de la prueba). */
@@ -94,7 +93,6 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Keyboard aria-hidden="true" className="w-4 h-4" />
           </button>
-          <BotonApariencia className="max-[479px]:hidden" />
           {esMatematicas && (
             <button
               type="button"

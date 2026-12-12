@@ -9,7 +9,7 @@ import { SinDato } from './piezas';
 import { duracion, formatoFecha } from './formato';
 
 /**
- * Fila del historial (Mis resultados): la prueba, el puntaje, el nivel y «Ver solucionario»
+ * Fila del historial (Perfil): la prueba, el puntaje, el nivel y «Ver solucionario»
  * son lo esencial; la fecha, las correctas y el tiempo son el detalle (DESIGN §9).
  */
 export const FilaResultado: React.FC<{ intento: TestAttemptRecord }> = ({ intento: a }) => {

@@ -79,3 +79,6 @@ export const RESORTE_NUMERO = { stiffness: 220, damping: 28, mass: 1 } as const;
 export const RESORTE_VENTANA_IOS: Transition = { type: 'spring', visualDuration: 0.5, bounce: 0.15 };
 /** Ventana de macOS saliendo del Dock: más seca, se asienta en ~0,35-0,4 s. */
 export const RESORTE_VENTANA_MACOS: Transition = { type: 'spring', visualDuration: 0.35, bounce: 0.2 };
+
+/** Tarjeta centrada: el bloque central sube y la descripción entra. Resorte suave, apenas rebota, interrumpible. */
+export const RESORTE_TARJETA: Transition = { type: 'spring', stiffness: 420, damping: 32, mass: 1 };

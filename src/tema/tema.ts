@@ -41,6 +41,19 @@ export function guardarPreferencia(
   }
 }
 
+/**
+ * Las pantallas públicas (landing, entrada y la 404) siempre van en claro, sin importar lo
+ * guardado: la apariencia solo se elige en el perfil y rige dentro del portal y el examen.
+ * El script de `index.html` repite esta regla (rutas públicas = `/`, `/entrar` y cualquier URL
+ * que no sea del portal, del examen ni de resultados). ADR general/0010.
+ */
+const PREFIJOS_CON_TEMA = ['/inicio', '/docente', '/examen', '/resultados'];
+
+export function rutaSiempreClara(pathname: string): boolean {
+  const ruta = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return !PREFIJOS_CON_TEMA.some((p) => ruta === p || ruta.startsWith(`${p}/`));
+}
+
 export function resolverTema(preferencia: Preferencia, sistemaOscuro: boolean): Tema {
   if (preferencia === 'claro') return 'claro';
   if (preferencia === 'oscuro') return 'oscuro';
@@ -102,8 +115,13 @@ let estado: EstadoTema = { preferencia: 'automatico', tema: 'claro' };
 const oyentes = new Set<() => void>();
 let iniciado = false;
 
+function rutaActual(): string {
+  return typeof window === 'undefined' ? '/inicio' : window.location.pathname;
+}
+
 function calcular(preferencia: Preferencia): EstadoTema {
-  return { preferencia, tema: resolverTema(preferencia, sistemaPrefiereOscuro()) };
+  const tema = rutaSiempreClara(rutaActual()) ? 'claro' : resolverTema(preferencia, sistemaPrefiereOscuro());
+  return { preferencia, tema };
 }
 
 function publicar(siguiente: EstadoTema, animar: boolean): void {
@@ -111,6 +129,17 @@ function publicar(siguiente: EstadoTema, animar: boolean): void {
   estado = siguiente;
   aplicarTema(estado.tema, animar && cambioTema);
   oyentes.forEach((o) => o());
+}
+
+/**
+ * Al navegar: en las rutas públicas queda claro y en el resto vuelve la preferencia guardada.
+ * El cambio por ruta es instantáneo (sin fundido); el fundido es solo para cuando la persona elige.
+ */
+export function aplicarTemaDeRuta(): void {
+  if (!iniciado) return;
+  const siguiente = calcular(estado.preferencia);
+  if (siguiente.tema === estado.tema) return;
+  publicar(siguiente, false);
 }
 
 export function obtenerEstado(): EstadoTema {

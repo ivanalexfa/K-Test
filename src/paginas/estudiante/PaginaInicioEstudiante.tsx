@@ -7,16 +7,15 @@ import { useEmpezarExamen } from '../../estado/useEmpezarExamen';
 import { rutas } from '../../rutas';
 import {
   BloqueSimulacro,
-  DatosEstudiante,
   EncabezadoBloque,
   FilaIntento,
   FilaSprint,
   TituloPagina,
   Vacio,
 } from '../../components/estudiante/piezas';
+import { CuadriculaTarjetas } from '../../components/estudiante/Tarjeta';
 import { FilaMaterialInicio } from '../../components/estudiante/FilasMaterial';
-import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
-import { textoMeta, ultimoSimulacro } from '../../estado/puntaje';
+import { nombreNivelDeIntento, textoMeta, ultimoSimulacro } from '../../estado/puntaje';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { useEntradaLista } from '../../hooks/useEntradaLista';
 
@@ -54,7 +53,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
               titulo="Sprints por materia"
               enlace={{ texto: 'Ver todos', ruta: rutas.pruebas }}
             />
-            <ul className="mt-2">
+            <CuadriculaTarjetas className="mt-4 grid-cols-2 lg:grid-cols-4">
               {SPRINTS_CATALOG.slice(0, 4).map((sprint, i) => (
                 <FilaSprint
                   key={sprint.id}
@@ -63,7 +62,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
                   onEmpezar={() => empezar(sprint.mode, sprint)}
                 />
               ))}
-            </ul>
+            </CuadriculaTarjetas>
           </section>
         </div>
 
@@ -73,17 +72,19 @@ export const PaginaInicioEstudiante: React.FC = () => {
             <EncabezadoBloque
               id="inicio-resultados"
               titulo="Mis resultados"
-              enlace={{ texto: 'Ver historial', ruta: rutas.misResultados }}
+              enlace={{ texto: 'Ver perfil', ruta: rutas.perfil }}
             />
             <div className="mt-4">
-              <DatosEstudiante pruebas={mios.length} ultimoSimulacro={simulacro} />
-            </div>
-            <div className="mt-3">
-              <EscalaNiveles puntaje={simulacro ? simulacro.scaledScore : null} compacta />
-              <p className="mt-2 text-sm text-key-texto">
-                {simulacro
-                  ? textoMeta(simulacro.scaledScore)
-                  : 'Haz el simulacro para conocer tu nivel.'}
+              <p className="text-2xl font-semibold leading-8 text-key-tinta" data-nivel-inicio>
+                {simulacro ? nombreNivelDeIntento(simulacro) : 'Aún sin nivel'}
+                {simulacro && (
+                  <span className="ml-2 text-base font-normal text-key-texto-suave">
+                    <span className="font-mono-num">{simulacro.scaledScore}</span> puntos
+                  </span>
+                )}
+              </p>
+              <p className="mt-1 text-sm text-key-texto">
+                {simulacro ? textoMeta(simulacro.scaledScore) : 'Haz el simulacro para conocer tu nivel.'}
               </p>
             </div>
             {mios.length === 0 ? (
@@ -109,11 +110,11 @@ export const PaginaInicioEstudiante: React.FC = () => {
                 <Vacio texto="Tus docentes todavía no han publicado material." />
               </div>
             ) : (
-              <ul className="mt-2">
-                {materiales.slice(0, 3).map((m, i) => (
+              <CuadriculaTarjetas className="mt-4 grid-cols-2">
+                {materiales.slice(0, 2).map((m, i) => (
                   <FilaMaterialInicio key={m.id} material={m} entrada={{ entrando, indice: i }} />
                 ))}
-              </ul>
+              </CuadriculaTarjetas>
             )}
           </section>
         </div>

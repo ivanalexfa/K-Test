@@ -93,23 +93,19 @@ test.describe('Accesibilidad (axe, WCAG AA)', () => {
     }
   });
 
-  test('landing y acceso en modo oscuro', async ({ page }) => {
+  test('landing y acceso siguen claros aunque esté guardado Oscuro', async ({ page }) => {
     await page.addInitScript(() => window.localStorage.setItem('ktest_tema', 'oscuro'));
     for (const ruta of ['/', '/entrar', '/no-existe']) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro');
-      if (ruta === '/') {
-        // Con todas las respuestas abiertas, para medir también la tabla, el mapa y los puntajes.
-        for (const b of await page.locator('button[aria-controls^="respuesta-"]').all()) await b.click();
-      }
-      expect(await revisar(page), `${ruta} (oscuro)`).toEqual([]);
+      await expect(page.locator('html')).toHaveAttribute('data-tema', 'claro');
+      expect(await revisar(page), `${ruta} (claro forzado)`).toEqual([]);
     }
   });
 
   test('portal del estudiante', async ({ page }) => {
     await entrarComo(page, 'stu-1');
-    for (const ruta of ['/inicio', '/inicio/pruebas', '/inicio/material', '/inicio/resultados']) {
+    for (const ruta of ['/inicio', '/inicio/pruebas', '/inicio/material', '/inicio/perfil']) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       expect(await revisar(page), ruta).toEqual([]);
@@ -154,7 +150,7 @@ test.describe('Accesibilidad en modo oscuro (axe, WCAG AA)', () => {
 
   test('portal del estudiante', async ({ page }) => {
     await entrarComo(page, 'stu-1');
-    for (const ruta of ['/inicio', '/inicio/pruebas', '/inicio/material', '/inicio/resultados']) {
+    for (const ruta of ['/inicio', '/inicio/pruebas', '/inicio/material', '/inicio/perfil']) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro');

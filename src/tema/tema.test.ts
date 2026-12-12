@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   CLAVE_TEMA,
   aplicarTema,
+  aplicarTemaDeRuta,
   elegirPreferencia,
   guardarPreferencia,
   iniciarTema,
@@ -9,6 +10,7 @@ import {
   obtenerEstado,
   reiniciarTemaParaPruebas,
   resolverTema,
+  rutaSiempreClara,
 } from './tema';
 
 function almacenFalso(inicial: Record<string, string> = {}) {
@@ -61,6 +63,7 @@ describe('aplicar el tema en la página', () => {
 
   beforeEach(() => {
     localStorage.clear();
+    window.history.pushState({}, '', '/inicio'); // el portal respeta la preferencia
     document.head.innerHTML = '<meta name="theme-color" content="#ffffff">';
     document.documentElement.removeAttribute('data-tema');
     oscuroDelSistema = false;
@@ -79,7 +82,10 @@ describe('aplicar el tema en la página', () => {
     );
     reiniciarTemaParaPruebas();
   });
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    window.history.pushState({}, '', '/');
+  });
 
   it('pone data-tema, color-scheme y theme-color', () => {
     aplicarTema('oscuro', false);
@@ -125,6 +131,64 @@ describe('aplicar el tema en la página', () => {
     aplicarTema('claro');
     expect(vt).toHaveBeenCalledTimes(1);
     expect(document.documentElement.dataset.tema).toBe('claro');
+    delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
+  });
+});
+
+describe('rutaSiempreClara', () => {
+  it('la landing, la entrada y cualquier ruta desconocida van siempre en claro', () => {
+    for (const ruta of ['/', '/entrar', '/entrar/', '/no-existe', '/inicioo', '/examenes', '/docentes/x']) {
+      expect(rutaSiempreClara(ruta), ruta).toBe(true);
+    }
+  });
+  it('el portal, el examen y los resultados respetan la preferencia', () => {
+    for (const ruta of ['/inicio', '/inicio/', '/inicio/perfil', '/docente', '/docente/estudiantes/stu-1', '/examen/simulacro', '/resultados/att-1']) {
+      expect(rutaSiempreClara(ruta), ruta).toBe(false);
+    }
+  });
+});
+
+describe('tema por ruta', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.head.innerHTML = '<meta name="theme-color" content="#ffffff">';
+    document.documentElement.removeAttribute('data-tema');
+    vi.stubGlobal('matchMedia', vi.fn((q: string) => ({ matches: false, media: q, addEventListener: () => {} })));
+    reiniciarTemaParaPruebas();
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    window.history.pushState({}, '', '/');
+  });
+
+  it('con Oscuro guardado, la landing queda clara y al entrar al portal vuelve el oscuro', () => {
+    localStorage.setItem(CLAVE_TEMA, 'oscuro');
+    window.history.pushState({}, '', '/');
+    iniciarTema();
+    expect(document.documentElement.dataset.tema).toBe('claro');
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#ffffff');
+    expect(obtenerEstado()).toEqual({ preferencia: 'oscuro', tema: 'claro' });
+
+    window.history.pushState({}, '', '/inicio/perfil');
+    aplicarTemaDeRuta();
+    expect(document.documentElement.dataset.tema).toBe('oscuro');
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#0b0b0c');
+
+    window.history.pushState({}, '', '/entrar');
+    aplicarTemaDeRuta();
+    expect(document.documentElement.dataset.tema).toBe('claro');
+  });
+
+  it('cambiar por ruta no usa View Transition', () => {
+    const vt = vi.fn((fn: () => void) => fn());
+    (document as unknown as { startViewTransition: typeof vt }).startViewTransition = vt;
+    localStorage.setItem(CLAVE_TEMA, 'oscuro');
+    window.history.pushState({}, '', '/inicio');
+    iniciarTema();
+    window.history.pushState({}, '', '/');
+    aplicarTemaDeRuta();
+    expect(document.documentElement.dataset.tema).toBe('claro');
+    expect(vt).not.toHaveBeenCalled();
     delete (document as unknown as { startViewTransition?: unknown }).startViewTransition;
   });
 });

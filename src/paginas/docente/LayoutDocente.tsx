@@ -32,6 +32,7 @@ export const LayoutDocente: React.FC = () => {
         inicio={rutas.docente}
         nombre={usuario.name}
         detalle="Docente"
+        conApariencia
         onSalir={() => {
           salir();
           navigate(rutas.entrar, { replace: true });

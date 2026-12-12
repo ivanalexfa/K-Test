@@ -7,6 +7,7 @@ import { claseFilaDetalle, useDetalleFila } from '../detalle/DetalleFila';
 import { BotonVista, EnlaceVista } from '../detalle/AccionesVista';
 import { entradaFila } from '../../hooks/useEntradaLista';
 import { MATERIA } from './formato';
+import { ContenidoTarjeta, claseCeldaTarjeta, claseControlTarjeta } from './Tarjeta';
 
 /**
  * Filas de material con detalle progresivo (DESIGN §9): el título es lo esencial; la materia,
@@ -15,6 +16,15 @@ import { MATERIA } from './formato';
 
 function extension(nombre: string): string {
   return (nombre.split('.').pop() || 'archivo').toUpperCase();
+}
+
+/** Línea de datos de la tarjeta: los minutos de lectura (la materia va en el detalle). */
+function metaMaterial(m: StudyMaterial): React.ReactNode {
+  return (
+    <>
+      <span className="font-mono-num">{m.readingTimeMinutes}</span> min de lectura
+    </>
+  );
 }
 
 function useDetalleMaterial(m: StudyMaterial, abrir: React.ReactNode | ((cerrarYa: () => void) => React.ReactNode)) {
@@ -53,24 +63,22 @@ export const FilaMaterialInicio: React.FC<{ material: StudyMaterial; entrada: { 
     </EnlaceVista>
   ));
   return (
-    <li
-      style={anim.style}
-      {...d.propsFila}
-      className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-linea last:border-b-0`}
-    >
+    <li style={anim.style} {...d.propsFila} className={`${anim.className} ${claseFilaDetalle} ${claseCeldaTarjeta}`}>
       <Link
         to={rutas.materialDe(m.id)}
         data-origen
+        data-peso="fila"
         aria-describedby={d.idDetalle}
-        className="group min-h-14 py-3 flex items-start gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
+        className={claseControlTarjeta}
       >
-        <FileText aria-hidden="true" strokeWidth={1.5} className="mt-0.5 h-5 w-5 shrink-0 text-key-azul-texto" />
-        <span className="min-w-0 flex-1">
-          <span className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
-            {m.title}
-          </span>
-          {d.linea}
-        </span>
+        <ContenidoTarjeta
+          abierto={d.abierto}
+          icono={<FileText aria-hidden="true" strokeWidth={1.5} className="size-6" />}
+          titulo={m.title}
+          meta={metaMaterial(m)}
+          descripcion={m.summary}
+        />
+        {d.lineaSr}
       </Link>
       {d.elementos}
     </li>
@@ -96,25 +104,30 @@ export const FilaMaterialLista: React.FC<{
     </BotonVista>
   ));
   return (
-    <li
-      style={anim.style}
-      {...d.propsFila}
-      className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-linea last:border-b-0`}
-    >
+    <li style={anim.style} {...d.propsFila} className={`${anim.className} ${claseFilaDetalle} ${claseCeldaTarjeta}`}>
       <button
         type="button"
         aria-current={activo ? 'true' : undefined}
         aria-describedby={d.idDetalle}
         onClick={onAbrir}
-        className={`w-full text-left px-5 sm:px-6 py-4 min-h-14 cursor-pointer pulsa-celda border-l-4
-          focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul
-          ${activo ? 'bg-key-gris-claro border-key-azul' : 'border-transparent hover:bg-key-gris-claro'}`}
+        data-peso="fila"
+        className={`${claseControlTarjeta} ${activo ? 'bg-key-gris-claro' : ''}`}
       >
-        <span className="flex items-start gap-2 text-base font-semibold text-key-tinta">
-          <span className="min-w-0 flex-1">{m.title}</span>
-          {m.attachmentName && <Paperclip aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-key-texto-suave" />}
-        </span>
-        {d.linea}
+        <ContenidoTarjeta
+          abierto={d.abierto}
+          icono={
+            m.attachmentName ? (
+              <Paperclip aria-hidden="true" strokeWidth={1.5} className="size-6" />
+            ) : (
+              <FileText aria-hidden="true" strokeWidth={1.5} className="size-6" />
+            )
+          }
+          titulo={m.title}
+          meta={metaMaterial(m)}
+          descripcion={m.summary}
+          activo={activo}
+        />
+        {d.lineaSr}
       </button>
       {d.elementos}
     </li>

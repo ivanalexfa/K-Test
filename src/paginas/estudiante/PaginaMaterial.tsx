@@ -5,6 +5,7 @@ import { useSesion } from '../../estado/useSesion';
 import { LatexRenderer } from '../../components/LatexRenderer';
 import { Pastilla, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { FilaMaterialLista } from '../../components/estudiante/FilasMaterial';
+import { CuadriculaTarjetas } from '../../components/estudiante/Tarjeta';
 import { MATERIA } from '../../components/estudiante/formato';
 import type { SectionType, StudyMaterial } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
@@ -108,7 +109,8 @@ export const PaginaMaterial: React.FC = () => {
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] border-[0.8px] border-key-linea">
-          <ul aria-label="Materiales" className="min-w-0 lg:border-r-[0.8px] border-key-linea">
+          <div className="min-w-0 p-5 sm:p-6 lg:border-r-[0.8px] border-key-linea">
+          <CuadriculaTarjetas etiqueta="Materiales">
             {visibles.map((m, i) => (
               <FilaMaterialLista
                 key={m.id}
@@ -118,7 +120,8 @@ export const PaginaMaterial: React.FC = () => {
                 entrada={{ entrando, indice: i }}
               />
             ))}
-          </ul>
+          </CuadriculaTarjetas>
+          </div>
 
           {abierto && (
             <article

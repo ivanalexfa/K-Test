@@ -16,9 +16,11 @@ Soham quiere un modo oscuro que se adapte al dispositivo y que se pueda cambiar 
 - La preferencia se guarda en el navegador (`localStorage`, clave `ktest_tema`).
 - Un script pequeño en `index.html` pone `data-tema` en `<html>` antes del primer pintado, así no hay parpadeo de tema claro.
 
-**Dónde se cambia:** un botón de sol y luna en el encabezado del portal (junto a «Salir»), de la landing, del acceso, del examen y de los resultados. Abre el selector «Apariencia» con miniaturas de cada opción: un panel en computadora y una hoja en el celular.
+**Dónde se cambia** (actualizado el 2026-12-12, ADR estudiante/0002): solo en el **perfil del estudiante** (`/inicio/perfil`), en la sección «Apariencia» con miniaturas de cada opción. Ya no hay botón en la landing, el acceso, el encabezado del estudiante, el examen ni los resultados. El portal del docente conserva el botón compacto (sol y luna) con un panel en computadora y una hoja en el celular, hasta que tenga un perfil.
 
-**Al cambiar:** un fundido corto con View Transitions donde existan; si no, el cambio es instantáneo. Con «reducir movimiento» no hay animación. `color-scheme` y `theme-color` cambian con el tema, así que la barra del celular, las barras de scroll y los controles del navegador combinan.
+**Dónde rige:** el portal, el examen y los resultados respetan la preferencia. **La landing, `/entrar` y la 404 siempre van en claro**, sin importar lo guardado (`rutaSiempreClara` en `src/tema/tema.ts`, repetida en el script de `index.html`). Al navegar entre la parte pública y el portal, el tema se vuelve a aplicar al instante, sin fundido; la preferencia guardada no se borra.
+
+**Al cambiar por elección:** un fundido corto con View Transitions donde existan; si no, el cambio es instantáneo. Con «reducir movimiento» no hay animación. `color-scheme` y `theme-color` cambian con el tema, así que la barra del celular, las barras de scroll y los controles del navegador combinan.
 
 **Paleta:** Key es negro, blanco y azul, así que se invierten los neutros y el azul se queda.
 - Los nombres de los tokens no cambian (`key-blanco`, `key-negro`, `key-texto`…). Solo cambia su valor bajo `html[data-tema="oscuro"]`, así que casi todas las pantallas funcionan sin tocarlas.
@@ -50,4 +52,4 @@ Se descartó solo lo que choca con la marca: barras translúcidas con desenfoque
 
 - Toda pantalla nueva debe usar tokens. Un color fijo (`#hex`, `bg-white`) se ve mal en oscuro.
 - Para un ajuste solo de oscuro está la variante `oscuro:` de Tailwind.
-- La revisión de accesibilidad (axe) corre en los dos temas (`e2e/accesibilidad.spec.ts`), y `e2e/tema.spec.ts` revisa el selector, la persistencia y el cambio en vivo.
+- La revisión de accesibilidad (axe) corre en los dos temas (`e2e/accesibilidad.spec.ts`), y `e2e/tema.spec.ts` revisa el selector en el perfil, la persistencia, el cambio en vivo y que las pantallas públicas sigan claras.

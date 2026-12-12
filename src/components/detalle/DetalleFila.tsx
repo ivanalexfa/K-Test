@@ -108,6 +108,17 @@ export function useDetalleFila({ titulo, resumen, descripcion, datos, acciones }
     </span>
   );
 
+  /**
+   * Versión de `linea` para las tarjetas centradas: el detalle completo (resumen y descripción)
+   * solo para lectores de pantalla; lo visible lo dibuja la propia tarjeta.
+   */
+  const lineaSr = (
+    <span id={idDetalle} className="sr-only">
+      {resumen}
+      {descripcion && <>. {descripcion}</>}
+    </span>
+  );
+
   const elementos = (
     <>
       <button
@@ -150,5 +161,6 @@ export function useDetalleFila({ titulo, resumen, descripcion, datos, acciones }
     </>
   );
 
-  return { idDetalle, propsFila, linea, elementos };
+  /** `abierto`: el cursor lleva el tiempo de intención encima, o el foco del teclado está dentro. */
+  return { idDetalle, propsFila, linea, lineaSr, elementos, abierto: pasando || conFoco };
 }

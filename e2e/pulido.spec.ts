@@ -8,11 +8,14 @@ test.describe('Pulido de diseño', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/inicio');
       await expect(page.getByRole('heading', { level: 2, name: 'Mis resultados' })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready); // con la fuente de respaldo el texto mide distinto
       const desbordados = await page.evaluate(() =>
         [...document.querySelectorAll('main *')]
           .filter((el) => {
             if (el.closest('.sr-only')) return false;
             const h = el as HTMLElement;
+            // El texto recortado a propósito (line-clamp) se corta dentro de su caja: no se sale.
+            if (getComputedStyle(h).webkitLineClamp !== 'none') return false;
             if (h.scrollWidth <= h.clientWidth + 1) return false;
             const overflow = getComputedStyle(h).overflowX;
             return overflow !== 'auto' && overflow !== 'scroll';
@@ -27,7 +30,7 @@ test.describe('Pulido de diseño', () => {
     test.skip(info.project.name !== 'movil', 'Solo en el proyecto móvil');
     await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
     await page.goto('/inicio');
-    for (const nombre of ['Ver todos', 'Ver historial', 'Ver todo']) {
+    for (const nombre of ['Ver todos', 'Ver perfil', 'Ver todo']) {
       const caja = await page.getByRole('link', { name: nombre, exact: true }).boundingBox();
       expect(caja?.height ?? 0, nombre).toBeGreaterThanOrEqual(44);
     }

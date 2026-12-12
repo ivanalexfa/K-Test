@@ -65,7 +65,9 @@ test.describe('Salir del formulario con cambios sin guardar', () => {
   test.beforeEach(async ({ page }) => {
     await entrarComo(page, 'tch-1');
     await page.goto('/docente/material/nuevo');
+    await esperarPantallaLista(page);
     await page.getByLabel('Título').fill('Borrador sin guardar');
+    await esperarAvisoSalidaListo(page);
   });
 
   test('un enlace del menú pregunta; «Seguir editando» se queda y «Salir sin guardar» navega', async ({ page }) => {
