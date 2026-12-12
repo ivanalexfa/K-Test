@@ -7,7 +7,8 @@ const barra = (page: Page) =>
   page.evaluate(() => document.querySelector('meta[name="theme-color"]')?.getAttribute('content'));
 
 async function abrirApariencia(page: Page) {
-  await page.getByRole('button', { name: /^Apariencia/ }).click();
+  // La landing también lo tiene al pie (y solo ahí en 320 px): el primero visible es el del encabezado.
+  await page.getByRole('button', { name: /^Apariencia/ }).first().click();
   await expect(page.getByRole('radiogroup', { name: 'Apariencia' })).toBeVisible();
 }
 

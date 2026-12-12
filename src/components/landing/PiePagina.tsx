@@ -1,5 +1,6 @@
 import React from 'react';
 import { LogoKey } from '../brand/LogoKey';
+import { BotonApariencia } from '../../tema/SelectorApariencia';
 
 /** Pie de la landing: gris de Key, logo, enlaces útiles y redes oficiales. */
 const ENLACES = [
@@ -60,10 +61,14 @@ export const PiePagina: React.FC = () => (
       </nav>
     </div>
     <div className="border-t-[0.8px] border-key-linea/30">
-      <p className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-6 text-sm text-key-texto">
-        © {ANIO} Key Institute. <span className="whitespace-nowrap">K-Test</span> es la plataforma de práctica de la PAA
-        de Key Institute.
-      </p>
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-6 flex items-center justify-between gap-4">
+        <p className="text-sm text-key-texto">
+          © {ANIO} Key Institute. <span className="whitespace-nowrap">K-Test</span> es la plataforma de práctica de la PAA
+          de Key Institute.
+        </p>
+        {/* Apariencia también al pie, como en los sitios de Apple (y la única en teléfonos de 320 px). */}
+        <BotonApariencia className="shrink-0" />
+      </div>
     </div>
   </footer>
 );

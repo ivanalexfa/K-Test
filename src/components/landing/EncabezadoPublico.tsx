@@ -26,7 +26,8 @@ export const EncabezadoPublico: React.FC<{ accion?: boolean }> = ({ accion = tru
         </span>
       </Link>
       <div className="flex items-center gap-2 max-[379px]:gap-1.5 sm:gap-3">
-        <BotonApariencia />
+        {/* Bajo 380 px no cabe junto al logo y «Empezar»: ahí vive en el pie, como en los sitios de Apple. */}
+        <BotonApariencia className="max-[379px]:hidden" />
         {accion && (
           <BotonPastilla to={rutas.entrar} origen flecha className="max-[379px]:px-3">
             <span className="sm:hidden">Empezar</span>
