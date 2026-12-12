@@ -92,7 +92,7 @@ test.describe('Examen y resultados', () => {
   test('a 320 px el examen y el solucionario caben en la pantalla', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/examen/sprint-m1');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     expect(await nadaSeSale(page), 'examen').toEqual({ desborde: 0, fuera: 0 });
 

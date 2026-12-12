@@ -25,6 +25,7 @@
    | `/examen/:clave` | Examen en curso (`simulacro`, `lectura`, `matematicas` o id de sprint) | Estudiante |
    | `/resultados/:intentoId` | Resultado y solucionario | Ambos |
    | `/docente` | Portal del docente | Docente |
+   | `*` | Página no encontrada, desde el 11 de diciembre (ADR [0006](0006-pagina-404-propia.md)); antes redirigía a `/` | Todos |
 
 2. **Rutas protegidas por rol** (`RequiereSesion`): sin sesión, a `/entrar`, y después de entrar vuelve a la página que pidió; con otro rol, a la pantalla de su rol.
 3. **El estado sale de `App.tsx` a dos contextos** en `src/estado/`:

@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Clock } from 'lucide-react';
+import { entradaFila } from '../../hooks/useEntradaLista';
 import type { SprintConfig, TestAttemptRecord } from '../../types/exam';
 import { formatoFecha } from './formato';
 import { parteDe, simulacro } from '../../estado/banco';
-import { nivelDe, puntajeDeIntento } from '../../estado/puntaje';
+import { contestadas, nombreNivelDeIntento, puntajeDeIntento } from '../../estado/puntaje';
 import { rutas } from '../../rutas';
 
 /**
@@ -31,7 +32,7 @@ export const Pastilla: React.FC<
       {...resto}
       className={`inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap cursor-pointer
         transition-[background-color,transform] duration-200 ease-key motion-safe:active:scale-[0.97]
-        disabled:opacity-60 disabled:cursor-not-allowed ${grande ? 'h-[52px] px-8 text-[17px]' : 'h-10 px-5 text-sm'}
+        disabled:opacity-60 disabled:cursor-not-allowed ${grande ? 'h-[52px] px-8 text-boton-grande' : 'h-(--size-control) px-5 text-sm'}
         ${estilos} ${anilloFoco} ${className}`}
     >
       {children}
@@ -47,7 +48,7 @@ export const TituloPagina: React.FC<{ titulo: string; apoyo?: string; accion?: R
 }) => (
   <div className="flex flex-wrap items-end justify-between gap-4">
     <div>
-      <h1 className="text-key-tinta font-semibold text-[28px] leading-9 sm:text-[32px] sm:leading-10 tracking-[-0.01em]">
+      <h1 className="text-key-tinta font-semibold text-h1-movil sm:text-h1 tracking-[-0.01em]">
         {titulo}
       </h1>
       {apoyo && <p className="mt-1 text-key-texto text-base sm:text-lg">{apoyo}</p>}
@@ -72,7 +73,7 @@ export const EncabezadoBloque: React.FC<{
       {enlace && (
         <Link
           to={enlace.ruta}
-          className={`inline-flex items-center gap-1 text-sm font-semibold text-key-azul hover:underline underline-offset-4 rounded-sm ${anilloFoco}`}
+          className={`inline-flex items-center gap-1 min-h-11 -my-3 text-sm font-semibold text-key-azul hover:underline underline-offset-4 rounded-sm ${anilloFoco}`}
         >
           {enlace.texto}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -105,7 +106,7 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
       <p className="mt-3 text-base">
         Lectura, Redacción y Matemáticas ·{' '}
         <span className="font-mono-num">
-          {minutos} min · {preguntas} preguntas
+          {minutos}&nbsp;min · {preguntas} preguntas
         </span>
       </p>
       <Pastilla variante="blanca" grande className="mt-6" onClick={onEmpezar}>
@@ -116,19 +117,23 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
 };
 
 /** Fila de un sprint: nombre, materia y minutos, con «Empezar» a un clic. */
-export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void; detalle?: boolean }> = ({
-  sprint,
-  onEmpezar,
-  detalle = false,
-}) => (
-  <li className="border-b-[0.8px] border-key-negro last:border-b-0">
+export const FilaSprint: React.FC<{
+  sprint: SprintConfig;
+  onEmpezar: () => void;
+  detalle?: boolean;
+  /** Entrada escalonada de la primera carga (useEntradaLista); sin ella, la fila aparece quieta. */
+  entrada?: { entrando: boolean; indice: number };
+}> = ({ sprint, onEmpezar, detalle = false, entrada }) => {
+  const anim = entrada ? entradaFila(entrada.entrando, entrada.indice) : { className: '' };
+  return (
+  <li style={anim.style} className={`${anim.className} border-b-[0.8px] border-key-negro last:border-b-0`}>
     <button
       type="button"
       onClick={onEmpezar}
       className="group w-full py-3.5 flex items-center gap-4 text-left cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-medium text-key-tinta">{sprint.title}</span>
+        <span title={sprint.title} className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta">{sprint.title}</span>
         {detalle && (
           <span className="mt-1 block text-sm text-key-texto line-clamp-2">{sprint.description}</span>
         )}
@@ -137,7 +142,7 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1">
             <Clock aria-hidden="true" className="h-3.5 w-3.5" />
-            <span className="font-mono-num">{sprint.durationMinutes} min</span>
+            <span className="font-mono-num">{sprint.durationMinutes}&nbsp;min</span>
           </span>
           <span aria-hidden="true">·</span>
           <span>
@@ -150,7 +155,8 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
       </span>
     </button>
   </li>
-);
+  );
+};
 
 /**
  * Tres datos del estudiante en celdas con borde: pruebas hechas, puntaje del último simulacro y su
@@ -159,22 +165,30 @@ export const FilaSprint: React.FC<{ sprint: SprintConfig; onEmpezar: () => void;
 export const DatosEstudiante: React.FC<{ pruebas: number; ultimoSimulacro: TestAttemptRecord | null }> = ({
   pruebas,
   ultimoSimulacro,
-}) => (
-  <dl className="grid grid-cols-3 border-[0.8px] border-key-negro">
-    {[
-      ['Pruebas', String(pruebas)],
-      ['Simulacro', ultimoSimulacro ? String(ultimoSimulacro.scaledScore) : '—'],
-      ['Nivel', ultimoSimulacro ? nivelDe(ultimoSimulacro.scaledScore).nombre : '—'],
-    ].map(([termino, valor]) => (
-      <div key={termino} className="p-3 sm:p-4 border-l-[0.8px] border-key-negro first:border-l-0 min-w-0">
-        <dt className="text-xs sm:text-sm text-key-texto-suave truncate">{termino}</dt>
-        <dd className={`mt-0.5 font-semibold text-key-tinta ${termino === 'Nivel' ? 'text-base sm:text-lg leading-7 sm:leading-8' : 'text-xl sm:text-2xl font-mono-num'}`}>
+}) => {
+  const sinNivel = ultimoSimulacro ? contestadas(ultimoSimulacro.answers) === 0 : false;
+  // [etiqueta corta (celular), etiqueta completa, valor]: en celular las tres celdas no caben con las largas.
+  const datos: [string, string, React.ReactNode][] = [
+    ['Pruebas', 'Pruebas hechas', String(pruebas)],
+    ['Simulacro', 'Último simulacro', ultimoSimulacro && !sinNivel ? String(ultimoSimulacro.scaledScore) : <SinDato />],
+    ['Nivel', 'Nivel', ultimoSimulacro ? nombreNivelDeIntento(ultimoSimulacro) : <SinDato />],
+  ];
+  return (
+  <dl className="grid grid-cols-[auto_auto_minmax(0,1fr)] sm:grid-cols-3 border-[0.8px] border-key-negro">
+    {datos.map(([corto, termino, valor]) => (
+      <div key={termino} className="px-2 min-[360px]:px-3 py-3 sm:p-4 border-l-[0.8px] border-key-negro first:border-l-0 min-w-0">
+        <dt className="text-nota min-[360px]:text-sm leading-tight text-key-texto-suave">
+          <span className="sm:hidden">{corto}</span>
+          <span className="max-sm:hidden">{termino}</span>
+        </dt>
+        <dd className={`mt-0.5 font-semibold text-key-tinta ${termino === 'Nivel' ? 'text-base sm:text-lg leading-7 sm:leading-8 break-words' : 'text-xl sm:text-2xl font-mono-num'}`}>
           {valor}
         </dd>
       </div>
     ))}
   </dl>
-);
+  );
+};
 
 /** Fila de un intento: abre su resultado y solucionario. */
 export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento }) => (
@@ -184,7 +198,7 @@ export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento 
       className="group py-3 flex items-center gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
+        <span className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
           {intento.modeTitle}
         </span>
         <span className="block text-sm text-key-texto-suave">
@@ -200,6 +214,14 @@ export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento 
   </li>
 );
 
+/** Celda sin dato: se ve «—», y el lector de pantalla dice «Sin dato» en vez de omitirla o leer «raya». */
+export const SinDato: React.FC = () => (
+  <>
+    <span aria-hidden="true">—</span>
+    <span className="sr-only">Sin dato</span>
+  </>
+);
+
 /** Estado vacío dentro de un bloque: una invitación a actuar, no una disculpa. */
 export const Vacio: React.FC<{ texto: string; accion?: React.ReactNode }> = ({ texto, accion }) => (
   <div className="bg-key-gris-claro p-5">
@@ -211,13 +233,14 @@ export const Vacio: React.FC<{ texto: string; accion?: React.ReactNode }> = ({ t
 /** Puntaje y nivel de un intento; en un sprint, el nivel es un estimado del tema. */
 export const NivelDeIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento }) => {
   const { puntaje, estimado } = puntajeDeIntento(intento);
+  const sinRespuestas = contestadas(intento.answers) === 0;
   return (
     <span className="shrink-0 text-right">
-      {!estimado && <span className="block text-lg font-semibold text-key-tinta font-mono-num">{puntaje}</span>}
+      {!estimado && !sinRespuestas && <span className="block text-lg font-semibold text-key-tinta font-mono-num">{puntaje}</span>}
       <span className={`block text-sm ${estimado ? 'font-semibold text-key-tinta' : 'text-key-texto-suave'}`}>
-        {nivelDe(puntaje).nombre}
+        {nombreNivelDeIntento(intento)}
       </span>
-      {estimado && <span className="block text-xs text-key-texto-suave">estimado del tema</span>}
+      {estimado && !sinRespuestas && <span className="block text-sm text-key-texto-suave">estimado del tema</span>}
     </span>
   );
 };

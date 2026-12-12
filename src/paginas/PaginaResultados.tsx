@@ -8,6 +8,7 @@ import { apiFetchAttemptById } from '../services/api';
 import { preguntasDeIntento, preguntasDelExamen } from '../estado/banco';
 import { rutas } from '../rutas';
 import type { TestAttemptRecord } from '../types/exam';
+import { useTituloPagina } from '../hooks/useTituloPagina';
 
 /**
  * Resultados y solucionario de un intento: /resultados/<id>.
@@ -17,6 +18,7 @@ import type { TestAttemptRecord } from '../types/exam';
  * `/resultados/ultimo` muestra el examen recién entregado si no se pudo guardar.
  */
 export const PaginaResultados: React.FC = () => {
+  useTituloPagina('Resultado');
   const { intentoId = '' } = useParams();
   const { usuario, intentos } = useSesion();
   const { ultimoResultado } = useExamen();
@@ -30,6 +32,7 @@ export const PaginaResultados: React.FC = () => {
       else navigate(rutas.docente);
     } else navigate(rutas.misResultados);
   };
+  const etiquetaVolver = usuario?.role === 'teacher' ? 'Volver' : 'Volver a mis resultados';
 
   const esElUltimo =
     ultimoResultado &&
@@ -66,12 +69,13 @@ export const PaginaResultados: React.FC = () => {
         answers={ultimoResultado.respuestas}
         attemptRecord={ultimoResultado.intento}
         onBackToPortal={volver}
+        etiquetaVolver={etiquetaVolver}
       />
     );
   }
 
   if (debeBuscarRemoto && remoto?.id !== intentoId) {
-    return <Cargando />;
+    return <Cargando mensaje="Cargando tu resultado…" />;
   }
 
   const intento = intentoEnMemoria ?? (remoto?.id === intentoId ? remoto.attempt ?? undefined : undefined);
@@ -83,12 +87,12 @@ export const PaginaResultados: React.FC = () => {
       <main className="min-h-dvh flex items-center justify-center bg-key-blanco px-5">
         <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-negro p-8 space-y-5 text-center">
           <h1 className="text-2xl font-semibold text-key-tinta">No encontramos este resultado</h1>
-          <p className="text-key-texto">El enlace no corresponde a ninguno de tus intentos.</p>
+          <p className="text-key-texto">Puede que el enlace sea viejo o que sea de otra cuenta.</p>
           <Link
             to={usuario?.role === 'teacher' ? rutas.docente : rutas.misResultados}
-            className="h-12 inline-flex w-full items-center justify-center rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            className="h-12 inline-flex w-full items-center justify-center rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
-            Ver mis resultados
+            {usuario?.role === 'teacher' ? 'Ir a estudiantes' : 'Ver mis resultados'}
           </Link>
         </div>
       </main>
@@ -102,6 +106,7 @@ export const PaginaResultados: React.FC = () => {
       answers={intento.answers || {}}
       attemptRecord={intento}
       onBackToPortal={volver}
+      etiquetaVolver={etiquetaVolver}
     />
   );
 };

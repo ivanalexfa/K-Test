@@ -19,7 +19,7 @@ const REDES = [
 const ANIO = new Date().getFullYear();
 
 const claseEnlace =
-  'text-key-tinta hover:underline underline-offset-4 decoration-[0.8px] rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
+  'inline-flex items-center min-h-11 -my-2 text-key-tinta hover:underline underline-offset-4 decoration-[0.8px] rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
 export const PiePagina: React.FC = () => (
   <footer className="bg-key-gris">
@@ -33,11 +33,12 @@ export const PiePagina: React.FC = () => (
 
       <nav aria-label="Key Institute">
         <h2 className="text-key-tinta font-bold text-base">Key Institute</h2>
-        <ul className="mt-4 space-y-3 text-base">
+        <ul className="mt-4 space-y-1 text-base">
           {ENLACES.map((e) => (
             <li key={e.href}>
               <a href={e.href} target="_blank" rel="noopener noreferrer" className={claseEnlace}>
                 {e.texto}
+                <span className="sr-only"> (abre en otra pestaña)</span>
               </a>
             </li>
           ))}
@@ -46,11 +47,12 @@ export const PiePagina: React.FC = () => (
 
       <nav aria-label="Redes de Key Institute">
         <h2 className="text-key-tinta font-bold text-base">Conectemos</h2>
-        <ul className="mt-4 space-y-3 text-base">
+        <ul className="mt-4 space-y-1 text-base">
           {REDES.map((r) => (
             <li key={r.href}>
               <a href={r.href} target="_blank" rel="noopener noreferrer" className={claseEnlace}>
                 {r.texto}
+                <span className="sr-only"> (abre en otra pestaña)</span>
               </a>
             </li>
           ))}
@@ -59,7 +61,7 @@ export const PiePagina: React.FC = () => (
     </div>
     <div className="border-t-[0.8px] border-key-negro/30">
       <p className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-6 text-sm text-key-texto">
-        © {ANIO} Key Institute. K-Test es la plataforma de práctica de la PAA
+        © {ANIO} Key Institute. <span className="whitespace-nowrap">K-Test</span> es la plataforma de práctica de la PAA
         de Key Institute.
       </p>
     </div>

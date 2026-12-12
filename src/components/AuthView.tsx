@@ -185,7 +185,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         await completeBackendGoogleHandshake(identity);
       } catch (err: any) {
         setError(
-          err?.message || 'El inicio de sesión con Google fue cancelado o falló.'
+          err?.message || 'No pudimos iniciar sesión con Google. Inténtalo de nuevo o entra con Microsoft.'
         );
       } finally {
         setLoadingGoogle(false);
@@ -238,7 +238,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         await completeBackendMicrosoftHandshake(identity);
       } catch (err: any) {
         setError(
-          err?.message || 'El inicio de sesión con Microsoft fue cancelado o falló.'
+          err?.message || 'No pudimos iniciar sesión con Microsoft. Inténtalo de nuevo o entra con Google.'
         );
       } finally {
         setLoadingMs(false);
@@ -268,7 +268,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
     <div className="min-h-dvh flex flex-col bg-key-negro">
       <main className="flex-1 flex items-center justify-center px-5 py-12 sm:py-16">
         <div className="w-full max-w-[460px]">
-          <div className="bg-key-blanco text-key-tinta rounded-[4px] px-5 py-8 min-[380px]:px-7 min-[380px]:py-9 sm:px-10 sm:py-11">
+          <div className="relative overflow-hidden bg-key-blanco text-key-tinta px-5 py-8 min-[380px]:px-7 min-[380px]:py-9 sm:px-10 sm:py-11">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 block h-1.5 bg-[image:var(--key-degradado)]" />
             <Link
               to={rutas.inicio}
               aria-label="K-Test, inicio"
@@ -277,7 +278,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <LogoKey theme="light" variant="mark-only" />
             </Link>
 
-            <h1 className="mt-9 text-[30px] leading-9 sm:text-[34px] sm:leading-10 font-semibold tracking-[-0.01em] text-balance">
+            <h1 className="mt-9 text-h1-movil sm:text-h1 font-semibold tracking-[-0.01em] text-balance">
               Te damos la bienvenida
             </h1>
             <p className="mt-3 text-key-texto text-base leading-[26px]">
@@ -287,7 +288,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             {error && (
               <div
                 role="alert"
-                className="mt-6 flex items-start gap-2.5 rounded-[4px] border-[0.8px] border-estado-error bg-estado-error-fondo p-3.5 text-sm text-estado-error"
+                className="mt-6 flex items-start gap-2.5 border-[0.8px] border-estado-error bg-estado-error-fondo p-3.5 text-sm text-estado-error"
               >
                 <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                 <p className="flex-1 font-medium">{error}</p>
@@ -316,7 +317,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               </button>
             </div>
 
-            <p className="mt-7 border-t-[0.8px] border-key-gris pt-5 text-sm leading-6 text-key-texto-suave">
+            <p className="mt-7 border-t-[0.8px] border-key-gris pt-5 text-sm leading-6 text-key-texto">
               ¿Eres docente? Entra con tu cuenta de Microsoft de Key (
               <span className="whitespace-nowrap">@{INSTITUTIONAL_TEACHER_DOMAINS[0]}</span>).
             </p>
@@ -324,7 +325,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
           <Link
             to={rutas.inicio}
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-key-blanco/85 hover:text-key-blanco rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-blanco"
+            className="mt-3 inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-key-blanco/85 hover:text-key-blanco rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-blanco"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             Volver al inicio
@@ -332,7 +333,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
           {/* Acceso rápido con cuentas demo: solo con VITE_ENABLE_DEMO_ACCOUNTS=true (desarrollo). */}
           {showDemoSection && (
-            <div className="mt-8 rounded-[4px] border-[0.8px] border-key-blanco/30 text-key-blanco">
+            <div className="mt-8 border-[0.8px] border-key-blanco/30 text-key-blanco">
               <button
                 type="button"
                 aria-expanded={demoPanelOpen}
@@ -358,11 +359,11 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold">{u.name}</span>
-                          <span className="block truncate text-xs text-key-blanco/70">
+                          <span className="block truncate text-sm text-key-blanco/70">
                             {u.role === 'teacher' ? 'Docente' : 'Estudiante'} · {u.cohort}
                           </span>
                         </span>
-                        <span className="text-xs font-semibold shrink-0">Entrar</span>
+                        <span className="text-sm font-semibold shrink-0">Entrar</span>
                       </button>
                     </li>
                   ))}
@@ -379,7 +380,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         {...({ closedby: 'any' } as any)}
         aria-labelledby={msDialogTitleId}
         onClose={() => setIsMsSimModalOpen(false)}
-        className="paa-dialog w-[94vw] max-w-md rounded-[4px] overflow-hidden"
+        className="paa-dialog w-[94vw] max-w-md overflow-hidden"
       >
         <div className="bg-key-blanco text-key-tinta">
           <div className="px-6 py-4 border-b-[0.8px] border-key-gris flex items-center justify-between">
@@ -396,7 +397,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               type="button"
               onClick={() => msDialogRef.current?.close()}
               aria-label="Cerrar ventana de Microsoft"
-              className="p-1.5 rounded-full text-key-texto-suave hover:text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
+              className="inline-flex h-11 w-11 -m-2 items-center justify-center rounded-full text-key-texto-suave hover:text-key-tinta cursor-pointer focus-visible:outline-2 focus-visible:outline-key-azul"
             >
               <X aria-hidden="true" className="w-4 h-4" />
             </button>
@@ -406,31 +407,36 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <div className="space-y-3">
               <div>
                 <label htmlFor={simEmailId} className="block text-sm font-medium text-key-tinta mb-1.5">
-                  Correo Microsoft (Personal o Institucional)
+                  Correo de Microsoft
                 </label>
                 <input
                   id={simEmailId}
                   type="email"
+                  name="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   required
                   value={simEmail}
                   onChange={(e) => setSimEmail(e.target.value)}
                   placeholder="usuario@keyinstitute.edu.sv o usuario@outlook.com"
-                  className="w-full h-10 px-3 rounded-none border-[0.8px] border-key-negro text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-key-azul"
+                  className="w-full h-11 px-3 rounded-none border-[0.8px] border-key-negro text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-key-azul"
                 />
               </div>
 
               <div>
                 <label htmlFor={simNameId} className="block text-sm font-medium text-key-tinta mb-1.5">
-                  Nombre Completo
+                  Nombre completo
                 </label>
                 <input
                   id={simNameId}
                   type="text"
+                  name="name"
+                  autoComplete="name"
                   required
                   value={simName}
                   onChange={(e) => setSimName(e.target.value)}
-                  placeholder="Nombre y Apellido"
-                  className="w-full h-10 px-3 rounded-none border-[0.8px] border-key-negro text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-key-azul"
+                  placeholder="Nombre y apellido"
+                  className="w-full h-11 px-3 rounded-none border-[0.8px] border-key-negro text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-key-azul"
                 />
               </div>
             </div>
@@ -439,14 +445,14 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <button
                 type="button"
                 onClick={() => msDialogRef.current?.close()}
-                className="h-11 px-5 rounded-full border-[0.8px] border-key-negro text-sm font-semibold cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                className="h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={loadingMs}
-                className="h-11 px-6 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                className="h-11 px-6 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
               >
                 Entrar
               </button>

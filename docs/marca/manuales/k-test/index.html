@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de marca · K-Test</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="../../../../public/favicon.svg">
+  <link rel="stylesheet" href="../comun.css">
+  <link rel="stylesheet" href="manual.css">
+  <script defer src="../comun.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="encabezado__logo" href="#portada" aria-label="Key Institute, inicio del manual de K-Test">
+        <img src="../../../../public/brand/key/logo-key-horizontal-negro.svg" alt="key | Instituto Kriete de Ingeniería y Ciencias" width="409" height="69">
+      </a>
+      <p class="encabezado__titulo encabezado__titulo--producto">K-Test</p>
+      <nav class="indice" aria-label="Secciones del manual">
+        <a class="indice__enlace" href="#portada">Producto</a>
+        <a class="indice__enlace" href="#agrega">Lo que agrega</a>
+        <a class="indice__enlace" href="#escala">Escala</a>
+        <a class="indice__enlace" href="#contraste">Contraste</a>
+        <a class="indice__enlace" href="#plataforma">Plataforma</a>
+        <a class="indice__enlace" href="#examen">Examen</a>
+        <a class="indice__enlace" href="#movimiento">Movimiento</a>
+        <a class="indice__enlace" href="#voz">Voz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="principal">
+
+    <!-- 1 · Portada -->
+    <section class="seccion seccion--portada" id="portada" aria-labelledby="t-portada">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">01</span> Manual de marca</p>
+        <div class="firma" data-entra>
+          <img src="../../../../public/brand/key/logo-key-horizontal-negro.svg" alt="key | Instituto Kriete de Ingeniería y Ciencias" width="409" height="69">
+          <span class="firma__nombre">K-Test</span>
+        </div>
+        <h1 class="t-gigante" id="t-portada" data-entra style="margin-top:clamp(32px,5vw,56px)">K-Test es un producto de Key, no una sub-marca</h1>
+        <p class="t-texto texto-largo" data-entra style="margin-top:24px">Práctica de la PAA para los admitidos de Key Institute. Mismo logo, misma fuente, mismos colores. «K-Test» solo nombra el producto.</p>
+
+        <div class="portada-pie">
+          <div class="marco portada-foto" data-entra>
+            <img src="../../../../public/brand/fotos/estudiantes-trabajando-1600.webp" alt="Seis personas conversando alrededor de una mesa redonda con una laptop, en un espacio de ventanales y plantas" width="1600" height="1068">
+            <p class="foto__texto">Estudiantes reales de Key, a color.</p>
+          </div>
+          <div class="marco celdas celdas--2" data-entra>
+            <div class="celda"><p class="celda__titulo">Logo de Key</p><p class="k-pequeno">Siempre el oficial, nunca uno propio.</p></div>
+            <div class="celda"><p class="celda__titulo">Albert Sans</p><p class="k-pequeno">JetBrains Mono solo para cifras.</p></div>
+            <div class="celda"><p class="celda__titulo">Negro, blanco y azul</p><p class="k-pequeno">Azul <code>#006DFF</code> como único color de acción.</p></div>
+            <div class="celda bloque-azul"><p class="celda__titulo" style="color:#fff">Línea fina de 0.8 px</p><p class="k-pequeno">Bloques que se tocan, sin sombras.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="franja-degradado" data-entra></div>
+
+    <!-- 2 · Lo que K-Test agrega -->
+    <section class="seccion" id="agrega" aria-labelledby="t-agrega">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">02</span> Lo que K-Test agrega a Key</p>
+        <h2 class="seccion__titulo" id="t-agrega" data-entra>Tres cosas que Key no define</h2>
+        <p class="seccion__intro t-texto" data-entra>Un azul para hover, un texto suave y colores de estado para resultados y descartes del examen.</p>
+
+        <div class="rejilla rejilla--3">
+          <div class="muestra" style="--muestra:#0058D1" data-entra>
+            <div class="muestra__bloque muestra__bloque--texto"><span class="muestra__relleno"></span><span style="color:#fff">Aa</span></div>
+            <div class="muestra__info">
+              <p class="muestra__nombre">Azul Key hover</p>
+              <code class="muestra__hex">#0058D1</code>
+              <code class="muestra__token">key-azul-hover</code>
+              <p class="muestra__uso">Hover y activo del azul. En texto chico sobre gris claro, úsalo en lugar de <code>key-azul</code>.</p>
+              <p class="muestra__ratio"><span data-cuenta="6.33" data-sufijo=":1">6.33:1</span> con blanco encima</p>
+              <button class="copiar" type="button" data-copiar="#0058D1">Copiar</button>
+            </div>
+          </div>
+          <div class="muestra" style="--muestra:#5C6670" data-entra>
+            <div class="muestra__bloque muestra__bloque--texto"><span class="muestra__relleno"></span><span style="color:#fff">Aa</span></div>
+            <div class="muestra__info">
+              <p class="muestra__nombre">Texto suave</p>
+              <code class="muestra__hex">#5C6670</code>
+              <code class="muestra__token">key-texto-suave</code>
+              <p class="muestra__uso">Texto secundario: fechas, apoyos, cifras de segundo plano.</p>
+              <p class="muestra__ratio"><span data-cuenta="5.85" data-sufijo=":1">5.85:1</span> sobre blanco</p>
+              <button class="copiar" type="button" data-copiar="#5C6670">Copiar</button>
+            </div>
+          </div>
+          <div class="marco" data-entra>
+            <div class="celda">
+              <p class="celda__titulo">Hover, en vivo</p>
+              <p class="k-pequeno texto-suave" style="margin-bottom:16px">Pasa el cursor o usa Tab sobre el botón.</p>
+              <div class="demo-boton">
+                <a class="boton" href="#agrega">Empezar a practicar</a>
+                <a class="boton boton--hover" href="#agrega" tabindex="-1" aria-hidden="true">Hover</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subtitulo" data-entra>Estados: texto y fondo</h3>
+        <p class="t-menu texto-suave" data-entra style="max-width:var(--ancho-texto);margin-bottom:24px">Solo para resultados, pistas y descartes del examen. Cada estado lleva un par: texto y fondo.</p>
+        <div class="rejilla rejilla--3">
+          <div class="muestra" style="--muestra:#E8FBF1" data-entra>
+            <div class="muestra__bloque muestra__bloque--texto"><span class="muestra__relleno"></span><span style="color:#0B7A43">Respuesta correcta</span></div>
+            <div class="muestra__info">
+              <p class="muestra__nombre">Éxito</p>
+              <p class="muestra__fila"><code class="muestra__hex">#0B7A43</code><code class="muestra__token">estado-exito</code></p>
+              <p class="muestra__fila"><code class="muestra__hex">#E8FBF1</code><code class="muestra__token">estado-exito-fondo</code></p>
+              <p class="muestra__ratio"><span data-cuenta="5.41" data-sufijo=":1">5.41:1</span> texto sobre blanco</p>
+              <p class="muestra__fila" style="margin-top:12px"><button class="copiar" type="button" data-copiar="#0B7A43">Copiar texto</button><button class="copiar" type="button" data-copiar="#E8FBF1">Copiar fondo</button></p>
+            </div>
+          </div>
+          <div class="muestra" style="--muestra:#FEFBD6" data-entra>
+            <div class="muestra__bloque muestra__bloque--texto"><span class="muestra__relleno"></span><span style="color:#7A5A00">Quedan 2 minutos</span></div>
+            <div class="muestra__info">
+              <p class="muestra__nombre">Alerta</p>
+              <p class="muestra__fila"><code class="muestra__hex">#7A5A00</code><code class="muestra__token">estado-alerta</code></p>
+              <p class="muestra__fila"><code class="muestra__hex">#FEFBD6</code><code class="muestra__token">estado-alerta-fondo</code></p>
+              <p class="muestra__ratio"><span data-cuenta="6.38" data-sufijo=":1">6.38:1</span> texto sobre blanco</p>
+              <p class="muestra__fila" style="margin-top:12px"><button class="copiar" type="button" data-copiar="#7A5A00">Copiar texto</button><button class="copiar" type="button" data-copiar="#FEFBD6">Copiar fondo</button></p>
+            </div>
+          </div>
+          <div class="muestra" style="--muestra:#FDECEB" data-entra>
+            <div class="muestra__bloque muestra__bloque--texto"><span class="muestra__relleno"></span><span style="color:#C2261E">Respuesta incorrecta</span></div>
+            <div class="muestra__info">
+              <p class="muestra__nombre">Error</p>
+              <p class="muestra__fila"><code class="muestra__hex">#C2261E</code><code class="muestra__token">estado-error</code></p>
+              <p class="muestra__fila"><code class="muestra__hex">#FDECEB</code><code class="muestra__token">estado-error-fondo</code></p>
+              <p class="muestra__ratio"><span data-cuenta="5.85" data-sufijo=":1">5.85:1</span> texto sobre blanco</p>
+              <p class="muestra__fila" style="margin-top:12px"><button class="copiar" type="button" data-copiar="#C2261E">Copiar texto</button><button class="copiar" type="button" data-copiar="#FDECEB">Copiar fondo</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Escala tipográfica -->
+    <section class="seccion" id="escala" aria-labelledby="t-escala">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">03</span> Escala tipográfica</p>
+        <h2 class="seccion__titulo" id="t-escala" data-entra>Más chica que la de Key, para estudiar</h2>
+        <p class="seccion__intro t-texto" data-entra>Cada fila usa su clase real. Cambia el ancho de la ventana: sobre 720 px pasa del valor de celular al de escritorio.</p>
+
+        <div>
+          <div class="espec" data-entra>
+            <div class="espec__meta"><p class="espec__rol">Display (hero de la landing)</p><p class="espec__datos">72 / 76 px · celular 40 / 44 · 700</p></div>
+            <p class="espec__muestra k-display">Practica la PAA a tu ritmo</p>
+          </div>
+          <div class="espec" data-entra>
+            <div class="espec__meta"><p class="espec__rol">H1 de pantalla</p><p class="espec__datos">44 / 52 px · celular 30 / 36 · 600</p></div>
+            <p class="espec__muestra k-h1">Así vas en matemáticas</p>
+          </div>
+          <div class="espec" data-entra>
+            <div class="espec__meta"><p class="espec__rol">H2 de sección</p><p class="espec__datos">30 / 38 px · celular 24 / 30 · 600</p></div>
+            <p class="espec__muestra k-h2">Sprints para esta semana</p>
+          </div>
+          <div class="espec" data-entra>
+            <div class="espec__meta"><p class="espec__rol">H3 de tarjeta</p><p class="espec__datos">20 / 28 px · celular 18 / 26 · 600</p></div>
+            <p class="espec__muestra k-h3">Empieza con un sprint de 10 minutos</p>
+          </div>
+          <div class="espec" data-entra>
+            <div class="espec__meta"><p class="espec__rol">Texto grande (intro)</p><p class="espec__datos">20 / 30 px · celular 18 / 28 · 400</p></div>
+            <p class="espec__muestra k-intro">Elige un tema y practica a tu ritmo, sin presión.</p>
+          </div>
+          <div class="espec" data-entra>
+            <div class="espec__meta"><p class="espec__rol">Texto</p><p class="espec__datos">16 / 26 px · igual en celular · 400</p></div>
+            <p class="espec__muestra k-texto">Cada sprint te muestra la solución paso a paso cuando terminas.</p>
+          </div>
+          <div class="espec" data-entra>
+            <div class="espec__meta"><p class="espec__rol">Pequeño</p><p class="espec__datos">14 / 20 px · igual en celular · 400–500</p></div>
+            <p class="espec__muestra k-pequeno">14 preguntas · 25 min</p>
+          </div>
+          <div class="espec" data-entra>
+            <div class="espec__meta"><p class="espec__rol">Cifras (JetBrains Mono)</p><p class="espec__datos">cifras tabulares · <code>font-mono-num</code></p></div>
+            <p class="espec__muestra"><span class="mono-num">01:58</span> &nbsp; <span class="mono-num">1180</span> &nbsp; <span class="mono-num">19 de 125</span></p>
+          </div>
+        </div>
+
+        <div class="marco celdas celdas--3" data-entra style="margin-top:40px">
+          <div class="celda"><p class="celda__titulo">Frase normal</p><p class="k-pequeno">Titulares con mayúscula inicial, como Key.</p></div>
+          <div class="celda"><p class="celda__titulo">Máximo ~70 caracteres</p><p class="k-pequeno">Líneas cómodas; los textos largos, hasta 940 px.</p></div>
+          <div class="celda"><p class="celda__titulo">Titulares balanceados</p><p class="k-pequeno"><code>text-wrap: balance</code>. Sin Montserrat.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Contraste -->
+    <section class="seccion" id="contraste" aria-labelledby="t-contraste">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">04</span> Contraste y accesibilidad</p>
+        <h2 class="seccion__titulo" id="t-contraste" data-entra>WCAG 2.1 AA, combinación por combinación</h2>
+        <p class="seccion__intro t-texto" data-entra>La accesibilidad no se negocia. Esta es la regla que más se rompe.</p>
+
+        <div class="rejilla rejilla--2" data-entra>
+          <div class="regla regla--no">
+            <p class="regla__sello">No, en texto chico</p>
+            <div class="prueba-texto prueba-texto--gris" style="color:#006DFF">Ver solucionario completo (azul Key sobre gris claro)</div>
+            <p class="regla__ejemplo">Azul sobre gris claro</p>
+            <p class="regla__motivo"><span class="mono-num">4.2:1</span>. No llega a 4.5:1; el e2e de accesibilidad lo revisa.</p>
+          </div>
+          <div class="regla regla--si">
+            <p class="regla__sello">Sí</p>
+            <div class="prueba-texto prueba-texto--gris" style="color:#0058D1">Ver solucionario completo (azul hover sobre gris claro)</div>
+            <p class="regla__ejemplo">Azul hover o tinta</p>
+            <p class="regla__motivo">Sobre gris claro usa <code>key-azul-hover</code> (<code>#0058D1</code>) o tinta.</p>
+          </div>
+        </div>
+
+        <h3 class="subtitulo" data-entra>La tabla completa</h3>
+        <div class="rejilla rejilla--2 rejilla--16">
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#fff;--bg:#006DFF">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Blanco sobre azul Key</p><p class="contraste__ratio"><span data-cuenta="4.53" data-sufijo=":1">4.53:1</span></p><span class="sello sello--si">Sí, cualquier tamaño</span><p class="k-pequeno texto-suave">Justo: no aclarar el azul.</p></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#006DFF;--bg:#fff">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Azul Key sobre blanco</p><p class="contraste__ratio"><span data-cuenta="4.53" data-sufijo=":1">4.53:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#006DFF;--bg:#F5F7FA">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Azul Key sobre gris claro <code>#F5F7FA</code></p><p class="contraste__ratio"><span data-cuenta="4.2" data-sufijo=":1">4.2:1</span></p><span class="sello sello--no">No en texto chico</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#fff;--bg:#0058D1">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Blanco sobre azul hover <code>#0058D1</code></p><p class="contraste__ratio"><span data-cuenta="6.33" data-sufijo=":1">6.33:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#000;--bg:#31E083">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Negro sobre verde <code>#31E083</code></p><p class="contraste__ratio"><span data-cuenta="12.1" data-sufijo=":1">12.1:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#000;--bg:#F5F500">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Negro sobre amarillo <code>#F5F500</code></p><p class="contraste__ratio"><span data-cuenta="17.9" data-sufijo=":1">17.9:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#000;--bg:#FC8524">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Negro sobre naranja <code>#FC8524</code></p><p class="contraste__ratio"><span data-cuenta="8.5" data-sufijo=":1">8.5:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#000;--bg:#9746FF">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Negro sobre morado <code>#9746FF</code></p><p class="contraste__ratio"><span data-cuenta="4.6" data-sufijo=":1">4.6:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#fff;--bg:#31E083">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Blanco sobre verde</p><p class="contraste__ratio"><span data-cuenta="1.7" data-sufijo=":1">1.7:1</span></p><span class="sello sello--no">Nunca</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#fff;--bg:#F5F500">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Blanco sobre amarillo</p><p class="contraste__ratio"><span data-cuenta="1.1" data-sufijo=":1">1.1:1</span></p><span class="sello sello--no">Nunca</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#fff;--bg:#9746FF">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Blanco sobre morado</p><p class="contraste__ratio"><span data-cuenta="4.53" data-sufijo=":1">4.53:1</span></p><span class="sello sello--si">Sí, pero Key usa negro</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#006DFF;--bg:#111">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Azul o morado sobre tinta <code>#111</code></p><p class="contraste__ratio"><span data-cuenta="4.2" data-sufijo=":1">4.2:1</span></p><span class="sello sello--alerta">Solo texto grande</span><p class="k-pequeno texto-suave">24 px o más, o 18.7 px en negrita.</p></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#333;--bg:#fff">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Texto <code>#333333</code> sobre blanco</p><p class="contraste__ratio"><span data-cuenta="12.63" data-sufijo=":1">12.63:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#5C6670;--bg:#fff">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Texto suave <code>#5C6670</code> sobre blanco</p><p class="contraste__ratio"><span data-cuenta="5.85" data-sufijo=":1">5.85:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#0B7A43;--bg:#fff">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Éxito <code>#0B7A43</code> sobre blanco</p><p class="contraste__ratio"><span data-cuenta="5.41" data-sufijo=":1">5.41:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#7A5A00;--bg:#fff">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Alerta <code>#7A5A00</code> sobre blanco</p><p class="contraste__ratio"><span data-cuenta="6.38" data-sufijo=":1">6.38:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+          <div class="contraste" data-entra>
+            <div class="contraste__muestra" style="--fg:#C2261E;--bg:#fff">Aa</div>
+            <div class="contraste__datos"><p class="contraste__par">Error <code>#C2261E</code> sobre blanco</p><p class="contraste__ratio"><span data-cuenta="5.85" data-sufijo=":1">5.85:1</span></p><span class="sello sello--si">Sí</span></div>
+          </div>
+        </div>
+        <p class="aviso" data-entra style="margin-top:30px">Sobre una foto, texto blanco con un velo negro de 40 a 60 %. Sobre colores de carrera, texto negro.</p>
+      </div>
+    </section>
+
+    <!-- 5 · Plataforma interna -->
+    <section class="seccion" id="plataforma" aria-labelledby="t-plataforma">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">05</span> Plataforma interna</p>
+        <h2 class="seccion__titulo" id="t-plataforma" data-entra>Con sesión, todo va con líneas de Key</h2>
+        <p class="seccion__intro t-texto" data-entra>Regla §11 · ADR marca/0003. Una acción protagonista por pantalla; solo los botones son pastilla.</p>
+
+        <div class="rejilla rejilla--2 rejilla--16">
+          <!-- a -->
+          <figure class="ficha" data-entra>
+            <figcaption class="ficha__cab"><span class="ficha__n">a</span><span class="ficha__regla">Encabezado blanco con línea fina</span></figcaption>
+            <div class="ficha__lienzo">
+              <div class="mk" role="img" aria-label="Maqueta: encabezado blanco con el logo de Key, el nombre K-Test, un menú de celdas y una pastilla azul">
+                <div class="mk-enc">
+                  <span class="mk-enc__marca"><img src="../../../../public/brand/key/logo-key-horizontal-negro.svg" alt="" width="409" height="69"><b>K-Test</b></span>
+                  <span class="mk-pastilla mk-pastilla--azul">Empezar</span>
+                </div>
+                <div style="padding:20px"><span class="mk-suave">Contenido de la pantalla</span></div>
+              </div>
+            </div>
+            <p class="ficha__pie">Fijo al bajar. Logo de Key y «K-Test» separados por una línea.</p>
+          </figure>
+          <!-- b -->
+          <figure class="ficha" data-entra>
+            <figcaption class="ficha__cab"><span class="ficha__n">b</span><span class="ficha__regla">Celdas en un marco, una acción azul</span></figcaption>
+            <div class="ficha__lienzo">
+              <div class="mk" role="img" aria-label="Maqueta: un marco con un bloque azul a sangre que tiene una pastilla blanca, y debajo filas separadas por líneas negras con un enlace azul en cada una; la fila activa tiene fondo gris claro y barra azul a la izquierda">
+                <div class="mk-azul">
+                  <p>Simulacro completo</p>
+                  <p class="mk-gran">Empieza cuando quieras</p>
+                  <span class="mk-pastilla mk-pastilla--blanca">Empezar simulacro</span>
+                </div>
+                <ul class="mk-filas">
+                  <li class="mk-activa"><span class="mk-tinta">Sprint M-01 · <span class="mk-mono">25 min</span></span><span class="mk-enlace">Empezar</span></li>
+                  <li><span class="mk-tinta">Sprint L-02 · <span class="mk-mono">20 min</span></span><span class="mk-enlace">Empezar</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="ficha__pie">Gris claro solo en el elemento activo (barra azul de 4 px) y en estados vacíos.</p>
+          </figure>
+          <!-- c -->
+          <figure class="ficha" data-entra>
+            <figcaption class="ficha__cab"><span class="ficha__n">c</span><span class="ficha__regla">Menú y filtros hechos de celdas</span></figcaption>
+            <div class="ficha__lienzo">
+              <div class="mk" role="img" aria-label="Maqueta: menú de celdas con borde fino; la celda activa Pruebas está en azul con texto blanco" style="padding:20px">
+                <div class="mk-menu" style="margin-bottom:16px"><span>Inicio</span><span aria-current="true">Pruebas</span><span>Material</span><span>Mis resultados</span></div>
+                <div class="mk-menu"><span aria-current="true">Todas</span><span>Lectura</span><span>Matemáticas</span></div>
+              </div>
+            </div>
+            <p class="ficha__pie">La celda activa va en azul Key con texto blanco. Radio 0.</p>
+          </figure>
+          <!-- d -->
+          <figure class="ficha" data-entra>
+            <figcaption class="ficha__cab"><span class="ficha__n">d</span><span class="ficha__regla">Tabla con líneas; en celular, filas apiladas</span></figcaption>
+            <div class="ficha__lienzo">
+              <div class="mk-dosvistas" role="img" aria-label="Maqueta: la misma tabla en escritorio, con columnas, y en celular, con cada fila como un bloque apilado">
+                <div class="mk">
+                  <table class="mk-tabla">
+                    <thead><tr><th scope="col">Intento</th><th scope="col">Puntaje</th><th scope="col"><span class="solo-lectores">Acción</span></th></tr></thead>
+                    <tbody>
+                      <tr><td>Sprint M-01</td><td class="mk-mono">11 de 14</td><td><span class="mk-enlace">Ver</span></td></tr>
+                      <tr><td>Sprint L-02</td><td class="mk-mono">9 de 13</td><td><span class="mk-enlace">Ver</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="mk mk-celu">
+                  <div class="mk-apilada">
+                    <div><span class="mk-tinta">Sprint M-01</span><span class="mk-mono">11 de 14</span><span class="mk-enlace">Ver</span></div>
+                    <div><span class="mk-tinta">Sprint L-02</span><span class="mk-mono">9 de 13</span><span class="mk-enlace">Ver</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="ficha__pie">La acción de cada fila siempre visible. Cifras en JetBrains Mono.</p>
+          </figure>
+        </div>
+
+        <div class="marco celdas celdas--4" data-entra style="margin-top:30px">
+          <div class="celda"><p class="celda__titulo">Sin sombras</p><p class="k-pequeno">Ni tarjetas flotantes.</p></div>
+          <div class="celda"><p class="celda__titulo">Sin degradados</p><p class="k-pequeno">Solo azul plano.</p></div>
+          <div class="celda"><p class="celda__titulo">Sin MAYÚSCULAS</p><p class="k-pequeno">Ni etiquetas con espaciado amplio.</p></div>
+          <div class="celda"><p class="celda__titulo">Cada vista, su URL</p><p class="k-pequeno">El detalle es una página con «← Volver».</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Examen y solucionario -->
+    <section class="seccion" id="examen" aria-labelledby="t-examen">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">06</span> Examen y solucionario</p>
+        <h2 class="seccion__titulo" id="t-examen" data-entra>Una sola pastilla azul y nada de adornos</h2>
+        <p class="seccion__intro t-texto" data-entra>ADR examen/0001, 0002 y 0005. Sin íconos decorativos: solo los de <code>lucide-react</code> que ayudan a reconocer una acción.</p>
+
+        <div class="par-exam">
+          <div class="mk mk-examen" data-entra role="img" aria-label="Maqueta de la pantalla de una pregunta del examen: encabezado blanco con el reloj en una celda y las pastillas Fórmulas y Mapa; barra de avance azul; número de pregunta, cuatro opciones en celdas con la B elegida; pie con Anterior, Pregunta 3 de 10 y Siguiente como la única pastilla azul">
+            <div class="mk-enc">
+              <span class="mk-enc__marca"><img src="../../../../public/brand/key/logo-key-horizontal-negro.svg" alt="" width="409" height="69"><b>Lectura y redacción</b></span>
+              <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+                <span class="mk-reloj"><svg class="mk-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>24:10</span>
+                <span class="mk-pastilla">Fórmulas</span>
+              </span>
+            </div>
+            <div class="mk-avance"><span style="width:30%"></span></div>
+            <div class="mk-cuerpo">
+              <div class="mk-pregunta-barra">
+                <span style="display:flex;align-items:center"><span class="mk-num">3</span><span class="mk-suave">Pregunta <span class="mk-mono">3</span> de <span class="mk-mono">10</span></span></span>
+                <span class="mk-pastilla"><svg class="mk-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>Marcar para revisar</span>
+              </div>
+              <p class="mk-enun">¿Cuál es el valor de x en la ecuación 2x + 6 = 14?</p>
+              <div class="mk-opciones">
+                <div class="mk-opcion"><span class="mk-opcion__cuerpo"><span class="mk-letra">A</span>2</span><span class="mk-opcion__tachar"><svg class="mk-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" x2="20" y1="12" y2="12"/></svg></span></div>
+                <div class="mk-opcion mk-opcion--elegida"><span class="mk-opcion__cuerpo"><span class="mk-letra">B</span>4</span><span class="mk-opcion__tachar"><svg class="mk-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" x2="20" y1="12" y2="12"/></svg></span></div>
+                <div class="mk-opcion"><span class="mk-opcion__cuerpo"><span class="mk-letra">C</span>6</span><span class="mk-opcion__tachar"><svg class="mk-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" x2="20" y1="12" y2="12"/></svg></span></div>
+                <div class="mk-opcion"><span class="mk-opcion__cuerpo"><span class="mk-letra">D</span>10</span><span class="mk-opcion__tachar"><svg class="mk-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" x2="20" y1="12" y2="12"/></svg></span></div>
+              </div>
+            </div>
+            <div class="mk-pie">
+              <span class="mk-pastilla">Anterior</span>
+              <span class="mk-pie__cuenta">Pregunta <span class="mk-mono">3</span> de <span class="mk-mono">10</span></span>
+              <span class="mk-pastilla mk-pastilla--azul">Siguiente</span>
+            </div>
+          </div>
+
+          <ol class="mk-notas marco" data-entra>
+            <li>Encabezado blanco con línea fina. El reloj vive en una celda.</li>
+            <li>Barra de avance azul plano sobre gris, sin degradado.</li>
+            <li>Cada opción es una celda; la letra, en su propia celda. La elegida lleva la línea azul por dentro.</li>
+            <li>«Siguiente» es la única pastilla azul. Lo demás, pastillas con borde.</li>
+          </ol>
+        </div>
+
+        <h3 class="subtitulo" data-entra>El reloj</h3>
+        <div class="rejilla rejilla--2 rejilla--16" data-entra>
+          <div class="marco celda" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <span class="mk-reloj" style="height:44px;font-size:20px"><svg class="mk-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>24:10</span>
+            <span class="k-pequeno texto-suave">Normal</span>
+          </div>
+          <div class="marco celda" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <span class="mk-reloj mk-reloj--alerta" style="height:44px;font-size:20px"><svg class="mk-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>01:58</span>
+            <span class="k-pequeno texto-suave">Últimos 2 minutos: color de alerta. El parpadeo respeta «reducir movimiento».</span>
+          </div>
+        </div>
+
+        <h3 class="subtitulo" data-entra>Menos clics al responder</h3>
+        <div class="rejilla rejilla--2 rejilla--16">
+          <div class="marco" data-entra>
+            <div class="celda">
+              <p class="celda__titulo">Avance automático</p>
+              <p class="k-texto">Al responder por primera vez, pasa a la siguiente a los <span class="mono-num">0.35 s</span>. Si cambias una respuesta, se queda. Se apaga con «Avanzar al responder» en el mapa.</p>
+            </div>
+          </div>
+          <div class="marco teclas" data-entra role="group" aria-label="Atajos de teclado del examen">
+            <div class="teclas__fila"><span><kbd class="tecla">A</kbd><kbd class="tecla">B</kbd><kbd class="tecla">C</kbd><kbd class="tecla">D</kbd></span><span>o <kbd class="tecla">1</kbd>–<kbd class="tecla">4</kbd> responde</span></div>
+            <div class="teclas__fila"><span><kbd class="tecla">←</kbd><kbd class="tecla">→</kbd></span><span>cambian de pregunta</span></div>
+            <div class="teclas__fila"><span><kbd class="tecla">Enter</kbd></span><span>pasa a la siguiente en una respuesta abierta</span></div>
+            <div class="teclas__fila"><span><kbd class="tecla">Esc</kbd></span><span>cierra fórmulas y mapa</span></div>
+          </div>
+        </div>
+        <div class="tabla-envoltura" data-entra style="margin-top:30px">
+          <table class="tabla">
+            <caption class="solo-lectores">Clics o toques antes y ahora</caption>
+            <thead><tr><th scope="col">Tarea</th><th scope="col">Antes</th><th scope="col">Ahora</th></tr></thead>
+            <tbody>
+              <tr><td>Sprint M-01, 14 preguntas</td><td class="mono-num">31</td><td class="mono-num"><strong>19</strong></td></tr>
+              <tr><td>Sprint L-02, lectura doble, 13 preguntas</td><td class="mono-num">29</td><td class="mono-num"><strong>16</strong></td></tr>
+              <tr><td>Simulacro completo, 125 preguntas</td><td class="mono-num">257</td><td class="mono-num"><strong>142</strong></td></tr>
+              <tr><td>Sprint R-01 marcando 2 y volviendo</td><td>sin completar</td><td class="mono-num"><strong>28</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subtitulo" data-entra>Resultados y solucionario</h3>
+        <div class="mk" data-entra role="img" aria-label="Maqueta de resultados: bloque azul plano con el puntaje estimado de la PAA y el nivel, el puntaje por área en celdas; filtros del solucionario como menú de celdas; preguntas en un solo marco separadas por líneas, con la solución en gris claro y barra azul a la izquierda" style="max-width:760px">
+          <div class="mk-azul">
+            <p>Simulacro · ejemplo</p>
+            <p class="mk-gran" style="font-size:44px;line-height:48px;margin-bottom:0">1180</p>
+            <p>Puntaje estimado · nivel Satisfactorio · te faltan 120 puntos para Competente</p>
+          </div>
+          <div class="mk-celdas3"><div><span class="mk-suave">Lectura y Redacción</span><br><span class="mk-mono mk-tinta">610</span></div><div><span class="mk-suave">Matemáticas</span><br><span class="mk-mono mk-tinta">570</span></div><div><span class="mk-suave">Escala por área</span><br><span class="mk-mono mk-tinta">200–800</span></div></div>
+          <div class="mk-menu" style="margin:16px"><span aria-current="true">Todas</span><span>Lectura</span><span>Matemáticas</span><span>Por reforzar</span></div>
+          <div style="border-top:var(--key-borde) solid var(--color-key-negro)">
+            <div class="mk-q"><span class="mk-tinta"><span class="mk-mono">1.</span> ¿Cuál es el valor de x? <span class="mk-ok">Correcta</span></span></div>
+            <div class="mk-q"><span class="mk-tinta"><span class="mk-mono">2.</span> Simplifica la expresión. <span class="mk-mal">Incorrecta</span></span><div class="mk-solu">Paso a paso: resta 6 en ambos lados y divide entre 2.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · Movimiento -->
+    <section class="seccion" id="movimiento" aria-labelledby="t-mov">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">07</span> Movimiento</p>
+        <h2 class="seccion__titulo" id="t-mov" data-entra>Un momento orquestado por pantalla</h2>
+        <p class="seccion__intro t-texto" data-entra>Solo <code>transform</code> y <code>opacity</code>, nunca <code>transition: all</code>. Respeta siempre «reducir movimiento».</p>
+
+        <div class="rejilla rejilla--2">
+          <div class="marco celda" data-entra>
+            <p class="celda__titulo">La entrada, en vivo</p>
+            <div class="demo-entrada corre" id="demo-entrada">
+              <p class="k-h2" style="margin-top:12px">Practica la PAA a tu ritmo</p>
+              <p class="k-intro" style="margin-top:8px">Empieza con un sprint de 10 minutos.</p>
+              <p style="margin-top:20px"><a class="boton" href="#movimiento">Empezar a practicar</a></p>
+            </div>
+            <div class="demo-ctrl">
+              <button class="boton boton--fantasma" type="button" id="repetir">Repetir la entrada</button>
+              <code>opacity 0 → 1 · translateY(16px) → none</code>
+            </div>
+          </div>
+          <div class="marco celdas celdas--2" data-entra>
+            <div class="celda"><p class="celda__titulo">Salida</p><svg class="curva" viewBox="0 0 100 100" aria-hidden="true"><path class="fondo" d="M0 100 H100 V0"/><path class="traza" d="M0 100 C22 0 36 0 100 0"/></svg><code class="muestra__token">0.22, 1, 0.36, 1</code></div>
+            <div class="celda"><p class="celda__titulo">Hover (rebote)</p><svg class="curva" viewBox="0 0 100 100" aria-hidden="true"><path class="fondo" d="M0 100 H100 V0"/><path class="traza" d="M0 100 C17.5 11.5 32 -27.5 100 0"/></svg><code class="muestra__token">0.175, 0.885, 0.32, 1.275</code></div>
+          </div>
+        </div>
+
+        <div class="tabla-envoltura" data-entra style="margin-top:30px">
+          <table class="tabla">
+            <caption class="solo-lectores">Duraciones y curvas</caption>
+            <thead><tr><th scope="col">Concepto</th><th scope="col">Valor</th><th scope="col">Dónde</th></tr></thead>
+            <tbody>
+              <tr><td>Hover de botones</td><td class="mono-num">0.2 s · <code>--ease-key</code></td><td>Como Key</td></tr>
+              <tr><td>Cambios de fondo</td><td class="mono-num">0.2–0.3 s</td><td>Como Key</td></tr>
+              <tr><td>Salida</td><td class="mono-num"><code>--ease-key-salida</code></td><td><code>src/index.css</code></td></tr>
+              <tr><td>Avance al responder</td><td class="mono-num">0.35 s</td><td>ADR examen/0005</td></tr>
+              <tr><td>Entrada del hero</td><td>keyframe <code>entrada</code> con <code>motion-safe:</code></td><td>Landing</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rejilla rejilla--2" style="margin-top:30px">
+          <div class="regla regla--si" data-entra><p class="regla__sello">Sí</p><p class="regla__ejemplo">Con «reducir movimiento»: sin rebote, sin parpadeo</p><p class="regla__motivo">La entrada del hero va con <code>motion-safe:</code>.</p></div>
+          <div class="regla regla--no" data-entra><p class="regla__sello">No</p><p class="regla__ejemplo">Animar cada sección al aparecer</p><p class="regla__motivo">Un solo momento orquestado por pantalla.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · Voz -->
+    <section class="seccion" id="voz" aria-labelledby="t-voz">
+      <div class="contenedor">
+        <p class="etiqueta" data-entra><span class="etiqueta__n">08</span> Voz de la interfaz</p>
+        <h2 class="seccion__titulo" id="t-voz" data-entra>Mayúscula inicial y nada más</h2>
+        <p class="seccion__intro t-texto" data-entra>Voz activa. Botones que dicen lo que hacen. Errores que dicen cómo resolverlos.</p>
+
+        <div class="rejilla rejilla--2">
+          <div class="regla regla--si" data-entra><p class="regla__sello">Sí</p><p class="regla__ejemplo">Empezar a practicar</p><p class="regla__motivo">Mayúscula inicial solamente; dice lo que hace.</p></div>
+          <div class="regla regla--no" data-entra><p class="regla__sello">No</p><p class="regla__ejemplo">Empezar A Practicar</p><p class="regla__motivo">Mayúsculas en cada palabra.</p></div>
+          <div class="regla regla--si" data-entra><p class="regla__sello">Sí</p><p class="regla__ejemplo">Practica la PAA a tu ritmo</p><p class="regla__motivo">Directo.</p></div>
+          <div class="regla regla--no" data-entra><p class="regla__sello">No</p><p class="regla__ejemplo">Plataforma integral de preparación</p><p class="regla__motivo">Corporativo.</p></div>
+          <div class="regla regla--si" data-entra><p class="regla__sello">Sí</p><p class="regla__ejemplo">Empieza con un sprint de 10 minutos</p><p class="regla__motivo">Práctico.</p></div>
+          <div class="regla regla--no" data-entra><p class="regla__sello">No</p><p class="regla__ejemplo">Mejora tu desempeño</p><p class="regla__motivo">Vago.</p></div>
+          <div class="regla regla--si" data-entra><p class="regla__sello">Sí</p><p class="regla__ejemplo">Así vas</p><p class="regla__motivo">Cercano.</p></div>
+          <div class="regla regla--no" data-entra><p class="regla__sello">No</p><p class="regla__ejemplo">Reporte de rendimiento</p><p class="regla__motivo">Frío.</p></div>
+          <div class="regla regla--si" data-entra><p class="regla__sello">Sí</p><p class="regla__ejemplo">Qué es Key</p><p class="regla__motivo">Etiqueta en frase normal.</p></div>
+          <div class="regla regla--no" data-entra><p class="regla__sello">No</p><p class="regla__ejemplo"><span class="etq-falsa">Qué es Key</span></p><p class="regla__motivo">Mayúsculas con espaciado amplio.</p></div>
+        </div>
+
+        <h3 class="subtitulo" data-entra>Colores de carrera: solo en la landing</h3>
+        <div class="rejilla rejilla--2">
+          <div data-entra>
+            <p class="t-etiqueta" style="margin-bottom:12px"><span class="sello sello--si">Sí · landing</span></p>
+            <div class="mini-landing" role="img" aria-label="Cuatro fichas de carrera con su color: verde, amarillo, morado y naranja, con texto negro">
+              <div style="background:#31E083">Computación</div>
+              <div style="background:#F5F500">Industrial</div>
+              <div style="background:#9746FF">Mecatrónica</div>
+              <div style="background:#FC8524">Química</div>
+            </div>
+          </div>
+          <div data-entra>
+            <p class="t-etiqueta" style="margin-bottom:12px"><span class="sello sello--no">No · resto de la app</span></p>
+            <div class="mini-app" role="img" aria-label="Celdas de la plataforma solo en blanco, negro y azul Key, sin colores de carrera">
+              <div class="mk-activa">Inicio</div>
+              <div>Pruebas</div>
+              <div>Material</div>
+              <div>Resultados</div>
+            </div>
+          </div>
+        </div>
+        <p class="aviso" data-entra style="margin-top:30px">Nada compite con «Empezar a practicar»: el único color de acción es el azul Key. Tampoco se usan para materias de la PAA.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p>Fuente técnica: <code>docs/marca/DESIGN.md</code></p>
+      <p><a href="../key/">Ver el manual de Key</a></p>
+    </div>
+  </footer>
+
+  <script type="module">
+    const demo = document.getElementById('demo-entrada');
+    document.getElementById('repetir').addEventListener('click', () => {
+      demo.classList.remove('corre');
+      void demo.offsetWidth;
+      demo.classList.add('corre');
+    });
+  </script>
+</body>
+</html>

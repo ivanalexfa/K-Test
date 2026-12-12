@@ -4,10 +4,11 @@ import { instantiateUserClass, StudentUser } from '../../models/UserClasses';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
 import { BotonPastilla } from '../../components/landing/BotonPastilla';
-import { DatosEstudiante, TituloPagina, Vacio } from '../../components/estudiante/piezas';
+import { DatosEstudiante, SinDato, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
-import { nivelDe, puntajeDeIntento, ultimoSimulacro } from '../../estado/puntaje';
+import { contestadas, nombreNivelDeIntento, ultimoSimulacro } from '../../estado/puntaje';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
  * Mis resultados (/inicio/resultados): tu nivel según el último simulacro y el historial en una tabla de líneas
@@ -20,6 +21,7 @@ function duracion(segundos: number): string {
 }
 
 export const PaginaMisResultados: React.FC = () => {
+  useTituloPagina('Mis resultados');
   const { usuario, intentos } = useSesion();
   const estudiante = usuario ? instantiateUserClass(usuario) : null;
   if (!(estudiante instanceof StudentUser)) return null;
@@ -79,12 +81,14 @@ export const PaginaMisResultados: React.FC = () => {
                   </td>
                   <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
-                    {a.mode === 'simulacro' ? a.scaledScore : '—'}
+                    {a.mode === 'simulacro' && contestadas(a.answers) > 0 ? a.scaledScore : <SinDato />}
                   </td>
                   <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
-                    {nivelDe(puntajeDeIntento(a).puntaje).nombre}
-                    {a.mode !== 'simulacro' && <span className="block text-xs font-normal text-key-texto-suave">estimado del tema</span>}
+                    {nombreNivelDeIntento(a)}
+                    {a.mode !== 'simulacro' && contestadas(a.answers) > 0 && (
+                      <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>
+                    )}
                   </td>
                   <td className="md:px-4 md:py-4 md:text-right font-mono-num text-key-texto max-md:text-sm">
                     <span className="md:hidden text-key-texto-suave font-sans">Tiempo </span>
@@ -93,7 +97,7 @@ export const PaginaMisResultados: React.FC = () => {
                   <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
                     <Link
                       to={rutas.resultados(a.id)}
-                      className="inline-flex items-center justify-center h-10 px-5 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                      className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                     >
                       Ver solucionario
                     </Link>

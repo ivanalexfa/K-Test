@@ -21,7 +21,7 @@ test.describe('Simulacro de la PAA', () => {
 
   test('tiene las tres partes de la prueba, en orden, con su tiempo y sus ejercicios', async ({ page }) => {
     await page.goto('/examen/simulacro');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
 
     for (const [titulo, minutos, ejercicios, siguiente] of [
       ['Lectura', '50 min', '45', 'Redacción'],
@@ -40,7 +40,7 @@ test.describe('Simulacro de la PAA', () => {
 
   test('Matemáticas no hace scroll de la página y «Marcar» siempre está a la vista', async ({ page }) => {
     await page.goto('/examen/sprint-m4');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
 
     for (let i = 0; i < 4; i++) {
@@ -58,7 +58,7 @@ test.describe('Simulacro de la PAA', () => {
 
   test('la respuesta abierta acepta fracciones y se califica', async ({ page }) => {
     await page.goto('/examen/sprint-m2');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     // La pregunta 48 (dos dados que suman 5) es la novena del sprint de datos y probabilidad.
     await page.getByRole('button', { name: /Mapa de preguntas/ }).click();
@@ -75,7 +75,7 @@ test.describe('Simulacro de la PAA', () => {
 
   test('«Terminar examen» pide confirmación aunque falten preguntas y muestra el nivel', async ({ page }) => {
     await page.goto('/examen/simulacro');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     await page.getByRole('radio').nth(1).click();
 
@@ -98,7 +98,7 @@ test.describe('Menos clics al responder (ADR examen/0005)', () => {
   test.beforeEach(async ({ page }) => {
     await entrarComoEstudiante(page);
     await page.goto('/examen/sprint-m1');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
   });
 

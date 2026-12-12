@@ -16,6 +16,8 @@ K-test **no es una sub-marca**. Se ve y se siente como una extensión de [keyins
 | Borde característico | Línea fina de 0.8 px en negro |
 | Voz | Directa, segura, de ingeniería: «Aprende haciendo», «Ingenieros para la vida» |
 | Tokens | `src/index.css` (`@theme`) |
+| Manuales visuales | [Key](manuales/key/index.html) y [K-Test](manuales/k-test/index.html) (ADR [marca/0004](decisiones/0004-manuales-de-marca.md)). Este documento sigue siendo la fuente técnica |
+| Imagen para compartir | `public/og/k-test.jpg` (1200 × 630, foto con el titular centrado). Fuente en `og/k-test.html` (ADR [general/0007](../general/decisiones/0007-seo-y-vista-previa.md)) |
 
 ## 1. Color
 
@@ -96,8 +98,8 @@ La misma lógica, reducida para una app que se usa más tiempo y en celular:
 | :--- | :--- | :--- | :--- | :--- |
 | Display (hero de la landing) | 72 / 76 px | 40 / 44 px | 700, `-0.02em` | `text-[72px]` / `text-[40px]` |
 | H1 de pantalla | 44 / 52 px | 30 / 36 px | 600 | |
-| H2 de sección | 30 / 38 px | 24 / 30 px | 600 | |
-| H3 de tarjeta | 20 / 28 px | 18 / 26 px | 600 | |
+| H2 de sección | 30 / 38 px | 24 / 30 px | 600 (500 en la landing, como Key; ADR landing/0002) | |
+| H3 de tarjeta | 20 / 28 px | 18 / 26 px | 600 (500 en la landing) | |
 | Texto grande (intro) | 20 / 30 px | 18 / 28 px | 400 | |
 | Texto | 16 / 26 px | 16 / 26 px | 400 | |
 | Pequeño | 14 / 20 px | 14 / 20 px | 400–500 | |
@@ -181,7 +183,19 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
 
 - Hover de botones: 0.2 s, `cubic-bezier(0.175, 0.885, 0.32, 1.275)` (`--ease-key`), leve rebote.
 - Cambios de fondo: 0.2–0.3 s.
-- **Decisión K-test** (skills `frontend-design` y `web-design-guidelines`): un solo momento de movimiento orquestado por pantalla (por ejemplo, la entrada del hero); nada de animar cada sección al aparecer. Animar solo `transform` y `opacity`, nunca `transition: all`, y respetar siempre `prefers-reduced-motion`.
+- **Decisión K-test** (skills de Emil Kowalski, desde 1.8): el movimiento es vivo, pero cada movimiento tiene una razón.
+  - **Al presionar:** todo lo que se toca se hunde un poco (utilidades `pulsa` y `pulsa-celda`) y vuelve con el rebote de Key.
+  - **Ventanas:** los modales salen del centro con escala y opacidad. Entran en 260 ms y salen en 160 ms, más rápido de lo que entran.
+  - **Causa y efecto:** la opción elegida hace un «pop», y al cambiar de pregunta el enunciado entra desde el lado hacia el que avanzas. Con el teclado o el mapa solo se desvanece.
+  - **Listas:** entran en cascada corta, con 40 ms entre filas, solo las primeras filas y solo la primera vez. Nunca bloquean el clic.
+  - **Se anima solo `transform` y `opacity`**, nunca `transition: all`. Las sombras van en un pseudoelemento con opacidad.
+  - **Hover:** el efecto al pasar el cursor va solo con `(hover: hover)`, así que en celular no se dispara con el primer toque.
+  - **Reducir movimiento:** todo lo que se desplaza pasa a un fundido. Nada desaparece sin reemplazo.
+  - **Sin saltos de layout:** se reserva espacio para los avisos y los textos que se abren.
+- **Decisión K-Test, landing** (ADR landing/0002): la landing reacciona al cursor y al foco, nunca sola al hacer scroll.
+  - «Empezar a practicar» crece con rebote y muestra una flecha que empuja a la derecha (`BotonPastilla flecha`, keyframe `empujon`).
+  - Las celdas y fichas se levantan 6 px **siempre con sombra** (`0 18px 36px -12px rgb(0 0 0 / .35)`) y se llenan de color desde abajo. Las fichas de Key además se inclinan siguiendo el cursor, hasta unos 6°, solo con cursor y sin «reducir movimiento».
+  - Las respuestas de la FAQ se despliegan al pasar el cursor, después de 150 ms.
 
 ## 10. Voz
 
@@ -222,3 +236,13 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
 - **1.1 (2026-11-10):** «K-TEST» junto al logo y «K-Test» en el texto (Fase 3, `feat/landing`).
 - **1.2 (2026-11-11):** «Plataforma interna» con el estilo de líneas de Key y sin tarjetas redondeadas (Fase 5, `feat/dashboard-estudiante`).
 - **1.3 (2026-11-11):** sin íconos decorativos y una página por vista (Fase 8, `feat/rediseno-docente-examen`).
+- **1.4 (2026-12-10):** manuales visuales de Key y de K-Test en `manuales/`, que muestran este documento (#24, `docs/manuales-marca`).
+- **1.5 (2026-12-11):** landing que reacciona al cursor (con sombra al levantarse) y títulos de sección de la landing en 500 (#28, `feat/landing-faq`, ADR landing/0002).
+- **1.6 (2026-12-11):** imagen para compartir (Open Graph) con la foto de Key (#41, `feat/seo`).
+- **1.7 (2026-12-11):** reglas de la auditoría de diseño (#44, `feat/pulido-diseno`):
+  - El área táctil mínima es de 44 px de alto, aunque el texto se vea más chico.
+  - Ningún texto baja de 14 px; la única excepción son las etiquetas de nivel con números, que van en 13 px.
+  - El levantarse y la sombra al pasar el cursor van solo con `(hover: hover)`. En celular lo que se abre con el cursor ya arranca abierto.
+  - «Sin responder» va en gris y no en rojo. Un intento sin respuestas dice «Aún sin nivel».
+  - Nada de bordes punteados: la zona para subir archivos también lleva línea continua.
+- **1.8 (2026-12-11):** movimiento con las skills de Emil (ver §9), mejoras de Impeccable, Taste y las demás skills (estados de error visibles, «Correcta» y «Tu respuesta» en texto, escala de texto y `--size-control` de 44 px en `@theme`, textos de la interfaz en frase) y fichas de «¿Por qué estudiar en Key?» que conservan su color al pasar el cursor (#44, `feat/movimiento-emil`). Fuente de reserva «Albert Sans Reserva» (Arial ajustada a las medidas de Albert Sans) para que el texto no brinque mientras carga.

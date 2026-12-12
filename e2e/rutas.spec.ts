@@ -13,14 +13,26 @@ async function entrarComo(page: Page, usuarioId: string) {
 }
 
 test.describe('Rutas sin sesión', () => {
+  test('cada pantalla pública tiene su título', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle('K-Test · Práctica PAA · Key Institute');
+    await page.goto('/entrar');
+    await expect(page).toHaveTitle('Entrar · K-Test');
+  });
+
   test('una ruta interna manda al acceso', async ({ page }) => {
     await page.goto('/inicio/material');
     await expect(page).toHaveURL(/\/entrar$/);
     await expect(page.getByText('Continuar con Google')).toBeVisible();
   });
 
-  test('una ruta que no existe vuelve al inicio', async ({ page }) => {
+  test('una ruta que no existe muestra la 404 y lleva al inicio', async ({ page }) => {
     await page.goto('/no-existe');
+    await expect(page).toHaveURL(/\/no-existe$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Esta página no existe' })).toBeVisible();
+    await expect(page).toHaveTitle('Página no encontrada · K-Test');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await page.getByRole('link', { name: 'Ir al inicio' }).click();
     await expect(page).toHaveURL(/\/$/);
   });
 });
@@ -28,6 +40,13 @@ test.describe('Rutas sin sesión', () => {
 test.describe('Estudiante', () => {
   test.beforeEach(async ({ page }) => {
     await entrarComo(page, 'stu-1');
+  });
+
+  test('cada pantalla del portal tiene su título', async ({ page }) => {
+    await page.goto('/inicio');
+    await expect(page).toHaveTitle('Inicio · K-Test');
+    await page.goto('/inicio/resultados');
+    await expect(page).toHaveTitle('Mis resultados · K-Test');
   });
 
   test('el acceso con sesión lleva a su inicio', async ({ page }) => {
@@ -63,13 +82,13 @@ test.describe('Estudiante', () => {
 
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Simulacro completo PAA' })).toBeVisible();
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
   });
 
   test('al recargar durante un examen permite continuar el intento guardado con sus respuestas', async ({ page }) => {
     await page.goto('/examen/sprint-r1');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     await page.getByRole('radio').first().click();
     await expect
@@ -87,7 +106,7 @@ test.describe('Estudiante', () => {
 
   test('al entregar un sprint abre /resultados/<id> y vuelve a sus resultados', async ({ page }) => {
     await page.goto('/examen/sprint-r1');
-    await page.getByRole('button', { name: 'Empezar examen' }).click();
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
     await page.getByRole('radio').first().click();
     await page.getByRole('button', { name: /Siguiente/ }).click();
@@ -95,8 +114,14 @@ test.describe('Estudiante', () => {
     await terminarAhora(page);
 
     await expect(page).toHaveURL(/\/resultados\/att-[\w-]+$/);
-    await page.getByRole('button', { name: /Volver al Portal/ }).click();
+    await page.getByRole('button', { name: 'Volver a mis resultados' }).click();
     await expect(page).toHaveURL(/\/inicio\/resultados$/);
+  });
+
+  test('la 404 con sesión lleva a su inicio', async ({ page }) => {
+    await page.goto('/no-existe');
+    await page.getByRole('link', { name: 'Volver a mi inicio' }).click();
+    await expect(page).toHaveURL(/\/inicio$/);
   });
 
   test('no puede entrar al portal del docente', async ({ page }) => {
@@ -110,5 +135,6 @@ test.describe('Docente', () => {
     await entrarComo(page, 'tch-1');
     await page.goto('/inicio/pruebas');
     await expect(page).toHaveURL(/\/docente$/);
+    await expect(page).toHaveTitle('Estudiantes · K-Test');
   });
 });

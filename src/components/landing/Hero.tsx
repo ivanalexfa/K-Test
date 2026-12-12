@@ -28,19 +28,19 @@ export const Hero: React.FC = () => (
     />
 
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-20 sm:py-28 lg:py-36 min-h-[min(78svh,760px)] flex items-end">
-      <div className="max-w-[820px] motion-safe:animate-[entrada_700ms_var(--ease-key-salida)_both]">
+      <div className="max-w-[820px] motion-safe:animate-[entrada_700ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_300ms_both]">
         <h1
           id="hero-titulo"
           className="text-key-blanco font-bold tracking-[-0.02em] text-balance text-[40px] leading-[44px] sm:text-[56px] sm:leading-[60px] lg:text-[72px] lg:leading-[76px]"
         >
           Practica y prepárate para tu prueba de admisión
         </h1>
-        <p className="mt-6 max-w-[560px] text-key-blanco/90 text-lg leading-7 sm:text-xl sm:leading-[30px]">
+        <p className="mt-6 max-w-[640px] text-key-blanco/90 text-xl leading-[30px] sm:text-[22px]">
           Simulacros y sprints de la Prueba de Aptitud Académica (PAA), hechos por Key Institute.
           Gratis y a tu ritmo.
         </p>
         <div className="mt-10">
-          <BotonPastilla to={rutas.entrar} tamano="grande">
+          <BotonPastilla to={rutas.entrar} flecha tamano="grande">
             Empezar a practicar
           </BotonPastilla>
         </div>

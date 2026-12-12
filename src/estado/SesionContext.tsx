@@ -29,6 +29,8 @@ type CambiosMaterial = Parameters<typeof apiUpdateStudyMaterial>[1];
 
 export interface SesionValor {
   cargando: boolean;
+  /** Falló la carga inicial (servidor caído o sin conexión): no es lo mismo que «no hay sesión». */
+  errorCarga: boolean;
   usuarios: UserRecord[];
   materiales: StudyMaterial[];
   intentos: TestAttemptRecord[];
@@ -68,6 +70,7 @@ function guardarSesion(id: string | null) {
 
 export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cargando, setCargando] = useState(true);
+  const [errorCarga, setErrorCarga] = useState(false);
   const [usuarios, setUsuarios] = useState<UserRecord[]>([]);
   const [materiales, setMateriales] = useState<StudyMaterial[]>([]);
   const [intentos, setIntentos] = useState<TestAttemptRecord[]>([]);
@@ -90,6 +93,7 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       })
       .catch((error) => {
         console.error('Error cargando la base de datos:', error);
+        setErrorCarga(true);
       })
       .finally(() => setCargando(false));
   }, []);
@@ -117,6 +121,7 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const valor = useMemo<SesionValor>(
     () => ({
       cargando,
+      errorCarga,
       usuarios,
       materiales,
       intentos,
@@ -180,7 +185,7 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       },
       actualizarIntentos: setIntentos,
     }),
-    [cargando, usuarios, materiales, intentos, usuario, iniciar],
+    [cargando, errorCarga, usuarios, materiales, intentos, usuario, iniciar],
   );
 
   return <SesionContexto.Provider value={valor}>{children}</SesionContexto.Provider>;

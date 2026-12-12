@@ -19,8 +19,8 @@ export const EscalaNiveles: React.FC<{ puntaje: number | null; compacta?: boolea
               activo ? 'bg-key-azul text-key-blanco' : 'bg-key-blanco text-key-tinta'
             }`}
           >
-            <span className={`block font-semibold ${compacta ? 'text-[13px] whitespace-nowrap' : ''}`}>{n.nombre}</span>
-            <span className={`block font-mono-num text-xs ${activo ? '' : 'text-key-texto-suave'}`}>
+            <span className={`block font-semibold ${compacta ? 'text-nota break-words' : ''}`}>{n.nombre}</span>
+            <span className={`block font-mono-num ${compacta ? 'text-nota' : 'text-sm'} ${activo ? '' : 'text-key-texto-suave'}`}>
               {n.desde}–{n.hasta}
             </span>
           </li>

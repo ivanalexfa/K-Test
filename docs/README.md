@@ -8,10 +8,12 @@ Aquí vive el porqué de lo que construimos. El código dice *qué* hace el sist
 docs/
 ├── README.md              ← este índice
 ├── PLAN.md                ← plan del rediseño del frontend, por fases
+├── HORAS-DE-TRABAJO.md    ← resumen de horas; cada PR trae docs/horas/<n.º>.md (skill trabajo)
+├── general/auditoria-diseno-2026-12.md ← auditoría de diseño del #44 (hallazgos para elegir)
 ├── entrega/               ← resumen de la entrega: capturas de antes y después y pendientes
 ├── plantilla-adr.md       ← copia esta plantilla para cada decisión nueva
 ├── general/decisiones/    ← flujo de trabajo, herramientas, arquitectura
-├── marca/                 ← DESIGN.md (sistema de diseño) y sus decisiones
+├── marca/                 ← DESIGN.md (sistema de diseño), manuales visuales y sus decisiones
 ├── landing/decisiones/
 ├── acceso/decisiones/     ← login y roles
 ├── estudiante/decisiones/ ← dashboard y portal del estudiante
@@ -33,23 +35,28 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0002](general/decisiones/0002-calidad-lint-y-pruebas.md) | Calidad: ESLint, Vitest, Playwright y CI en cada PR | Aceptada |
 | [0003](general/decisiones/0003-skills-del-proyecto.md) | Skills de agente dentro del repositorio | Aceptada |
 | [0004](general/decisiones/0004-fases-por-rama-de-integracion.md) | Las fases entran a `rediseno/estudiante` y llegan a `main` en pocas entregas | Aceptada |
-| [0005](general/decisiones/0005-react-router-y-estado.md) | React Router, una URL por pantalla y el estado en dos contextos | Aceptada |
+| [0005](general/decisiones/0005-react-router-y-estado.md) | React Router, una URL por pantalla y el estado en dos contextos | Aceptada; la ruta `*` la precisa 0006 |
+| [0006](general/decisiones/0006-pagina-404-propia.md) | Página 404 propia con el bloque azul de Key | Aceptada |
+| [0007](general/decisiones/0007-seo-y-vista-previa.md) | SEO: vista previa al compartir, títulos por pantalla y robots.txt | Aceptada |
+| [0008](general/decisiones/0008-skills-de-diseno-y-pruebas-en-navegador.md) | Skills de diseño de terceros y pruebas en el navegador | Aceptada |
 
 ### Marca
 
-[`marca/DESIGN.md`](marca/DESIGN.md) es el sistema de diseño vivo de K-test como producto de Key Institute. El origen de las fotos está en [`marca/fotos-originales/FUENTES.md`](marca/fotos-originales/FUENTES.md).
+[`marca/DESIGN.md`](marca/DESIGN.md) es el sistema de diseño vivo de K-test como producto de Key Institute. El origen de las fotos está en [`marca/fotos-originales/FUENTES.md`](marca/fotos-originales/FUENTES.md). Los [manuales visuales](marca/manuales/README.md) de Key y de K-Test lo muestran en vivo.
 
 | # | Decisión | Estado |
 | :--- | :--- | :--- |
 | [0001](marca/decisiones/0001-k-test-usa-la-identidad-de-key.md) | K-test usa la identidad de Key Institute, no una propia | Aceptada |
 | [0002](marca/decisiones/0002-tokens-y-colores-de-carrera.md) | Tokens en Tailwind 4 y colores de carrera solo en la landing | Aceptada |
 | [0003](marca/decisiones/0003-plataforma-interna-con-lineas-de-key.md) | La plataforma interna usa el estilo de líneas de Key | Aceptada |
+| [0004](marca/decisiones/0004-manuales-de-marca.md) | Dos manuales de marca visuales: el de Key y el de K-Test | Aceptada |
 
 ### Landing
 
 | # | Decisión | Estado |
 | :--- | :--- | :--- |
 | [0001](landing/decisiones/0001-estructura-de-la-landing.md) | Estructura de la landing: un solo llamado y la lógica del Tec con el estilo de Key | Aceptada |
+| [0002](landing/decisiones/0002-preguntas-frecuentes-y-landing-interactiva.md) | Preguntas frecuentes y una landing que reacciona al cursor | Aceptada |
 
 ### Acceso
 

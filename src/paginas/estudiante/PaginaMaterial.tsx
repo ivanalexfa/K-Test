@@ -3,9 +3,11 @@ import { useSearchParams } from 'react-router';
 import { Download, Paperclip } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { LatexRenderer } from '../../components/LatexRenderer';
-import { TituloPagina, Vacio } from '../../components/estudiante/piezas';
+import { Pastilla, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { MATERIA } from '../../components/estudiante/formato';
 import type { SectionType, StudyMaterial } from '../../types/exam';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { entradaFila, useEntradaLista } from '../../hooks/useEntradaLista';
 
 /**
  * Material (/inicio/material): lista con filtro por materia y lector al lado, dentro del
@@ -33,9 +35,11 @@ function tamano(bytes?: number | null): string {
 }
 
 export const PaginaMaterial: React.FC = () => {
+  useTituloPagina('Material');
   const { materiales } = useSesion();
   const [parametros, setParametros] = useSearchParams();
   const [filtro, setFiltro] = useState<Filtro>('all');
+  const entrando = useEntradaLista();
 
   const visibles = filtro === 'all' ? materiales : materiales.filter((m) => m.section === filtro);
   const idAbierto = parametros.get('m');
@@ -45,7 +49,8 @@ export const PaginaMaterial: React.FC = () => {
     setParametros({ m: m.id }, { replace: true });
     // En celular el lector queda debajo de la lista: se lleva la vista hasta él.
     if (window.matchMedia('(max-width: 1023px)').matches) {
-      document.getElementById('lector')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('lector')?.scrollIntoView({ behavior: sinMovimiento ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
@@ -63,7 +68,7 @@ export const PaginaMaterial: React.FC = () => {
               type="button"
               aria-pressed={activo}
               onClick={() => setFiltro(f.id)}
-              className={`h-11 px-4 sm:px-5 -ml-[0.8px] first:ml-0 border-[0.8px] border-key-negro text-sm sm:text-base cursor-pointer transition-colors
+              className={`h-11 px-4 sm:px-5 -ml-[0.8px] first:ml-0 border-[0.8px] border-key-negro text-sm sm:text-base cursor-pointer pulsa-celda
                 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul
                 ${activo ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'}`}
             >
@@ -73,22 +78,41 @@ export const PaginaMaterial: React.FC = () => {
         })}
       </div>
 
+      {/* Siempre montado: al cambiar de filtro, el lector de pantalla oye cuántos materiales hay. */}
+      <p role="status" className="sr-only">
+        {visibles.length} {visibles.length === 1 ? 'material' : 'materiales'}
+      </p>
+
       {visibles.length === 0 ? (
         <div className="mt-6">
-          <Vacio texto="Todavía no hay material de esta materia." />
+          <Vacio
+            texto={
+              filtro === 'all'
+                ? 'Tus docentes todavía no han publicado material.'
+                : 'Todavía no hay material de esta materia.'
+            }
+            accion={
+              filtro === 'all' ? undefined : (
+                <Pastilla variante="borde" onClick={() => setFiltro('all')}>
+                  Ver todo el material
+                </Pastilla>
+              )
+            }
+          />
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] border-[0.8px] border-key-negro">
           <ul aria-label="Materiales" className="min-w-0 lg:border-r-[0.8px] border-key-negro">
-            {visibles.map((m) => {
+            {visibles.map((m, i) => {
               const activo = abierto?.id === m.id;
+              const anim = entradaFila(entrando, i);
               return (
-                <li key={m.id} className="border-b-[0.8px] border-key-negro last:border-b-0">
+                <li key={m.id} style={anim.style} className={`${anim.className} border-b-[0.8px] border-key-negro last:border-b-0`}>
                   <button
                     type="button"
                     aria-current={activo ? 'true' : undefined}
                     onClick={() => abrir(m)}
-                    className={`w-full text-left px-5 sm:px-6 py-4 cursor-pointer transition-colors border-l-4
+                    className={`w-full text-left px-5 sm:px-6 py-4 cursor-pointer pulsa-celda border-l-4
                       focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul
                       ${activo ? 'bg-key-gris-claro border-key-azul' : 'border-transparent hover:bg-key-gris-claro'}`}
                   >
@@ -99,7 +123,7 @@ export const PaginaMaterial: React.FC = () => {
                     <span className="mt-1 block text-sm text-key-texto line-clamp-2">{m.summary}</span>
                     <span className="mt-2 flex flex-wrap items-center gap-x-3 text-sm text-key-texto-suave">
                       <span>
-                        <span className="font-mono-num">{m.readingTimeMinutes} min</span> de lectura
+                        <span className="font-mono-num">{m.readingTimeMinutes}&nbsp;min</span> de lectura
                       </span>
                       {m.attachmentName && (
                         <span className="inline-flex items-center gap-1">
@@ -116,13 +140,14 @@ export const PaginaMaterial: React.FC = () => {
 
           {abierto && (
             <article
+              key={abierto.id}
               id="lector"
               aria-labelledby="lector-titulo"
-              className="min-w-0 max-lg:border-t-[0.8px] border-key-negro px-6 sm:px-9 py-7 scroll-mt-40"
+              className="min-w-0 max-lg:border-t-[0.8px] border-key-negro px-6 sm:px-9 py-7 scroll-mt-40 animate-[aparece_200ms_both]"
             >
               <p className="text-sm text-key-texto-suave">
                 {MATERIA[abierto.section]} · {abierto.category} · Por {abierto.authorName} ·{' '}
-                <span className="font-mono-num">{abierto.readingTimeMinutes} min</span>
+                <span className="font-mono-num">{abierto.readingTimeMinutes}&nbsp;min</span>
               </p>
               <h2 id="lector-titulo" className="mt-2 text-[26px] leading-8 sm:text-[30px] sm:leading-9 font-semibold text-key-tinta text-balance">
                 {abierto.title}
@@ -132,7 +157,7 @@ export const PaginaMaterial: React.FC = () => {
               {abierto.attachmentUrl && abierto.attachmentName && (
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-[0.8px] border-key-negro p-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="shrink-0 border-[0.8px] border-key-negro px-2 py-1 text-xs font-bold font-mono-num">
+                    <span className="shrink-0 border-[0.8px] border-key-negro px-2 py-1 text-sm font-bold font-mono-num">
                       {extension(abierto.attachmentName)}
                     </span>
                     <span className="min-w-0">
@@ -147,7 +172,7 @@ export const PaginaMaterial: React.FC = () => {
                     download={abierto.attachmentName}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
+                    className="inline-flex items-center gap-2 h-11 px-5 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
                   >
                     <Download aria-hidden="true" className="h-4 w-4" />
                     Descargar

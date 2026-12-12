@@ -3,6 +3,8 @@ import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
 import { useEmpezarExamen } from '../../estado/useEmpezarExamen';
 import { BloqueSimulacro, EncabezadoBloque, FilaSprint, TituloPagina } from '../../components/estudiante/piezas';
 import { ORDEN_PARTES, parteDe } from '../../estado/banco';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { useEntradaLista } from '../../hooks/useEntradaLista';
 
 /**
  * Pruebas (/inicio/pruebas): el simulacro completo arriba y los sprints de 15 minutos agrupados
@@ -10,7 +12,9 @@ import { ORDEN_PARTES, parteDe } from '../../estado/banco';
  */
 
 export const PaginaPruebas: React.FC = () => {
+  useTituloPagina('Pruebas');
   const empezar = useEmpezarExamen();
+  const entrando = useEntradaLista();
 
   return (
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
@@ -33,11 +37,12 @@ export const PaginaPruebas: React.FC = () => {
                   <span className="font-mono-num">{sprints.length}</span> sprints
                 </p>
                 <ul className="mt-2">
-                  {sprints.map((sprint) => (
+                  {sprints.map((sprint, n) => (
                     <FilaSprint
                       key={sprint.id}
                       sprint={sprint}
                       detalle
+                      entrada={{ entrando, indice: n }}
                       onEmpezar={() => empezar(sprint.mode, sprint)}
                     />
                   ))}

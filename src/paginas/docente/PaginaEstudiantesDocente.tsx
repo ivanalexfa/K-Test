@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
-import { Search, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
-import { TituloPagina, Vacio } from '../../components/estudiante/piezas';
+import { Pastilla, SinDato, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { formatoFecha } from '../../components/estudiante/formato';
 import {
   NIVELES,
@@ -15,6 +15,7 @@ import {
 } from '../../components/docente/datos';
 import { KEY_ADMISSION_COHORTS } from '../../data/cohortsCatalog';
 import { nivelDe } from '../../estado/puntaje';
+import { useTituloPagina } from '../../hooks/useTituloPagina';
 
 /**
  * Estudiantes (/docente): una fila por estudiante, con sus cifras y «Ver ficha».
@@ -22,6 +23,7 @@ import { nivelDe } from '../../estado/puntaje';
  * conserva la búsqueda. ADR docente/0002.
  */
 export const PaginaEstudiantesDocente: React.FC = () => {
+  useTituloPagina('Estudiantes');
   const { usuario, usuarios, intentos } = useSesion();
   const [parametros, setParametros] = useSearchParams();
   const { search } = useLocation();
@@ -80,12 +82,14 @@ export const PaginaEstudiantesDocente: React.FC = () => {
       />
 
       <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 border-[0.8px] border-key-negro">
-        {[
+        {(
+          [
           ['Estudiantes', String(resumenes.length)],
           ['Intentos', String(intentos.length)],
-          ['Puntaje promedio', promedio === null ? '—' : String(promedio), promedio === null ? 'Sin simulacros' : nivelDe(promedio).nombre],
+          ['Puntaje promedio', promedio === null ? <SinDato /> : String(promedio), promedio === null ? 'Sin simulacros' : nivelDe(promedio).nombre],
           ['En nivel Emergente', String(emergentes)],
-        ].map(([termino, valor, apoyo], i) => (
+          ] as [string, React.ReactNode, string?][]
+        ).map(([termino, valor, apoyo], i) => (
           <div
             key={termino}
             className={`px-5 py-4 border-key-negro ${i % 2 === 1 ? 'border-l-[0.8px]' : ''} ${
@@ -114,6 +118,9 @@ export const PaginaEstudiantesDocente: React.FC = () => {
               <input
                 id="docente-buscar"
                 type="search"
+                name="q"
+                autoComplete="off"
+                spellCheck={false}
                 value={q}
                 onChange={(e) => cambiar('q', e.target.value)}
                 placeholder="Nombre o correo"
@@ -151,9 +158,8 @@ export const PaginaEstudiantesDocente: React.FC = () => {
             <button
               type="button"
               onClick={() => setParametros({}, { replace: true })}
-              className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
-              <X aria-hidden="true" className="w-4 h-4" />
               Limpiar
             </button>
           )}
@@ -164,8 +170,17 @@ export const PaginaEstudiantesDocente: React.FC = () => {
         {hayFiltros ? `${visibles.length} de ${resumenes.length} estudiantes` : `${resumenes.length} estudiantes`}
       </p>
 
+      {/* Alto mínimo: al filtrar, la página no encoge de golpe. */}
+      <div className="min-h-[24rem]">
       {visibles.length === 0 ? (
-        <Vacio texto="Ningún estudiante coincide con la búsqueda." />
+        <Vacio
+          texto="Ningún estudiante coincide con la búsqueda. Prueba con otro nombre o quita los filtros."
+          accion={
+            <Pastilla variante="borde" onClick={() => setParametros({}, { replace: true })}>
+              Limpiar filtros
+            </Pastilla>
+          }
+        />
       ) : (
         <div className="border-[0.8px] border-key-negro">
           <table className="w-full text-left text-base">
@@ -176,7 +191,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                 <th scope="col" className="px-4 py-3 font-medium text-right">Pruebas</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Simulacro</th>
                 <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Lectura y Redacción</th>
+                <th scope="col" className="px-4 py-3 font-medium text-right whitespace-nowrap">Lectura y Redacción</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Matemáticas</th>
                 <th scope="col" className="px-4 py-3 font-medium">Última prueba</th>
                 <th scope="col" className="px-6 py-3"><span className="sr-only">Ficha</span></th>
@@ -184,7 +199,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
             </thead>
             <tbody>
               {visibles.map((r) => {
-                const cifra = (v: number | null) => (v === null ? '—' : String(v));
+                const cifra = (v: number | null) => (v === null ? <SinDato /> : String(v));
                 return (
                   <tr
                     key={r.estudiante.id}
@@ -194,7 +209,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                       <Link
                         to={rutas.fichaEstudiante(r.estudiante.id)}
                         state={{ desde: search }}
-                        className="block font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
+                        className="flex items-center min-h-11 -my-2.5 font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
                       >
                         {r.estudiante.name}
                       </Link>
@@ -231,7 +246,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
                         to={rutas.fichaEstudiante(r.estudiante.id)}
                         state={{ desde: search }}
                         aria-label={`Ver ficha de ${r.estudiante.name}`}
-                        className="inline-flex items-center justify-center h-10 px-5 rounded-full border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                        className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
                       >
                         Ver ficha
                       </Link>
@@ -243,6 +258,7 @@ export const PaginaEstudiantesDocente: React.FC = () => {
           </table>
         </div>
       )}
+      </div>
     </>
   );
 };

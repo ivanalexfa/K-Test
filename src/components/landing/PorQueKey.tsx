@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { Carrera } from '../brand/IconoCarrera';
 
@@ -38,13 +38,91 @@ const FICHAS: { carrera: Carrera; fondo: string; texto: string; enlace: string; 
   },
 ];
 
+/** Inclinación máxima (grados) de la ficha siguiendo al cursor. */
+const INCLINACION = 6;
+
+/** Solo con puntero fino (hover) y sin «reducir movimiento». */
+const puedeInclinar = () =>
+  window.matchMedia('(hover: hover)').matches &&
+  window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+const Ficha: React.FC<(typeof FICHAS)[number]> = ({ fondo, texto, enlace, destino }) => {
+  const ref = useRef<HTMLLIElement>(null);
+
+  const cuadro = useRef(0);
+  const ultimo = useRef<{ x: number; y: number } | null>(null);
+
+  const aplicar = () => {
+    cuadro.current = 0;
+    const el = ref.current;
+    const p = ultimo.current;
+    if (!el || !p) return;
+    const r = el.getBoundingClientRect();
+    const x = (p.x - r.left) / r.width - 0.5;
+    const y = (p.y - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${(-y * 2 * INCLINACION).toFixed(2)}deg) rotateY(${(x * 2 * INCLINACION).toFixed(2)}deg)`;
+  };
+  // Un solo cálculo por cuadro; mientras sigue al cursor la transición baja a 80 ms para no arrastrarse.
+  const inclinar = (e: React.PointerEvent<HTMLLIElement>) => {
+    const el = ref.current;
+    if (!el || e.pointerType !== 'mouse' || !puedeInclinar()) return;
+    ultimo.current = { x: e.clientX, y: e.clientY };
+    el.style.transitionDuration = '80ms';
+    if (!cuadro.current) cuadro.current = requestAnimationFrame(aplicar);
+  };
+  const soltar = () => {
+    cancelAnimationFrame(cuadro.current);
+    cuadro.current = 0;
+    ultimo.current = null;
+    if (ref.current) {
+      ref.current.style.transitionDuration = '';
+      ref.current.style.transform = '';
+    }
+  };
+  useEffect(() => () => cancelAnimationFrame(cuadro.current), []);
+
+  return (
+    <li
+      ref={ref}
+      onPointerMove={inclinar}
+      onPointerLeave={soltar}
+      className={`${fondo} text-key-negro relative isolate transition-transform duration-200 ease-key-salida before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_18px_36px_-12px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-1.5 [@media(hover:hover)]:hover:z-10 [@media(hover:hover)]:hover:before:opacity-100`}
+    >
+      <a
+        href={destino}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group relative isolate flex h-full min-h-[240px] lg:min-h-[300px] flex-col justify-between overflow-hidden p-7 sm:p-8 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[6px] -z-10 border-[1.5px] border-key-negro opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100"
+        />
+        <span className="block text-xl leading-7 sm:text-2xl sm:leading-8 font-medium text-pretty">
+          {texto}
+        </span>
+        <span className="block min-h-[2.75rem]">
+          <span className="inline-flex items-start gap-1.5 text-sm font-semibold text-pretty underline decoration-[0.8px] underline-offset-4">
+            {enlace}
+            <ArrowUpRight
+              aria-hidden="true"
+              className="mt-[3px] h-4 w-4 shrink-0 transition-transform duration-200 ease-key [@media(hover:hover)]:motion-safe:group-hover:translate-x-0.5 [@media(hover:hover)]:motion-safe:group-hover:-translate-y-0.5"
+            />
+            <span className="sr-only">(abre keyinstitute.com en otra pestaña)</span>
+          </span>
+        </span>
+      </a>
+    </li>
+  );
+};
+
 export const PorQueKey: React.FC = () => (
   <section aria-labelledby="por-que-key-titulo" className="bg-key-blanco">
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 pb-16 lg:pb-24">
       <div className="grid lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-16 items-end">
         <h2
           id="por-que-key-titulo"
-          className="text-key-tinta font-semibold text-[30px] leading-[36px] sm:text-[42px] sm:leading-[50px] text-balance"
+          className="text-key-tinta font-medium text-[30px] leading-[36px] sm:text-[42px] sm:leading-[50px] text-balance"
         >
           ¿Por qué estudiar en Key?
         </h2>
@@ -55,29 +133,8 @@ export const PorQueKey: React.FC = () => (
       </div>
 
       <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4">
-        {FICHAS.map(({ carrera, fondo, texto, enlace, destino }) => (
-          <li key={carrera} className={`${fondo} text-key-negro`}>
-            <a
-              href={destino}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex h-full min-h-[240px] lg:min-h-[300px] flex-col justify-between p-7 sm:p-8 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-negro"
-            >
-              <span className="block text-xl leading-7 sm:text-2xl sm:leading-8 font-medium text-pretty">
-                {texto}
-              </span>
-              <span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-[0.8px] underline-offset-4">
-                  {enlace}
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="h-4 w-4 transition-transform duration-200 ease-key motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                  />
-                  <span className="sr-only">(abre keyinstitute.com en otra pestaña)</span>
-                </span>
-              </span>
-            </a>
-          </li>
+        {FICHAS.map((f) => (
+          <Ficha key={f.carrera} {...f} />
         ))}
       </ul>
     </div>
