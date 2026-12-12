@@ -1,12 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { Search } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
-import { rutas } from '../../rutas';
 import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
-import { Pastilla, SinDato, TituloPagina, Vacio } from '../../components/estudiante/piezas';
-import { formatoFecha } from '../../components/estudiante/formato';
-import { NIVELES, claseCampo, enNivel, nivelDeIntento, type Nivel } from '../../components/docente/datos';
+import { Pastilla, TituloPagina, Vacio } from '../../components/estudiante/piezas';
+import { FilaIntentoDocente } from '../../components/docente/FilasTabla';
+import { NIVELES, claseCampo, enNivel, type Nivel } from '../../components/docente/datos';
 import { puntajeDeIntento } from '../../estado/puntaje';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { entradaFila, useEntradaLista } from '../../hooks/useEntradaLista';
@@ -149,9 +148,7 @@ export const PaginaIntentosDocente: React.FC = () => {
               <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
                 <th scope="col" className="px-6 py-3 font-medium">Estudiante</th>
                 <th scope="col" className="px-4 py-3 font-medium">Prueba</th>
-                <th scope="col" className="px-4 py-3 font-medium">Fecha</th>
                 <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Puntaje</th>
                 <th scope="col" className="px-6 py-3"><span className="sr-only">Solucionario</span></th>
               </tr>
             </thead>
@@ -161,48 +158,12 @@ export const PaginaIntentosDocente: React.FC = () => {
                 // Primera carga: las primeras filas entran escalonadas; «Ver más» anima solo las nuevas.
                 const inicial = entradaFila(entrando, i);
                 return (
-                <tr
-                  key={a.id}
-                  style={nueva ? { animationDelay: `${Math.min(i - nuevasDesde, 8) * 30}ms` } : inicial.style}
-                  className={`${nueva ? 'motion-safe:animate-[opcion-entra_200ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both] ' : ''}${inicial.className ? inicial.className + ' ' : ''}border-b-[0.8px] border-key-negro last:border-b-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4`}
-                >
-                  <th scope="row" className="md:px-6 md:py-4 font-normal max-md:col-span-2">
-                    <Link
-                      to={rutas.fichaEstudiante(a.userId)}
-                      data-origen
-                      className="font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
-                    >
-                      {a.userName}
-                    </Link>
-                  </th>
-                  <td className="md:px-4 md:py-4 text-key-texto max-md:col-span-2">
-                    <span className="block">{a.modeTitle}</span>
-                    <span className="block text-sm text-key-texto-suave">
-                      {a.mode === 'simulacro' ? 'Simulacro completo' : 'Sprint'}
-                    </span>
-                  </td>
-                  <td className="md:px-4 md:py-4 text-key-texto max-md:text-sm max-md:col-span-2">
-                    {formatoFecha.format(new Date(a.completedAt))}
-                  </td>
-                  <td className="md:px-4 md:py-4 font-semibold max-md:text-sm">
-                    <span className="md:hidden text-key-texto-suave font-normal">Nivel </span>
-                    {nivelDeIntento(a).nombre}
-                    {a.mode !== 'simulacro' && <span className="block text-sm font-normal text-key-texto-suave">estimado del tema</span>}
-                  </td>
-                  <td className={`md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm ${a.mode !== 'simulacro' ? 'max-md:hidden' : ''}`}>
-                    <span className="md:hidden text-key-texto-suave font-sans">Puntaje </span>
-                    {a.mode === 'simulacro' ? a.scaledScore : <SinDato />}
-                  </td>
-                  <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
-                    <Link
-                      to={rutas.resultados(a.id)}
-                      data-origen
-                      className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
-                    >
-                      Ver solucionario
-                    </Link>
-                  </td>
-                </tr>
+                  <FilaIntentoDocente
+                    key={a.id}
+                    intento={a}
+                    style={nueva ? { animationDelay: `${Math.min(i - nuevasDesde, 8) * 30}ms` } : inicial.style}
+                    className={`${nueva ? 'motion-safe:animate-[opcion-entra_200ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both] ' : ''}${inicial.className}`}
+                  />
                 );
               })}
             </tbody>
