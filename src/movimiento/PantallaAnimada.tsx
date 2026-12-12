@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, m, motionValue, useMotionValue, usePresence, type AnimationPlaybackControls } from 'motion/react';
 import { useMovimiento } from './contexto';
 import { entradaTerminada } from './foco';
@@ -56,6 +56,8 @@ export const PantallaAnimada = React.forwardRef<
     const c = typeof document === 'undefined' ? '' : getComputedStyle(document.body).backgroundColor;
     return !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c) ? '#ffffff' : c;
   });
+  // Señal estable para pruebas y lectores: la entrada ya terminó y la pantalla está en su sitio.
+  const [lista, setLista] = useState(false);
 
   const el = useRef<HTMLDivElement | null>(null);
   const ponerRef = (nodo: HTMLDivElement | null) => {
@@ -131,6 +133,7 @@ export const PantallaAnimada = React.forwardRef<
           window.clearTimeout(seguro);
           p.set(1);
           setEncima(false);
+          setLista(true);
           entradaTerminada();
         },
       });
@@ -217,6 +220,14 @@ export const PantallaAnimada = React.forwardRef<
     if (!presente && !volviendo && !bajoSaliendo) quitar?.();
   }, [presente, volviendo, bajoSaliendo, quitar]);
 
+  // Si la variante no llega a animar (p. ej. un diseño que ya está en su sitio al cargar) no hay
+  // `onAnimationComplete`: pasado el margen de seguridad la pantalla se da por lista.
+  useEffect(() => {
+    if (desde) return;
+    const id = window.setTimeout(() => setLista(true), SEGURO_MS);
+    return () => window.clearTimeout(id);
+  }, [desde]);
+
   const saliendo = presente ? {} : { inert: '', 'aria-hidden': true };
   const conEstilo = alEntrar !== null || (!presente && movimiento.origen !== null);
   const ventanaIos = encima && estilo === 'ios';
@@ -226,6 +237,7 @@ export const PantallaAnimada = React.forwardRef<
     <m.div
       ref={ponerRef}
       data-pantalla={zona}
+      data-transicion-estado={!presente ? 'saliendo' : lista ? 'listo' : 'entrando'}
       data-transicion={alEntrar ?? undefined}
       data-estilo={conEstilo ? estilo : undefined}
       data-saliendo={!presente ? (movimiento.origen ?? undefined) : undefined}
@@ -235,7 +247,10 @@ export const PantallaAnimada = React.forwardRef<
       animate="visible"
       exit="salir"
       onAnimationComplete={(definicion) => {
-        if (definicion === 'visible' && !desde) entradaTerminada();
+        if (definicion === 'visible' && !desde) {
+          setLista(true);
+          entradaTerminada();
+        }
       }}
       style={{
         originX: origenX,

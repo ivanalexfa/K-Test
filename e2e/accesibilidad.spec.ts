@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';
-import { test, expect, empezarParte, terminarAhora } from './ayudantes';
+import { test, expect, empezarParte, terminarAhora, esperarPantallaLista } from './ayudantes';
 
 /**
  * Revisión automática de accesibilidad (WCAG 2.1 A y AA) con axe-core en cada pantalla.
@@ -17,6 +17,8 @@ interface Problema {
 }
 
 async function revisar(page: Page) {
+  // Con la transición de pantalla terminada: axe mide el color final y no uno a mitad del fundido.
+  await esperarPantallaLista(page);
   // Sin transiciones ni animaciones: axe mide el color final, no uno a mitad de camino.
   await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
   // Motion anima por JavaScript (opacidad de la pantalla, números que ruedan): se espera a que terminen.

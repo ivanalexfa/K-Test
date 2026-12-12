@@ -72,6 +72,8 @@ export function useAvisoSalida(activo: boolean) {
     const marca = (history.state as { avisoSalida?: boolean } | null)?.avisoSalida;
     const poner = () => history.pushState({ ...(history.state ?? {}), avisoSalida: true }, '', window.location.href);
     if (!marca) poner();
+    // Señal estable: el centinela ya está en el historial y «Atrás» será interceptado.
+    document.documentElement.setAttribute('data-aviso-salida-listo', '');
     const alRetroceder = () => {
       pedir(() => {
         window.removeEventListener('popstate', alRetroceder);
@@ -79,7 +81,10 @@ export function useAvisoSalida(activo: boolean) {
       });
     };
     window.addEventListener('popstate', alRetroceder);
-    return () => window.removeEventListener('popstate', alRetroceder);
+    return () => {
+      window.removeEventListener('popstate', alRetroceder);
+      document.documentElement.removeAttribute('data-aviso-salida-listo');
+    };
   }, [activo, pedir]);
 
   const seguir = useCallback(() => {
