@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, Paperclip, Upload, X } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
@@ -9,6 +9,7 @@ import { claseCampo, tamanoArchivo } from '../../components/docente/datos';
 import type { SectionType } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { useAvisoSalida } from '../../hooks/useAvisoSalida';
+import { Hoja } from '../../components/Hoja';
 import { LayoutGroup } from 'motion/react';
 import { FondoActivo } from '../../movimiento/FondoActivo';
 
@@ -528,19 +529,12 @@ const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSali
   onSeguir,
   onSalir,
 }) => {
-  const ref = useRef<HTMLDialogElement>(null);
   const titulo = useId();
 
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (abierto && !d.open) d.showModal();
-    if (!abierto && d.open) d.close();
-  }, [abierto]);
-
   return (
-    <dialog ref={ref} aria-labelledby={titulo} onClose={onSeguir} className="paa-dialog w-[92vw] max-w-md">
-      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6">
+    <Hoja abierta={abierto} onCerrar={onSeguir} etiquetadaPor={titulo} ancho="md:max-w-md">
+      {({ cerrar }) => (
+      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6 pt-8 md:pt-6">
         <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
           ¿Salir sin guardar?
         </h2>
@@ -548,7 +542,7 @@ const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSali
         <div className="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2">
           <button
             type="button"
-            onClick={() => ref.current?.close()}
+            onClick={() => cerrar()}
             className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Seguir editando
@@ -562,6 +556,7 @@ const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSali
           </button>
         </div>
       </div>
-    </dialog>
+      )}
+    </Hoja>
   );
 };

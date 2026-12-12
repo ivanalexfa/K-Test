@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Paperclip } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
@@ -8,6 +8,7 @@ import { MATERIA } from '../../components/estudiante/formato';
 import { BotonPastilla } from '../../components/landing/BotonPastilla';
 import type { StudyMaterial } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { Hoja } from '../../components/Hoja';
 
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
@@ -114,26 +115,22 @@ const ConfirmarEliminar: React.FC<{
   onCancelar: () => void;
   onConfirmar: () => Promise<void>;
 }> = ({ material, onCancelar, onConfirmar }) => {
-  const ref = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   const [borrando, setBorrando] = useState(false);
   const [error, setError] = useState(false);
 
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (material && !d.open) d.showModal();
-    if (!material && d.open) d.close();
-  }, [material]);
-
   return (
-    <dialog ref={ref} aria-labelledby={titulo} onClose={() => {
+    <Hoja
+      abierta={material !== null}
+      onCerrar={() => {
         setError(false);
         onCancelar();
       }}
-      className="paa-dialog w-[92vw] max-w-md"
+      etiquetadaPor={titulo}
+      ancho="md:max-w-md"
     >
-      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6">
+      {({ cerrar }) => (
+      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6 pt-8 md:pt-6">
         <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
           ¿Eliminar este material?
         </h2>
@@ -148,7 +145,7 @@ const ConfirmarEliminar: React.FC<{
         <div className="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2">
           <button
             type="button"
-            onClick={() => ref.current?.close()}
+            onClick={() => cerrar()}
             className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Cancelar
@@ -174,6 +171,7 @@ const ConfirmarEliminar: React.FC<{
           </button>
         </div>
       </div>
-    </dialog>
+      )}
+    </Hoja>
   );
 };

@@ -1,4 +1,5 @@
 import { motionValue } from 'motion/react';
+import { MENU_DOCENTE, MENU_ESTUDIANTE, rutas } from '../rutas';
 
 /**
  * Piezas sueltas del gesto de deslizar entre pestañas (DeslizarPestanas.tsx). Viven aparte para
@@ -38,19 +39,19 @@ export function aplicarElasticidad(bruto: number, ancho: number, hayVecino: bool
   return Math.max(-ancho, Math.min(ancho, bruto));
 }
 
-/** Ruta a la que se acaba de llegar deslizando: su entrada no se anima (la pantalla ya llegó). */
+/** Ruta a la que se acaba de llegar deslizando (`'*'` si fue «atrás» y no se sabe a cuál): su entrada no se anima (la pantalla ya llegó). */
 let rutaDeslizada: string | null = null;
 export function marcarRutaDeslizada(ruta: string | null): void {
   rutaDeslizada = ruta;
 }
 export function esRutaDeslizada(ruta: string): boolean {
-  return rutaDeslizada === ruta;
+  return rutaDeslizada !== null && (rutaDeslizada === '*' || rutaDeslizada === ruta);
 }
 
 /** Distancia horizontal entre los centros de la pestaña activa y la de ruta `ruta`, en el menú visible. */
 export function distanciaEntrePestanas(rutaVecina: string): number {
   const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('header nav a')].filter(
-    (a) => a.offsetParent !== null,
+    (a) => a.getClientRects().length > 0,
   );
   const activa = enlaces.find((a) => a.getAttribute('aria-current') === 'page');
   const vecina = enlaces.find((a) => a.getAttribute('href') === rutaVecina);
@@ -67,4 +68,25 @@ export function velocidadDe(muestras: readonly { t: number; x: number }[]): numb
   const primera = muestras.find((s) => ultima.t - s.t <= 100) ?? muestras[0];
   const dt = ultima.t - primera.t;
   return dt > 0 ? ((ultima.x - primera.x) / dt) * 1000 : 0;
+}
+
+/** Ancho de la franja del borde izquierdo donde empieza el gesto de «atrás» (y que no usa deslizar entre pestañas). */
+export const BORDE_ATRAS_PX = 20;
+
+/**
+ * A qué pantalla lleva «atrás» cuando no hay historial dentro de la app, o `null` si no hay a
+ * dónde volver (la pestaña de inicio de cada portal: ahí el gesto no hace nada).
+ */
+export function rutaPadre(pathname: string): string | null {
+  const ruta = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  for (const menu of [MENU_ESTUDIANTE, MENU_DOCENTE]) {
+    const i = menu.findIndex((p) => p.ruta === ruta);
+    if (i === 0) return null;
+    if (i > 0) return menu[0].ruta;
+  }
+  if (ruta.startsWith('/docente/material/')) return rutas.materialDocente;
+  if (ruta.startsWith('/docente/estudiantes/')) return rutas.docente;
+  if (ruta.startsWith('/docente')) return rutas.docente;
+  if (ruta.startsWith('/inicio')) return rutas.estudiante;
+  return null;
 }

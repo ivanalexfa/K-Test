@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, m, useMotionValue, type AnimationPlaybackControls } from 'motion/react';
 import { useLocation, useNavigate } from 'react-router';
 import {
+  BORDE_ATRAS_PX,
   UMBRAL_PX,
   aplicarElasticidad,
   decidirCambio,
@@ -174,6 +175,7 @@ export const DeslizarPestanas: React.FC<{ menu: readonly Pestana[]; children: Re
     if (ev.pointerType !== 'touch' || !ev.isPrimary || indice < 0 || e.confirmando) return;
     if (!window.matchMedia('(pointer: coarse)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (ev.clientX <= BORDE_ATRAS_PX) return; // la franja del borde es del gesto de «atrás»
     const objetivo = ev.target as Element;
     if (objetivo.closest(NO_DESLIZAR)) return;
     if (marco.current && dentroDeScrollHorizontal(objetivo, marco.current)) return;
