@@ -22,7 +22,7 @@ import {
   exportUserData,
   purgeExpiredStudents,
 } from './database.ts';
-import { VERSION_LEGAL } from '../src/legal/version.ts';
+import { EDADES_DECLARADAS, VERSION_LEGAL, type EdadDeclarada } from '../src/legal/version.ts';
 import { isTursoConfigured, type HttpError } from './dbDriver.ts';
 import {
   createLogoutCookieHeader,
@@ -248,6 +248,8 @@ function isAttachmentTooLarge(body: MaterialRequestBody): boolean {
   return size > MAX_ATTACHMENT_BYTES || base64Len > MAX_ATTACHMENT_BASE64_CHARS;
 }
 
+let ultimaRevisionPurga = 0;
+
 export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promise<boolean> {
   const urlObj = new URL(req.url || '/', 'http://localhost');
   const queryParam = req.query?.__pathname;
@@ -414,8 +416,10 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return false;
     };
 
-    // Borrado a los 4 meses (ADR general/0013): en producción, a lo sumo una vez al día al usar la API.
-    if (isTursoConfigured()) {
+    // Borrado de respaldo (ADR general/0013), por si falta la tarea diaria: cada instancia lo revisa
+    // como mucho una vez por hora, y entre todas solo una vez al día llega a borrar.
+    if (isTursoConfigured() && Date.now() - ultimaRevisionPurga > 3_600_000) {
+      ultimaRevisionPurga = Date.now();
       try {
         if ((await consumeRateLimit('purga:diaria', 1, 86_400_000)).allowed) await purgeExpiredStudents();
       } catch (err) {
@@ -707,16 +711,16 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         return true;
       }
       if (await enforceRateLimit('write:consent', session.userId, 10, 60_000)) return true;
-      const body = await readJsonBody<{ version?: string; acepta?: boolean; mayorOConPermiso?: boolean }>(req);
+      const body = await readJsonBody<{ version?: string; acepta?: boolean; edad?: EdadDeclarada }>(req);
       if (
         body.acepta !== true ||
         body.version !== VERSION_LEGAL ||
-        (session.role === 'student' && body.mayorOConPermiso !== true)
+        (session.role === 'student' && !EDADES_DECLARADAS.includes(body.edad as EdadDeclarada))
       ) {
         sendJson(res, 400, { error: 'Falta aceptar los términos vigentes.', code: 'INVALID_CONSENT' });
         return true;
       }
-      const user = await acceptTerms(session.userId, VERSION_LEGAL);
+      const user = await acceptTerms(session.userId, VERSION_LEGAL, session.role === 'student' ? body.edad ?? null : null);
       if (!user) {
         sendJson(res, 404, { error: 'Usuario no encontrado.' });
         return true;

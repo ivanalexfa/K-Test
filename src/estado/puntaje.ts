@@ -4,8 +4,9 @@ import type { TestAttemptRecord } from '../types/exam';
  * Puntaje y niveles de la PAA con enfoque por competencias (ADR examen/0004).
  *
  * - Cada área (Lectura y Redacción; Matemáticas) va de 200 a 800 y el total de 400 a 1600.
- * - La conversión de aciertos a la escala es lineal y se muestra como «estimado»: el College Board
- *   ajusta cada versión con una equiparación estadística que no es pública.
+ * - La conversión de aciertos a la escala es lineal: no es la tabla oficial, porque el College Board
+ *   ajusta cada versión con una equiparación estadística que no es pública. Por eso se avisa que el
+ *   puntaje no es oficial (ADR general/0014), sin llamarlo «estimado».
  * - Los sprints no cuentan para el progreso; su nivel es un estimado del tema (su puntaje de área × 2).
  */
 

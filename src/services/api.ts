@@ -1,4 +1,4 @@
-import { VERSION_LEGAL } from '../legal/version';
+import { VERSION_LEGAL, type EdadDeclarada } from '../legal/version';
 import {
   SectionType,
   StudyMaterial,
@@ -260,13 +260,13 @@ export async function apiFetchAttemptById(
 }
 
 /** Guarda que el usuario de la sesión aceptó los términos y la privacidad. */
-export async function apiAceptarTerminos(mayorOConPermiso: boolean): Promise<{ user: UserRecord }> {
+export async function apiAceptarTerminos(edad?: EdadDeclarada): Promise<{ user: UserRecord }> {
   return safeFetchJson<{ user: UserRecord }>(
     '/api/consent',
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ version: VERSION_LEGAL, acepta: true, mayorOConPermiso }),
+      body: JSON.stringify({ version: VERSION_LEGAL, acepta: true, edad }),
     },
     'No se pudo guardar la aceptación'
   );

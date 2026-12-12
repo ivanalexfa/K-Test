@@ -5,6 +5,9 @@ import { BrowserRouter } from 'react-router';
 import App from './App';
 import { iniciarPeso } from './movimiento/peso';
 import { iniciarTema } from './tema/tema';
+// Letras servidas desde K-Test, no desde Google Fonts: nadie recibe la IP antes de aceptar (ADR general/0012).
+import '@fontsource-variable/albert-sans';
+import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 
 function mountApp() {

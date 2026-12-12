@@ -7,7 +7,7 @@ async function crearEstudiante(page: Page, sufijo: string) {
   const respuesta = await page.request.post('/api/auth/google', { data: { email: correo, name: 'Aspirante Datos' } });
   const { user } = (await respuesta.json()) as { user: { id: string } };
   await page.request.post('/api/consent', {
-    data: { version: '2026-12-12', acepta: true, mayorOConPermiso: true },
+    data: { version: '2026-12-12', acepta: true, edad: 'mayor' },
   });
   return user.id;
 }

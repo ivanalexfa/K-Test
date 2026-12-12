@@ -4057,6 +4057,8 @@ var SPRINTS_CATALOG = [
 
 // src/legal/version.ts
 var VERSION_LEGAL = "2026-12-12";
+var MESES_DE_CONSERVACION = 4;
+var EDADES_DECLARADAS = ["mayor", "menor-con-permiso"];
 
 // server/database.ts
 var UPLOADS_DIR = getUploadsDir();
@@ -4096,6 +4098,7 @@ async function initializeSchemaAndSeed() {
         auth_provider TEXT DEFAULT 'local',
         terms_version TEXT,
         terms_accepted_at TEXT,
+        terms_age TEXT,
         created_at TEXT NOT NULL
       )`
     },
@@ -4225,6 +4228,19 @@ async function initializeSchemaAndSeed() {
       [(/* @__PURE__ */ new Date()).toISOString()]
     );
   }
+  const migEdad = await dbGet(
+    `SELECT version FROM schema_migrations WHERE version = 'v4_terms_age'`
+  );
+  if (!migEdad) {
+    try {
+      await dbRun(`ALTER TABLE users ADD COLUMN terms_age TEXT`);
+    } catch {
+    }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v4_terms_age', ?)`,
+      [(/* @__PURE__ */ new Date()).toISOString()]
+    );
+  }
   if (isTursoConfigured()) {
     return;
   }
@@ -4241,11 +4257,12 @@ async function initializeSchemaAndSeed() {
     }
   }
 }
-async function acceptTerms(userId, version) {
+async function acceptTerms(userId, version, edad = null) {
   await ensureDbReady();
-  await dbRun(`UPDATE users SET terms_version = ?, terms_accepted_at = ? WHERE id = ?`, [
+  await dbRun(`UPDATE users SET terms_version = ?, terms_accepted_at = ?, terms_age = ? WHERE id = ?`, [
     version,
     (/* @__PURE__ */ new Date()).toISOString(),
+    edad,
     userId
   ]);
   return getUserById(userId);
@@ -5386,7 +5403,6 @@ async function consumeRateLimit(key, limit, windowMs) {
   }
   return { allowed, count, retryAfterSeconds };
 }
-var MESES_DE_CONSERVACION = 4;
 async function deleteStudentAccount(userId) {
   await ensureDbReady();
   const user = await getUserById(userId);
@@ -5402,23 +5418,33 @@ async function exportUserData(userId) {
   const usuario = await getUserById(userId);
   if (!usuario) return null;
   const aceptacion = await dbGet(
-    `SELECT terms_accepted_at as fecha FROM users WHERE id = ?`,
+    `SELECT terms_accepted_at as fecha, terms_age as edad FROM users WHERE id = ?`,
     [userId]
   );
   return {
     generado: (/* @__PURE__ */ new Date()).toISOString(),
     usuario,
-    terminos: { version: usuario.termsVersion ?? null, aceptadosEl: aceptacion?.fecha ?? null },
+    terminos: {
+      version: usuario.termsVersion ?? null,
+      aceptadosEl: aceptacion?.fecha ?? null,
+      edadDeclarada: aceptacion?.edad ?? null
+    },
     intentos: await getAllTestAttempts(userId)
   };
 }
+var DIAS_SIN_ACEPTAR = 7;
+var INICIO_DEL_CONSENTIMIENTO = "2026-12-12T00:00:00Z";
 async function purgeExpiredStudents(ahora = /* @__PURE__ */ new Date()) {
   await ensureDbReady();
   const limite = new Date(ahora);
   limite.setUTCMonth(limite.getUTCMonth() - MESES_DE_CONSERVACION);
+  const sinAceptar = new Date(ahora.getTime() - DIAS_SIN_ACEPTAR * 864e5);
   const vencidos = await dbAll(
-    `SELECT id FROM users WHERE role = 'student' AND datetime(created_at) < datetime(?)`,
-    [limite.toISOString()]
+    `SELECT id FROM users WHERE role = 'student' AND (
+       datetime(created_at) < datetime(?)
+       OR (terms_version IS NULL AND datetime(created_at) < datetime(?) AND datetime(created_at) >= datetime(?))
+     )`,
+    [limite.toISOString(), sinAceptar.toISOString(), INICIO_DEL_CONSENTIMIENTO]
   );
   for (const { id } of vencidos) await deleteStudentAccount(id);
   return vencidos.length;
@@ -5561,6 +5587,7 @@ function isAttachmentTooLarge(body) {
   const base64Len = typeof body.attachmentDataBase64 === "string" ? body.attachmentDataBase64.length : 0;
   return size > MAX_ATTACHMENT_BYTES || base64Len > MAX_ATTACHMENT_BASE64_CHARS;
 }
+var ultimaRevisionPurga = 0;
 async function handleApiRequest(req, res) {
   const urlObj = new URL(req.url || "/", "http://localhost");
   const queryParam = req.query?.__pathname;
@@ -5674,7 +5701,8 @@ async function handleApiRequest(req, res) {
       }
       return false;
     };
-    if (isTursoConfigured()) {
+    if (isTursoConfigured() && Date.now() - ultimaRevisionPurga > 36e5) {
+      ultimaRevisionPurga = Date.now();
       try {
         if ((await consumeRateLimit("purga:diaria", 1, 864e5)).allowed) await purgeExpiredStudents();
       } catch (err) {
@@ -5920,11 +5948,11 @@ async function handleApiRequest(req, res) {
       }
       if (await enforceRateLimit("write:consent", session.userId, 10, 6e4)) return true;
       const body = await readJsonBody(req);
-      if (body.acepta !== true || body.version !== VERSION_LEGAL || session.role === "student" && body.mayorOConPermiso !== true) {
+      if (body.acepta !== true || body.version !== VERSION_LEGAL || session.role === "student" && !EDADES_DECLARADAS.includes(body.edad)) {
         sendJson(res, 400, { error: "Falta aceptar los t\xE9rminos vigentes.", code: "INVALID_CONSENT" });
         return true;
       }
-      const user = await acceptTerms(session.userId, VERSION_LEGAL);
+      const user = await acceptTerms(session.userId, VERSION_LEGAL, session.role === "student" ? body.edad ?? null : null);
       if (!user) {
         sendJson(res, 404, { error: "Usuario no encontrado." });
         return true;

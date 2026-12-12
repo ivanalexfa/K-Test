@@ -3,13 +3,25 @@ import { useSesion } from '../../estado/useSesion';
 import { apiDescargarMisDatos } from '../../services/api';
 import { ConfirmarBorrado } from '../ConfirmarBorrado';
 import { EnlacesLegales } from '../../legal/EnlacesLegales';
+import { MESES_DE_CONSERVACION } from '../../legal/version';
+
+const formatoDia = new Intl.DateTimeFormat('es-SV', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** Mismo cálculo que el servidor (`purgeExpiredStudents`): 4 meses desde que se creó la cuenta. */
+function fechaDeBorrado(creada: string): string | null {
+  const fecha = new Date(creada);
+  if (Number.isNaN(fecha.getTime())) return null;
+  fecha.setUTCMonth(fecha.getUTCMonth() + MESES_DE_CONSERVACION);
+  return formatoDia.format(fecha);
+}
 
 const claseBoton =
   'inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold pulsa cursor-pointer border-[0.8px] border-key-linea text-key-tinta hover:bg-key-gris-claro disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
 /** Perfil: el estudiante descarga sus datos o borra su cuenta sin pedírselo a nadie (ADR general/0013). */
 export const TusDatos: React.FC = () => {
-  const { borrarMiCuenta } = useSesion();
+  const { usuario, borrarMiCuenta } = useSesion();
+  const borrado = usuario ? fechaDeBorrado(usuario.createdAt) : null;
   const [confirmando, setConfirmando] = useState(false);
   const [descargando, setDescargando] = useState(false);
   const [error, setError] = useState('');
@@ -40,7 +52,14 @@ export const TusDatos: React.FC = () => {
         Tu cuenta y tus datos
       </h2>
       <p className="mt-1 text-sm text-key-texto-suave">
-        Tu cuenta y tus pruebas se borran solas 4 meses después de crearla. También puedes borrarla antes.
+        {borrado ? (
+          <>
+            Tu cuenta y tus pruebas se borran solas el <strong className="font-semibold text-key-tinta">{borrado}</strong>, 4
+            meses después de crearla. También puedes borrarla antes.
+          </>
+        ) : (
+          'Tu cuenta y tus pruebas se borran solas 4 meses después de crearla. También puedes borrarla antes.'
+        )}
       </p>
       <div className="mt-4 flex flex-wrap gap-2.5">
         <button type="button" onClick={descargar} disabled={descargando} className={claseBoton}>

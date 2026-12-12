@@ -248,7 +248,7 @@ const PREGUNTAS: Pregunta[] = [
     pregunta: '¿El puntaje de K-Test es oficial?',
     respuesta: () => (
       <p className={parrafo}>
-        No. Es un puntaje estimado para que sepas cómo vas. El oficial solo lo da la PAA, que se presenta en persona. Sacar buen puntaje en K-Test no significa que estés admitido, y K-Test no está afiliado al College Board.
+        No. Es tu puntaje en K-Test, para que sepas cómo vas. El oficial solo lo da la PAA, que se presenta en persona. Sacar buen puntaje en K-Test no significa que estés admitido ni se usa para decidir tu admisión, y K-Test no está afiliado al College Board.
       </p>
     ),
   },

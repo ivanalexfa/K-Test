@@ -15,6 +15,7 @@ import {
   fetchBootstrapData,
 } from '../services/api';
 import { olvidarUsuario } from './persistenciaExamen';
+import type { EdadDeclarada } from '../legal/version';
 
 /**
  * Datos de la plataforma (usuarios, material e intentos) y sesión del usuario.
@@ -45,7 +46,8 @@ export interface SesionValor {
   entrarComo: (usuario: UserRecord) => void;
   salir: () => void;
   /** Guarda la aceptación de los términos y vuelve a cargar los datos. */
-  aceptarTerminos: (mayorOConPermiso: boolean) => Promise<void>;
+  /** `edad` solo la declara un estudiante. */
+  aceptarTerminos: (edad?: EdadDeclarada) => Promise<void>;
   /** Borra la cuenta propia y sus pruebas, y cierra la sesión. */
   borrarMiCuenta: () => Promise<void>;
   /** Docente: elimina a un estudiante y sus intentos. */
@@ -172,8 +174,8 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             // Ignorar error de red al cerrar sesión
           });
       },
-      aceptarTerminos: async (mayorOConPermiso) => {
-        const { user } = await apiAceptarTerminos(mayorOConPermiso);
+      aceptarTerminos: async (edad) => {
+        const { user } = await apiAceptarTerminos(edad);
         const datos = await fetchBootstrapData(user.id);
         setUsuarios(datos.users.length > 0 ? datos.users : [user]);
         setMateriales(datos.materials);
