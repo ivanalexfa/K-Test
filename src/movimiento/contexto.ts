@@ -12,6 +12,8 @@ export interface Movimiento extends Direccion {
   origen: ModoOrigen | null;
   /** La caja tocada (con su radio) a la que se abre o se vuelve. */
   datosOrigen: Origen | null;
+  /** Se llegó deslizando entre pestañas: la pantalla ya está en su sitio y no se vuelve a animar. */
+  instantaneo?: boolean;
 }
 
 export const MOVIMIENTO_INICIAL: Movimiento = { ...SIN_DIRECCION, reducir: false, pop: false, origen: null, datosOrigen: null };

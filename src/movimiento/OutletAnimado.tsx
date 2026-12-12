@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { useLocation, useOutlet } from 'react-router';
-import { useMovimiento } from './contexto';
+import { ContextoMovimiento, useMovimiento } from './contexto';
+import { esRutaDeslizada } from './deslizar';
 import { PantallaAnimada } from './PantallaAnimada';
 
 /**
@@ -12,22 +13,27 @@ import { PantallaAnimada } from './PantallaAnimada';
 export const OutletAnimado: React.FC = () => {
   const outlet = useOutlet();
   const { pathname } = useLocation();
-  const movimiento = useMovimiento();
+  const base = useMovimiento();
+  // Si se llegó deslizando, la pantalla ya está en su sitio: entra y sale sin animar.
+  const instantaneo = esRutaDeslizada(pathname);
+  const movimiento = useMemo(() => (instantaneo ? { ...base, instantaneo } : base), [base, instantaneo]);
 
   return (
-    <div className="relative overflow-x-clip">
-      <AnimatePresence
-        mode="popLayout"
-        initial={false}
-        custom={movimiento}
-        onExitComplete={() => {
-          if (!movimiento.pop) window.scrollTo({ top: 0 });
-        }}
-      >
-        <PantallaAnimada key={pathname} zona={pathname}>
-          {outlet}
-        </PantallaAnimada>
-      </AnimatePresence>
-    </div>
+    <ContextoMovimiento.Provider value={movimiento}>
+      <div className="relative overflow-x-clip">
+        <AnimatePresence
+          mode="popLayout"
+          initial={false}
+          custom={movimiento}
+          onExitComplete={() => {
+            if (!movimiento.pop) window.scrollTo({ top: 0 });
+          }}
+        >
+          <PantallaAnimada key={pathname} zona={pathname}>
+            {outlet}
+          </PantallaAnimada>
+        </AnimatePresence>
+      </div>
+    </ContextoMovimiento.Provider>
   );
 };

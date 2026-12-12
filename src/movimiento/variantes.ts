@@ -20,11 +20,13 @@ function origen(m: Movimiento, cual: 'entra' | 'sale'): number {
  */
 export const variantesPantalla: Variants = {
   entrar: (m: Movimiento) => {
+    if (m.instantaneo) return {};
     // Al abrir desde un origen, la propia pantalla se anima aparte (PantallaAnimada).
     if (m.origen === 'desde-origen') return {};
     return { opacity: 0, x: m.origen ? 0 : origen(m, 'entra') };
   },
   visible: (m: Movimiento) => {
+    if (m.instantaneo) return { opacity: 1, x: 0, transition: { duration: 0 } };
     if (m.origen === 'desde-origen') return {};
     if (m.origen === 'hacia-origen') {
       // Aparece debajo de la pantalla que se encoge.
@@ -33,6 +35,7 @@ export const variantesPantalla: Variants = {
     return { opacity: 1, x: 0, transition: m.reducir ? TRANSICION_REDUCIDA : TRANSICION_ENTRADA };
   },
   salir: (m: Movimiento) => {
+    if (m.instantaneo) return { opacity: 0, x: 0, transition: { duration: 0 } };
     if (m.origen === 'desde-origen') {
       // Se queda quieta debajo mientras la nueva crece, apenas atenuada.
       return { opacity: ORIGEN.atenuada, x: 0, transition: { opacity: { duration: ORIGEN.mover, ease: EASE_KEY_SALIDA } } };

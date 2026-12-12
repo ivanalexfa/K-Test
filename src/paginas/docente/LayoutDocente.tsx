@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router';
 import { EncabezadoPortal } from '../../components/EncabezadoPortal';
 import { useFocoAlNavegar } from '../../hooks/useFocoAlNavegar';
+import { DeslizarPestanas } from '../../movimiento/DeslizarPestanas';
 import { OutletAnimado } from '../../movimiento/OutletAnimado';
 import { useSesion } from '../../estado/useSesion';
 import { MENU_DOCENTE, rutas } from '../../rutas';
@@ -36,9 +37,11 @@ export const LayoutDocente: React.FC = () => {
         }}
       />
       <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
-          <OutletAnimado />
-        </div>
+        <DeslizarPestanas menu={MENU_DOCENTE}>
+          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
+            <OutletAnimado />
+          </div>
+        </DeslizarPestanas>
       </main>
     </div>
   );
