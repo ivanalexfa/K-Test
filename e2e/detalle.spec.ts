@@ -40,25 +40,30 @@ test.describe('Detalle de las filas en escritorio', () => {
     await entrarComoEstudiante(page);
   });
 
-  test('pasar el cursor despliega el detalle dentro de la fila sin mover la lista', async ({ page }) => {
+  test('pasar el cursor sube el bloque y muestra la descripción sin cambiar el tamaño de la tarjeta', async ({ page }) => {
     await page.goto('/inicio');
     const fila = filaSprint(page, /Números y operaciones/);
     const lista = fila.locator('xpath=..');
-    const detalle = fila.locator('span[id]').filter({ hasText: 'Matemáticas' }).first();
+    const boton = fila.getByRole('button', { name: /Números y operaciones/ });
+    const descripcion = boton.locator('span[aria-hidden="true"]').filter({ hasText: 'Recta numérica' });
+    const bloque = boton.locator(':scope > span').first();
     await page.waitForTimeout(900); // termina la entrada escalonada de la lista
-    await expect(detalle).toHaveCSS('opacity', '0');
-    const antes = await lista.boundingBox();
+    await expect(descripcion).toHaveCSS('opacity', '0');
+    const antes = { tarjeta: await fila.boundingBox(), lista: await lista.boundingBox(), bloque: await bloque.boundingBox() };
 
     await fila.hover();
     await expect(fila).toHaveAttribute('data-abierto', 'true');
-    await expect(detalle).toHaveCSS('opacity', '1');
-    await expect(detalle).toContainText('15 min');
-    const despues = await lista.boundingBox();
-    expect(despues?.height).toBe(antes?.height);
-    expect(despues?.y).toBe(antes?.y);
+    await expect(descripcion).toHaveCSS('opacity', '1');
+    await expect.poll(async () => (await bloque.boundingBox())!.y).toBeLessThan(antes.bloque!.y - 20);
+    const despues = { tarjeta: await fila.boundingBox(), lista: await lista.boundingBox() };
+    expect(despues.tarjeta?.height).toBe(antes.tarjeta?.height);
+    expect(despues.tarjeta?.width).toBe(antes.tarjeta?.width);
+    expect(despues.lista?.height).toBe(antes.lista?.height);
+    expect(despues.lista?.y).toBe(antes.lista?.y);
 
     await page.mouse.move(2, 2);
     await expect(fila).toHaveAttribute('data-abierto', 'false');
+    await expect.poll(async () => (await bloque.boundingBox())!.y).toBeCloseTo(antes.bloque!.y, 0);
   });
 
   test('entre filas el detalle pasa al instante, sin la espera inicial', async ({ page }) => {
@@ -184,7 +189,7 @@ test.describe('Detalle de las filas en celular', () => {
   });
 
   test('las filas de resultados abren su vista previa con «Ver resultado»', async ({ page }) => {
-    await page.goto('/inicio/resultados');
+    await page.goto('/inicio/perfil');
     const fila = page.locator('tr[data-fila-detalle]').first();
     await mantener(page, fila.getByRole('link', { name: 'Ver solucionario' }));
     const dialogo = page.getByRole('dialog');
@@ -206,9 +211,11 @@ test.describe('Movimiento reducido', () => {
       await mantener(page, fila.getByRole('button', { name: /Números y operaciones/ }));
     } else {
       await fila.hover();
-      const detalle = fila.locator('span[id]').filter({ hasText: 'Matemáticas' }).first();
-      await expect(detalle).toHaveCSS('opacity', '1');
-      await expect(detalle).toHaveCSS('translate', /^(none|0px.*)$/);
+      const descripcion = fila.locator('span[aria-hidden="true"]').filter({ hasText: 'Recta numérica' });
+      await expect(descripcion).toHaveCSS('opacity', '1');
+      // Con «reducir movimiento» el bloque no sube: solo se funde la descripción.
+      const bloque = fila.getByRole('button', { name: /Números y operaciones/ }).locator(':scope > span').first();
+      expect(await bloque.evaluate((el) => getComputedStyle(el).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
       await page.keyboard.press('Tab');
       await fila.getByRole('button', { name: 'Ver detalle' }).focus();
       await page.keyboard.press('Enter');
@@ -219,5 +226,40 @@ test.describe('Movimiento reducido', () => {
     expect(await dialogo.evaluate((el) => getComputedStyle(el).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
     await page.keyboard.press('Escape');
     await expect(dialogo).toBeHidden();
+  });
+});
+
+test.describe('Tarjetas centradas de sprints y material', () => {
+  test.beforeEach(async ({ page }) => {
+    await entrarComoEstudiante(page);
+  });
+
+  test('en reposo van centradas, sin línea en blanco, y en una cuadrícula de 2 a 4 columnas', async ({ page }) => {
+    await page.goto('/inicio/pruebas');
+    await page.waitForTimeout(900);
+    const celdas = page.locator('li[data-fila-detalle]');
+    const n = await celdas.count();
+    expect(n).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < n; i++) {
+      const caja = (await celdas.nth(i).boundingBox())!;
+      const boton = celdas.nth(i).locator(':scope > button, :scope > a').first();
+      const bloque = (await boton.locator(':scope > span').first().boundingBox())!;
+      // El bloque central queda centrado en la celda (±3 px) y mide menos que ella.
+      expect(Math.abs(bloque.y + bloque.height / 2 - (caja.y + caja.height / 2)), `celda ${i}`).toBeLessThan(3);
+      expect(caja.height).toBeGreaterThanOrEqual(150);
+      expect(caja.width).toBeGreaterThanOrEqual(120);
+    }
+  });
+
+  test('en el material, el ratón sube el bloque y muestra el resumen sin cambiar el alto', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'El cursor solo existe en escritorio');
+    await page.goto('/inicio/material');
+    await page.waitForTimeout(900);
+    const celda = page.locator('li[data-fila-detalle]').first();
+    const alto = (await celda.boundingBox())!.height;
+    await celda.hover();
+    await expect(celda).toHaveAttribute('data-abierto', 'true');
+    await expect(celda.locator(':scope > button > span:nth-child(2), :scope > a > span:nth-child(2)')).toHaveCSS('opacity', '1');
+    expect((await celda.boundingBox())!.height).toBe(alto);
   });
 });
