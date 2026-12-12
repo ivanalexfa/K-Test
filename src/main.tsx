@@ -1,3 +1,12 @@
+import '@fontsource/albert-sans/300.css';
+import '@fontsource/albert-sans/400.css';
+import '@fontsource/albert-sans/500.css';
+import '@fontsource/albert-sans/600.css';
+import '@fontsource/albert-sans/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { broadcastResponseToMainFrame } from '@azure/msal-browser/redirect-bridge';
