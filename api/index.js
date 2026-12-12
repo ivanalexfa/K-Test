@@ -5386,6 +5386,43 @@ async function consumeRateLimit(key, limit, windowMs) {
   }
   return { allowed, count, retryAfterSeconds };
 }
+var MESES_DE_CONSERVACION = 4;
+async function deleteStudentAccount(userId) {
+  await ensureDbReady();
+  const user = await getUserById(userId);
+  if (!user || user.role !== "student") return false;
+  await dbBatch([
+    { sql: `DELETE FROM test_attempts WHERE user_id = ?`, args: [userId] },
+    { sql: `DELETE FROM users WHERE id = ? AND role = 'student'`, args: [userId] }
+  ]);
+  return true;
+}
+async function exportUserData(userId) {
+  await ensureDbReady();
+  const usuario = await getUserById(userId);
+  if (!usuario) return null;
+  const aceptacion = await dbGet(
+    `SELECT terms_accepted_at as fecha FROM users WHERE id = ?`,
+    [userId]
+  );
+  return {
+    generado: (/* @__PURE__ */ new Date()).toISOString(),
+    usuario,
+    terminos: { version: usuario.termsVersion ?? null, aceptadosEl: aceptacion?.fecha ?? null },
+    intentos: await getAllTestAttempts(userId)
+  };
+}
+async function purgeExpiredStudents(ahora = /* @__PURE__ */ new Date()) {
+  await ensureDbReady();
+  const limite = new Date(ahora);
+  limite.setUTCMonth(limite.getUTCMonth() - MESES_DE_CONSERVACION);
+  const vencidos = await dbAll(
+    `SELECT id FROM users WHERE role = 'student' AND datetime(created_at) < datetime(?)`,
+    [limite.toISOString()]
+  );
+  for (const { id } of vencidos) await deleteStudentAccount(id);
+  return vencidos.length;
+}
 
 // server/apiPlugin.ts
 function createApiError(message, statusCode, code) {
@@ -5637,6 +5674,66 @@ async function handleApiRequest(req, res) {
       }
       return false;
     };
+    if (isTursoConfigured()) {
+      try {
+        if ((await consumeRateLimit("purga:diaria", 1, 864e5)).allowed) await purgeExpiredStudents();
+      } catch (err) {
+        console.error("No se pudo borrar las cuentas vencidas:", err);
+      }
+    }
+    if (method === "GET" && pathname === "/api/cron/purge") {
+      const secreto = process.env.CRON_SECRET?.trim();
+      if (!secreto || getHeaderString(req, "authorization") !== `Bearer ${secreto}`) {
+        sendJson(res, 401, { error: "No autorizado.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      sendJson(res, 200, { borrados: await purgeExpiredStudents() });
+      return true;
+    }
+    if (pathname === "/api/me/export" && method === "GET") {
+      if (!session) {
+        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      const datos = await exportUserData(session.userId);
+      sendJson(res, datos ? 200 : 404, datos ?? { error: "Usuario no encontrado." });
+      return true;
+    }
+    if (pathname === "/api/me" && method === "DELETE") {
+      if (!session) {
+        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      if (await enforceRateLimit("write:users", session.userId, 30, 6e4)) return true;
+      if (!await deleteStudentAccount(session.userId)) {
+        sendJson(res, 403, {
+          error: "Solo las cuentas de estudiante se borran desde aqu\xED.",
+          code: "FORBIDDEN_ROLE"
+        });
+        return true;
+      }
+      res.setHeader("Set-Cookie", createLogoutCookieHeader());
+      sendJson(res, 200, { ok: true });
+      return true;
+    }
+    if (method === "DELETE" && pathname.startsWith("/api/users/")) {
+      if (!session || session.role !== "teacher") {
+        sendJson(res, session ? 403 : 401, {
+          error: "Solo un docente puede eliminar estudiantes.",
+          code: session ? "FORBIDDEN_ROLE" : "UNAUTHENTICATED"
+        });
+        return true;
+      }
+      if (await enforceRateLimit("write:users", session.userId, 30, 6e4)) return true;
+      const userId = pathname.replace("/api/users/", "").trim();
+      if (!await deleteStudentAccount(userId)) {
+        sendJson(res, 404, { error: "Estudiante no encontrado." });
+        return true;
+      }
+      const [users, attempts] = await Promise.all([getAllUsers(), getAllTestAttempts()]);
+      sendJson(res, 200, { users, attempts });
+      return true;
+    }
     const requireTerms = async () => {
       if (session?.role !== "student") return false;
       const user = await getUserById(session.userId);

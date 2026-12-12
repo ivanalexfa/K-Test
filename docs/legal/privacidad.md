@@ -62,7 +62,7 @@ Puedes pedirnos:
 - **Llevarte** tus datos en un archivo.
 - **Retirar tu consentimiento** cuando quieras.
 
-Es gratis. Escríbenos a admisiones@keyinstitute.com desde el correo de tu cuenta y di qué necesitas. Respondemos en un máximo de 20 días hábiles (5 días hábiles si retiras tu consentimiento). Retirarlo no cambia lo que ya se hizo antes.
+Es gratis. En tu **Perfil** puedes descargar tus datos y borrar tu cuenta tú mismo, al instante. Para lo demás, o si no puedes entrar, escríbenos a admisiones@keyinstitute.com desde el correo de tu cuenta. Respondemos en un máximo de 20 días hábiles (5 días hábiles si retiras tu consentimiento). Retirarlo no cambia lo que ya se hizo antes.
 
 Si no estás conforme, puedes denunciar ante la Agencia de Ciberseguridad del Estado (ACE).
 

@@ -5,6 +5,8 @@ import {
   apiAceptarTerminos,
   apiAuthenticateWithGoogle,
   apiAuthenticateWithMicrosoft,
+  apiBorrarMiCuenta,
+  apiEliminarEstudiante,
   apiCreateStudyMaterial,
   apiDeleteStudyMaterial,
   apiLogout,
@@ -12,6 +14,7 @@ import {
   apiUpdateUserCohort,
   fetchBootstrapData,
 } from '../services/api';
+import { olvidarUsuario } from './persistenciaExamen';
 
 /**
  * Datos de la plataforma (usuarios, material e intentos) y sesión del usuario.
@@ -43,6 +46,10 @@ export interface SesionValor {
   salir: () => void;
   /** Guarda la aceptación de los términos y vuelve a cargar los datos. */
   aceptarTerminos: (mayorOConPermiso: boolean) => Promise<void>;
+  /** Borra la cuenta propia y sus pruebas, y cierra la sesión. */
+  borrarMiCuenta: () => Promise<void>;
+  /** Docente: elimina a un estudiante y sus intentos. */
+  eliminarEstudiante: (id: string) => Promise<void>;
   actualizarEstudiante: (
     estudianteId: string,
     datos: { cohort: string; name?: string }
@@ -172,6 +179,18 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setMateriales(datos.materials);
         setIntentos(datos.attempts);
       },
+      borrarMiCuenta: async () => {
+        await apiBorrarMiCuenta();
+        if (usuarioId) olvidarUsuario(usuarioId);
+        guardarSesion(null);
+        // Carga completa: no queda nada de la cuenta en memoria y vuelve a la página de inicio.
+        window.location.assign('/');
+      },
+      eliminarEstudiante: async (id) => {
+        const res = await apiEliminarEstudiante(id);
+        setUsuarios(res.users);
+        setIntentos(res.attempts);
+      },
       actualizarEstudiante: async (estudianteId, datos) => {
         const res = await apiUpdateUserCohort(estudianteId, datos.cohort, {
           allowOverride: true,
@@ -195,7 +214,7 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       },
       actualizarIntentos: setIntentos,
     }),
-    [cargando, errorCarga, usuarios, materiales, intentos, usuario, iniciar],
+    [cargando, errorCarga, usuarios, materiales, intentos, usuario, usuarioId, iniciar],
   );
 
   return <SesionContexto.Provider value={valor}>{children}</SesionContexto.Provider>;

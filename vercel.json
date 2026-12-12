@@ -3,6 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "crons": [{ "path": "/api/cron/purge", "schedule": "0 9 * * *" }],
   "rewrites": [
     {
       "source": "/api",

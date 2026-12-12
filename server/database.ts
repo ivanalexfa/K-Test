@@ -1775,3 +1775,49 @@ export async function consumeRateLimit(
 
   return { allowed, count, retryAfterSeconds };
 }
+
+/** Meses que se conserva la cuenta de un estudiante desde que se crea (decisión de Soham, 9 dic 2026). */
+export const MESES_DE_CONSERVACION = 4;
+
+/** Borra a un estudiante y sus intentos. Devuelve false si no existe o no es estudiante. */
+export async function deleteStudentAccount(userId: string): Promise<boolean> {
+  await ensureDbReady();
+  const user = await getUserById(userId);
+  if (!user || user.role !== 'student') return false;
+  await dbBatch([
+    { sql: `DELETE FROM test_attempts WHERE user_id = ?`, args: [userId] },
+    { sql: `DELETE FROM users WHERE id = ? AND role = 'student'`, args: [userId] },
+  ]);
+  return true;
+}
+
+/** Todo lo que K-Test guarda de un usuario, para que se lo pueda llevar. */
+export async function exportUserData(userId: string) {
+  await ensureDbReady();
+  const usuario = await getUserById(userId);
+  if (!usuario) return null;
+  const aceptacion = await dbGet<{ fecha: string | null }>(
+    `SELECT terms_accepted_at as fecha FROM users WHERE id = ?`,
+    [userId]
+  );
+  return {
+    generado: new Date().toISOString(),
+    usuario,
+    terminos: { version: usuario.termsVersion ?? null, aceptadosEl: aceptacion?.fecha ?? null },
+    intentos: await getAllTestAttempts(userId),
+  };
+}
+
+/** Borra las cuentas de estudiantes (y sus intentos) creadas hace más de 4 meses. */
+export async function purgeExpiredStudents(ahora: Date = new Date()): Promise<number> {
+  await ensureDbReady();
+  const limite = new Date(ahora);
+  limite.setUTCMonth(limite.getUTCMonth() - MESES_DE_CONSERVACION);
+  const vencidos = await dbAll<{ id: string }>(
+    `SELECT id FROM users WHERE role = 'student' AND datetime(created_at) < datetime(?)`,
+    [limite.toISOString()]
+  );
+  for (const { id } of vencidos) await deleteStudentAccount(id);
+  return vencidos.length;
+}
+
