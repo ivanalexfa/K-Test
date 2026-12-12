@@ -223,7 +223,7 @@ export const VistaPrevia: React.FC<Props> = ({ caja, titulo, devolverFoco, onCer
     >
       <m.div
         aria-hidden="true"
-        className="absolute inset-0 touch-none bg-key-negro/55"
+        className="absolute inset-0 touch-none bg-key-fijo-negro/55 oscuro:bg-key-fijo-negro/75"
         style={{ opacity: opacidadFondo }}
         onPointerDown={() => {
           if (performance.now() - abiertaEn.current > GRACIA_MS) cerrar();

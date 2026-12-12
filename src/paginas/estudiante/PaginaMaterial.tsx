@@ -166,7 +166,7 @@ export const PaginaMaterial: React.FC = () => {
                 <img
                   src={abierto.attachmentUrl}
                   alt={abierto.attachmentName || 'Imagen adjunta del material'}
-                  className="mt-6 w-full border-[0.8px] border-key-linea"
+                  className="mt-6 w-full border-[0.8px] border-key-linea oscuro:bg-key-fijo-blanco"
                 />
               )}
               {abierto.attachmentUrl && abierto.attachmentMime === 'application/pdf' && (

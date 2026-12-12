@@ -63,7 +63,9 @@ function alHacerClic(e: MouseEvent): void {
   const transparente = (c: string) => c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c);
   const fondo = transparente(estilo.backgroundColor)
     ? transparente(getComputedStyle(document.body).backgroundColor)
-      ? '#ffffff'
+      ? document.documentElement.dataset.tema === 'oscuro'
+        ? '#0b0b0c'
+        : '#ffffff'
       : getComputedStyle(document.body).backgroundColor
     : estilo.backgroundColor;
   pendiente = {

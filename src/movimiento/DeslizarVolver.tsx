@@ -180,12 +180,12 @@ export const DeslizarVolver: React.FC<{ children: React.ReactNode }> = ({ childr
     >
       {/* La pantalla de atrás, atenuada, se asoma por la izquierda mientras la de encima se va. */}
       <m.div aria-hidden {...{ inert: '' }} style={{ x: xAtras, opacity: visible }} className="absolute inset-0 pointer-events-none bg-key-gris-claro">
-        <m.div style={{ opacity: velo }} className="absolute inset-0 bg-key-negro" />
+        <m.div style={{ opacity: velo }} className="absolute inset-0 bg-key-fijo-negro" />
       </m.div>
       <m.div style={{ x, backgroundColor: fondo }} className="relative">
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-full w-4 bg-gradient-to-r from-transparent to-key-negro/15"
+          className="pointer-events-none absolute inset-y-0 right-full w-4 bg-gradient-to-r from-transparent to-key-fijo-negro/15 oscuro:to-key-fijo-negro/50"
         />
         {children}
       </m.div>

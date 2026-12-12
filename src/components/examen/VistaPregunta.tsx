@@ -26,7 +26,7 @@ const Figura: React.FC<{ src: string; descripcion?: string }> = ({ src, descripc
     <img
       src={src}
       alt={descripcion ?? 'Figura del ejercicio'}
-      className="max-h-[38vh] w-auto max-w-full object-contain"
+      className="max-h-[38vh] w-auto max-w-full object-contain oscuro:bg-key-fijo-blanco oscuro:p-2"
       loading="lazy"
     />
   </figure>
