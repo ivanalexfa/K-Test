@@ -89,6 +89,13 @@ function createDbHttpError(message: string, statusCode: number, code?: string): 
   return err;
 }
 
+/** Ids fijos de las cuentas ficticias que siembra el entorno local. Las reales llevan ids al azar. */
+const CUENTAS_DE_EJEMPLO = [
+  'tch-1',
+  'tch-2',
+  ...Array.from({ length: 12 }, (_, i) => `stu-${i + 1}`),
+];
+
 export async function ensureDbReady(): Promise<void> {
   if (!dbInitPromise) {
     dbInitPromise = initializeSchemaAndSeed().catch((err: unknown) => {
@@ -267,8 +274,8 @@ async function initializeSchemaAndSeed(): Promise<void> {
     if (!isProdAuthEnforced()) {
       await dbRun(
         `UPDATE users SET terms_version = ?, terms_accepted_at = ?
-         WHERE microsoft_oid LIKE 'ms-oid-%' AND COALESCE(terms_version, '') != ?`,
-        [VERSION_LEGAL, new Date().toISOString(), VERSION_LEGAL]
+         WHERE id IN (${CUENTAS_DE_EJEMPLO.map(() => '?').join(',')}) AND COALESCE(terms_version, '') != ?`,
+        [VERSION_LEGAL, new Date().toISOString(), ...CUENTAS_DE_EJEMPLO, VERSION_LEGAL]
       );
     }
   }

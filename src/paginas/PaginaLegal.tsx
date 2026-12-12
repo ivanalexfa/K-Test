@@ -18,7 +18,9 @@ const DOCUMENTOS = {
 export const PaginaLegal: React.FC<{ documento: keyof typeof DOCUMENTOS }> = ({ documento }) => {
   const { titulo, markdown } = DOCUMENTOS[documento];
   useTituloPagina(titulo);
-  useEffect(() => window.scrollTo(0, 0), [documento]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [documento]);
 
   return (
     <div className="min-h-dvh bg-key-blanco">

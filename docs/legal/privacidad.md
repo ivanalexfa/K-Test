@@ -20,7 +20,7 @@ K-Test es la plataforma de práctica de **Key Institute**, que es el responsable
 ## Qué datos guardamos
 
 - **De tu cuenta de Google o Microsoft:** nombre, correo y el identificador de la cuenta. No recibimos ni guardamos tu contraseña.
-- **De tu perfil:** el ciclo de admisión y la carrera que elijas.
+- **De tu perfil:** tu ciclo de admisión y tu carrera, si están registrados.
 - **De tus pruebas:** respuestas, aciertos, puntaje estimado, duración y fecha.
 - **De tu aceptación:** la versión de estos textos que aceptaste y la fecha.
 - **Técnicos:** tu dirección IP, por unos minutos, para frenar abusos. Los servidores también pueden registrarla.

@@ -4067,6 +4067,11 @@ function createDbHttpError(message, statusCode, code) {
   if (code) err.code = code;
   return err;
 }
+var CUENTAS_DE_EJEMPLO = [
+  "tch-1",
+  "tch-2",
+  ...Array.from({ length: 12 }, (_, i) => `stu-${i + 1}`)
+];
 async function ensureDbReady() {
   if (!dbInitPromise) {
     dbInitPromise = initializeSchemaAndSeed().catch((err) => {
@@ -4230,8 +4235,8 @@ async function initializeSchemaAndSeed() {
     if (!isProdAuthEnforced()) {
       await dbRun(
         `UPDATE users SET terms_version = ?, terms_accepted_at = ?
-         WHERE microsoft_oid LIKE 'ms-oid-%' AND COALESCE(terms_version, '') != ?`,
-        [VERSION_LEGAL, (/* @__PURE__ */ new Date()).toISOString(), VERSION_LEGAL]
+         WHERE id IN (${CUENTAS_DE_EJEMPLO.map(() => "?").join(",")}) AND COALESCE(terms_version, '') != ?`,
+        [VERSION_LEGAL, (/* @__PURE__ */ new Date()).toISOString(), ...CUENTAS_DE_EJEMPLO, VERSION_LEGAL]
       );
     }
   }
