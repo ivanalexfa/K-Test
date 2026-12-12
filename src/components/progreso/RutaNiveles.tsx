@@ -26,7 +26,8 @@ export const RutaNiveles: React.FC<{ indice: number | null; ultimo: number | nul
             initial={reducir ? false : { scaleX: 0 }}
             animate={{ scaleX: recorrido }}
             transition={reducir ? { duration: 0 } : { ...RESORTE_LAYOUT, delay: 0.15 }}
-            style={{ originX: 0 }}
+            // Escala ya puesta desde el primer pintado: antes de que cargue Motion la barra no sale llena.
+            style={{ originX: 0, scaleX: reducir ? recorrido : 0 }}
             className="absolute inset-0 bg-key-azul"
           />
         </span>

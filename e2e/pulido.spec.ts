@@ -14,6 +14,8 @@ test.describe('Pulido de diseño', () => {
           .filter((el) => {
             if (el.closest('.sr-only')) return false;
             const h = el as HTMLElement;
+            // El texto recortado a propósito (line-clamp) se corta dentro de su caja: no se sale.
+            if (getComputedStyle(h).webkitLineClamp !== 'none') return false;
             if (h.scrollWidth <= h.clientWidth + 1) return false;
             const overflow = getComputedStyle(h).overflowX;
             return overflow !== 'auto' && overflow !== 'scroll';

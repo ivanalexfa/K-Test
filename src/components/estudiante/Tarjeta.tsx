@@ -57,11 +57,11 @@ export const ContenidoTarjeta: React.FC<{
         <span className="text-key-azul-texto">{icono}</span>
         <span
           title={titulo}
-          className="max-w-full line-clamp-2 break-words text-[0.9375rem] font-medium leading-5 min-[380px]:text-base text-key-tinta text-balance group-hover:underline underline-offset-4"
+          className="w-full line-clamp-3 hyphens-auto [overflow-wrap:anywhere] text-[0.9375rem] font-medium leading-5 min-[380px]:text-base text-key-tinta text-balance group-hover:underline underline-offset-4"
         >
           {titulo}
         </span>
-        <span aria-hidden="true" className="block max-w-full text-balance text-sm leading-5 text-key-texto-suave">
+        <span aria-hidden="true" className="block w-full text-balance text-sm leading-5 text-key-texto-suave">
           {meta}
         </span>
       </m.span>
@@ -73,7 +73,7 @@ export const ContenidoTarjeta: React.FC<{
             initial={false}
             animate={{ opacity: abierto ? 1 : 0, y: abierto || reducir ? 0 : 14 }}
             transition={RESORTE_TARJETA}
-            className="line-clamp-2 break-words text-balance text-sm leading-5 text-key-texto"
+            className="line-clamp-2 hyphens-auto [overflow-wrap:anywhere] text-balance text-sm leading-5 text-key-texto"
           >
             {descripcion}
           </m.span>
