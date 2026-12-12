@@ -8,6 +8,7 @@ test.describe('Pulido de diseño', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/inicio');
       await expect(page.getByRole('heading', { level: 2, name: 'Mis resultados' })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready); // con la fuente de respaldo el texto mide distinto
       const desbordados = await page.evaluate(() =>
         [...document.querySelectorAll('main *')]
           .filter((el) => {

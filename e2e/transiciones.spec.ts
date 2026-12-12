@@ -47,7 +47,7 @@ test.describe('Transiciones entre pantallas', () => {
     for (const [nombre, url] of [
       ['Pruebas', /\/inicio\/pruebas$/],
       ['Material', /\/inicio\/material$/],
-      ['Resultados', /\/inicio\/resultados$/],
+      ['Perfil', /\/inicio\/perfil$/],
       ['Inicio', /\/inicio$/],
     ] as const) {
       await menu.getByRole('link', { name: nombre }).click();
@@ -82,8 +82,8 @@ test.describe('Transiciones entre pantallas', () => {
     const antes = await encabezado.boundingBox();
 
     await empezarAMedir(page);
-    await page.getByRole('navigation', { name: 'Portal del estudiante' }).getByRole('link', { name: 'Resultados' }).click();
-    await expect(page).toHaveURL(/\/inicio\/resultados$/);
+    await page.getByRole('navigation', { name: 'Portal del estudiante' }).getByRole('link', { name: 'Perfil' }).click();
+    await expect(page).toHaveURL(/\/inicio\/perfil$/);
     await expect(page.locator('#contenido')).toBeFocused();
     const medidas = await terminarDeMedir(page);
 
@@ -129,7 +129,7 @@ test.describe('Transiciones entre pantallas', () => {
   });
 
   test.describe('Pestañas con ícono', () => {
-    const NOMBRES = ['Inicio', 'Pruebas', 'Material', 'Resultados'];
+    const NOMBRES = ['Inicio', 'Pruebas', 'Material', 'Perfil'];
 
     test('cada pestaña tiene nombre accesible, la activa muestra su nombre y la inactiva lo muestra al enfocarla', async ({ page }) => {
       await page.goto('/inicio');
@@ -172,7 +172,7 @@ test.describe('Transiciones entre pantallas', () => {
         await page.setViewportSize({ width: ancho, height: 800 });
         await page.goto('/inicio');
         await expect(page.getByRole('heading', { level: 1 })).toContainText('Hola');
-        for (const ruta of ['Inicio', 'Resultados', 'Pruebas']) {
+        for (const ruta of ['Inicio', 'Perfil', 'Pruebas']) {
           const menu = page.getByRole('navigation', { name: 'Portal del estudiante' });
           await menu.getByRole('link', { name: ruta }).click();
           await expect(menu.getByRole('link', { name: ruta })).toHaveAttribute('aria-current', 'page');

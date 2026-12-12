@@ -21,7 +21,7 @@ test.describe('Perfil', () => {
   test('con datos: cabecera, cuatro cifras, ruta de niveles e historial', async ({ page }) => {
     await entrarComo(page, 'stu-1');
     await page.goto('/inicio/perfil');
-    await expect(page.getByText('Sofía Martínez').first()).toBeVisible();
+    await expect(page.getByRole('main').getByText('Sofía Martínez')).toBeVisible();
     await expect(page.locator('[data-nivel-perfil]')).toHaveText(/^(Emergente|En desarrollo|Satisfactorio|Competente) · \d+ puntos$/);
 
     const datos = page.getByRole('list', { name: 'Tus datos' }).or(page.locator('dl[aria-label="Tus datos"]'));
@@ -56,8 +56,11 @@ test.describe('Perfil', () => {
     await entrarComo(page, 'stu-1');
     await page.goto('/inicio/perfil');
     const relleno = page.locator('ol[aria-label="Ruta de niveles"]').locator('xpath=preceding-sibling::span[1]/span');
+    const items = page.getByRole('list', { name: 'Ruta de niveles' }).getByRole('listitem');
+    const indice = await items.evaluateAll((els) => els.findIndex((e) => e.getAttribute('aria-current') === 'step'));
+    // El relleno ya está en su sitio (nivel / 3), sin pasar por scaleX(0) ni valores intermedios.
     const escala = await relleno.evaluate((el) => (el as HTMLElement).style.transform);
-    expect(escala).not.toMatch(/scaleX\(0\)/);
+    expect(escala).toContain(`scaleX(${indice <= 0 ? 0 : indice / 3})`);
   });
 
   test('el inicio muestra solo tu nivel y el enlace «Ver perfil», sin los cuatro rangos', async ({ page }) => {
