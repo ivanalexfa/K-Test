@@ -71,7 +71,7 @@ export const ContenidoTarjeta: React.FC<{
           initial={false}
           animate={{ opacity: abierto ? 1 : 0, y: abierto || reducir ? 0 : 14 }}
           transition={RESORTE_TARJETA}
-          className="pointer-events-none absolute inset-x-3 bottom-3 line-clamp-2 text-balance text-sm leading-5 text-key-texto"
+          className="pointer-events-none absolute inset-x-3 bottom-3 line-clamp-2 break-words text-balance text-sm leading-5 text-key-texto"
         >
           {descripcion}
         </m.span>

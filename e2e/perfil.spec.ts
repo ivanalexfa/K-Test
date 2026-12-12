@@ -60,7 +60,8 @@ test.describe('Perfil', () => {
     const indice = await items.evaluateAll((els) => els.findIndex((e) => e.getAttribute('aria-current') === 'step'));
     // El relleno ya está en su sitio (nivel / 3), sin pasar por scaleX(0) ni valores intermedios.
     const escala = await relleno.evaluate((el) => (el as HTMLElement).style.transform);
-    expect(escala).toContain(`scaleX(${indice <= 0 ? 0 : indice / 3})`);
+    // En Competente el relleno llega a scaleX(1), que el navegador escribe como «none».
+    expect(escala).toContain(indice === 3 ? 'none' : `scaleX(${indice <= 0 ? 0 : indice / 3})`);
   });
 
   test('el inicio muestra solo tu nivel y el enlace «Ver perfil», sin los cuatro rangos', async ({ page }) => {
