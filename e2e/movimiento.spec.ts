@@ -79,7 +79,7 @@ test.describe('Movimiento del examen', () => {
     const medir = () =>
       page.evaluate(() =>
         [...document.querySelectorAll('[role="radio"]')].map((boton) => {
-          const texto = boton.querySelector('span:last-child')!.getBoundingClientRect();
+          const texto = boton.lastElementChild!.getBoundingClientRect();
           const fila = boton.parentElement!.getBoundingClientRect();
           return [texto.width, texto.height, fila.width, fila.height].map((n) => Math.round(n * 100) / 100);
         }),

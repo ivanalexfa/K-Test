@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, Paperclip, Upload, X } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
@@ -9,6 +9,10 @@ import { claseCampo, tamanoArchivo } from '../../components/docente/datos';
 import type { SectionType } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { useAvisoSalida } from '../../hooks/useAvisoSalida';
+import { Hoja } from '../../components/Hoja';
+import { useAvisos } from '../../hooks/useAvisos';
+import { LayoutGroup } from 'motion/react';
+import { FondoActivo } from '../../movimiento/FondoActivo';
 
 const EXTENSIONES = '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg,.webp,.gif,.svg,.csv,.txt';
 const LIMITE = 3 * 1024 * 1024;
@@ -35,6 +39,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
   const { id } = useParams();
   const { usuario, materiales, crearMaterial, editarMaterial } = useSesion();
   const navigate = useNavigate();
+  const avisos = useAvisos();
   const existente = id ? materiales.find((m) => m.id === id) : undefined;
   useTituloPagina(existente ? 'Editar material' : 'Publicar material');
 
@@ -155,9 +160,8 @@ export const PaginaFormularioMaterial: React.FC = () => {
         await crearMaterial({ ...base, ...adjunto, authorId: usuario.id, authorName: usuario.name });
       }
       setCambios(false);
-      navigate(rutas.materialDocente, {
-        state: { aviso: existente ? 'Cambios guardados' : 'Material publicado' },
-      });
+      avisos.mostrar(existente ? 'Cambios guardados' : 'Material publicado');
+      navigate(rutas.materialDocente);
     } catch (error) {
       console.error('Error guardando el material:', error);
       setErrorGuardado(true);
@@ -229,6 +233,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
       )}
 
       {/* Celular: Editar · Vista previa en dos celdas */}
+      <LayoutGroup id="vista-material">
       <div role="group" aria-label="Vista" className="mt-6 lg:hidden grid grid-cols-2">
         {(['editar', 'previa'] as const).map((v) => (
           <button
@@ -236,14 +241,16 @@ export const PaginaFormularioMaterial: React.FC = () => {
             type="button"
             aria-pressed={vista === v}
             onClick={() => setVista(v)}
-            className={`h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
-              vista === v ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
+            className={`relative isolate h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+              vista === v ? 'bg-key-blanco text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
             }`}
           >
+            {vista === v && <FondoActivo id="fondo-vista-material" />}
             {v === 'editar' ? 'Editar' : 'Vista previa'}
           </button>
         ))}
       </div>
+      </LayoutGroup>
 
       <div className="mt-6 max-lg:mt-0 max-lg:border-t-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] border-[0.8px] border-key-negro">
         {/* Campos */}
@@ -523,19 +530,12 @@ const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSali
   onSeguir,
   onSalir,
 }) => {
-  const ref = useRef<HTMLDialogElement>(null);
   const titulo = useId();
 
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (abierto && !d.open) d.showModal();
-    if (!abierto && d.open) d.close();
-  }, [abierto]);
-
   return (
-    <dialog ref={ref} aria-labelledby={titulo} onClose={onSeguir} className="paa-dialog w-[92vw] max-w-md">
-      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6">
+    <Hoja abierta={abierto} onCerrar={onSeguir} etiquetadaPor={titulo} ancho="md:max-w-md">
+      {({ cerrar }) => (
+      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6 pt-8 md:pt-6">
         <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
           ¿Salir sin guardar?
         </h2>
@@ -543,7 +543,7 @@ const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSali
         <div className="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2">
           <button
             type="button"
-            onClick={() => ref.current?.close()}
+            onClick={() => cerrar()}
             className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Seguir editando
@@ -557,6 +557,7 @@ const ConfirmarSalida: React.FC<{ abierto: boolean; onSeguir: () => void; onSali
           </button>
         </div>
       </div>
-    </dialog>
+      )}
+    </Hoja>
   );
 };

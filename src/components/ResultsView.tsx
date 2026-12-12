@@ -7,6 +7,9 @@ import { EscalaNiveles } from './progreso/EscalaNiveles';
 import { esCorrecta, parteDe } from '../estado/banco';
 import { formatoFechaHora } from './estudiante/formato';
 import { NIVEL_NINGUNO, contestadas, escalaArea, nivelDe, textoMeta } from '../estado/puntaje';
+import { LayoutGroup } from 'motion/react';
+import { NumeroRodante } from '../movimiento/NumeroRodante';
+import { FondoActivo } from '../movimiento/FondoActivo';
 
 interface ResultsViewProps {
   testMode: TestMode;
@@ -109,7 +112,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               <p className="text-sm font-medium">{esSimulacro ? 'Puntaje estimado' : 'Nivel estimado del tema'}</p>
               {esSimulacro && !sinRespuestas ? (
                 <p className="font-mono-num text-5xl font-bold leading-none mt-1">
-                  {puntaje}
+                  <NumeroRodante valor={puntaje} desde={0} />
                   <span className="text-xl font-semibold"> / 1600</span>
                 </p>
               ) : null}
@@ -143,7 +146,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono-num text-2xl font-bold">{escala}</div>
+                    <div className="font-mono-num text-2xl font-bold"><NumeroRodante valor={Number(escala)} desde={0} /></div>
                   </div>
                 </div>
               ))}
@@ -157,6 +160,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               Solucionario
             </h2>
             {preguntas && (
+              <LayoutGroup id="filtro-solucionario">
               <div role="group" aria-label="Filtrar preguntas" className="flex flex-wrap">
                 {(
                   [
@@ -170,16 +174,18 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
                     type="button"
                     aria-pressed={filtro === id}
                     onClick={() => setFiltro(id)}
-                    className={`h-11 px-3.5 -ml-[0.8px] first:ml-0 border-[0.8px] text-sm pulsa-celda cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+                    className={`relative isolate h-11 px-3.5 -ml-[0.8px] first:ml-0 border-[0.8px] text-sm pulsa-celda cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
                       filtro === id
-                        ? 'bg-key-azul text-key-blanco border-key-azul'
+                        ? 'bg-key-blanco text-key-blanco border-key-azul'
                         : 'bg-key-blanco text-key-tinta border-key-negro hover:bg-key-gris-claro'
                     }`}
                   >
+                    {filtro === id && <FondoActivo id="fondo-filtro-solucionario" />}
                     {texto}
                   </button>
                 ))}
               </div>
+              </LayoutGroup>
             )}
           </div>
 

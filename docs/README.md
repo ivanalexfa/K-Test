@@ -39,6 +39,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0006](general/decisiones/0006-pagina-404-propia.md) | Página 404 propia con el bloque azul de Key | Aceptada |
 | [0007](general/decisiones/0007-seo-y-vista-previa.md) | SEO: vista previa al compartir, títulos por pantalla y robots.txt | Aceptada |
 | [0008](general/decisiones/0008-skills-de-diseno-y-pruebas-en-navegador.md) | Skills de diseño de terceros y pruebas en el navegador | Aceptada |
+| [0009](general/decisiones/0009-transiciones-entre-pantallas.md) | Transiciones entre pantallas con Motion | Aceptada |
 
 ### Marca
 

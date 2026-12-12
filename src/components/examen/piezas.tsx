@@ -1,7 +1,10 @@
 import React from 'react';
+import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'motion/react';
 import { Flag, Strikethrough } from 'lucide-react';
 import type { OptionId, PreguntaPaa } from '../../types/exam';
 import { TextoPaa } from './TextoPaa';
+import { Golpe } from '../../movimiento/Golpe';
+import { RESORTE_LAYOUT } from '../../movimiento/transiciones';
 
 /**
  * Piezas del examen con el estilo de líneas de Key (ADR examen/0002 y 0003): sin íconos
@@ -35,13 +38,17 @@ export const BarraPregunta: React.FC<{
       type="button"
       onClick={onMarcar}
       aria-pressed={marcada}
+      title="Marcar para revisar (R)"
+      aria-keyshortcuts="R"
       className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full border-[0.8px] text-sm font-semibold transition-colors cursor-pointer shrink-0 ${foco} ${
         marcada
           ? 'bg-estado-alerta-fondo border-estado-alerta text-estado-alerta'
           : 'bg-key-blanco border-key-negro text-key-tinta hover:bg-key-gris-claro'
       }`}
     >
-      <Flag aria-hidden="true" className={`w-4 h-4 ${marcada ? 'fill-estado-alerta' : ''}`} />
+      <Golpe activo={marcada} desde={0.6} giro={-28}>
+        <Flag aria-hidden="true" className={`w-4 h-4 transition-[fill] duration-200 ${marcada ? 'fill-estado-alerta' : ''}`} />
+      </Golpe>
       {marcada ? 'Marcada para revisar' : 'Marcar para revisar'}
     </button>
   </div>
@@ -72,7 +79,9 @@ export const Opciones: React.FC<{
     const paso = e.key === 'ArrowDown' ? 1 : -1;
     radios[(actual + paso + radios.length) % radios.length].focus();
   };
+  const reducir = useReducedMotion();
   return (
+  <LayoutGroup id={`opciones-${pregunta.id}`}>
   <div
     role="radiogroup"
     aria-label={`Opciones de la pregunta ${pregunta.numero}`}
@@ -86,29 +95,31 @@ export const Opciones: React.FC<{
           key={opcion.id}
           // Entrada escalonada solo al montar la pregunta (opacity y transform: no bloquea clics).
           style={{ animationDelay: `${i * 40}ms` }}
-          // El anillo azul va en un pseudoelemento para animar su opacidad sin repintar sombras.
-          className={`relative flex items-stretch border-r-[0.8px] border-b-[0.8px] border-key-negro transition-colors duration-200 motion-safe:animate-[opcion-entra_220ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both] after:pointer-events-none after:absolute after:inset-0 after:ring-2 after:ring-inset after:ring-key-azul after:opacity-0 after:transition-opacity after:duration-200 ${
-            elegida ? 'bg-key-gris-claro after:opacity-100' : 'bg-key-blanco hover:bg-key-gris-claro'
+          // El anillo azul es un solo elemento (`layoutId`) que se desliza de una opción a otra.
+          className={`relative flex items-stretch border-r-[0.8px] border-b-[0.8px] border-key-negro transition-colors duration-200 motion-safe:animate-[opcion-entra_220ms_var(--ease-key-salida)_both] motion-reduce:animate-[aparece_200ms_both] ${
+            elegida ? 'bg-key-gris-claro' : 'bg-key-blanco hover:bg-key-gris-claro'
           }`}
         >
           <button
             type="button"
             role="radio"
             aria-checked={elegida}
+            aria-keyshortcuts={opcion.id}
+            title={`Elegir ${opcion.id} (${opcion.id} o ${'ABCD'.indexOf(opcion.id) + 1})`}
             tabIndex={i === indiceTab ? 0 : -1}
             onKeyDown={moverFoco}
             onClick={() => onSeleccionar(opcion.id)}
             className="flex-1 min-w-0 flex items-center gap-4 px-4 py-3 lg:min-h-[72px] text-left cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
           >
-            <span
-              className={`w-9 h-9 shrink-0 flex items-center justify-center font-semibold border-[0.8px] transition-colors duration-200 ${
-                elegida
-                  ? 'bg-key-azul border-key-azul text-key-blanco motion-safe:animate-[pop_250ms_var(--ease-key)]'
-                  : 'border-key-negro text-key-tinta'
-              }`}
-            >
-              {opcion.id}
-            </span>
+            <Golpe activo={elegida} desde={0.74} className="shrink-0">
+              <span
+                className={`w-9 h-9 shrink-0 flex items-center justify-center font-semibold border-[0.8px] transition-colors duration-200 ${
+                  elegida ? 'bg-key-azul border-key-azul text-key-blanco' : 'border-key-negro text-key-tinta'
+                }`}
+              >
+                {opcion.id}
+              </span>
+            </Golpe>
             <span
               className={`flex-1 min-w-0 overflow-x-auto text-base leading-relaxed ${
                 tachada ? 'opcion-tachada line-through text-key-texto-suave' : 'text-key-tinta'
@@ -123,15 +134,34 @@ export const Opciones: React.FC<{
             aria-label={tachada ? `Restaurar opción ${opcion.id}` : `Descartar opción ${opcion.id}`}
             title={tachada ? 'Restaurar' : 'Descartar'}
             aria-pressed={tachada}
+            data-peso="celda"
             className={`w-12 shrink-0 flex items-center justify-center border-l-[0.8px] border-key-negro cursor-pointer pulsa-celda transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
               tachada ? 'bg-key-tinta text-key-blanco' : 'text-key-texto-suave hover:text-key-tinta hover:bg-key-gris'
             }`}
           >
-            <Strikethrough aria-hidden="true" className="w-4 h-4" />
+            <Golpe activo={tachada} desde={0.6} giro={-20}>
+              <Strikethrough aria-hidden="true" className="w-4 h-4" />
+            </Golpe>
           </button>
+          <AnimatePresence initial={false}>
+            {elegida && (
+              <m.span
+                key="anillo"
+                layoutId={`opcion-elegida-${pregunta.id}`}
+                data-indicador="opcion-elegida"
+                aria-hidden="true"
+                initial={{ opacity: 1 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.18 } }}
+                transition={reducir ? { duration: 0.15, ease: 'linear' } : RESORTE_LAYOUT}
+                className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-key-azul"
+              />
+            )}
+          </AnimatePresence>
         </div>
       );
     })}
   </div>
+  </LayoutGroup>
   );
 };

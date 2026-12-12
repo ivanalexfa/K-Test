@@ -95,7 +95,8 @@ test.describe('Pruebas, Material y Mis resultados', () => {
     await filtros.getByRole('button', { name: /^Matemáticas/ }).click();
     await expect(filtros.getByRole('button', { name: /^Matemáticas/ })).toHaveAttribute('aria-pressed', 'true');
     for (const item of await page.getByRole('list', { name: 'Materiales' }).getByRole('button').all()) {
-      await expect(item).toContainText('Matemáticas');
+      // La materia es parte del detalle de la fila (descripción accesible), no de su texto visible.
+      await expect(item).toHaveAccessibleDescription(/Matemáticas/);
     }
   });
 

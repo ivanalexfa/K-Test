@@ -1,10 +1,9 @@
 import React, { useMemo } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router';
+import { useLocation, useSearchParams } from 'react-router';
 import { Search } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
-import { rutas } from '../../rutas';
 import { Pastilla, SinDato, TituloPagina, Vacio } from '../../components/estudiante/piezas';
-import { formatoFecha } from '../../components/estudiante/formato';
+import { FilaEstudianteDocente } from '../../components/docente/FilasTabla';
 import {
   NIVELES,
   claseCampo,
@@ -188,72 +187,15 @@ export const PaginaEstudiantesDocente: React.FC = () => {
             <thead className="max-md:hidden">
               <tr className="border-b-[0.8px] border-key-negro text-sm text-key-texto-suave">
                 <th scope="col" className="px-6 py-3 font-medium">Estudiante</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Pruebas</th>
                 <th scope="col" className="px-4 py-3 font-medium text-right">Simulacro</th>
                 <th scope="col" className="px-4 py-3 font-medium">Nivel</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right whitespace-nowrap">Lectura y Redacción</th>
-                <th scope="col" className="px-4 py-3 font-medium text-right">Matemáticas</th>
-                <th scope="col" className="px-4 py-3 font-medium">Última prueba</th>
                 <th scope="col" className="px-6 py-3"><span className="sr-only">Ficha</span></th>
               </tr>
             </thead>
             <tbody>
-              {visibles.map((r) => {
-                const cifra = (v: number | null) => (v === null ? <SinDato /> : String(v));
-                return (
-                  <tr
-                    key={r.estudiante.id}
-                    className="border-b-[0.8px] border-key-negro last:border-b-0 hover:bg-key-gris-claro max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:px-5 max-md:py-4"
-                  >
-                    <th scope="row" className="md:px-6 md:py-4 font-normal max-md:col-span-2 min-w-0">
-                      <Link
-                        to={rutas.fichaEstudiante(r.estudiante.id)}
-                        state={{ desde: search }}
-                        className="flex items-center min-h-11 -my-2.5 font-semibold text-key-tinta hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-key-azul"
-                      >
-                        {r.estudiante.name}
-                      </Link>
-                      <span className="block text-sm text-key-texto-suave truncate">
-                        {r.estudiante.cohort || 'Sin ciclo'}
-                      </span>
-                    </th>
-                    <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
-                      <span className="md:hidden text-key-texto-suave font-sans">Pruebas </span>
-                      {r.intentos.length}
-                    </td>
-                    <td className="md:px-4 md:py-4 md:text-right font-mono-num font-semibold max-md:text-sm">
-                      <span className="md:hidden text-key-texto-suave font-sans font-normal">Simulacro </span>
-                      {cifra(r.puntaje)}
-                    </td>
-                    <td className="md:px-4 md:py-4 max-md:text-sm">
-                      <span className="md:hidden text-key-texto-suave">Nivel </span>
-                      {r.puntaje === null ? <span className="text-key-texto-suave whitespace-nowrap">Sin simulacro</span> : <span className="whitespace-nowrap">{nivelDe(r.puntaje).nombre}</span>}
-                    </td>
-                    <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
-                      <span className="md:hidden text-key-texto-suave font-sans">Lectura y Redacción </span>
-                      {cifra(r.lectura)}
-                    </td>
-                    <td className="md:px-4 md:py-4 md:text-right font-mono-num max-md:text-sm">
-                      <span className="md:hidden text-key-texto-suave font-sans">Matemáticas </span>
-                      {cifra(r.matematicas)}
-                    </td>
-                    <td className="md:px-4 md:py-4 text-key-texto max-md:text-sm max-md:col-span-2">
-                      <span className="md:hidden text-key-texto-suave">Última prueba </span>
-                      <span className="whitespace-nowrap">{r.ultimo ? formatoFecha.format(new Date(r.ultimo)) : 'Sin pruebas'}</span>
-                    </td>
-                    <td className="md:px-6 md:py-4 md:text-right max-md:col-span-2 max-md:pt-2">
-                      <Link
-                        to={rutas.fichaEstudiante(r.estudiante.id)}
-                        state={{ desde: search }}
-                        aria-label={`Ver ficha de ${r.estudiante.name}`}
-                        className="inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco text-sm font-semibold text-key-tinta hover:bg-key-gris-claro whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
-                      >
-                        Ver ficha
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
+              {visibles.map((r) => (
+                <FilaEstudianteDocente key={r.estudiante.id} resumen={r} desde={search} />
+              ))}
             </tbody>
           </table>
         </div>

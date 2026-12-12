@@ -1,3 +1,4 @@
+import { BookOpen, ChartColumn, ClipboardList, House, ListChecks, Users } from 'lucide-react';
 import type { UserRole } from './types/exam';
 
 /**
@@ -32,16 +33,16 @@ export function rutaDeRol(rol: UserRole): string {
 
 /** Menú del portal del estudiante (encabezado), en orden. */
 export const MENU_ESTUDIANTE = [
-  { texto: 'Inicio', ruta: rutas.estudiante, exacta: true },
-  { texto: 'Pruebas', ruta: rutas.pruebas, exacta: false },
-  { texto: 'Material', ruta: rutas.material, exacta: false },
-  { texto: 'Resultados', ruta: rutas.misResultados, exacta: false },
+  { icono: House, texto: 'Inicio', ruta: rutas.estudiante, exacta: true },
+  { icono: ClipboardList, texto: 'Pruebas', ruta: rutas.pruebas, exacta: false },
+  { icono: BookOpen, texto: 'Material', ruta: rutas.material, exacta: false },
+  { icono: ChartColumn, texto: 'Resultados', ruta: rutas.misResultados, exacta: false },
 ] as const;
 
 /** Menú del portal del docente (encabezado), en orden. */
 export const MENU_DOCENTE = [
   // «Estudiantes» también queda activa en la ficha de un estudiante (/docente/estudiantes/<id>).
-  { texto: 'Estudiantes', ruta: rutas.docente, exacta: true, tambien: '/docente/estudiantes' },
-  { texto: 'Intentos', ruta: rutas.intentosDocente, exacta: false },
-  { texto: 'Material', ruta: rutas.materialDocente, exacta: false },
+  { icono: Users, texto: 'Estudiantes', ruta: rutas.docente, exacta: true, tambien: '/docente/estudiantes' },
+  { icono: ListChecks, texto: 'Intentos', ruta: rutas.intentosDocente, exacta: false },
+  { icono: BookOpen, texto: 'Material', ruta: rutas.materialDocente, exacta: false },
 ] as const;

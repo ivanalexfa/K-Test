@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { entradaFila } from '../../hooks/useEntradaLista';
 import type { SprintConfig, TestAttemptRecord } from '../../types/exam';
-import { formatoFecha } from './formato';
+import { duracion, formatoFecha } from './formato';
+import { claseFilaDetalle, useDetalleFila } from '../detalle/DetalleFila';
+import { BotonVista, EnlaceVista } from '../detalle/AccionesVista';
 import { parteDe, simulacro } from '../../estado/banco';
 import { contestadas, nombreNivelDeIntento, puntajeDeIntento } from '../../estado/puntaje';
 import { rutas } from '../../rutas';
@@ -31,7 +33,7 @@ export const Pastilla: React.FC<
       type="button"
       {...resto}
       className={`inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap cursor-pointer
-        transition-[background-color,transform] duration-200 ease-key motion-safe:active:scale-[0.97]
+        transition-[background-color] duration-200 ease-key 
         disabled:opacity-60 disabled:cursor-not-allowed ${grande ? 'h-[52px] px-8 text-boton-grande' : 'h-(--size-control) px-5 text-sm'}
         ${estilos} ${anilloFoco} ${className}`}
     >
@@ -109,51 +111,76 @@ export const BloqueSimulacro: React.FC<{ onEmpezar: () => void; titulo?: 'h2' | 
           {minutos}&nbsp;min · {preguntas} preguntas
         </span>
       </p>
-      <Pastilla variante="blanca" grande className="mt-6" onClick={onEmpezar}>
+      <Pastilla variante="blanca" grande className="mt-6" onClick={onEmpezar} data-origen>
         Empezar simulacro
       </Pastilla>
     </section>
   );
 };
 
-/** Fila de un sprint: nombre, materia y minutos, con «Empezar» a un clic. */
+/**
+ * Fila de un sprint: solo el nombre y «Empezar» a un clic. Materia, minutos, preguntas y la
+ * descripción son el detalle (al pasar el cursor, o con la vista previa al mantener presionado).
+ */
 export const FilaSprint: React.FC<{
   sprint: SprintConfig;
   onEmpezar: () => void;
-  detalle?: boolean;
   /** Entrada escalonada de la primera carga (useEntradaLista); sin ella, la fila aparece quieta. */
   entrada?: { entrando: boolean; indice: number };
-}> = ({ sprint, onEmpezar, detalle = false, entrada }) => {
+}> = ({ sprint, onEmpezar, entrada }) => {
   const anim = entrada ? entradaFila(entrada.entrando, entrada.indice) : { className: '' };
+  const materia = parteDe(sprint.parte).titulo;
+  const minutos = `${sprint.durationMinutes} min`;
+  const preguntas = sprint.questionIds.length;
+  const d = useDetalleFila({
+    titulo: sprint.title,
+    resumen: `${materia} · ${minutos} · ${preguntas} preguntas`,
+    descripcion: sprint.description,
+    datos: [
+      ['Sprint', sprint.code],
+      ['Materia', materia],
+      ['Duración', minutos],
+      ['Preguntas', String(preguntas)],
+    ],
+    acciones: ({ cerrar, cerrarYa }) => (
+      <>
+        <BotonVista
+          data-origen
+          onClick={() => {
+            cerrarYa();
+            onEmpezar();
+          }}
+        >
+          Empezar
+        </BotonVista>
+        <BotonVista variante="borde" onClick={cerrar}>
+          Cerrar
+        </BotonVista>
+      </>
+    ),
+  });
   return (
-  <li style={anim.style} className={`${anim.className} border-b-[0.8px] border-key-negro last:border-b-0`}>
+  <li
+    style={anim.style}
+    {...d.propsFila}
+    className={`${anim.className} ${claseFilaDetalle} border-b-[0.8px] border-key-negro last:border-b-0`}
+  >
     <button
       type="button"
       onClick={onEmpezar}
-      className="group w-full py-3.5 flex items-center gap-4 text-left cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
+      data-origen
+      aria-describedby={d.idDetalle}
+      className="group w-full min-h-14 py-3.5 flex items-center gap-4 text-left cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
         <span title={sprint.title} className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta">{sprint.title}</span>
-        {detalle && (
-          <span className="mt-1 block text-sm text-key-texto line-clamp-2">{sprint.description}</span>
-        )}
-        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-key-texto-suave">
-          <span>{detalle ? `Sprint ${sprint.code}` : parteDe(sprint.parte).titulo}</span>
-          <span aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock aria-hidden="true" className="h-3.5 w-3.5" />
-            <span className="font-mono-num">{sprint.durationMinutes}&nbsp;min</span>
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>
-            <span className="font-mono-num">{sprint.questionIds.length}</span> preguntas
-          </span>
-        </span>
+        {d.linea}
       </span>
       <span className="shrink-0 text-sm font-semibold text-key-azul group-hover:underline underline-offset-4">
         Empezar
       </span>
     </button>
+    {d.elementos}
   </li>
   );
 };
@@ -190,29 +217,53 @@ export const DatosEstudiante: React.FC<{ pruebas: number; ultimoSimulacro: TestA
   );
 };
 
-/** Fila de un intento: abre su resultado y solucionario. */
-export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento }) => (
-  <li className="border-b-[0.8px] border-key-negro last:border-b-0">
+/**
+ * Fila de un intento: el nombre y el nivel; abre su resultado y solucionario. La fecha, las
+ * correctas y el tiempo son el detalle.
+ */
+export const FilaIntento: React.FC<{ intento: TestAttemptRecord }> = ({ intento }) => {
+  const fecha = formatoFecha.format(new Date(intento.completedAt));
+  const correctas = `${intento.totalCorrect}/${intento.totalQuestions} correctas`;
+  const d = useDetalleFila({
+    titulo: intento.modeTitle,
+    resumen: `${fecha} · ${correctas}`,
+    datos: [
+      ['Fecha', fecha],
+      ['Correctas', `${intento.totalCorrect}/${intento.totalQuestions}`],
+      ['Puntaje', intento.mode === 'simulacro' ? String(intento.scaledScore) : 'Solo en el simulacro'],
+      ['Nivel', nombreNivelDeIntento(intento)],
+      ['Tiempo', duracion(intento.durationSeconds)],
+    ],
+    acciones: ({ cerrar, cerrarYa }) => (
+      <>
+        <EnlaceVista to={rutas.resultados(intento.id)} alIr={cerrarYa}>
+          Ver resultado
+        </EnlaceVista>
+        <BotonVista variante="borde" onClick={cerrar}>
+          Cerrar
+        </BotonVista>
+      </>
+    ),
+  });
+  return (
+  <li {...d.propsFila} className={`${claseFilaDetalle} border-b-[0.8px] border-key-negro last:border-b-0`}>
     <Link
       to={rutas.resultados(intento.id)}
-      className="group py-3 flex items-center gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
+      aria-describedby={d.idDetalle}
+      className="group min-h-14 py-3 flex items-center gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
     >
       <span className="min-w-0 flex-1">
         <span className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
           {intento.modeTitle}
         </span>
-        <span className="block text-sm text-key-texto-suave">
-          {formatoFecha.format(new Date(intento.completedAt))} ·{' '}
-          <span className="font-mono-num">
-            {intento.totalCorrect}/{intento.totalQuestions}
-          </span>{' '}
-          correctas
-        </span>
+        {d.linea}
       </span>
       <NivelDeIntento intento={intento} />
     </Link>
+    {d.elementos}
   </li>
-);
+  );
+};
 
 /** Celda sin dato: se ve «—», y el lector de pantalla dice «Sin dato» en vez de omitirla o leer «raya». */
 export const SinDato: React.FC = () => (

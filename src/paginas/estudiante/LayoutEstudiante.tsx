@@ -1,7 +1,10 @@
 import React from 'react';
-import { Outlet, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { EncabezadoPortal } from '../../components/EncabezadoPortal';
 import { useFocoAlNavegar } from '../../hooks/useFocoAlNavegar';
+import { DeslizarPestanas } from '../../movimiento/DeslizarPestanas';
+import { DeslizarVolver } from '../../movimiento/DeslizarVolver';
+import { OutletAnimado } from '../../movimiento/OutletAnimado';
 import { useSesion } from '../../estado/useSesion';
 import { MENU_ESTUDIANTE, rutas } from '../../rutas';
 
@@ -35,8 +38,12 @@ export const LayoutEstudiante: React.FC = () => {
           navigate(rutas.inicio, { replace: true });
         }}
       />
-      <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Outlet />
+      <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none max-md:pb-[calc(5.25rem+env(safe-area-inset-bottom))]">
+        <DeslizarVolver>
+        <DeslizarPestanas menu={MENU_ESTUDIANTE}>
+          <OutletAnimado />
+        </DeslizarPestanas>
+        </DeslizarVolver>
       </main>
     </div>
   );

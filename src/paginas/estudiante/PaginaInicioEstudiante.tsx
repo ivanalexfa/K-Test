@@ -1,6 +1,4 @@
 import React from 'react';
-import { FileText } from 'lucide-react';
-import { Link } from 'react-router';
 import { BotonPastilla } from '../../components/landing/BotonPastilla';
 import { instantiateUserClass, StudentUser } from '../../models/UserClasses';
 import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
@@ -16,11 +14,11 @@ import {
   TituloPagina,
   Vacio,
 } from '../../components/estudiante/piezas';
-import { MATERIA } from '../../components/estudiante/formato';
+import { FilaMaterialInicio } from '../../components/estudiante/FilasMaterial';
 import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
 import { textoMeta, ultimoSimulacro } from '../../estado/puntaje';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
-import { entradaFila, useEntradaLista } from '../../hooks/useEntradaLista';
+import { useEntradaLista } from '../../hooks/useEntradaLista';
 
 /**
  * Inicio del estudiante (/inicio), versión A1 (ADR estudiante/0001):
@@ -112,27 +110,9 @@ export const PaginaInicioEstudiante: React.FC = () => {
               </div>
             ) : (
               <ul className="mt-2">
-                {materiales.slice(0, 3).map((m, i) => {
-                  const anim = entradaFila(entrando, i);
-                  return (
-                  <li key={m.id} style={anim.style} className={`${anim.className} border-b-[0.8px] border-key-negro last:border-b-0`}>
-                    <Link
-                      to={rutas.materialDe(m.id)}
-                      className="group py-3 flex items-start gap-3 hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
-                    >
-                      <FileText aria-hidden="true" strokeWidth={1.5} className="mt-0.5 h-5 w-5 shrink-0 text-key-azul" />
-                      <span className="min-w-0">
-                        <span className="block line-clamp-2 lg:line-clamp-1 text-base font-medium text-key-tinta group-hover:underline underline-offset-4">
-                          {m.title}
-                        </span>
-                        <span className="block text-sm text-key-texto-suave">
-                          {MATERIA[m.section]} · <span className="font-mono-num">{m.readingTimeMinutes}&nbsp;min</span>
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                  );
-                })}
+                {materiales.slice(0, 3).map((m, i) => (
+                  <FilaMaterialInicio key={m.id} material={m} entrada={{ entrando, indice: i }} />
+                ))}
               </ul>
             )}
           </section>

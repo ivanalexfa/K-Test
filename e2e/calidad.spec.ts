@@ -1,5 +1,5 @@
 import { test as sinVigilancia, expect as esperar, type Page } from '@playwright/test';
-import { test, expect, empezarParte, terminarAhora } from './ayudantes';
+import { test, expect, empezarParte, terminarAhora, esperarPantallaLista, esperarAvisoSalidaListo } from './ayudantes';
 
 /**
  * Calidad (inventario de las otras skills de diseño): fallos que antes eran silenciosos ahora se
@@ -85,11 +85,14 @@ test.describe('Salir del formulario con cambios sin guardar', () => {
     // Se llega al formulario desde la lista, para que Atrás tenga a dónde volver dentro de la app.
     await page.goto('/docente/material');
     await page.getByRole('link', { name: 'Publicar material' }).first().click();
+    await esperarPantallaLista(page);
     await page.getByLabel('Título').fill('Borrador sin guardar');
+    await esperarAvisoSalidaListo(page);
     await page.goBack();
     await expect(page.getByRole('dialog').getByRole('button', { name: 'Seguir editando' })).toBeVisible();
     await page.getByRole('dialog').getByRole('button', { name: 'Seguir editando' }).click();
     await expect(page).toHaveURL(/\/docente\/material\/nuevo$/);
+    await esperarAvisoSalidaListo(page);
     await page.goBack();
     await page.getByRole('dialog').getByRole('button', { name: 'Salir sin guardar' }).click();
     await expect(page).toHaveURL(/\/docente\/material$/);
@@ -163,6 +166,7 @@ test.describe('Áreas táctiles de 44 px en celular', () => {
     if ((await verFicha.count()) > 0) {
       expect(await alto(verFicha)).toBeGreaterThanOrEqual(44);
       await verFicha.first().click();
+      await esperarPantallaLista(page);
       expect(await alto(page.getByRole('link', { name: 'Todos los estudiantes' }))).toBeGreaterThanOrEqual(44);
       expect(await alto(page.getByRole('button', { name: 'Editar información' }))).toBeGreaterThanOrEqual(44);
       const solucionario = page.getByRole('link', { name: 'Ver solucionario' });

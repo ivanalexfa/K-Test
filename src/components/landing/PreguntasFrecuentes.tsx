@@ -248,7 +248,7 @@ const PREGUNTAS: Pregunta[] = [
           reforzar cada tema.
         </p>
         <div className="mt-4">
-          <BotonPastilla to={rutas.entrar} flecha>
+          <BotonPastilla to={rutas.entrar} origen flecha>
             Empezar a practicar
           </BotonPastilla>
         </div>

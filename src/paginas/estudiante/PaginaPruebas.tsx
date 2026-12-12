@@ -41,7 +41,6 @@ export const PaginaPruebas: React.FC = () => {
                     <FilaSprint
                       key={sprint.id}
                       sprint={sprint}
-                      detalle
                       entrada={{ entrando, indice: n }}
                       onEmpezar={() => empezar(sprint.mode, sprint)}
                     />

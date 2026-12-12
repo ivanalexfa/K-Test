@@ -11,6 +11,7 @@ import type {
 } from '../types/exam';
 import { apiSaveTestAttempt } from '../services/api';
 import { useSesion } from './useSesion';
+import { useAvisos } from '../hooks/useAvisos';
 import { ExamenContexto } from './contextos';
 import { rutas } from '../rutas';
 import { claveDeExamen, examenDeClave, type ClaveExamen } from './examenes';
@@ -85,6 +86,7 @@ function preguntasPara(parte: ParteId, sprint: SprintConfig | null): PreguntaPaa
 export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const navigate = useNavigate();
   const { usuario, actualizarIntentos } = useSesion();
+  const avisos = useAvisos();
 
   const [enCurso, setEnCurso] = useState<ClaveExamen | null>(null);
   const [modo, setModo] = useState<TestMode>('simulacro');
@@ -124,6 +126,7 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           const guardado = await apiSaveTestAttempt(item.payload);
           eliminarIntentoPendiente(userId, item.idLocal);
           actualizarIntentos(guardado.attempts);
+          avisos.mostrar('Intento sincronizado', { detalle: 'Ya está guardado en tu cuenta.' });
         } catch {
           // Si sigue sin conexión, conserva los restantes en orden para el próximo reintento.
           break;
@@ -133,7 +136,7 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       sincronizandoRef.current = false;
       setPendientesSincronizar(leerIntentosPendientes(userId).length);
     }
-  }, [usuario?.id, actualizarIntentos]);
+  }, [usuario?.id, actualizarIntentos, avisos]);
 
   // Autoguardado continuo en localStorage ante cambios de sección, pregunta, respuestas o reloj.
   useEffect(() => {
@@ -297,12 +300,15 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const entregar = useCallback(async () => {
     const claveActual = enCurso;
     const intento = await guardarIntento(respuestas);
+    // Sin conexión el intento queda en la cola local («ultimo»): se dice, para que no sorprenda.
+    if (intento && intento.id !== 'ultimo') avisos.mostrar('Examen entregado', { detalle: 'Tu intento quedó guardado.' });
+    else avisos.mostrar('Sin conexión', { tipo: 'info', detalle: 'Tu intento queda en este dispositivo y se envía solo.' });
     limpiarBorradorExamen(usuario?.id, claveActual);
     setUltimoResultado({ intentoId: intento?.id ?? null, modo, sprint, respuestas, intento });
     setEnCurso(null);
     navigate(rutas.resultados(intento?.id ?? 'ultimo'), { replace: true });
     window.scrollTo({ top: 0 });
-  }, [enCurso, usuario?.id, guardarIntento, respuestas, modo, sprint, navigate]);
+  }, [enCurso, usuario?.id, guardarIntento, respuestas, modo, sprint, navigate, avisos]);
 
   const avanzarSeccion = useCallback(async () => {
     if (parteIdx < partes.length - 1) {
