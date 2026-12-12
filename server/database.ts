@@ -15,6 +15,7 @@ import {
 import { isProdAuthEnforced, verifyTeacherPinConstantTime } from './auth.ts';
 import simulacroRaw from '../src/data/simulacroPaa.json' with { type: 'json' };
 import { SPRINTS_CATALOG } from '../src/data/sprintsCatalog.ts';
+import { VERSION_LEGAL } from '../src/legal/version.ts';
 
 export const UPLOADS_DIR = getUploadsDir();
 
@@ -36,6 +37,7 @@ export interface DbUserRow {
   googleId?: string | null;
   authProvider?: string | null;
   createdAt: string;
+  termsVersion?: string | null;
 }
 
 export interface DbStudyMaterialRow {
@@ -87,6 +89,13 @@ function createDbHttpError(message: string, statusCode: number, code?: string): 
   return err;
 }
 
+/** Ids fijos de las cuentas ficticias que siembra el entorno local. Las reales llevan ids al azar. */
+const CUENTAS_DE_EJEMPLO = [
+  'tch-1',
+  'tch-2',
+  ...Array.from({ length: 12 }, (_, i) => `stu-${i + 1}`),
+];
+
 export async function ensureDbReady(): Promise<void> {
   if (!dbInitPromise) {
     dbInitPromise = initializeSchemaAndSeed().catch((err: unknown) => {
@@ -110,6 +119,8 @@ async function initializeSchemaAndSeed(): Promise<void> {
         microsoft_oid TEXT,
         google_id TEXT,
         auth_provider TEXT DEFAULT 'local',
+        terms_version TEXT,
+        terms_accepted_at TEXT,
         created_at TEXT NOT NULL
       )`,
     },
@@ -227,6 +238,26 @@ async function initializeSchemaAndSeed(): Promise<void> {
     );
   }
 
+  const migTerms = await dbGet<{ version: string }>(
+    `SELECT version FROM schema_migrations WHERE version = 'v3_terms'`
+  );
+  if (!migTerms) {
+    for (const sql of [
+      `ALTER TABLE users ADD COLUMN terms_version TEXT`,
+      `ALTER TABLE users ADD COLUMN terms_accepted_at TEXT`,
+    ]) {
+      try {
+        await dbRun(sql);
+      } catch {
+        // La columna ya existe
+      }
+    }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v3_terms', ?)`,
+      [new Date().toISOString()]
+    );
+  }
+
   // En TursoDB producción nunca sembramos usuarios ni intentos ficticios automáticamente.
   if (isTursoConfigured()) {
     return;
@@ -239,7 +270,26 @@ async function initializeSchemaAndSeed(): Promise<void> {
 
   if (!isCleanLocalSeed) {
     await ensureScaleSampleData();
+    // Las cuentas de ejemplo (locales y ficticias) cuentan como aceptadas; las reales, no.
+    if (!isProdAuthEnforced()) {
+      await dbRun(
+        `UPDATE users SET terms_version = ?, terms_accepted_at = ?
+         WHERE id IN (${CUENTAS_DE_EJEMPLO.map(() => '?').join(',')}) AND COALESCE(terms_version, '') != ?`,
+        [VERSION_LEGAL, new Date().toISOString(), ...CUENTAS_DE_EJEMPLO, VERSION_LEGAL]
+      );
+    }
   }
+}
+
+/** Guarda qué versión de los términos aceptó un usuario y cuándo. */
+export async function acceptTerms(userId: string, version: string): Promise<DbUserRow | undefined> {
+  await ensureDbReady();
+  await dbRun(`UPDATE users SET terms_version = ?, terms_accepted_at = ? WHERE id = ?`, [
+    version,
+    new Date().toISOString(),
+    userId,
+  ]);
+  return getUserById(userId);
 }
 
 const INITIAL_FACULTY_TEACHERS: SqlArg[][] = [
@@ -711,6 +761,7 @@ export async function getUserById(userId: string): Promise<DbUserRow | undefined
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE id = ?`,
@@ -730,6 +781,7 @@ export async function getAllUsers(): Promise<DbUserRow[]> {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      ORDER BY role ASC, name ASC`
@@ -786,6 +838,7 @@ export async function updateUserCohort(
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE id = ?`,
@@ -967,6 +1020,7 @@ export async function authenticateMicrosoftUser(payload: {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -1048,6 +1102,7 @@ export async function authenticateMicrosoftUser(payload: {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -1156,6 +1211,7 @@ export async function authenticateGoogleUser(payload: {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -1195,6 +1251,7 @@ export async function authenticateGoogleUser(payload: {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,

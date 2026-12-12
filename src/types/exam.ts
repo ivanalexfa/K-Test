@@ -90,6 +90,8 @@ export interface UserRecord {
   role: UserRole;
   cohort: string;
   createdAt: string;
+  /** Versión de los términos aceptada (src/legal/version.ts); null si aún no acepta. */
+  termsVersion?: string | null;
 }
 
 

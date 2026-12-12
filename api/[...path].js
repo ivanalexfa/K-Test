@@ -4055,6 +4055,9 @@ var SPRINTS_CATALOG = [
   }
 ];
 
+// src/legal/version.ts
+var VERSION_LEGAL = "2026-12-12";
+
 // server/database.ts
 var UPLOADS_DIR = getUploadsDir();
 var dbInitPromise = null;
@@ -4064,6 +4067,11 @@ function createDbHttpError(message, statusCode, code) {
   if (code) err.code = code;
   return err;
 }
+var CUENTAS_DE_EJEMPLO = [
+  "tch-1",
+  "tch-2",
+  ...Array.from({ length: 12 }, (_, i) => `stu-${i + 1}`)
+];
 async function ensureDbReady() {
   if (!dbInitPromise) {
     dbInitPromise = initializeSchemaAndSeed().catch((err) => {
@@ -4086,6 +4094,8 @@ async function initializeSchemaAndSeed() {
         microsoft_oid TEXT,
         google_id TEXT,
         auth_provider TEXT DEFAULT 'local',
+        terms_version TEXT,
+        terms_accepted_at TEXT,
         created_at TEXT NOT NULL
       )`
     },
@@ -4197,6 +4207,24 @@ async function initializeSchemaAndSeed() {
       [(/* @__PURE__ */ new Date()).toISOString()]
     );
   }
+  const migTerms = await dbGet(
+    `SELECT version FROM schema_migrations WHERE version = 'v3_terms'`
+  );
+  if (!migTerms) {
+    for (const sql of [
+      `ALTER TABLE users ADD COLUMN terms_version TEXT`,
+      `ALTER TABLE users ADD COLUMN terms_accepted_at TEXT`
+    ]) {
+      try {
+        await dbRun(sql);
+      } catch {
+      }
+    }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v3_terms', ?)`,
+      [(/* @__PURE__ */ new Date()).toISOString()]
+    );
+  }
   if (isTursoConfigured()) {
     return;
   }
@@ -4204,7 +4232,23 @@ async function initializeSchemaAndSeed() {
   const isCleanLocalSeed = (process.env.VITE_ENABLE_DEMO_ACCOUNTS || "true").trim().toLowerCase() === "false";
   if (!isCleanLocalSeed) {
     await ensureScaleSampleData();
+    if (!isProdAuthEnforced()) {
+      await dbRun(
+        `UPDATE users SET terms_version = ?, terms_accepted_at = ?
+         WHERE id IN (${CUENTAS_DE_EJEMPLO.map(() => "?").join(",")}) AND COALESCE(terms_version, '') != ?`,
+        [VERSION_LEGAL, (/* @__PURE__ */ new Date()).toISOString(), ...CUENTAS_DE_EJEMPLO, VERSION_LEGAL]
+      );
+    }
   }
+}
+async function acceptTerms(userId, version) {
+  await ensureDbReady();
+  await dbRun(`UPDATE users SET terms_version = ?, terms_accepted_at = ? WHERE id = ?`, [
+    version,
+    (/* @__PURE__ */ new Date()).toISOString(),
+    userId
+  ]);
+  return getUserById(userId);
 }
 var INITIAL_FACULTY_TEACHERS = [
   [
@@ -4631,6 +4675,7 @@ async function getUserById(userId) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE id = ?`,
@@ -4649,6 +4694,7 @@ async function getAllUsers() {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      ORDER BY role ASC, name ASC`
@@ -4681,6 +4727,7 @@ async function updateUserCohort(userId, cohort, options) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE id = ?`,
@@ -4785,6 +4832,7 @@ async function authenticateMicrosoftUser(payload) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -4849,6 +4897,7 @@ async function authenticateMicrosoftUser(payload) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -4923,6 +4972,7 @@ async function authenticateGoogleUser(payload) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -4956,6 +5006,7 @@ async function authenticateGoogleUser(payload) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -5586,8 +5637,18 @@ async function handleApiRequest(req, res) {
       }
       return false;
     };
+    const requireTerms = async () => {
+      if (session?.role !== "student") return false;
+      const user = await getUserById(session.userId);
+      if (user?.termsVersion === VERSION_LEGAL) return false;
+      sendJson(res, 403, {
+        error: "Acepta los t\xE9rminos y la pol\xEDtica de privacidad para continuar.",
+        code: "TERMS_REQUIRED"
+      });
+      return true;
+    };
     if (method === "GET" && pathname.startsWith("/api/uploads/")) {
-      if (requireAuth()) return true;
+      if (requireAuth() || await requireTerms()) return true;
       const encodedName = pathname.replace("/api/uploads/", "").trim();
       if (!encodedName) {
         sendJson(res, 400, { error: "Nombre de archivo requerido" });
@@ -5663,10 +5724,11 @@ async function handleApiRequest(req, res) {
           getAllStudyMaterials(),
           currentUser.role === "teacher" ? getAllTestAttempts() : getAllTestAttempts(currentUser.id)
         ]);
+        const pendiente = currentUser.role === "student" && currentUser.termsVersion !== VERSION_LEGAL;
         sendJson(res, 200, {
           user: currentUser,
           users: users2,
-          materials: materials2,
+          materials: pendiente ? [] : materials2,
           attempts: attempts2,
           authConfig
         });
@@ -5754,8 +5816,27 @@ async function handleApiRequest(req, res) {
       });
       return true;
     }
+    if (method === "POST" && pathname === "/api/consent") {
+      if (!session) {
+        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      if (await enforceRateLimit("write:consent", session.userId, 10, 6e4)) return true;
+      const body = await readJsonBody(req);
+      if (body.acepta !== true || body.version !== VERSION_LEGAL || session.role === "student" && body.mayorOConPermiso !== true) {
+        sendJson(res, 400, { error: "Falta aceptar los t\xE9rminos vigentes.", code: "INVALID_CONSENT" });
+        return true;
+      }
+      const user = await acceptTerms(session.userId, VERSION_LEGAL);
+      if (!user) {
+        sendJson(res, 404, { error: "Usuario no encontrado." });
+        return true;
+      }
+      sendJson(res, 200, { user });
+      return true;
+    }
     if (method === "PUT" && pathname.startsWith("/api/users/") && pathname.endsWith("/cohort")) {
-      if (requireAuth()) return true;
+      if (requireAuth() || await requireTerms()) return true;
       if (await enforceRateLimit("write:users", session?.userId || getClientIp(req), 30, 6e4)) {
         return true;
       }
@@ -5802,7 +5883,7 @@ async function handleApiRequest(req, res) {
       return true;
     }
     if (method === "GET" && pathname === "/api/materials") {
-      if (requireAuth()) return true;
+      if (requireAuth() || await requireTerms()) return true;
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
       return true;
@@ -5958,7 +6039,7 @@ async function handleApiRequest(req, res) {
       return true;
     }
     if (method === "POST" && pathname === "/api/attempts") {
-      if (requireAuth()) return true;
+      if (requireAuth() || await requireTerms()) return true;
       if (await enforceRateLimit("write:attempts", session?.userId || getClientIp(req), 30, 6e4)) {
         return true;
       }

@@ -1,3 +1,4 @@
+import { VERSION_LEGAL } from '../legal/version';
 import {
   SectionType,
   StudyMaterial,
@@ -256,4 +257,17 @@ export async function apiFetchAttemptById(
     if (status === 404 || status === 403 || status === 401) return null;
     throw err;
   }
+}
+
+/** Guarda que el usuario de la sesión aceptó los términos y la privacidad. */
+export async function apiAceptarTerminos(mayorOConPermiso: boolean): Promise<{ user: UserRecord }> {
+  return safeFetchJson<{ user: UserRecord }>(
+    '/api/consent',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ version: VERSION_LEGAL, acepta: true, mayorOConPermiso }),
+    },
+    'No se pudo guardar la aceptación'
+  );
 }

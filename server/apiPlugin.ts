@@ -17,7 +17,9 @@ import {
   getTestAttemptById,
   createTestAttempt,
   consumeRateLimit,
+  acceptTerms,
 } from './database.ts';
+import { VERSION_LEGAL } from '../src/legal/version.ts';
 import { isTursoConfigured, type HttpError } from './dbDriver.ts';
 import {
   createLogoutCookieHeader,
@@ -409,9 +411,21 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return false;
     };
 
+    // Un estudiante que no ha aceptado los términos no puede usar la plataforma (ADR general/0012).
+    const requireTerms = async (): Promise<boolean> => {
+      if (session?.role !== 'student') return false;
+      const user = await getUserById(session.userId);
+      if (user?.termsVersion === VERSION_LEGAL) return false;
+      sendJson(res, 403, {
+        error: 'Acepta los términos y la política de privacidad para continuar.',
+        code: 'TERMS_REQUIRED',
+      });
+      return true;
+    };
+
     // Serve uploaded study material files: GET /api/uploads/:filename
     if (method === 'GET' && pathname.startsWith('/api/uploads/')) {
-      if (requireAuth()) return true;
+      if (requireAuth() || (await requireTerms())) return true;
       const encodedName = pathname.replace('/api/uploads/', '').trim();
       if (!encodedName) {
         sendJson(res, 400, { error: 'Nombre de archivo requerido' });
@@ -502,10 +516,11 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
             ? getAllTestAttempts()
             : getAllTestAttempts(currentUser.id),
         ]);
+        const pendiente = currentUser.role === 'student' && currentUser.termsVersion !== VERSION_LEGAL;
         sendJson(res, 200, {
           user: currentUser,
           users,
-          materials,
+          materials: pendiente ? [] : materials,
           attempts,
           authConfig,
         });
@@ -614,13 +629,38 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return true;
     }
 
+    // POST /api/consent
+    if (method === 'POST' && pathname === '/api/consent') {
+      if (!session) {
+        sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      if (await enforceRateLimit('write:consent', session.userId, 10, 60_000)) return true;
+      const body = await readJsonBody<{ version?: string; acepta?: boolean; mayorOConPermiso?: boolean }>(req);
+      if (
+        body.acepta !== true ||
+        body.version !== VERSION_LEGAL ||
+        (session.role === 'student' && body.mayorOConPermiso !== true)
+      ) {
+        sendJson(res, 400, { error: 'Falta aceptar los términos vigentes.', code: 'INVALID_CONSENT' });
+        return true;
+      }
+      const user = await acceptTerms(session.userId, VERSION_LEGAL);
+      if (!user) {
+        sendJson(res, 404, { error: 'Usuario no encontrado.' });
+        return true;
+      }
+      sendJson(res, 200, { user });
+      return true;
+    }
+
     // PUT /api/users/:id/cohort
     if (
       method === 'PUT' &&
       pathname.startsWith('/api/users/') &&
       pathname.endsWith('/cohort')
     ) {
-      if (requireAuth()) return true;
+      if (requireAuth() || (await requireTerms())) return true;
       if (await enforceRateLimit('write:users', session?.userId || getClientIp(req), 30, 60_000)) {
         return true;
       }
@@ -669,7 +709,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // GET /api/materials
     if (method === 'GET' && pathname === '/api/materials') {
-      if (requireAuth()) return true;
+      if (requireAuth() || (await requireTerms())) return true;
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
       return true;
@@ -847,7 +887,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // POST /api/attempts
     if (method === 'POST' && pathname === '/api/attempts') {
-      if (requireAuth()) return true;
+      if (requireAuth() || (await requireTerms())) return true;
       if (await enforceRateLimit('write:attempts', session?.userId || getClientIp(req), 30, 60_000)) {
         return true;
       }

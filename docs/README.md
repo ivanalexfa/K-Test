@@ -42,6 +42,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0009](general/decisiones/0009-transiciones-entre-pantallas.md) | Transiciones entre pantallas con Motion | Aceptada |
 | [0010](general/decisiones/0010-modo-oscuro.md) | Modo oscuro con apariencia Claro, Oscuro y Automático | Aceptada |
 | [0011](general/decisiones/0011-endurecimiento-api-seguridad.md) | Endurecimiento de la API: contraseñas, CORS, límite de peticiones y pruebas | Aceptada |
+| [0012](general/decisiones/0012-terminos-privacidad-y-consentimiento.md) | Términos, privacidad y aceptación al primer ingreso | Aceptada |
 
 ### Marca
 

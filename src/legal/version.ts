@@ -1,0 +1,6 @@
+/**
+ * Versión vigente de los Términos y de la Política de privacidad (docs/legal/). Si cambia el texto
+ * de cualquiera de los dos, se cambia esta fecha y K-Test vuelve a pedir la aceptación a todos.
+ * La usan el servidor y el navegador. ADR general/0012.
+ */
+export const VERSION_LEGAL = '2026-12-12';

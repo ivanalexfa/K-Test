@@ -1,5 +1,6 @@
 import React from 'react';
 import { LogoKey } from '../brand/LogoKey';
+import { EnlacesLegales } from '../../legal/EnlacesLegales';
 
 /** Pie de la landing: gris de Key, logo, enlaces útiles y redes oficiales. */
 const ENLACES = [
@@ -60,11 +61,12 @@ export const PiePagina: React.FC = () => (
       </nav>
     </div>
     <div className="border-t-[0.8px] border-key-linea/30">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-6 flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <p className="text-sm text-key-texto">
           © {ANIO} Key Institute. <span className="whitespace-nowrap">K-Test</span> es la plataforma de práctica de la PAA
           de Key Institute.
         </p>
+        <EnlacesLegales />
       </div>
     </div>
   </footer>

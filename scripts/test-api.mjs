@@ -1100,6 +1100,54 @@ async function runTests() {
       else process.env.ALLOWED_ORIGINS = prevOrigins;
     }
 
+    // ==========================================
+    // Section 7: Términos y privacidad (ADR general/0012)
+    // ==========================================
+    console.log('--- Section 7: Aceptación de términos ---');
+    // Las secciones anteriores agotan el límite de inicios de sesión por IP.
+    const { dbRun } = await import('../server/dbDriver.ts');
+    await dbRun('DELETE FROM rate_limits');
+    const { VERSION_LEGAL } = await import('../src/legal/version.ts');
+    const llamar = (path, { method = 'GET', body = null, cookie } = {}) =>
+      invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=${path}`,
+        method,
+        body,
+        query: { __pathname: path },
+        headers: cookie ? { cookie } : {},
+      });
+    const nuevo = await llamar('/api/auth/google', {
+      method: 'POST',
+      body: { email: 'aspirante.nuevo@gmail.com', name: 'Aspirante Nuevo' },
+    });
+    const galleta = String(nuevo.headers['set-cookie']).split(';')[0];
+    const antes = await llamar('/api/attempts', { method: 'POST', cookie: galleta, body: { mode: 'simulacro' } });
+    const sinCasillaEdad = await llamar('/api/consent', {
+      method: 'POST',
+      cookie: galleta,
+      body: { version: VERSION_LEGAL, acepta: true },
+    });
+    const versionVieja = await llamar('/api/consent', {
+      method: 'POST',
+      cookie: galleta,
+      body: { version: '2000-01-01', acepta: true, mayorOConPermiso: true },
+    });
+    const sinSesion = await llamar('/api/consent', { method: 'POST', body: { version: VERSION_LEGAL, acepta: true } });
+    const aceptado = await llamar('/api/consent', {
+      method: 'POST',
+      cookie: galleta,
+      body: { version: VERSION_LEGAL, acepta: true, mayorOConPermiso: true },
+    });
+    const despues = await llamar('/api/attempts', { method: 'POST', cookie: galleta, body: { mode: 'simulacro' } });
+    const estados = [antes, sinCasillaEdad, versionVieja, sinSesion, aceptado, despues].map((r) => r.statusCode);
+    console.log('  7.1 Sin aceptar / sin edad / versión vieja / sin sesión / aceptar / después:', estados.join(' '));
+    if (estados.join(' ') !== '403 400 400 401 200 201') {
+      throw new Error('El consentimiento no se está exigiendo o guardando como debe');
+    }
+    if (JSON.parse(aceptado.body).user?.termsVersion !== VERSION_LEGAL) {
+      throw new Error('No se guardó la versión aceptada');
+    }
+
     console.log('\n======================================================');
     console.log('🎉 ALL VERIFICATION TESTS PASSED SUCCESSFULLY!');
     console.log('======================================================');
