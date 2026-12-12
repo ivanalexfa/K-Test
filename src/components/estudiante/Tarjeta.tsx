@@ -66,15 +66,18 @@ export const ContenidoTarjeta: React.FC<{
         </span>
       </m.span>
       {descripcion && (
-        <m.span
-          aria-hidden="true"
-          initial={false}
-          animate={{ opacity: abierto ? 1 : 0, y: abierto || reducir ? 0 : 14 }}
-          transition={RESORTE_TARJETA}
-          className="pointer-events-none absolute inset-x-3 bottom-3 line-clamp-2 break-words text-balance text-sm leading-5 text-key-texto"
-        >
-          {descripcion}
-        </m.span>
+        // Solo con ratón: en táctil la descripción vive en la vista previa y aquí no se pinta.
+        <span className="pointer-events-none absolute inset-x-3 bottom-3 hidden raton:block">
+          <m.span
+            aria-hidden="true"
+            initial={false}
+            animate={{ opacity: abierto ? 1 : 0, y: abierto || reducir ? 0 : 14 }}
+            transition={RESORTE_TARJETA}
+            className="line-clamp-2 break-words text-balance text-sm leading-5 text-key-texto"
+          >
+            {descripcion}
+          </m.span>
+        </span>
       )}
       {activo && <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-key-azul" />}
     </>
