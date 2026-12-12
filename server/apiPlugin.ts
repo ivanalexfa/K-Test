@@ -7,8 +7,6 @@ import {
   getUserById,
   getAllUsers,
   updateUserCohort,
-  loginUser,
-  registerUser,
   authenticateMicrosoftUser,
   authenticateGoogleUser,
   getAllStudyMaterials,
@@ -155,8 +153,6 @@ interface AuthRequestBody {
   requestedRole?: string;
   teacherPin?: string;
   cohort?: string;
-  password?: string;
-  role?: string;
 }
 
 interface CohortRequestBody {
@@ -546,56 +542,12 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return true;
     }
 
-    // POST /api/auth/login
-    if (method === 'POST' && pathname === '/api/auth/login') {
-      if (prodEnforced) {
-        sendJson(res, 403, {
-          error: 'El acceso por contraseña local está deshabilitado en producción.',
-          code: 'LOCAL_AUTH_DISABLED',
-        });
-        return true;
-      }
-      const body = await readJsonBody<AuthRequestBody>(req);
-      const user = await loginUser(body.email || '', body.password);
-      if (!user) {
-        sendJson(res, 401, {
-          error: 'Credenciales inválidas o usuario no encontrado.',
-        });
-        return true;
-      }
-      sendJson(res, 200, { user });
-      return true;
-    }
-
-    // POST /api/auth/register
-    if (method === 'POST' && pathname === '/api/auth/register') {
-      if (prodEnforced) {
-        sendJson(res, 403, {
-          error: 'El acceso por contraseña local está deshabilitado en producción.',
-          code: 'LOCAL_AUTH_DISABLED',
-        });
-        return true;
-      }
-      const body = await readJsonBody<AuthRequestBody>(req);
-      if (!body.name || !body.email || !body.role) {
-        sendJson(res, 400, {
-          error: 'Nombre, correo y clase de usuario son obligatorios.',
-        });
-        return true;
-      }
-      const user = await registerUser({
-        name: body.name,
-        email: body.email,
-        password: body.password,
-        role: body.role === 'teacher' ? 'teacher' : 'student',
-        cohort:
-          body.cohort ||
-          (body.role === 'teacher'
-            ? 'Cátedra Key Institute'
-            : 'Cohorte Admisión Ingeniería 2027'),
+    // POST /api/auth/login & POST /api/auth/register (deshabilitados en todos los entornos)
+    if (method === 'POST' && (pathname === '/api/auth/login' || pathname === '/api/auth/register')) {
+      sendJson(res, 403, {
+        error: 'El acceso por contraseña local está deshabilitado. Usa Google o Microsoft.',
+        code: 'LOCAL_AUTH_DISABLED',
       });
-      const users = await getAllUsers();
-      sendJson(res, 201, { user, users });
       return true;
     }
 

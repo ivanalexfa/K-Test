@@ -4080,7 +4080,7 @@ async function initializeSchemaAndSeed() {
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         email TEXT UNIQUE NOT NULL,
-        password TEXT NOT NULL,
+        password TEXT NOT NULL DEFAULT '',
         role TEXT NOT NULL CHECK(role IN ('student', 'teacher')),
         cohort TEXT NOT NULL,
         microsoft_oid TEXT,
@@ -4177,6 +4177,16 @@ async function initializeSchemaAndSeed() {
       [(/* @__PURE__ */ new Date()).toISOString()]
     );
   }
+  const migClearPw = await dbGet(
+    `SELECT version FROM schema_migrations WHERE version = 'v2_clear_passwords'`
+  );
+  if (!migClearPw) {
+    await dbRun(`UPDATE users SET password = '' WHERE password != ''`);
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v2_clear_passwords', ?)`,
+      [(/* @__PURE__ */ new Date()).toISOString()]
+    );
+  }
   if (isTursoConfigured()) {
     return;
   }
@@ -4191,7 +4201,7 @@ var INITIAL_FACULTY_TEACHERS = [
     "tch-1",
     "Dr. Roberto M\xE9ndez",
     "roberto.mendez@keyinstitute.edu.sv",
-    "MICROSOFT_SSO",
+    "",
     "teacher",
     "Departamento de Matem\xE1ticas y F\xEDsica Aplicada",
     "ms-oid-roberto-101",
@@ -4202,7 +4212,7 @@ var INITIAL_FACULTY_TEACHERS = [
     "tch-2",
     "Mtra. Elena Valladares",
     "elena.valladares@keyinstitute.edu.sv",
-    "MICROSOFT_SSO",
+    "",
     "teacher",
     "Coordinaci\xF3n de Lectura Cr\xEDtica y Comunicaci\xF3n Cient\xEDfica",
     "ms-oid-elena-102",
@@ -4302,7 +4312,7 @@ async function seedDatabaseIfEmpty() {
       "stu-1",
       "Sof\xEDa Mart\xEDnez",
       "sofia.martinez@keyinstitute.edu.sv",
-      "LOCAL_DEMO_ONLY",
+      "",
       "student",
       "Ingenier\xEDa en Ciencias de la Computaci\xF3n \xB7 Admisi\xF3n 2027",
       "ms-oid-sofia-001",
@@ -4313,7 +4323,7 @@ async function seedDatabaseIfEmpty() {
       "stu-2",
       "Diego Alejandro Rivas",
       "diego.rivas@keyinstitute.edu.sv",
-      "LOCAL_DEMO_ONLY",
+      "",
       "student",
       "Ingenier\xEDa Mecatr\xF3nica y Rob\xF3tica \xB7 Admisi\xF3n 2027",
       "ms-oid-diego-002",
@@ -4324,7 +4334,7 @@ async function seedDatabaseIfEmpty() {
       "stu-3",
       "Valeria C\xE1ceres",
       "valeria.caceres@keyinstitute.edu.sv",
-      "LOCAL_DEMO_ONLY",
+      "",
       "student",
       "Ingenier\xEDa Aeroespacial y Ciencias Aplicadas \xB7 Admisi\xF3n 2027",
       "ms-oid-valeria-003",
@@ -4593,7 +4603,7 @@ async function ensureScaleSampleData() {
   for (const s of extraStudents) {
     statements.push({
       sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-            VALUES (?, ?, ?, 'MICROSOFT_SSO', 'student', ?, ?, 'microsoft', ?)`,
+            VALUES (?, ?, ?, '', 'student', ?, ?, 'microsoft', ?)`,
       args: s
     });
   }
@@ -4795,7 +4805,7 @@ async function authenticateMicrosoftUser(payload) {
       const cohort = "C\xE1tedra Key Institute \xB7 Microsoft 365";
       await dbRun(
         `INSERT INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-         VALUES (?, ?, ?, 'MICROSOFT_SSO', 'teacher', ?, ?, 'microsoft', ?)`,
+         VALUES (?, ?, ?, '', 'teacher', ?, ?, 'microsoft', ?)`,
         [id, verifiedName, verifiedEmail, cohort, verifiedOid || `ms-${id}`, createdAt]
       );
     }
@@ -4818,7 +4828,7 @@ async function authenticateMicrosoftUser(payload) {
       const cohort = payload.cohort?.trim() || "";
       await dbRun(
         `INSERT INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-         VALUES (?, ?, ?, 'MICROSOFT_SSO', 'student', ?, ?, 'microsoft', ?)`,
+         VALUES (?, ?, ?, '', 'student', ?, ?, 'microsoft', ?)`,
         [id, verifiedName, verifiedEmail, cohort, verifiedOid || `ms-${id}`, createdAt]
       );
     }
@@ -4926,7 +4936,7 @@ async function authenticateGoogleUser(payload) {
     const cohort = payload.cohort?.trim() || "";
     await dbRun(
       `INSERT INTO users (id, name, email, password, role, cohort, google_id, auth_provider, created_at)
-       VALUES (?, ?, ?, 'GOOGLE_OAUTH', 'student', ?, ?, 'google', ?)`,
+       VALUES (?, ?, ?, '', 'student', ?, ?, 'google', ?)`,
       [id, verifiedName, verifiedEmail, cohort, verifiedGoogleId || `goog-${id}`, createdAt]
     );
   }
@@ -4941,48 +4951,6 @@ async function authenticateGoogleUser(payload) {
      WHERE LOWER(email) = ?`,
     [verifiedEmail]
   );
-}
-async function loginUser(email, password) {
-  await ensureDbReady();
-  const normalized = email.trim().toLowerCase();
-  const user = await dbGet(
-    `SELECT
-       id, name, email, password, role, cohort,
-       microsoft_oid as microsoftOid,
-       google_id as googleId,
-       auth_provider as authProvider,
-       created_at as createdAt
-     FROM users
-     WHERE LOWER(email) = ?`,
-    [normalized]
-  );
-  if (!user) return null;
-  if (password !== void 0 && password !== "" && user.password !== password) {
-    return null;
-  }
-  const { password: _pw, ...safeUser } = user;
-  return safeUser;
-}
-async function registerUser(payload) {
-  await ensureDbReady();
-  const id = `${payload.role === "teacher" ? "tch" : "stu"}-${crypto2.randomUUID().slice(0, 8)}`;
-  const createdAt = (/* @__PURE__ */ new Date()).toISOString();
-  const email = payload.email.trim().toLowerCase();
-  const password = payload.password?.trim() || "LOCAL_DEMO_ONLY";
-  await dbRun(
-    `INSERT INTO users (id, name, email, password, role, cohort, auth_provider, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, 'local', ?)`,
-    [id, payload.name.trim(), email, password, payload.role, payload.cohort.trim(), createdAt]
-  );
-  return {
-    id,
-    name: payload.name.trim(),
-    email,
-    role: payload.role,
-    cohort: payload.cohort.trim(),
-    authProvider: "local",
-    createdAt
-  };
 }
 async function getAllStudyMaterials() {
   await ensureDbReady();
@@ -5694,49 +5662,11 @@ async function handleApiRequest(req, res) {
       sendJson(res, 200, { user, users });
       return true;
     }
-    if (method === "POST" && pathname === "/api/auth/login") {
-      if (prodEnforced) {
-        sendJson(res, 403, {
-          error: "El acceso por contrase\xF1a local est\xE1 deshabilitado en producci\xF3n.",
-          code: "LOCAL_AUTH_DISABLED"
-        });
-        return true;
-      }
-      const body = await readJsonBody(req);
-      const user = await loginUser(body.email || "", body.password);
-      if (!user) {
-        sendJson(res, 401, {
-          error: "Credenciales inv\xE1lidas o usuario no encontrado."
-        });
-        return true;
-      }
-      sendJson(res, 200, { user });
-      return true;
-    }
-    if (method === "POST" && pathname === "/api/auth/register") {
-      if (prodEnforced) {
-        sendJson(res, 403, {
-          error: "El acceso por contrase\xF1a local est\xE1 deshabilitado en producci\xF3n.",
-          code: "LOCAL_AUTH_DISABLED"
-        });
-        return true;
-      }
-      const body = await readJsonBody(req);
-      if (!body.name || !body.email || !body.role) {
-        sendJson(res, 400, {
-          error: "Nombre, correo y clase de usuario son obligatorios."
-        });
-        return true;
-      }
-      const user = await registerUser({
-        name: body.name,
-        email: body.email,
-        password: body.password,
-        role: body.role === "teacher" ? "teacher" : "student",
-        cohort: body.cohort || (body.role === "teacher" ? "C\xE1tedra Key Institute" : "Cohorte Admisi\xF3n Ingenier\xEDa 2027")
+    if (method === "POST" && (pathname === "/api/auth/login" || pathname === "/api/auth/register")) {
+      sendJson(res, 403, {
+        error: "El acceso por contrase\xF1a local est\xE1 deshabilitado. Usa Google o Microsoft.",
+        code: "LOCAL_AUTH_DISABLED"
       });
-      const users = await getAllUsers();
-      sendJson(res, 201, { user, users });
       return true;
     }
     if (method === "PUT" && pathname.startsWith("/api/users/") && pathname.endsWith("/cohort")) {

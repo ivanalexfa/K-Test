@@ -38,10 +38,6 @@ export interface DbUserRow {
   createdAt: string;
 }
 
-interface DbUserWithPasswordRow extends DbUserRow {
-  password: string;
-}
-
 export interface DbStudyMaterialRow {
   id: string;
   title: string;
@@ -108,7 +104,7 @@ async function initializeSchemaAndSeed(): Promise<void> {
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         email TEXT UNIQUE NOT NULL,
-        password TEXT NOT NULL,
+        password TEXT NOT NULL DEFAULT '',
         role TEXT NOT NULL CHECK(role IN ('student', 'teacher')),
         cohort TEXT NOT NULL,
         microsoft_oid TEXT,
@@ -210,6 +206,17 @@ async function initializeSchemaAndSeed(): Promise<void> {
     );
   }
 
+  const migClearPw = await dbGet<{ version: string }>(
+    `SELECT version FROM schema_migrations WHERE version = 'v2_clear_passwords'`
+  );
+  if (!migClearPw) {
+    await dbRun(`UPDATE users SET password = '' WHERE password != ''`);
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v2_clear_passwords', ?)`,
+      [new Date().toISOString()]
+    );
+  }
+
   // En TursoDB producción nunca sembramos usuarios ni intentos ficticios automáticamente.
   if (isTursoConfigured()) {
     return;
@@ -230,7 +237,7 @@ const INITIAL_FACULTY_TEACHERS: SqlArg[][] = [
     'tch-1',
     'Dr. Roberto Méndez',
     'roberto.mendez@keyinstitute.edu.sv',
-    'MICROSOFT_SSO',
+    '',
     'teacher',
     'Departamento de Matemáticas y Física Aplicada',
     'ms-oid-roberto-101',
@@ -241,7 +248,7 @@ const INITIAL_FACULTY_TEACHERS: SqlArg[][] = [
     'tch-2',
     'Mtra. Elena Valladares',
     'elena.valladares@keyinstitute.edu.sv',
-    'MICROSOFT_SSO',
+    '',
     'teacher',
     'Coordinación de Lectura Crítica y Comunicación Científica',
     'ms-oid-elena-102',
@@ -373,7 +380,7 @@ async function seedDatabaseIfEmpty(): Promise<void> {
           'stu-1',
           'Sofía Martínez',
           'sofia.martinez@keyinstitute.edu.sv',
-          'LOCAL_DEMO_ONLY',
+          '',
           'student',
           'Ingeniería en Ciencias de la Computación · Admisión 2027',
           'ms-oid-sofia-001',
@@ -384,7 +391,7 @@ async function seedDatabaseIfEmpty(): Promise<void> {
           'stu-2',
           'Diego Alejandro Rivas',
           'diego.rivas@keyinstitute.edu.sv',
-          'LOCAL_DEMO_ONLY',
+          '',
           'student',
           'Ingeniería Mecatrónica y Robótica · Admisión 2027',
           'ms-oid-diego-002',
@@ -395,7 +402,7 @@ async function seedDatabaseIfEmpty(): Promise<void> {
           'stu-3',
           'Valeria Cáceres',
           'valeria.caceres@keyinstitute.edu.sv',
-          'LOCAL_DEMO_ONLY',
+          '',
           'student',
           'Ingeniería Aeroespacial y Ciencias Aplicadas · Admisión 2027',
           'ms-oid-valeria-003',
@@ -674,7 +681,7 @@ async function ensureScaleSampleData(): Promise<void> {
   for (const s of extraStudents) {
     statements.push({
       sql: `INSERT OR IGNORE INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-            VALUES (?, ?, ?, 'MICROSOFT_SSO', 'student', ?, ?, 'microsoft', ?)`,
+            VALUES (?, ?, ?, '', 'student', ?, ?, 'microsoft', ?)`,
       args: s,
     });
   }
@@ -992,7 +999,7 @@ export async function authenticateMicrosoftUser(payload: {
 
       await dbRun(
         `INSERT INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-         VALUES (?, ?, ?, 'MICROSOFT_SSO', 'teacher', ?, ?, 'microsoft', ?)`,
+         VALUES (?, ?, ?, '', 'teacher', ?, ?, 'microsoft', ?)`,
         [id, verifiedName, verifiedEmail, cohort, verifiedOid || `ms-${id}`, createdAt]
       );
     }
@@ -1019,7 +1026,7 @@ export async function authenticateMicrosoftUser(payload: {
 
       await dbRun(
         `INSERT INTO users (id, name, email, password, role, cohort, microsoft_oid, auth_provider, created_at)
-         VALUES (?, ?, ?, 'MICROSOFT_SSO', 'student', ?, ?, 'microsoft', ?)`,
+         VALUES (?, ?, ?, '', 'student', ?, ?, 'microsoft', ?)`,
         [id, verifiedName, verifiedEmail, cohort, verifiedOid || `ms-${id}`, createdAt]
       );
     }
@@ -1167,7 +1174,7 @@ export async function authenticateGoogleUser(payload: {
 
     await dbRun(
       `INSERT INTO users (id, name, email, password, role, cohort, google_id, auth_provider, created_at)
-       VALUES (?, ?, ?, 'GOOGLE_OAUTH', 'student', ?, ?, 'google', ?)`,
+       VALUES (?, ?, ?, '', 'student', ?, ?, 'google', ?)`,
       [id, verifiedName, verifiedEmail, cohort, verifiedGoogleId || `goog-${id}`, createdAt]
     );
   }
@@ -1183,63 +1190,6 @@ export async function authenticateGoogleUser(payload: {
      WHERE LOWER(email) = ?`,
     [verifiedEmail]
   );
-}
-
-export async function loginUser(
-  email: string,
-  password?: string
-): Promise<DbUserRow | null> {
-  await ensureDbReady();
-  const normalized = email.trim().toLowerCase();
-  const user = await dbGet<DbUserWithPasswordRow>(
-    `SELECT
-       id, name, email, password, role, cohort,
-       microsoft_oid as microsoftOid,
-       google_id as googleId,
-       auth_provider as authProvider,
-       created_at as createdAt
-     FROM users
-     WHERE LOWER(email) = ?`,
-    [normalized]
-  );
-
-  if (!user) return null;
-  if (password !== undefined && password !== '' && user.password !== password) {
-    return null;
-  }
-
-  const { password: _pw, ...safeUser } = user;
-  return safeUser;
-}
-
-export async function registerUser(payload: {
-  name: string;
-  email: string;
-  password?: string;
-  role: 'student' | 'teacher';
-  cohort: string;
-}): Promise<DbUserRow> {
-  await ensureDbReady();
-  const id = `${payload.role === 'teacher' ? 'tch' : 'stu'}-${crypto.randomUUID().slice(0, 8)}`;
-  const createdAt = new Date().toISOString();
-  const email = payload.email.trim().toLowerCase();
-  const password = payload.password?.trim() || 'LOCAL_DEMO_ONLY';
-
-  await dbRun(
-    `INSERT INTO users (id, name, email, password, role, cohort, auth_provider, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, 'local', ?)`,
-    [id, payload.name.trim(), email, password, payload.role, payload.cohort.trim(), createdAt]
-  );
-
-  return {
-    id,
-    name: payload.name.trim(),
-    email,
-    role: payload.role,
-    cohort: payload.cohort.trim(),
-    authProvider: 'local',
-    createdAt,
-  };
 }
 
 export async function getAllStudyMaterials(): Promise<DbStudyMaterialRow[]> {
