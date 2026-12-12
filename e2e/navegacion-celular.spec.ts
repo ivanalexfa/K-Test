@@ -118,7 +118,7 @@ test.describe('Deslizar desde el borde para volver (celular)', () => {
   });
 
   test('si no hay historial en la app, va a la pantalla padre', async ({ page }) => {
-    await page.goto('/inicio/resultados');
+    await page.goto('/inicio/perfil');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.waitForTimeout(400);
     const cdp = await page.context().newCDPSession(page);

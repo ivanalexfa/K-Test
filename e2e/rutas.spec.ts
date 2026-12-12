@@ -45,8 +45,8 @@ test.describe('Estudiante', () => {
   test('cada pantalla del portal tiene su título', async ({ page }) => {
     await page.goto('/inicio');
     await expect(page).toHaveTitle('Inicio · K-Test');
-    await page.goto('/inicio/resultados');
-    await expect(page).toHaveTitle('Mis resultados · K-Test');
+    await page.goto('/inicio/perfil');
+    await expect(page).toHaveTitle('Perfil · K-Test');
   });
 
   test('el acceso con sesión lleva a su inicio', async ({ page }) => {

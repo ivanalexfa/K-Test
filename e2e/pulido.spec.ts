@@ -27,7 +27,7 @@ test.describe('Pulido de diseño', () => {
     test.skip(info.project.name !== 'movil', 'Solo en el proyecto móvil');
     await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
     await page.goto('/inicio');
-    for (const nombre of ['Ver todos', 'Ver historial', 'Ver todo']) {
+    for (const nombre of ['Ver todos', 'Ver perfil', 'Ver todo']) {
       const caja = await page.getByRole('link', { name: nombre, exact: true }).boundingBox();
       expect(caja?.height ?? 0, nombre).toBeGreaterThanOrEqual(44);
     }

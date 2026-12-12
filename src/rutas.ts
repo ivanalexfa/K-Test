@@ -1,4 +1,4 @@
-import { BookOpen, ChartColumn, ClipboardList, House, ListChecks, Users } from 'lucide-react';
+import { BookOpen, ClipboardList, House, ListChecks, UserRound, Users } from 'lucide-react';
 import type { UserRole } from './types/exam';
 
 /**
@@ -14,7 +14,9 @@ export const rutas = {
   material: '/inicio/material',
   /** Abre un material concreto en la pestaña de material. */
   materialDe: (id: string) => `/inicio/material?m=${encodeURIComponent(id)}`,
-  misResultados: '/inicio/resultados',
+  perfil: '/inicio/perfil',
+  /** Antes «Mis resultados»: redirige al perfil para no romper enlaces. */
+  resultadosAntiguo: '/inicio/resultados',
   /** Portal del docente: estudiantes (inicio), ficha, intentos y material. */
   docente: '/docente',
   fichaEstudiante: (id: string) => `/docente/estudiantes/${encodeURIComponent(id)}`,
@@ -36,7 +38,7 @@ export const MENU_ESTUDIANTE = [
   { icono: House, texto: 'Inicio', ruta: rutas.estudiante, exacta: true },
   { icono: ClipboardList, texto: 'Pruebas', ruta: rutas.pruebas, exacta: false },
   { icono: BookOpen, texto: 'Material', ruta: rutas.material, exacta: false },
-  { icono: ChartColumn, texto: 'Resultados', ruta: rutas.misResultados, exacta: false },
+  { icono: UserRound, texto: 'Perfil', ruta: rutas.perfil, exacta: false },
 ] as const;
 
 /** Menú del portal del docente (encabezado), en orden. */

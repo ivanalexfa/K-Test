@@ -25,3 +25,6 @@ export function duracion(segundos: number): string {
   const s = segundos % 60;
   return m ? `${m} min ${s.toString().padStart(2, '0')} s` : `${s} s`;
 }
+
+/** Día y mes sin año, para los ejes de una gráfica: «10 nov». */
+export const formatoDiaMes = new Intl.DateTimeFormat('es-SV', { day: 'numeric', month: 'short' });
