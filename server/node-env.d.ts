@@ -60,6 +60,7 @@ declare module 'node:http' {
     url?: string;
     method?: string;
     headers?: Record<string, string | string[] | undefined>;
+    socket?: { remoteAddress?: string };
     readableEnded?: boolean;
     on?(event: string, listener: (chunk: unknown) => void): void;
   }

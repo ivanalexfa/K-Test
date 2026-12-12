@@ -233,15 +233,17 @@ async function runTests() {
     console.log('  4.3 GET / (root serverless diagnostic):', resRoot.statusCode, resRoot.body);
     if (resRoot.statusCode !== 200) throw new Error('Root / invocation failed');
 
-    // 4.4 CORS preflight OPTIONS request
+    // 4.4 CORS preflight OPTIONS request (allowed local origin in dev)
     const resOptions = await invokeHandler(indexHandler, {
       url: '/api/auth/google',
       method: 'OPTIONS',
-      headers: { origin: 'https://k-test.vercel.app', 'access-control-request-headers': 'content-type' },
+      headers: { origin: 'http://localhost:5173', 'access-control-request-headers': 'content-type' },
     });
     console.log('  4.4 OPTIONS /api/auth/google:', resOptions.statusCode, resOptions.headers['access-control-allow-origin']);
     if (resOptions.statusCode !== 204) throw new Error('OPTIONS preflight failed');
-    if (!resOptions.headers['access-control-allow-origin']) throw new Error('Missing CORS headers');
+    if (resOptions.headers['access-control-allow-origin'] !== 'http://localhost:5173') {
+      throw new Error('Missing or mismatched CORS headers for allowed local origin');
+    }
 
     // 4.5 POST /api/auth/google/ with trailing slash
     const resGoogleTrailing = await invokeHandler(indexHandler, {
@@ -598,6 +600,7 @@ async function runTests() {
         url: '/api/index.js?__pathname=/api/auth/microsoft',
         method: 'POST',
         query: { __pathname: '/api/auth/microsoft' },
+        headers: { 'x-forwarded-for': '198.51.100.10' },
         body: { name: 'Attacker', email: 'attacker@keyinstitute.edu.sv' },
       });
       console.log('  5.2a POST /api/auth/microsoft without accessToken:', resOAuthNoToken.statusCode, JSON.parse(resOAuthNoToken.body).code);
@@ -801,6 +804,300 @@ async function runTests() {
       else process.env.ENFORCE_PROD_AUTH = prevEnforceProdAuth;
       if (prevSessionSecret === undefined) delete process.env.SESSION_SECRET;
       else process.env.SESSION_SECRET = prevSessionSecret;
+    }
+
+    // ==========================================
+    // Section 6: Expanded Security Suite (#31, #32, #34, #36)
+    // ==========================================
+    console.log('\n--- Section 6: Passwords, CORS Allowlist, Rate Limiting, IDOR & XSS ---');
+
+    // 6.1 (#31) No plaintext passwords stored and email-only login rejected in dev & prod
+    const pwRow = await dbGet('SELECT COUNT(*) as cnt FROM users WHERE password != \'\'');
+    const resEmailOnlyDev = await invokeHandler(indexHandler, {
+      url: '/api/index.js?__pathname=/api/auth/login',
+      method: 'POST',
+      query: { __pathname: '/api/auth/login' },
+      body: { email: 'sofia.martinez@keyinstitute.edu.sv' },
+    });
+    console.log('  6.1 Non-empty passwords:', pwRow?.cnt, 'Dev email-only login:', resEmailOnlyDev.statusCode);
+    if (Number(pwRow?.cnt ?? -1) !== 0 || resEmailOnlyDev.statusCode !== 403) {
+      throw new Error('Users table must store no passwords and /api/auth/login must return 403 even in dev');
+    }
+
+    const prevProd2 = process.env.ENFORCE_PROD_AUTH;
+    const prevSecret2 = process.env.SESSION_SECRET;
+    const prevOrigins = process.env.ALLOWED_ORIGINS;
+    process.env.ENFORCE_PROD_AUTH = 'true';
+    process.env.SESSION_SECRET = 'test-suite-session-secret-0123456789abcdef0123456789abcdef';
+    process.env.ALLOWED_ORIGINS = 'https://ktest.keyinstitute.com';
+
+    try {
+      const { createSessionCookieHeader } = await import('../server/auth.ts');
+      const stu1Cookie = createSessionCookieHeader({
+        userId: 'stu-1',
+        role: 'student',
+        email: 'sofia.martinez@keyinstitute.edu.sv',
+      }).split(';')[0];
+      const tch1Cookie = createSessionCookieHeader({
+        userId: 'tch-1',
+        role: 'teacher',
+        email: 'roberto.mendez@keyinstitute.edu.sv',
+      }).split(';')[0];
+      const expiredCookie = createSessionCookieHeader(
+        {
+          userId: 'stu-1',
+          role: 'student',
+          email: 'sofia.martinez@keyinstitute.edu.sv',
+        },
+        -60
+      ).split(';')[0];
+
+      // 6.2 (#32) CORS allowlist enforcement
+      const resEvilGet = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/health',
+        query: { __pathname: '/api/health' },
+        headers: { origin: 'https://evil.example' },
+      });
+      const resEvilOpt = await invokeHandler(indexHandler, {
+        url: '/api/auth/google',
+        method: 'OPTIONS',
+        headers: { origin: 'https://evil.example' },
+      });
+      const resGoodGet = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/health',
+        query: { __pathname: '/api/health' },
+        headers: { origin: 'https://ktest.keyinstitute.com' },
+      });
+      const resGoodOpt = await invokeHandler(indexHandler, {
+        url: '/api/auth/google',
+        method: 'OPTIONS',
+        headers: { origin: 'https://ktest.keyinstitute.com' },
+      });
+      console.log(
+        '  6.2 CORS (evil/good):',
+        resEvilGet.headers['access-control-allow-origin'] ?? 'none',
+        resGoodGet.headers['access-control-allow-origin']
+      );
+      if (
+        resEvilGet.headers['access-control-allow-origin'] !== undefined ||
+        resEvilGet.headers['access-control-allow-credentials'] !== undefined ||
+        resEvilOpt.headers['access-control-allow-origin'] !== undefined ||
+        resGoodGet.headers['access-control-allow-origin'] !== 'https://ktest.keyinstitute.com' ||
+        resGoodGet.headers['access-control-allow-credentials'] !== 'true' ||
+        resGoodGet.headers['vary'] !== 'Origin' ||
+        resGoodOpt.headers['access-control-allow-origin'] !== 'https://ktest.keyinstitute.com'
+      ) {
+        throw new Error('CORS allowlist check failed');
+      }
+
+      // 6.3 (#34) Rate limiting on auth (11th req -> 429) and attachment uploads (11th req -> 429)
+      for (let i = 0; i < 10; i++) {
+        const resAttempt = await invokeHandler(indexHandler, {
+          url: '/api/index.js?__pathname=/api/auth/google',
+          method: 'POST',
+          query: { __pathname: '/api/auth/google' },
+          headers: { 'x-forwarded-for': '203.0.113.50' },
+          body: { name: 'Rate Test', email: 'rate@gmail.com' },
+        });
+        if (resAttempt.statusCode === 429) {
+          throw new Error(`Auth request ${i + 1} was rate-limited too early`);
+        }
+      }
+      const resAuthLimited = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/auth/google',
+        method: 'POST',
+        query: { __pathname: '/api/auth/google' },
+        headers: { 'x-forwarded-for': '203.0.113.50' },
+        body: { name: 'Rate Test', email: 'rate@gmail.com' },
+      });
+      const authLimitedBody = JSON.parse(resAuthLimited.body);
+      console.log(
+        '  6.3a Auth rate limit (11th req):',
+        resAuthLimited.statusCode,
+        authLimitedBody.code,
+        'Retry-After:',
+        resAuthLimited.headers['retry-after']
+      );
+      if (
+        resAuthLimited.statusCode !== 429 ||
+        authLimitedBody.code !== 'RATE_LIMIT_EXCEEDED' ||
+        Number(resAuthLimited.headers['retry-after']) < 1
+      ) {
+        throw new Error('11th auth request within 1 minute must return 429 RATE_LIMIT_EXCEEDED with Retry-After');
+      }
+
+      const tchRateCookie = createSessionCookieHeader({
+        userId: 'tch-2',
+        role: 'teacher',
+        email: 'elena.valladares@keyinstitute.edu.sv',
+      }).split(';')[0];
+      const createdUploadIds = [];
+      for (let i = 0; i < 10; i++) {
+        const resUp = await invokeHandler(indexHandler, {
+          url: '/api/index.js?__pathname=/api/materials',
+          method: 'POST',
+          query: { __pathname: '/api/materials' },
+          headers: { cookie: tchRateCookie },
+          body: {
+            title: `Upload RL ${i}`,
+            section: 'math',
+            category: 'Test',
+            summary: 'Test',
+            content: 'Test',
+            readingTimeMinutes: 1,
+            attachmentName: `rl-${i}.txt`,
+            attachmentMime: 'text/plain',
+            attachmentSize: 4,
+            attachmentDataBase64: 'dGVzdA==',
+          },
+        });
+        if (resUp.statusCode === 429) {
+          throw new Error(`Upload ${i + 1} was rate-limited too early`);
+        }
+        const upId = JSON.parse(resUp.body).material?.id;
+        if (upId) createdUploadIds.push(upId);
+      }
+      const resUploadLimited = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/materials',
+        method: 'POST',
+        query: { __pathname: '/api/materials' },
+        headers: { cookie: tchRateCookie },
+        body: {
+          title: 'Upload RL 11',
+          section: 'math',
+          category: 'Test',
+          summary: 'Test',
+          content: 'Test',
+          readingTimeMinutes: 1,
+          attachmentName: 'rl-11.txt',
+          attachmentMime: 'text/plain',
+          attachmentSize: 4,
+          attachmentDataBase64: 'dGVzdA==',
+        },
+      });
+      console.log('  6.3b Upload rate limit (11th req):', resUploadLimited.statusCode, JSON.parse(resUploadLimited.body).code);
+      if (resUploadLimited.statusCode !== 429 || JSON.parse(resUploadLimited.body).code !== 'RATE_LIMIT_EXCEEDED') {
+        throw new Error('11th upload request must return 429 RATE_LIMIT_EXCEEDED');
+      }
+      for (const id of createdUploadIds) {
+        await invokeHandler(indexHandler, {
+          url: `/api/index.js?__pathname=/api/materials/${id}`,
+          method: 'DELETE',
+          query: { __pathname: `/api/materials/${id}` },
+          headers: { cookie: tchRateCookie },
+        });
+      }
+
+      // 6.4 (#36) IDOR across students
+      const resIdorList = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/attempts&userId=stu-2',
+        method: 'GET',
+        query: { __pathname: '/api/attempts', userId: 'stu-2' },
+        headers: { cookie: stu1Cookie },
+      });
+      const idorListAttempts = JSON.parse(resIdorList.body).attempts || [];
+      const resIdorDetail = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/attempts/att-3',
+        method: 'GET',
+        query: { __pathname: '/api/attempts/att-3' },
+        headers: { cookie: stu1Cookie },
+      });
+      console.log(
+        '  6.4 IDOR checks:',
+        resIdorList.statusCode,
+        'all stu-1:',
+        idorListAttempts.every((a) => a.userId === 'stu-1'),
+        'other detail:',
+        resIdorDetail.statusCode
+      );
+      if (
+        resIdorList.statusCode !== 200 ||
+        idorListAttempts.some((a) => a.userId !== 'stu-1') ||
+        resIdorDetail.statusCode !== 403
+      ) {
+        throw new Error('IDOR protection failed for student attempt endpoints');
+      }
+
+      // 6.5 (#36) Missing and expired session cookies rejected across all protected routes
+      const protectedRoutes = [
+        { method: 'GET', path: '/api/attempts' },
+        { method: 'GET', path: '/api/attempts/att-1' },
+        { method: 'POST', path: '/api/attempts', body: { mode: 'simulacro' } },
+        { method: 'PUT', path: '/api/users/stu-1/cohort', body: { cohort: '2027' } },
+        { method: 'GET', path: '/api/materials' },
+        { method: 'POST', path: '/api/materials', body: { title: 'Unauth' } },
+        { method: 'PUT', path: '/api/materials/mat-1', body: { title: 'Unauth' } },
+        { method: 'DELETE', path: '/api/materials/mat-1' },
+        { method: 'GET', path: '/api/uploads/any-file.pdf' },
+      ];
+      for (const route of protectedRoutes) {
+        for (const [label, headers] of [
+          ['missing cookie', {}],
+          ['expired cookie', { cookie: expiredCookie }],
+        ]) {
+          const resProt = await invokeHandler(indexHandler, {
+            url: `/api/index.js?__pathname=${route.path}`,
+            method: route.method,
+            query: { __pathname: route.path },
+            headers,
+            body: route.body || null,
+          });
+          if (resProt.statusCode !== 401 || JSON.parse(resProt.body).code !== 'UNAUTHENTICATED') {
+            throw new Error(`Expected 401 UNAUTHENTICATED for ${route.method} ${route.path} (${label}), got ${resProt.statusCode}`);
+          }
+        }
+      }
+      console.log('  6.5 Protected routes reject missing & expired cookies:', protectedRoutes.length * 2, 'checks passed');
+
+      // 6.6 (#36) XSS payload stored literally as JSON data
+      const xssPayload = '<script>window.__xss=1</script>';
+      const resXssMat = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/materials',
+        method: 'POST',
+        query: { __pathname: '/api/materials' },
+        headers: { cookie: tch1Cookie },
+        body: {
+          title: `Guía ${xssPayload}`,
+          section: 'math',
+          category: 'Seguridad',
+          summary: xssPayload,
+          content: `Texto ${xssPayload}`,
+          readingTimeMinutes: 3,
+        },
+      });
+      const xssMat = JSON.parse(resXssMat.body).material;
+      const resXssUser = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/users/stu-3/cohort',
+        method: 'PUT',
+        query: { __pathname: '/api/users/stu-3/cohort' },
+        headers: { cookie: tch1Cookie },
+        body: { cohort: '2027', name: `Ana ${xssPayload}` },
+      });
+      const xssUser = JSON.parse(resXssUser.body).user;
+      console.log('  6.6 XSS payload stored safely:', resXssMat.statusCode, resXssUser.statusCode);
+      if (
+        resXssMat.statusCode !== 201 ||
+        !xssMat?.title?.includes(xssPayload) ||
+        resXssUser.statusCode !== 200 ||
+        !xssUser?.name?.includes(xssPayload)
+      ) {
+        throw new Error('XSS literal round-trip verification failed');
+      }
+      if (xssMat?.id) {
+        await invokeHandler(indexHandler, {
+          url: `/api/index.js?__pathname=/api/materials/${xssMat.id}`,
+          method: 'DELETE',
+          query: { __pathname: `/api/materials/${xssMat.id}` },
+          headers: { cookie: tch1Cookie },
+        });
+      }
+    } finally {
+      if (prevProd2 === undefined) delete process.env.ENFORCE_PROD_AUTH;
+      else process.env.ENFORCE_PROD_AUTH = prevProd2;
+      if (prevSecret2 === undefined) delete process.env.SESSION_SECRET;
+      else process.env.SESSION_SECRET = prevSecret2;
+      if (prevOrigins === undefined) delete process.env.ALLOWED_ORIGINS;
+      else process.env.ALLOWED_ORIGINS = prevOrigins;
     }
 
     console.log('\n======================================================');

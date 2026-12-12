@@ -151,40 +151,6 @@ export async function apiUpdateUserCohort(
   );
 }
 
-export async function apiLoginUser(
-  email: string,
-  password?: string
-): Promise<UserRecord> {
-  const data = await safeFetchJson<{ user: UserRecord }>(
-    '/api/auth/login',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    },
-    'Error al iniciar sesión'
-  );
-  return data.user;
-}
-
-export async function apiRegisterUser(payload: {
-  name: string;
-  email: string;
-  password?: string;
-  role: UserRole;
-  cohort: string;
-}): Promise<{ user: UserRecord; users: UserRecord[] }> {
-  return safeFetchJson(
-    '/api/auth/register',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    'Error al registrar usuario'
-  );
-}
-
 export async function apiCreateStudyMaterial(payload: {
   title: string;
   section: SectionType;
