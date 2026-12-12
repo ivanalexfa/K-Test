@@ -16,6 +16,7 @@ import {
   getAllTestAttempts,
   getTestAttemptById,
   createTestAttempt,
+  consumeRateLimit,
 } from './database.ts';
 import { isTursoConfigured, type HttpError } from './dbDriver.ts';
 import {
@@ -116,6 +117,18 @@ function getHeaderString(req: ApiRequest, key: string): string {
   if (typeof val === 'string') return val;
   if (Array.isArray(val) && typeof val[0] === 'string') return val[0];
   return '';
+}
+
+function getClientIp(req: ApiRequest): string {
+  const forwarded = getHeaderString(req, 'x-forwarded-for');
+  if (forwarded) {
+    const first = forwarded.split(',')[0]?.trim();
+    if (first) return first;
+  }
+  const realIp = getHeaderString(req, 'x-real-ip').trim();
+  if (realIp) return realIp;
+  const remote = req.socket?.remoteAddress?.trim();
+  return remote || 'unknown';
 }
 
 function normalizeOrigin(origin: string): string {
@@ -440,6 +453,25 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return false;
     };
 
+    const enforceRateLimit = async (
+      bucket: string,
+      identifier: string,
+      limit: number,
+      windowMs: number
+    ): Promise<boolean> => {
+      const result = await consumeRateLimit(`${bucket}:${identifier}`, limit, windowMs);
+      if (!result.allowed) {
+        res.setHeader('Retry-After', String(result.retryAfterSeconds));
+        sendJson(res, 429, {
+          error: 'Demasiadas solicitudes. Intenta de nuevo en un momento.',
+          code: 'RATE_LIMIT_EXCEEDED',
+          retryAfterSeconds: result.retryAfterSeconds,
+        });
+        return true;
+      }
+      return false;
+    };
+
     // GET /api/bootstrap
     if (method === 'GET' && pathname === '/api/bootstrap') {
       const authConfig = {
@@ -514,6 +546,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // POST /api/auth/microsoft (Microsoft Entra ID / MSAL + Option 1 Teacher PIN)
     if (method === 'POST' && pathname === '/api/auth/microsoft') {
+      if (await enforceRateLimit('auth', getClientIp(req), 10, 60_000)) return true;
       const body = await readJsonBody<AuthRequestBody>(req);
       const user = await authenticateMicrosoftUser({
         name: body.name || '',
@@ -543,6 +576,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // POST /api/auth/google (Google Identity Services + Option 1 Teacher PIN)
     if (method === 'POST' && pathname === '/api/auth/google') {
+      if (await enforceRateLimit('auth', getClientIp(req), 10, 60_000)) return true;
       const body = await readJsonBody<AuthRequestBody>(req);
       const user = await authenticateGoogleUser({
         name: body.name || '',
@@ -586,6 +620,9 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       pathname.endsWith('/cohort')
     ) {
       if (requireAuth()) return true;
+      if (await enforceRateLimit('write:users', session?.userId || getClientIp(req), 30, 60_000)) {
+        return true;
+      }
       const match = pathname.match(/^\/api\/users\/(.+)\/cohort$/);
       let userId = '';
       if (match && match[1]) {
@@ -639,7 +676,16 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
     // POST /api/materials
     if (method === 'POST' && pathname === '/api/materials') {
       if (requireTeacher()) return true;
+      if (await enforceRateLimit('write:materials', session?.userId || getClientIp(req), 30, 60_000)) {
+        return true;
+      }
       const body = await readJsonBody<MaterialRequestBody>(req);
+      if (
+        body.attachmentDataBase64 &&
+        (await enforceRateLimit('write:uploads', session?.userId || getClientIp(req), 10, 60_000))
+      ) {
+        return true;
+      }
       if (isAttachmentTooLarge(body)) {
         sendJson(res, 413, {
           error: 'El archivo adjunto supera el límite permitido de 3 MB.',
@@ -672,6 +718,9 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
     // PUT /api/materials/:id
     if (method === 'PUT' && pathname.startsWith('/api/materials/')) {
       if (requireTeacher()) return true;
+      if (await enforceRateLimit('write:materials', session?.userId || getClientIp(req), 30, 60_000)) {
+        return true;
+      }
       let id = '';
       try {
         id = decodeURIComponent(pathname.replace('/api/materials/', '')).trim();
@@ -683,6 +732,12 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         return true;
       }
       const body = await readJsonBody<MaterialRequestBody>(req);
+      if (
+        body.attachmentDataBase64 &&
+        (await enforceRateLimit('write:uploads', session?.userId || getClientIp(req), 10, 60_000))
+      ) {
+        return true;
+      }
       if (isAttachmentTooLarge(body)) {
         sendJson(res, 413, {
           error: 'El archivo adjunto supera el límite permitido de 3 MB.',
@@ -715,6 +770,9 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
     // DELETE /api/materials/:id
     if (method === 'DELETE' && pathname.startsWith('/api/materials/')) {
       if (requireTeacher()) return true;
+      if (await enforceRateLimit('write:materials', session?.userId || getClientIp(req), 30, 60_000)) {
+        return true;
+      }
       let id = '';
       try {
         id = decodeURIComponent(pathname.replace('/api/materials/', '')).trim();
@@ -788,6 +846,9 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
     // POST /api/attempts
     if (method === 'POST' && pathname === '/api/attempts') {
       if (requireAuth()) return true;
+      if (await enforceRateLimit('write:attempts', session?.userId || getClientIp(req), 30, 60_000)) {
+        return true;
+      }
       const body = await readJsonBody<AttemptRequestBody>(req);
       const mode: 'simulacro' | 'sprint_reading' | 'sprint_math' =
         body.mode === 'sprint_reading' || body.mode === 'sprint_math'

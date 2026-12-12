@@ -168,6 +168,13 @@ async function initializeSchemaAndSeed(): Promise<void> {
       )`,
     },
     {
+      sql: `CREATE TABLE IF NOT EXISTS rate_limits (
+        key TEXT PRIMARY KEY,
+        count INTEGER NOT NULL,
+        reset_at INTEGER NOT NULL
+      )`,
+    },
+    {
       sql: `CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)`,
     },
     {
@@ -175,6 +182,9 @@ async function initializeSchemaAndSeed(): Promise<void> {
     },
     {
       sql: `CREATE INDEX IF NOT EXISTS idx_materials_section_created ON study_materials(section, created_at DESC)`,
+    },
+    {
+      sql: `CREATE INDEX IF NOT EXISTS idx_rate_limits_reset ON rate_limits(reset_at)`,
     },
   ]);
 
@@ -1670,4 +1680,41 @@ export async function createTestAttempt(payload: {
 
   const all = await getAllTestAttempts(payload.userId);
   return all.find((item) => item.id === id);
+}
+
+export interface RateLimitResult {
+  allowed: boolean;
+  count: number;
+  retryAfterSeconds: number;
+}
+
+export async function consumeRateLimit(
+  key: string,
+  limit: number,
+  windowMs: number
+): Promise<RateLimitResult> {
+  await ensureDbReady();
+  const now = Date.now();
+  const nextReset = now + windowMs;
+
+  const row = await dbGet<{ count: number; resetAt: number }>(
+    `INSERT INTO rate_limits (key, count, reset_at)
+     VALUES (?, 1, ?)
+     ON CONFLICT(key) DO UPDATE SET
+       count = CASE WHEN rate_limits.reset_at <= ? THEN 1 ELSE rate_limits.count + 1 END,
+       reset_at = CASE WHEN rate_limits.reset_at <= ? THEN ? ELSE rate_limits.reset_at END
+     RETURNING count, reset_at as resetAt`,
+    [key, nextReset, now, now, nextReset]
+  );
+
+  const count = Number(row?.count ?? 1);
+  const resetAt = Number(row?.resetAt ?? nextReset);
+  const allowed = count <= limit;
+  const retryAfterSeconds = Math.max(1, Math.ceil((resetAt - now) / 1000));
+
+  if (Math.random() < 0.05) {
+    void dbRun(`DELETE FROM rate_limits WHERE reset_at <= ?`, [now]).catch(() => {});
+  }
+
+  return { allowed, count, retryAfterSeconds };
 }
