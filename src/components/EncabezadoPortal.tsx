@@ -3,6 +3,7 @@ import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'motion/react'
 import type { LucideIcon } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { LogoKey } from './brand/LogoKey';
+import { fondoPestanaDeslizado } from '../movimiento/deslizar';
 import { EASE_KEY_SALIDA, RESORTE_LAYOUT } from '../movimiento/transiciones';
 
 /**
@@ -105,9 +106,12 @@ const PestanasPortal: React.FC<{
                 <m.span
                   layoutId="pestana-activa"
                   transition={reducir ? { duration: 0.15, ease: 'linear' } : RESORTE_LAYOUT}
-                  className="absolute inset-0 bg-key-azul"
+                  className="absolute inset-0"
                   aria-hidden
-                />
+                >
+                  {/* Al deslizar el contenido en el celular, el azul acompaña al dedo hacia la pestaña vecina. */}
+                  <m.span style={{ x: fondoPestanaDeslizado }} className="absolute inset-0 bg-key-azul" />
+                </m.span>
               )}
               <Link
                 to={item.ruta}
