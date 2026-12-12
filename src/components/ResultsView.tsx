@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Check, X } from 'lucide-react';
 import type { ParteId, PreguntaPaa, Respuesta, TestAttemptRecord, TestMode } from '../types/exam';
 import { LogoKey } from './brand/LogoKey';
+import { BotonApariencia } from '../tema/SelectorApariencia';
 import { TextoPaa } from './examen/TextoPaa';
 import { EscalaNiveles } from './progreso/EscalaNiveles';
 import { esCorrecta, parteDe } from '../estado/banco';
@@ -71,6 +72,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               <LogoKey theme="light" variant="mark-only" />
             </span>
           </div>
+          <div className="flex items-center gap-2 shrink-0">
+          <BotonApariencia />
           <button
             type="button"
             onClick={onBackToPortal}
@@ -79,6 +82,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
             <ArrowLeft aria-hidden="true" className="w-4 h-4" />
             <span>{etiquetaVolver}</span>
           </button>
+          </div>
         </div>
       </header>
 
@@ -240,7 +244,7 @@ const PreguntaResuelta: React.FC<{ pregunta: PreguntaPaa; respuesta?: string }> 
       </div>
       <div className="p-5 sm:p-6 space-y-4">
         {q.figura && (
-          <img src={q.figura} alt={q.descripcionFigura ?? 'Figura del ejercicio'} className="max-h-56 w-auto max-w-full mx-auto" loading="lazy" />
+          <img src={q.figura} alt={q.descripcionFigura ?? 'Figura del ejercicio'} className="max-h-56 w-auto max-w-full mx-auto oscuro:bg-key-fijo-blanco oscuro:p-2" loading="lazy" />
         )}
         <TextoPaa texto={q.enunciado} className="text-base leading-relaxed text-key-tinta" />
         {q.tipo === 'opcion' && (

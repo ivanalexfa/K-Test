@@ -41,7 +41,7 @@ export const FormulaModal: React.FC<FormulaModalProps> = ({ isOpen, onClose }) =
             <img
               src={figuraReferencia}
               alt="Fórmulas ilustradas: círculo, rectángulo, triángulo, prisma rectangular, cilindro circular recto, teorema de Pitágoras y triángulos rectángulos especiales."
-              className="w-full max-w-2xl mx-auto mb-6"
+              className="w-full max-w-2xl mx-auto mb-6 oscuro:bg-key-fijo-blanco oscuro:p-3"
             />
           )}
           {referencia && <TextoPaa texto={referencia} />}

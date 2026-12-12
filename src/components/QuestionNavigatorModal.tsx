@@ -90,7 +90,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
                 animate={{ x: autoAvance ? 17 : 0 }}
                 transition={reducir ? { duration: 0 } : RESORTE_INTERRUPTOR}
                 className={`absolute top-1/2 -translate-y-1/2 w-4 h-4 left-[3px] rounded-full transition-[background-color] duration-200 ${
-                  autoAvance ? 'bg-key-blanco' : 'bg-key-tinta'
+                  autoAvance ? 'bg-key-fijo-blanco' : 'bg-key-tinta'
                 }`}
               />
             </span>
