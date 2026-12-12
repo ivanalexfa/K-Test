@@ -63,12 +63,34 @@ Key no define colores de estado. Para resultados, pistas y descartes del examen:
 | Alerta | `#7A5A00` `estado-alerta` | `#FEFBD6` `estado-alerta-fondo` | 6.4:1 |
 | Error | `#C2261E` `estado-error` | `#FDECEB` `estado-error-fondo` | 5.9:1 |
 
+### Modo oscuro (**Decisión K-test**, ADR general/0010)
+Mismos tokens, otro valor bajo `html[data-tema="oscuro"]`. Se invierten los neutros y el azul de Key se queda. La profundidad sale de superficies más claras y bordes, no de sombras.
+
+| Token | Claro | Oscuro |
+| :--- | :--- | :--- |
+| `key-blanco` (fondo) | `#FFFFFF` | `#0B0B0C` |
+| `key-gris-claro` (fondo de sección) | `#F5F7FA` | `#151618` |
+| `key-gris` | `#E3E7E8` | `#2A2D31` |
+| `key-negro` (líneas, botón secundario) | `#000000` | `#F2F2F2` |
+| `key-tinta` (titulares) | `#111111` | `#F5F5F7` |
+| `key-texto` | `#333333` | `#D9DCDF` (14.3:1) |
+| `key-texto-suave` | `#5C6670` | `#9AA3AB` (7.7:1) |
+| `key-azul` (fondo con blanco encima) | `#006DFF` | `#006DFF` |
+| `key-azul-texto` (enlaces y texto azul) | `#005CE0` | `#4D9BFF` (7.0:1) |
+| `key-linea` (bordes de campos) | — | `#6E757D` (≥ 3:1) |
+| Éxito / alerta / error (texto) | ver arriba | `#5FD99A` / `#F0C24A` / `#FF8A82` sobre fondos tenues |
+| Diálogos y hojas | `key-blanco` | `#1B1C1F` (superficie elevada) |
+
+- `key-fijo-blanco` y `key-fijo-negro` no cambian con el tema: texto sobre azul, foto del inicio, fichas de colores, reloj tipo Dynamic Island y velos.
+- Las figuras de las preguntas van sobre un panel claro; no se invierten.
+- Ajustes solo de oscuro: variante `oscuro:` de Tailwind.
+
 ### Contraste (WCAG 2.1 AA)
 | Combinación | Ratio | ¿Se puede? |
 | :--- | :--- | :--- |
 | Blanco sobre azul Key | 4.53:1 | Sí, cualquier tamaño (justo: no aclarar el azul) |
 | Azul Key sobre blanco | 4.53:1 | Sí |
-| Azul Key sobre gris claro `#F5F7FA` | 4.2:1 | **No** en texto chico: usar `key-azul-hover` (`#0058D1`) o tinta. Lo revisa `e2e/accesibilidad.spec.ts` |
+| Azul Key sobre gris claro `#F5F7FA` | 4.2:1 | **No** en texto chico: el texto azul usa `key-azul-texto` (`#005CE0`, 5.4:1). Lo revisa `e2e/accesibilidad.spec.ts` |
 | Negro sobre verde / amarillo / naranja / morado | 12.1 / 17.9 / 8.5 / 4.6 | Sí |
 | Blanco sobre verde o amarillo | 1.7 / 1.1 | **Nunca** |
 | Blanco sobre morado | 4.53:1 | Sí, pero Key usa negro; seguimos a Key |
@@ -183,6 +205,7 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
 
 - Hover de botones: 0.2 s, `cubic-bezier(0.175, 0.885, 0.32, 1.275)` (`--ease-key`), leve rebote.
 - Cambios de fondo: 0.2–0.3 s.
+- **Cambio de tema** (desde 2.0): fundido de ~250 ms con View Transitions donde existan; si no, instantáneo. Con «reducir movimiento», sin animación. El indicador del selector «Apariencia» se desliza con el resorte de Key.
 - **Decisión K-test** (skills de Emil Kowalski, desde 1.8): el movimiento es vivo, pero cada movimiento tiene una razón.
   - **Al presionar:** todo lo que se toca se hunde un poco (utilidades `pulsa` y `pulsa-celda`) y vuelve con el rebote de Key.
   - **Ventanas:** los modales salen del centro con escala y opacidad. Entran en 260 ms y salen en 160 ms, más rápido de lo que entran.
@@ -260,3 +283,4 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
   - Nada de bordes punteados: la zona para subir archivos también lleva línea continua.
 - **1.8 (2026-12-11):** movimiento con las skills de Emil (ver §9), mejoras de Impeccable, Taste y las demás skills (estados de error visibles, «Correcta» y «Tu respuesta» en texto, escala de texto y `--size-control` de 44 px en `@theme`, textos de la interfaz en frase) y fichas de «¿Por qué estudiar en Key?» que conservan su color al pasar el cursor (#44, `feat/movimiento-emil`). Fuente de reserva «Albert Sans Reserva» (Arial ajustada a las medidas de Albert Sans) para que el texto no brinque mientras carga.
 - **1.9 (2026-12-11):** transiciones entre pantallas con Motion (ver §9 y ADR general/0009): pestañas que se deslizan de lado, la pantalla real que crece desde el botón y vuelve a él, pulsación con peso al bajar el puntero, deslizar entre pestañas en el celular, detalle al pasar el cursor o al mantener presionado, pestañas del portal con íconos, apertura como Mac en computadora y como iPhone en el celular, barra de pestañas abajo en el celular, título grande que se encoge, deslizar desde el borde para volver, hojas que se arrastran, reloj tipo Dynamic Island, avisos desde arriba y atajos de teclado (#44, `feat/transiciones`).
+- **2.0 (2026-12-11):** modo oscuro con apariencia «Claro», «Oscuro» y «Automático» como en Apple (ver §1 «Modo oscuro», §9 y ADR general/0010): tokens semánticos, `key-azul-texto`, `key-fijo-*`, selector con miniaturas y cambio sin parpadeo (#44, `feat/modo-oscuro`).
