@@ -271,3 +271,24 @@ export async function apiAceptarTerminos(mayorOConPermiso: boolean): Promise<{ u
     'No se pudo guardar la aceptación'
   );
 }
+
+/** Todo lo que K-Test guarda del usuario de la sesión. */
+export async function apiDescargarMisDatos(): Promise<unknown> {
+  return safeFetchJson<unknown>('/api/me/export', undefined, 'No se pudieron descargar tus datos');
+}
+
+/** Borra la cuenta del estudiante de la sesión y todas sus pruebas. */
+export async function apiBorrarMiCuenta(): Promise<void> {
+  await safeFetchJson<{ ok: boolean }>('/api/me', { method: 'DELETE' }, 'No se pudo borrar la cuenta');
+}
+
+/** Un docente elimina a un estudiante y sus intentos. */
+export async function apiEliminarEstudiante(
+  id: string
+): Promise<{ users: UserRecord[]; attempts: TestAttemptRecord[] }> {
+  return safeFetchJson(
+    `/api/users/${encodeURIComponent(id)}`,
+    { method: 'DELETE' },
+    'No se pudo eliminar al estudiante'
+  );
+}

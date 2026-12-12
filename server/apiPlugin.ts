@@ -18,6 +18,9 @@ import {
   createTestAttempt,
   consumeRateLimit,
   acceptTerms,
+  deleteStudentAccount,
+  exportUserData,
+  purgeExpiredStudents,
 } from './database.ts';
 import { VERSION_LEGAL } from '../src/legal/version.ts';
 import { isTursoConfigured, type HttpError } from './dbDriver.ts';
@@ -410,6 +413,74 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       }
       return false;
     };
+
+    // Borrado a los 4 meses (ADR general/0013): en producción, a lo sumo una vez al día al usar la API.
+    if (isTursoConfigured()) {
+      try {
+        if ((await consumeRateLimit('purga:diaria', 1, 86_400_000)).allowed) await purgeExpiredStudents();
+      } catch (err) {
+        console.error('No se pudo borrar las cuentas vencidas:', err);
+      }
+    }
+
+    // GET /api/cron/purge: lo mismo, llamado por la tarea programada de Vercel con CRON_SECRET.
+    if (method === 'GET' && pathname === '/api/cron/purge') {
+      const secreto = process.env.CRON_SECRET?.trim();
+      if (!secreto || getHeaderString(req, 'authorization') !== `Bearer ${secreto}`) {
+        sendJson(res, 401, { error: 'No autorizado.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      sendJson(res, 200, { borrados: await purgeExpiredStudents() });
+      return true;
+    }
+
+    // Derechos sobre los datos propios: descargarlos o borrar la cuenta. No exigen aceptar antes.
+    if (pathname === '/api/me/export' && method === 'GET') {
+      if (!session) {
+        sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      const datos = await exportUserData(session.userId);
+      sendJson(res, datos ? 200 : 404, datos ?? { error: 'Usuario no encontrado.' });
+      return true;
+    }
+    if (pathname === '/api/me' && method === 'DELETE') {
+      if (!session) {
+        sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      if (await enforceRateLimit('write:users', session.userId, 30, 60_000)) return true;
+      if (!(await deleteStudentAccount(session.userId))) {
+        sendJson(res, 403, {
+          error: 'Solo las cuentas de estudiante se borran desde aquí.',
+          code: 'FORBIDDEN_ROLE',
+        });
+        return true;
+      }
+      res.setHeader('Set-Cookie', createLogoutCookieHeader());
+      sendJson(res, 200, { ok: true });
+      return true;
+    }
+
+    // DELETE /api/users/:id — un docente elimina a un estudiante y sus intentos.
+    if (method === 'DELETE' && pathname.startsWith('/api/users/')) {
+      if (!session || session.role !== 'teacher') {
+        sendJson(res, session ? 403 : 401, {
+          error: 'Solo un docente puede eliminar estudiantes.',
+          code: session ? 'FORBIDDEN_ROLE' : 'UNAUTHENTICATED',
+        });
+        return true;
+      }
+      if (await enforceRateLimit('write:users', session.userId, 30, 60_000)) return true;
+      const userId = pathname.replace('/api/users/', '').trim();
+      if (!(await deleteStudentAccount(userId))) {
+        sendJson(res, 404, { error: 'Estudiante no encontrado.' });
+        return true;
+      }
+      const [users, attempts] = await Promise.all([getAllUsers(), getAllTestAttempts()]);
+      sendJson(res, 200, { users, attempts });
+      return true;
+    }
 
     // Un estudiante que no ha aceptado los términos no puede usar la plataforma (ADR general/0012).
     const requireTerms = async (): Promise<boolean> => {

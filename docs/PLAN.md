@@ -113,8 +113,8 @@ Plan para cerrar los issues abiertos de Soham, aprobado el 10 de diciembre. Cada
 | 4 | [#41](https://github.com/ivanalexfa/K-Test/issues/41) SEO (imagen B, títulos y robots) | `feat/seo` | — | 3 | En PR [#54](https://github.com/ivanalexfa/K-Test/pull/54) |
 | 5 | [#44](https://github.com/ivanalexfa/K-Test/issues/44) Skills de diseño y revisión | `chore/skills-diseno`, `feat/pulido-diseno` | — | 6 | Skills y auditoría en PR [#55](https://github.com/ivanalexfa/K-Test/pull/55); los 16 arreglos en PR [#56](https://github.com/ivanalexfa/K-Test/pull/56); movimiento y lo bueno de cada skill en PR [#57](https://github.com/ivanalexfa/K-Test/pull/57); movimiento del ecosistema Apple en PR [#58](https://github.com/ivanalexfa/K-Test/pull/58); modo oscuro en PR [#59](https://github.com/ivanalexfa/K-Test/pull/59); última pasada de Impeccable y Taste en `feat/pendientes-diseno` |
 | 5b | Perfil del estudiante, apariencia solo en el perfil y tarjetas centradas (revisión de Soham al PR #62) | `feat/perfil-estudiante` | — | 4 | En revisión (ADR estudiante/0002) |
-| L1 | Legal: términos, privacidad y aceptación al primer ingreso (#37) | `feat/legal-terminos` → `feat/legal` | — | 5 | En PR (ADR general/0012) |
-| L2 | Legal: borrar la cuenta desde el perfil, descargar los datos y borrado a los 4 meses (#38) | `feat/legal-datos` → `feat/legal` | — | 5 | Pendiente |
+| L1 | Legal: términos, privacidad y aceptación al primer ingreso (#37) | `feat/legal-terminos` → `feat/legal` | — | 5 | En PR [#65](https://github.com/ivanalexfa/K-Test/pull/65) (ADR general/0012) |
+| L2 | Legal: borrar la cuenta desde el perfil, descargar los datos y borrado a los 4 meses (#38) | `feat/legal-datos` → `feat/legal` | — | 5 | En PR (ADR general/0013) |
 | L3 | Legal: aviso de puntaje estimado y revisión de licencias (#39) | `feat/legal-avisos` → `feat/legal` | — | 3 | Pendiente |
 | 6 | [#25](https://github.com/ivanalexfa/K-Test/issues/25) Formato de pregunta con feedback | `feat/formato-feedback` | — | 3 | Pendiente |
 | 7 | [#46](https://github.com/ivanalexfa/K-Test/issues/46) 9 sprints con feedback | `feat/sprints-propios` | #25 | 12 | Pendiente |

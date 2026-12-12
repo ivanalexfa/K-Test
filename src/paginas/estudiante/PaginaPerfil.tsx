@@ -11,7 +11,7 @@ import { SelectorApariencia } from '../../tema/SelectorApariencia';
 import { NumeroRodante } from '../../movimiento/NumeroRodante';
 import { indiceNivel, lineaNivel, resumenPerfil } from '../../estado/perfil';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
-import { EnlacesLegales } from '../../legal/EnlacesLegales';
+import { TusDatos } from '../../components/estudiante/TusDatos';
 
 /**
  * Perfil (/inicio/perfil), ADR estudiante/0002: tu nombre y nivel, cuatro datos, la ruta de
@@ -132,7 +132,7 @@ export const PaginaPerfil: React.FC = () => {
         <SelectorApariencia className="mt-4" />
       </section>
 
-      <EnlacesLegales className="mt-6" />
+      <TusDatos />
     </div>
   );
 };

@@ -10,6 +10,7 @@ import { EscalaNiveles } from '../../components/progreso/EscalaNiveles';
 import { nivelDe } from '../../estado/puntaje';
 import { ModalEditarEstudiante } from '../../components/docente/ModalEditarEstudiante';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { ConfirmarBorrado } from '../../components/ConfirmarBorrado';
 
 /**
  * Ficha de un estudiante (/docente/estudiantes/<id>): una pantalla propia, no un bloque sobre
@@ -19,7 +20,8 @@ import { useTituloPagina } from '../../hooks/useTituloPagina';
 export const PaginaFichaEstudiante: React.FC = () => {
   const { id = '' } = useParams();
   const { state } = useLocation() as { state: { desde?: string } | null };
-  const { usuarios, intentos, actualizarEstudiante } = useSesion();
+  const { usuarios, intentos, actualizarEstudiante, eliminarEstudiante } = useSesion();
+  const [porEliminar, setPorEliminar] = useState(false);
   const [modalAbierto, setModalAbierto] = useState(false);
   const [mensajeExito, setMensajeExito] = useState<string | null>(null);
 
@@ -63,13 +65,20 @@ export const PaginaFichaEstudiante: React.FC = () => {
               {estudiante.email}
               {estudiante.cohort ? ` · ${estudiante.cohort}` : ' · Sin ciclo asignado'}
             </p>
-            <div className="mt-3 flex items-center gap-2.5">
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setModalAbierto(true)}
                 className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-full pulsa border-[0.8px] border-key-fijo-blanco text-sm font-semibold text-key-fijo-blanco hover:bg-key-fijo-blanco/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-fijo-blanco"
               >
                 Editar información
+              </button>
+              <button
+                type="button"
+                onClick={() => setPorEliminar(true)}
+                className="inline-flex items-center h-11 px-3.5 rounded-full pulsa text-sm font-semibold text-key-fijo-blanco underline underline-offset-4 cursor-pointer hover:bg-key-fijo-blanco/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-fijo-blanco"
+              >
+                Eliminar estudiante
               </button>
               {/* Hueco siempre presente: el aviso entra y sale con opacidad sin mover la fila. */}
               <div className="min-h-6 flex items-center" role="status" aria-live="polite">
@@ -238,6 +247,16 @@ export const PaginaFichaEstudiante: React.FC = () => {
           </div>
         </section>
       )}
+
+      <ConfirmarBorrado
+        abierta={porEliminar}
+        titulo={`¿Eliminar a ${estudiante.name}?`}
+        texto="Se borran su cuenta y todas sus pruebas. No se puede deshacer."
+        accion="Eliminar para siempre"
+        onCerrar={() => setPorEliminar(false)}
+        // Al salir de la lista, la ficha redirige sola a «Estudiantes».
+        onConfirmar={() => eliminarEstudiante(estudiante.id)}
+      />
 
       <ModalEditarEstudiante
         isOpen={modalAbierto}

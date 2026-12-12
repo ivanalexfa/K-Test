@@ -1148,6 +1148,71 @@ async function runTests() {
       throw new Error('No se guardó la versión aceptada');
     }
 
+    // ==========================================
+    // Section 8: Acceso, eliminación y conservación (ADR general/0013)
+    // ==========================================
+    console.log('--- Section 8: Datos propios, eliminación y borrado a los 4 meses ---');
+    const exportado = await llamar('/api/me/export', { cookie: galleta });
+    const copia = JSON.parse(exportado.body);
+    if (exportado.statusCode !== 200 || copia.intentos.length !== 1 || !copia.terminos.aceptadosEl) {
+      throw new Error('La descarga de datos no trae la cuenta, la aceptación y los intentos');
+    }
+    const docente = await llamar('/api/auth/microsoft', {
+      method: 'POST',
+      body: { email: 'docente.prueba@keyinstitute.edu.sv', name: 'Docente Prueba' },
+    });
+    const galletaDocente = String(docente.headers['set-cookie']).split(';')[0];
+    const otro = await llamar('/api/auth/google', {
+      method: 'POST',
+      body: { email: 'para.eliminar@gmail.com', name: 'Para Eliminar' },
+    });
+    const otroId = JSON.parse(otro.body).user.id;
+    const galletaOtro = String(otro.headers['set-cookie']).split(';')[0];
+    const estados8 = [
+      await llamar('/api/me', { method: 'DELETE' }),
+      await llamar('/api/me', { method: 'DELETE', cookie: galletaDocente }),
+      await llamar(`/api/users/${otroId}`, { method: 'DELETE', cookie: galleta }),
+      await llamar('/api/users/tch-1', { method: 'DELETE', cookie: galletaDocente }),
+      await llamar(`/api/users/${otroId}`, { method: 'DELETE', cookie: galletaDocente }),
+      await llamar('/api/me', { method: 'DELETE', cookie: galleta }),
+      await llamar('/api/me/export', { cookie: galleta }),
+      await llamar('/api/me/export', { cookie: galletaOtro }),
+      await llamar('/api/cron/purge'),
+    ].map((r) => r.statusCode);
+    console.log('  8.1 Permisos y eliminación:', estados8.join(' '));
+    if (estados8.join(' ') !== '401 403 403 404 200 200 404 404 401') {
+      throw new Error('La eliminación de cuentas no respeta los permisos');
+    }
+    const restos = await dbGet('SELECT COUNT(*) as n FROM test_attempts WHERE user_id = ?', [copia.usuario.id]);
+    if (Number(restos.n) !== 0) throw new Error('Quedaron intentos de una cuenta eliminada');
+
+    const insertar = (id, rol, fecha) =>
+      dbRun(
+        "INSERT INTO users (id, name, email, password, role, cohort, created_at) VALUES (?, 'P', ?, '', ?, '', ?)",
+        [id, `${id}@x.sv`, rol, fecha]
+      );
+    const hoy = new Date('2027-06-15T00:00:00Z');
+    await insertar('vencido', 'student', '2027-02-14T00:00:00Z');
+    await insertar('vigente', 'student', '2027-02-16T00:00:00Z');
+    await insertar('docente-viejo', 'teacher', '2026-01-01T00:00:00Z');
+    process.env.CRON_SECRET = 'secreto-de-prueba';
+    const { purgeExpiredStudents } = await import('../server/database.ts');
+    await purgeExpiredStudents(hoy);
+    const quedan = [];
+    for (const id of ['vencido', 'vigente', 'docente-viejo']) {
+      if (await dbGet('SELECT id FROM users WHERE id = ?', [id])) quedan.push(id);
+    }
+    const cron = await invokeHandler(indexHandler, {
+      url: '/api/index.js?__pathname=/api/cron/purge',
+      query: { __pathname: '/api/cron/purge' },
+      headers: { authorization: 'Bearer secreto-de-prueba' },
+    });
+    delete process.env.CRON_SECRET;
+    console.log('  8.2 Borrado a los 4 meses, quedan:', quedan.join(', '), '| tarea:', cron.statusCode);
+    if (quedan.join() !== 'vigente,docente-viejo' || cron.statusCode !== 200) {
+      throw new Error('El borrado a los 4 meses no funciona como debe');
+    }
+
     console.log('\n======================================================');
     console.log('🎉 ALL VERIFICATION TESTS PASSED SUCCESSFULLY!');
     console.log('======================================================');

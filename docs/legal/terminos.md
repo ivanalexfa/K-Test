@@ -26,6 +26,7 @@ K-Test **no está afiliado, avalado ni patrocinado por College Board**. «Colleg
 
 - Entras con tu propia cuenta de Google o Microsoft. No la prestes.
 - Si tienes menos de 18 años, necesitas que tu madre, padre o tutor esté de acuerdo.
+- Puedes borrar tu cuenta cuando quieras desde tu Perfil.
 - Las cuentas de estudiantes se borran 4 meses después de crearse.
 
 ## Lo que no se puede hacer
