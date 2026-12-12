@@ -44,6 +44,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0011](general/decisiones/0011-endurecimiento-api-seguridad.md) | Endurecimiento de la API: contraseñas, CORS, límite de peticiones y pruebas | Aceptada |
 | [0012](general/decisiones/0012-terminos-privacidad-y-consentimiento.md) | Términos, privacidad y aceptación al primer ingreso | Aceptada |
 | [0013](general/decisiones/0013-datos-propios-y-conservacion.md) | Borrar y descargar los datos, y borrado a los 4 meses | Aceptada |
+| [0014](general/decisiones/0014-avisos-puntaje-y-licencias.md) | Aviso en todo puntaje y no afiliación con el College Board | Aceptada |
 
 ### Marca
 

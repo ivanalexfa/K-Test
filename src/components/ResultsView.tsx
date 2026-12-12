@@ -7,6 +7,7 @@ import { EscalaNiveles } from './progreso/EscalaNiveles';
 import { esCorrecta, parteDe } from '../estado/banco';
 import { formatoFechaHora } from './estudiante/formato';
 import { NIVEL_NINGUNO, contestadas, escalaArea, nivelDe, textoMeta } from '../estado/puntaje';
+import { AVISO_AFILIACION, AVISO_PUNTAJE } from '../legal/avisos';
 import { LayoutGroup } from 'motion/react';
 import { NumeroRodante } from '../movimiento/NumeroRodante';
 import { FondoActivo } from '../movimiento/FondoActivo';
@@ -124,6 +125,10 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               </p>
             </div>
           </div>
+
+          <p className="px-6 sm:px-9 py-4 border-t-[0.8px] border-key-linea text-sm text-key-texto">
+            {AVISO_PUNTAJE} {AVISO_AFILIACION}
+          </p>
 
           <div className="px-6 sm:px-9 py-5 border-t-[0.8px] border-key-linea">
             <EscalaNiveles puntaje={sinRespuestas ? null : puntaje} compacta />

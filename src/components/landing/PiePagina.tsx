@@ -1,6 +1,7 @@
 import React from 'react';
 import { LogoKey } from '../brand/LogoKey';
 import { EnlacesLegales } from '../../legal/EnlacesLegales';
+import { AVISO_AFILIACION, AVISO_PUNTAJE } from '../../legal/avisos';
 
 /** Pie de la landing: gris de Key, logo, enlaces útiles y redes oficiales. */
 const ENLACES = [
@@ -67,6 +68,9 @@ export const PiePagina: React.FC = () => (
           de Key Institute.
         </p>
         <EnlacesLegales />
+        <p className="w-full max-w-[90ch] text-sm text-key-texto">
+          {AVISO_PUNTAJE} {AVISO_AFILIACION}
+        </p>
       </div>
     </div>
   </footer>
