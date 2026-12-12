@@ -95,11 +95,11 @@ export const PanelAtajos: React.FC = () => {
                   <span className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 shrink-0">
                     {f.teclas.map((alt, i) => (
                       <React.Fragment key={alt.join('+')}>
-                        {i > 0 && <span className="text-xs text-key-texto-suave">o</span>}
+                        {i > 0 && <span className="text-sm text-key-texto-suave">o</span>}
                         <span className="inline-flex items-center gap-1">
                           {alt.map((t, j) => (
                             <React.Fragment key={t}>
-                              {j > 0 && <span aria-hidden="true" className="text-xs text-key-texto-suave">+</span>}
+                              {j > 0 && <span aria-hidden="true" className="text-sm text-key-texto-suave">+</span>}
                               <Tecla>{t}</Tecla>
                             </React.Fragment>
                           ))}

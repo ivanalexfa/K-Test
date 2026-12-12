@@ -403,7 +403,7 @@ html[data-tema='oscuro'] .custom-scrollbar::-webkit-scrollbar-thumb {
   margin: 0 0.35em;
   padding: 0 0.2em;
   font-family: var(--font-mono);
-  font-size: 0.72em;
+  font-size: 0.8125rem; /* 13 px: el mínimo de las cifras (DESIGN §2); antes 0.72em = 11.5 px */
   line-height: 1.2;
   text-align: center;
   color: var(--color-key-texto-suave);

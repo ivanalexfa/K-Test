@@ -399,7 +399,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
                   key={a.texto}
                   type="button"
                   onClick={() => insertar(a.fragmento, a.cursor)}
-                  className="h-11 px-3 border-r-[0.8px] border-key-linea text-sm text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
+                  className="h-11 min-w-11 px-3 border-r-[0.8px] border-key-linea text-sm text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul"
                 >
                   {a.texto}
                 </button>

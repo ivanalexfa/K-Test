@@ -194,7 +194,7 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
           <Link
             to={inicio}
             aria-label="K-Test, inicio"
-            className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-azul max-[379px]:[&_img]:h-7"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-azul max-[379px]:[&_img]:h-7"
           >
             <span className="hidden xl:inline-flex">
               <LogoKey theme="light" variant="full" />

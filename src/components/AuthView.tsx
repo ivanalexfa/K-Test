@@ -275,7 +275,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <Link
                 to={rutas.inicio}
                 aria-label="K-Test, inicio"
-                className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-azul max-[379px]:[&_img]:h-7"
+                className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-azul max-[379px]:[&_img]:h-7"
               >
                 <LogoKey theme="light" variant="mark-only" />
               </Link>

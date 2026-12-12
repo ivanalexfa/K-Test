@@ -76,7 +76,7 @@ export const RelojIsla: React.FC<Props> = ({ segundosRestantes, visible, onAlter
           transition={{ layout: transicion }}
           style={{ borderRadius: abierta ? 26 : 22 }}
           className={`relative z-40 shrink-0 overflow-hidden bg-key-fijo-negro text-key-fijo-blanco oscuro:ring-1 oscuro:ring-key-linea ${
-            abierta ? 'w-[min(20rem,calc(100vw-1.5rem))] shadow-[0_18px_36px_-12px_rgb(0_0_0/0.45)]' : 'w-full'
+            abierta ? 'w-[min(20rem,calc(100vw-1.5rem))] shadow-[0_18px_36px_-12px_rgb(0_0_0/0.45)] oscuro:shadow-none' : 'w-full'
           }`}
         >
           <m.button

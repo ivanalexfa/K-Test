@@ -11,8 +11,16 @@ import {
 // Motion se baja aparte de la primera carga (el mismo módulo que usan las transiciones).
 const cargarCaracteristicas = () => import('../movimiento/caracteristicas').then((modulo) => modulo.default);
 
-/** Cuánto dura un aviso en pantalla antes de quitarse solo. */
-const DURACION_MS = 4000;
+/**
+ * Cuánto dura un aviso en pantalla antes de quitarse solo (WCAG 2.2.1: lo que hay que leer o actuar
+ * dura más). Un éxito corto, 4 s; con segunda línea, 6 s; un aviso informativo, 8 s; un error se queda
+ * hasta que se cierra.
+ */
+function duracionDe(item: { tipo: TipoAviso; detalle?: string }): number | null {
+  if (item.tipo === 'error') return null;
+  if (item.tipo === 'info') return 8000;
+  return item.detalle ? 6000 : 4000;
+}
 /** Cuántos caben a la vez; el más viejo se va para dejar sitio. */
 const MAXIMO = 3;
 /** Resorte con el que baja (apple-design: respuesta corta y rebote suave). */
@@ -46,7 +54,7 @@ const Aviso = React.forwardRef<HTMLDivElement, { item: Item; reducir: boolean; o
 ) {
   const y = useMotionValue(0);
   const temporizador = useRef<number | null>(null);
-  const restante = useRef(DURACION_MS);
+  const restante = useRef(duracionDe(item) ?? 0);
   const desde = useRef(0);
   // Cuántas razones tiene ahora para estar en pausa (cursor, toque, foco, arrastre).
   const pausas = useRef(new Set<string>());
@@ -60,10 +68,10 @@ const Aviso = React.forwardRef<HTMLDivElement, { item: Item; reducir: boolean; o
   }, []);
 
   const correr = useCallback(() => {
-    if (temporizador.current !== null || pausas.current.size > 0) return;
+    if (duracionDe(item) === null || temporizador.current !== null || pausas.current.size > 0) return;
     desde.current = performance.now();
     temporizador.current = window.setTimeout(() => onCerrar(id), restante.current);
-  }, [id, onCerrar]);
+  }, [id, item, onCerrar]);
 
   useEffect(() => {
     correr();
@@ -119,13 +127,13 @@ const Aviso = React.forwardRef<HTMLDivElement, { item: Item; reducir: boolean; o
       onPointerCancel={() => reanudar('toque')}
       onFocus={() => pausar('foco')}
       onBlur={() => reanudar('foco')}
-      className="pointer-events-auto flex w-full max-w-sm cursor-grab items-center gap-3 rounded-3xl bg-key-fijo-negro py-2.5 pl-4 pr-2 text-key-fijo-blanco oscuro:border oscuro:border-key-linea oscuro:bg-[#232428] shadow-[0_18px_36px_-12px_rgb(0_0_0/0.45)] active:cursor-grabbing"
+      className="pointer-events-auto flex w-full max-w-sm cursor-grab items-center gap-3 rounded-3xl bg-key-fijo-negro py-2.5 pl-4 pr-2 text-key-fijo-blanco oscuro:border oscuro:border-key-linea oscuro:bg-[#232428] shadow-[0_18px_36px_-12px_rgb(0_0_0/0.45)] oscuro:shadow-none active:cursor-grabbing"
       data-aviso={item.tipo}
     >
       <Icono aria-hidden="true" className="h-5 w-5 shrink-0 text-key-fijo-blanco" />
       <p className="min-w-0 flex-1 text-sm font-semibold leading-snug">
         {item.texto}
-        {item.detalle && <span className="mt-0.5 block text-xs font-normal text-key-fijo-blanco/70">{item.detalle}</span>}
+        {item.detalle && <span className="mt-0.5 block text-sm font-normal text-key-fijo-blanco/70">{item.detalle}</span>}
       </p>
       <button
         type="button"

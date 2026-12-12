@@ -15,7 +15,7 @@ export const EncabezadoPublico: React.FC<{ accion?: boolean }> = ({ accion = tru
       <Link
         to={rutas.inicio}
         aria-label="K-Test, inicio"
-        className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-azul"
+        className="inline-flex min-h-11 shrink-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-azul"
       >
         <span className="hidden md:inline-flex">
           <LogoKey theme="light" variant="full" />

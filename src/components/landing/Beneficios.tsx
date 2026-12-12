@@ -69,7 +69,7 @@ export const Beneficios: React.FC = () => {
                   aria-controls={`beneficio-${i}`}
                   onFocus={() => abrir(titulo)}
                   onClick={() => abrir(titulo)}
-                  className="flex w-full items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-fijo-blanco"
+                  className="-my-2.5 flex w-full items-center justify-between gap-4 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-fijo-blanco"
                 >
                   {titulo}
                   <Plus
