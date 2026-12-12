@@ -180,7 +180,7 @@ test.describe('Transiciones entre pantallas', () => {
           const sobra = await page.evaluate(() => {
             const raiz = document.documentElement;
             const h = document.querySelector('header[data-encabezado-fijo]') as HTMLElement;
-            const nav = [...h.querySelectorAll('nav')].find((n) => n.offsetParent !== null) as HTMLElement;
+            const nav = [...h.querySelectorAll('nav')].find((n) => n.getClientRects().length > 0) as HTMLElement;
             return { pagina: raiz.scrollWidth - raiz.clientWidth, encabezado: h.scrollWidth - h.clientWidth, nav: nav.scrollWidth - nav.clientWidth };
           });
           expect(sobra.pagina).toBeLessThanOrEqual(0);

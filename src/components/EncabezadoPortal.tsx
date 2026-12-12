@@ -3,6 +3,7 @@ import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'motion/react'
 import type { LucideIcon } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { LogoKey } from './brand/LogoKey';
+import { useTituloGrande } from '../movimiento/tituloGrande';
 import { fondoPestanaDeslizado } from '../movimiento/deslizar';
 import { EASE_KEY_SALIDA, RESORTE_LAYOUT } from '../movimiento/transiciones';
 
@@ -47,7 +48,9 @@ const PestanasPortal: React.FC<{
   grupo: string;
   className: string;
   movil?: boolean;
-}> = ({ menu, etiqueta, grupo, className, movil = false }) => {
+  /** Barra fija abajo (celular): celdas más altas, el nombre de la activa a la vista. */
+  barra?: boolean;
+}> = ({ menu, etiqueta, grupo, className, movil = false, barra = false }) => {
   const { pathname } = useLocation();
   const reducir = useReducedMotion() ?? false;
   const [conEtiqueta, setConEtiqueta] = useState<string | null>(null);
@@ -99,7 +102,7 @@ const PestanasPortal: React.FC<{
               key={item.ruta}
               layout
               transition={RESORTE_LAYOUT}
-              className={`relative flex h-11 -ml-[0.8px] first:ml-0
+              className={`relative flex ${barra ? 'h-14' : 'h-11'} -ml-[0.8px] first:ml-0
                 ${movil ? (esActiva ? 'flex-[2.6_1_auto]' : 'flex-1 min-w-11') : esActiva ? '' : 'w-[52px]'}`}
             >
               {esActiva && (
@@ -182,6 +185,7 @@ const PestanasPortal: React.FC<{
 };
 
 export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nombre, detalle, onSalir }) => {
+  const { texto, opacidad, y } = useTituloGrande();
   return (
     <header data-encabezado-fijo className="sticky top-0 z-40 bg-key-blanco border-b-[0.8px] border-key-negro">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
@@ -198,6 +202,16 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
               <LogoKey theme="light" variant="mark-only" />
             </span>
           </Link>
+
+          {/* Celular: el título grande de la página se encoge hasta quedar aquí (copia sin rol de título). */}
+          <m.span
+            aria-hidden
+            data-titulo-barra
+            style={{ opacity: opacidad, y }}
+            className="md:hidden min-w-0 flex-1 truncate text-center font-semibold text-key-tinta"
+          >
+            {texto}
+          </m.span>
 
           {/* Menú en escritorio: al centro del encabezado. */}
           <PestanasPortal menu={menu} etiqueta={etiqueta} grupo="escritorio" className="hidden lg:flex" />
@@ -218,9 +232,19 @@ export const EncabezadoPortal: React.FC<Props> = ({ etiqueta, menu, inicio, nomb
           </div>
         </div>
 
-        {/* Menú en celular y tableta: fila completa debajo del logo. */}
-        <PestanasPortal menu={menu} etiqueta={etiqueta} grupo="movil" className="lg:hidden flex pb-3" movil />
+        {/* Menú en tableta: fila completa debajo del logo. */}
+        <PestanasPortal menu={menu} etiqueta={etiqueta} grupo="movil" className="hidden md:flex lg:hidden pb-3" movil />
       </div>
+
+      {/* Menú en celular (menos de 768 px): barra fija abajo, al alcance del pulgar y con el área segura. */}
+      <PestanasPortal
+        menu={menu}
+        etiqueta={etiqueta}
+        grupo="barra"
+        className="md:hidden fixed inset-x-0 bottom-0 z-40 flex bg-key-blanco px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t-[0.8px] border-key-negro"
+        movil
+        barra
+      />
     </header>
   );
 };
