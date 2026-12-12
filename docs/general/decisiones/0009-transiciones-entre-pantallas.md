@@ -19,11 +19,21 @@ Hasta el ADR 0008 solo había microinteracciones (presionar, modales, listas). F
 
 - **Entre pestañas del portal:** la pantalla se desliza de lado, hacia donde está la otra pestaña según su orden.
 - **Jerarquía (entrar y salir de un detalle):** entra desde la derecha y sale hacia ella, con una salida más corta que la entrada.
-- **La pantalla real crece desde el botón** (examen, sprints, material, fichas, solucionario) y se encoge hasta él al cerrar, como una app de iPhone. No hay capa de color. Si el botón ya no está, se encoge hacia donde estaba.
+- **La pantalla real crece desde el botón** (examen, sprints, material, fichas, solucionario) y se encoge hasta él al cerrar. No hay capa de color. Si el botón ya no está, se encoge hacia donde estaba. Cambia según el dispositivo, como en el ecosistema Apple:
+  - **Computadora (Mac):** la ventana sale del botón como una app que se abre desde el Dock, con sombra solo mientras se mueve; al cerrar se encoge hacia él (efecto «Escala»). La pantalla de atrás solo se atenúa.
+  - **Celular (iPhone):** el botón se convierte en la pantalla: el marco redondeado se estira de la pastilla a la pantalla y el contenido aparece desde el aspecto del botón. La pantalla de atrás se hunde un poco y se atenúa.
 - **Pulsación con peso en todo lo interactivo:** responde al **bajar** el puntero, no al soltar. Se hunde de inmediato y vuelve con el rebote de Key. Si el puntero se aleja, se cancela.
 - **Deslizar entre pestañas en el celular:** la pantalla sigue al dedo 1:1, con banda elástica en los bordes.
 - **Detalle oculto hasta seleccionar:** en computadora sale al pasar el cursor o con el foco. En el celular, al mantener presionado, se abre una vista previa.
 - **Pestañas con íconos:** la activa se ensancha y muestra su nombre; las demás quedan como ícono.
+- **Más del ecosistema Apple** (elegido por Soham el 11 dic):
+  - En el celular, la barra de pestañas va abajo, al alcance del pulgar.
+  - Título grande que se encoge hacia la barra con el scroll.
+  - Deslizar desde el borde izquierdo para volver.
+  - Los diálogos son hojas que salen desde abajo y se bajan con el dedo.
+  - Reloj del examen tipo Dynamic Island, que se expande al tocarlo.
+  - Avisos que bajan desde arriba y se quitan deslizando.
+  - Atajos de teclado en computadora (flechas, A–D, R, ⌘/Ctrl + Enter y «?» para verlos).
 
 **Accesibilidad:** con «reducir movimiento» todo pasa a un fundido corto. El detalle oculto siempre está disponible para lectores de pantalla.
 
