@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { SesionContexto } from './contextos';
 import type { StudyMaterial, TestAttemptRecord, UserRecord } from '../types/exam';
 import {
+  apiAceptarTerminos,
   apiAuthenticateWithGoogle,
   apiAuthenticateWithMicrosoft,
   apiCreateStudyMaterial,
@@ -40,6 +41,8 @@ export interface SesionValor {
   /** Solo para el panel de cuentas demo (VITE_ENABLE_DEMO_ACCOUNTS). */
   entrarComo: (usuario: UserRecord) => void;
   salir: () => void;
+  /** Guarda la aceptación de los términos y vuelve a cargar los datos. */
+  aceptarTerminos: (mayorOConPermiso: boolean) => Promise<void>;
   actualizarEstudiante: (
     estudianteId: string,
     datos: { cohort: string; name?: string }
@@ -161,6 +164,13 @@ export const SesionProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           .catch(() => {
             // Ignorar error de red al cerrar sesión
           });
+      },
+      aceptarTerminos: async (mayorOConPermiso) => {
+        const { user } = await apiAceptarTerminos(mayorOConPermiso);
+        const datos = await fetchBootstrapData(user.id);
+        setUsuarios(datos.users.length > 0 ? datos.users : [user]);
+        setMateriales(datos.materials);
+        setIntentos(datos.attempts);
       },
       actualizarEstudiante: async (estudianteId, datos) => {
         const res = await apiUpdateUserCohort(estudianteId, datos.cohort, {
