@@ -44,8 +44,8 @@ export const BotonPastilla: React.FC<Props> = ({
     to={to}
     data-origen={origen || undefined}
     className={`inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap
-      transition-[background-color,transform] duration-200 ease-key motion-safe:active:scale-[0.97]
-      ${flecha ? 'group motion-safe:hover:scale-[1.06] motion-safe:focus-visible:scale-[1.06] motion-safe:active:hover:scale-[0.97]' : ''}
+      transition-[background-color] duration-200 ease-key 
+      ${flecha ? 'group motion-safe:hover:scale-[1.06] motion-safe:focus-visible:scale-[1.06]' : ''}
       focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul
       ${VARIANTES[variante]} ${TAMANOS[tamano]} ${className}`}
   >

@@ -376,18 +376,14 @@ dialog.paa-dialog[open]::backdrop {
   }
 }
 
-/* Utilidades de pulsación (DESIGN §9, Emil: la interfaz «oye» el toque).
-   pulsa: pastillas y botones, se encoge a 0.97. pulsa-celda: celdas con borde compartido
-   (sin escala, para no separar los bordes de 0.8 px), solo pasan a gris. */
+/* Utilidades de pulsación (DESIGN §9). El hundimiento y el rebote de cada botón, fila y celda
+   los pone `src/movimiento/peso.ts` (un solo sistema, con resorte). Aquí quedan solo las
+   transiciones de color. pulsa: pastillas y botones. pulsa-celda: celdas con borde compartido,
+   que además pasan a gris mientras se pulsan. */
 @utility pulsa {
-  transition-property: background-color, border-color, color, transform, opacity;
+  transition-property: background-color, border-color, color, opacity;
   transition-duration: 200ms;
   transition-timing-function: var(--ease-key);
-  @media (prefers-reduced-motion: no-preference) {
-    &:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-  }
 }
 
 @utility pulsa-celda {
@@ -396,18 +392,5 @@ dialog.paa-dialog[open]::backdrop {
   transition-timing-function: var(--ease-key);
   &:active:not(:disabled, [aria-pressed='true'], [aria-current]) {
     background-color: var(--color-key-gris);
-  }
-}
-
-/* Red de seguridad: ninguna animación infinita nueva ignora «reducir movimiento».
-   No se pone transition-duration:0 global para conservar los fundidos de color y opacidad. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  ::before,
-  ::after {
-    animation-iteration-count: 1 !important;
   }
 }

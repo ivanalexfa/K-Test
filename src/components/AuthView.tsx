@@ -262,7 +262,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
   const ocupado = loadingGoogle || loadingMs;
   const claseBotonProveedor =
-    'w-full h-14 rounded-full px-5 flex items-center justify-center gap-3 text-base font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-200 ease-key motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer';
+    'w-full h-14 rounded-full px-5 flex items-center justify-center gap-3 text-base font-semibold whitespace-nowrap transition-[background-color,border-color] duration-200 ease-key focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer';
 
   return (
     <div className="min-h-dvh flex flex-col bg-key-negro">

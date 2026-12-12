@@ -1,4 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { LayoutGroup } from 'motion/react';
+import { FondoActivo } from '../../movimiento/FondoActivo';
 import type { GrupoPaa, PreguntaPaa } from '../../types/exam';
 import { grupoDe } from '../../estado/banco';
 import { respuestaAbiertaValida } from '../../estado/banco';
@@ -179,21 +181,25 @@ export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, resp
   }
 
   const celda = (activa: boolean) =>
-    `h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
-      activa ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
+    `relative isolate h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+      activa ? 'bg-key-blanco text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
     }`;
   const etiquetaTexto = pregunta.parte === 'redaccion' ? 'Texto' : 'Lectura';
 
   return (
     <div ref={raiz} className="h-full flex flex-col max-w-7xl mx-auto w-full lg:px-6 lg:py-5">
+      <LayoutGroup id="vista-pregunta">
       <div role="group" aria-label="Ver" className="lg:hidden grid grid-cols-2 px-5 py-3 shrink-0">
         <button type="button" aria-pressed={vista === 'texto'} onClick={() => setVista('texto')} className={celda(vista === 'texto')}>
+          {vista === 'texto' && <FondoActivo id="fondo-vista-pregunta" />}
           {etiquetaTexto}
         </button>
         <button type="button" aria-pressed={vista === 'pregunta'} onClick={() => setVista('pregunta')} className={celda(vista === 'pregunta')}>
+          {vista === 'pregunta' && <FondoActivo id="fondo-vista-pregunta" />}
           Pregunta {pregunta.numero}
         </button>
       </div>
+      </LayoutGroup>
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:border-[0.8px] border-key-negro">
         <section
           // El texto se desplaza: con Tab se puede recorrer con el teclado (axe).

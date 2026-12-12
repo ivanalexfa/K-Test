@@ -19,7 +19,11 @@ interface Problema {
 async function revisar(page: Page) {
   // Sin transiciones ni animaciones: axe mide el color final, no uno a mitad de camino.
   await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
-  await page.waitForTimeout(50);
+  // Motion anima por JavaScript (opacidad de la pantalla, números que ruedan): se espera a que terminen.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('[data-pantalla]')].every((el) => getComputedStyle(el).opacity === '1'),
+  );
+  await page.waitForTimeout(700);
   await page.addScriptTag({ path: rutaAxe });
   const problemas = await page.evaluate(async () => {
     // @ts-expect-error axe se inyecta en la página

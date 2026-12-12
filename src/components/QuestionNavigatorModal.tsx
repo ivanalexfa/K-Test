@@ -1,5 +1,8 @@
 import React, { useEffect, useId, useRef } from 'react';
+import { m, useReducedMotion } from 'motion/react';
 import { Flag, X } from 'lucide-react';
+import { NumeroRodante } from '../movimiento/NumeroRodante';
+import { RESORTE_INTERRUPTOR } from '../movimiento/transiciones';
 import type { PreguntaPaa, Respuesta } from '../types/exam';
 
 interface QuestionNavigatorModalProps {
@@ -29,6 +32,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
   autoAvance,
   onCambiarAutoAvance,
 }) => {
+  const reducir = useReducedMotion();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleId = useId();
 
@@ -96,11 +100,11 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
         </div>
 
         <p className="px-5 py-3 border-b-[0.8px] border-key-negro text-sm text-key-texto">
-          <span className="font-mono-num">{answeredCount}</span> de <span className="font-mono-num">{questions.length}</span>{' '}
+          <NumeroRodante valor={answeredCount} className="font-mono-num" /> de <span className="font-mono-num">{questions.length}</span>{' '}
           respondidas
           {flaggedCount > 0 && (
             <>
-              {' '}· <span className="font-mono-num">{flaggedCount}</span> {flaggedCount === 1 ? 'marcada' : 'marcadas'} para revisar
+              {' '}· <NumeroRodante valor={flaggedCount} className="font-mono-num" /> {flaggedCount === 1 ? 'marcada' : 'marcadas'} para revisar
             </>
           )}
         </p>
@@ -119,9 +123,12 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
                 autoAvance ? 'bg-key-azul border-key-azul' : 'bg-key-blanco border-key-negro'
               }`}
             >
-              <span
-                className={`absolute top-1/2 -translate-y-1/2 w-4 h-4 left-[3px] rounded-full transition-[translate,background-color] duration-200 ease-key motion-reduce:transition-[background-color] ${
-                  autoAvance ? 'translate-x-[17px] bg-key-blanco' : 'translate-x-0 bg-key-tinta'
+              <m.span
+                initial={false}
+                animate={{ x: autoAvance ? 17 : 0 }}
+                transition={reducir ? { duration: 0 } : RESORTE_INTERRUPTOR}
+                className={`absolute top-1/2 -translate-y-1/2 w-4 h-4 left-[3px] rounded-full transition-[background-color] duration-200 ${
+                  autoAvance ? 'bg-key-blanco' : 'bg-key-tinta'
                 }`}
               />
             </span>
@@ -146,6 +153,7 @@ export const QuestionNavigatorModal: React.FC<QuestionNavigatorModalProps> = ({
                   key={q.id}
                   type="button"
                   aria-current={isCurrent ? 'true' : undefined}
+                  data-peso="celda"
                   onClick={() => {
                     onSelectQuestionIndex(idx);
                     dialogRef.current?.close();

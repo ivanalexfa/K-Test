@@ -3,9 +3,11 @@ import ReactDOM from 'react-dom/client';
 import { broadcastResponseToMainFrame } from '@azure/msal-browser/redirect-bridge';
 import { BrowserRouter } from 'react-router';
 import App from './App';
+import { iniciarPeso } from './movimiento/peso';
 import './index.css';
 
 function mountApp() {
+  iniciarPeso();
   ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
       <BrowserRouter>

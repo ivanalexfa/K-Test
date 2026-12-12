@@ -31,7 +31,7 @@ export const Pastilla: React.FC<
       type="button"
       {...resto}
       className={`inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap cursor-pointer
-        transition-[background-color,transform] duration-200 ease-key motion-safe:active:scale-[0.97]
+        transition-[background-color] duration-200 ease-key 
         disabled:opacity-60 disabled:cursor-not-allowed ${grande ? 'h-[52px] px-8 text-boton-grande' : 'h-(--size-control) px-5 text-sm'}
         ${estilos} ${anilloFoco} ${className}`}
     >

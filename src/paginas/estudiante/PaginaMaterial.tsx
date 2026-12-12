@@ -8,6 +8,8 @@ import { MATERIA } from '../../components/estudiante/formato';
 import type { SectionType, StudyMaterial } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { entradaFila, useEntradaLista } from '../../hooks/useEntradaLista';
+import { LayoutGroup } from 'motion/react';
+import { FondoActivo } from '../../movimiento/FondoActivo';
 
 /**
  * Material (/inicio/material): lista con filtro por materia y lector al lado, dentro del
@@ -58,6 +60,7 @@ export const PaginaMaterial: React.FC = () => {
     <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
       <TituloPagina titulo="Material" />
 
+      <LayoutGroup id="filtro-material">
       <div role="group" aria-label="Filtrar por materia" className="mt-6 flex flex-wrap">
         {FILTROS.map((f) => {
           const n = f.id === 'all' ? materiales.length : materiales.filter((m) => m.section === f.id).length;
@@ -68,15 +71,17 @@ export const PaginaMaterial: React.FC = () => {
               type="button"
               aria-pressed={activo}
               onClick={() => setFiltro(f.id)}
-              className={`h-11 px-4 sm:px-5 -ml-[0.8px] first:ml-0 border-[0.8px] border-key-negro text-sm sm:text-base cursor-pointer pulsa-celda
+              className={`relative isolate h-11 px-4 sm:px-5 -ml-[0.8px] first:ml-0 border-[0.8px] border-key-negro text-sm sm:text-base cursor-pointer pulsa-celda
                 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul
-                ${activo ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'}`}
+                ${activo ? 'bg-key-blanco text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'}`}
             >
+              {activo && <FondoActivo id="fondo-filtro-material" />}
               {f.texto} <span className="font-mono-num">({n})</span>
             </button>
           );
         })}
       </div>
+      </LayoutGroup>
 
       {/* Siempre montado: al cambiar de filtro, el lector de pantalla oye cuántos materiales hay. */}
       <p role="status" className="sr-only">

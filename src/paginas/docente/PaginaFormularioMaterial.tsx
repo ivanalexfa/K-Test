@@ -9,6 +9,8 @@ import { claseCampo, tamanoArchivo } from '../../components/docente/datos';
 import type { SectionType } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
 import { useAvisoSalida } from '../../hooks/useAvisoSalida';
+import { LayoutGroup } from 'motion/react';
+import { FondoActivo } from '../../movimiento/FondoActivo';
 
 const EXTENSIONES = '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg,.webp,.gif,.svg,.csv,.txt';
 const LIMITE = 3 * 1024 * 1024;
@@ -229,6 +231,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
       )}
 
       {/* Celular: Editar · Vista previa en dos celdas */}
+      <LayoutGroup id="vista-material">
       <div role="group" aria-label="Vista" className="mt-6 lg:hidden grid grid-cols-2">
         {(['editar', 'previa'] as const).map((v) => (
           <button
@@ -236,14 +239,16 @@ export const PaginaFormularioMaterial: React.FC = () => {
             type="button"
             aria-pressed={vista === v}
             onClick={() => setVista(v)}
-            className={`h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
-              vista === v ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
+            className={`relative isolate h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+              vista === v ? 'bg-key-blanco text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
             }`}
           >
+            {vista === v && <FondoActivo id="fondo-vista-material" />}
             {v === 'editar' ? 'Editar' : 'Vista previa'}
           </button>
         ))}
       </div>
+      </LayoutGroup>
 
       <div className="mt-6 max-lg:mt-0 max-lg:border-t-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] border-[0.8px] border-key-negro">
         {/* Campos */}
