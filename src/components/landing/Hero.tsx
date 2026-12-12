@@ -19,7 +19,7 @@ export const Hero: React.FC = () => (
       alt="Estudiantes de Key trabajando en grupo alrededor de una mesa"
       // React 18 no conoce la prop fetchPriority (llega en React 19): se pasa el atributo HTML tal cual.
       {...{ fetchpriority: 'high' }}
-      className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center]"
+      className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center] oscuro:brightness-[0.78]"
     />
     {/* Velo para asegurar el contraste del texto blanco sobre la foto. */}
     <div

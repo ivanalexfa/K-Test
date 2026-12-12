@@ -73,7 +73,9 @@ const celda = 'border-[0.8px] border-key-linea px-3.5 py-2.5 text-key-tinta';
 
 const TablaPrueba: React.FC = () => (
   <>
-    <div className="max-w-[720px] overflow-x-auto">
+    {/* Región con scroll horizontal: necesita foco de teclado (axe scrollable-region-focusable). */}
+    {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+    <div role="region" aria-label="Tabla de partes de la prueba" tabIndex={0} className="max-w-[720px] overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul">
       <table className="w-full min-w-[440px] border-collapse border-[0.8px] border-key-linea bg-key-blanco text-base leading-6">
         <caption className="sr-only">Preguntas y tiempo por parte de la prueba</caption>
         <thead>
@@ -122,7 +124,7 @@ const MapaFepade: React.FC = () => (
       href="https://www.google.com/maps/search/?api=1&query=13.68008%2C-89.25361"
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative isolate block border-[0.8px] border-key-linea transition-transform duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5 [@media(hover:hover)]:hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
+      className="group relative isolate block border-[0.8px] border-key-linea transition-transform duration-200 ease-key before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:opacity-0 before:shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)] oscuro:before:shadow-[0_0_0_1px_var(--color-key-azul-texto)] before:transition-opacity before:duration-200 [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5 [@media(hover:hover)]:hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul"
     >
       <img
         src="/brand/mapa-fepade.webp"
@@ -130,7 +132,7 @@ const MapaFepade: React.FC = () => (
         width={900}
         height={506}
         loading="lazy"
-        className="block h-auto w-full"
+        className="block h-auto w-full oscuro:brightness-[0.8] oscuro:contrast-[0.95]"
       />
       <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-key-negro px-4 py-2 text-sm font-semibold text-key-blanco">
         <MapPin aria-hidden="true" className="h-4 w-4" />
@@ -346,7 +348,7 @@ export const PreguntasFrecuentes: React.FC = () => {
                     aria-expanded={visible}
                     aria-controls={`respuesta-${id}`}
                     onClick={() => alternar(id)}
-                    className="flex w-full cursor-pointer pulsa-celda items-center justify-between gap-5 px-6 py-[22px] text-left text-[19px] leading-[26px] font-semibold text-key-tinta hover:text-key-azul-hover sm:px-9 sm:py-[26px] sm:text-[22px] sm:leading-[30px] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
+                    className="flex w-full cursor-pointer pulsa-celda items-center justify-between gap-5 px-6 py-[22px] text-left text-[19px] leading-[26px] font-semibold text-key-tinta hover:text-key-azul-hover oscuro:hover:text-key-azul-texto sm:px-9 sm:py-[26px] sm:text-[22px] sm:leading-[30px] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul"
                   >
                     <span>{pregunta}</span>
                     <Plus
