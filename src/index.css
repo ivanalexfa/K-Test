@@ -26,6 +26,9 @@
   line-gap-override: 0%;
 }
 
+/* Ratón de verdad (pasar el cursor): el detalle de las filas se despliega solo ahí. */
+@custom-variant raton (@media (hover: hover) and (pointer: fine));
+
 @theme {
   /* Tipografía: Albert Sans en todo; JetBrains Mono solo para cifras y cronómetro. */
   --font-sans: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;

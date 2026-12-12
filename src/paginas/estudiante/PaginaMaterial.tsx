@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Download, Paperclip } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { LatexRenderer } from '../../components/LatexRenderer';
 import { Pastilla, TituloPagina, Vacio } from '../../components/estudiante/piezas';
+import { FilaMaterialLista } from '../../components/estudiante/FilasMaterial';
 import { MATERIA } from '../../components/estudiante/formato';
 import type { SectionType, StudyMaterial } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
-import { entradaFila, useEntradaLista } from '../../hooks/useEntradaLista';
+import { useEntradaLista } from '../../hooks/useEntradaLista';
 import { LayoutGroup } from 'motion/react';
 import { FondoActivo } from '../../movimiento/FondoActivo';
 
@@ -108,39 +109,15 @@ export const PaginaMaterial: React.FC = () => {
       ) : (
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] border-[0.8px] border-key-negro">
           <ul aria-label="Materiales" className="min-w-0 lg:border-r-[0.8px] border-key-negro">
-            {visibles.map((m, i) => {
-              const activo = abierto?.id === m.id;
-              const anim = entradaFila(entrando, i);
-              return (
-                <li key={m.id} style={anim.style} className={`${anim.className} border-b-[0.8px] border-key-negro last:border-b-0`}>
-                  <button
-                    type="button"
-                    aria-current={activo ? 'true' : undefined}
-                    onClick={() => abrir(m)}
-                    className={`w-full text-left px-5 sm:px-6 py-4 cursor-pointer pulsa-celda border-l-4
-                      focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul
-                      ${activo ? 'bg-key-gris-claro border-key-azul' : 'border-transparent hover:bg-key-gris-claro'}`}
-                  >
-                    <span className="block text-sm text-key-texto-suave">
-                      {MATERIA[m.section]} · {m.category}
-                    </span>
-                    <span className="mt-1 block text-base font-semibold text-key-tinta">{m.title}</span>
-                    <span className="mt-1 block text-sm text-key-texto line-clamp-2">{m.summary}</span>
-                    <span className="mt-2 flex flex-wrap items-center gap-x-3 text-sm text-key-texto-suave">
-                      <span>
-                        <span className="font-mono-num">{m.readingTimeMinutes}&nbsp;min</span> de lectura
-                      </span>
-                      {m.attachmentName && (
-                        <span className="inline-flex items-center gap-1">
-                          <Paperclip aria-hidden="true" className="h-3.5 w-3.5" />
-                          {extension(m.attachmentName)}
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
+            {visibles.map((m, i) => (
+              <FilaMaterialLista
+                key={m.id}
+                material={m}
+                activo={abierto?.id === m.id}
+                onAbrir={() => abrir(m)}
+                entrada={{ entrando, indice: i }}
+              />
+            ))}
           </ul>
 
           {abierto && (
