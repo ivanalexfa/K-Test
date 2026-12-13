@@ -77,6 +77,9 @@ test.describe('Salir del formulario con cambios sin guardar', () => {
     await dialogo.getByRole('button', { name: 'Seguir editando' }).click();
     await expect(page).toHaveURL(/\/docente\/material\/nuevo$/);
     await expect(page.getByLabel('Título')).toHaveValue('Borrador sin guardar');
+    // El diálogo termina de cerrarse y la protección se vuelve a armar antes del segundo intento.
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await esperarAvisoSalidaListo(page);
 
     await page.getByRole('navigation').getByRole('link', { name: 'Estudiantes' }).first().click({ force: true });
     await page.getByRole('dialog').getByRole('button', { name: 'Salir sin guardar' }).click();
