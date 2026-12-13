@@ -1264,11 +1264,12 @@ async function runTests() {
     const copia = JSON.parse(exportado.body);
     if (
       exportado.statusCode !== 200 ||
+      exportado.headers['cache-control'] !== 'no-store' ||
       copia.intentos.length !== 1 ||
       !copia.terminos.aceptadosEl ||
       copia.terminos.edadDeclarada !== 'mayor'
     ) {
-      throw new Error('La descarga de datos no trae la cuenta, la aceptación y los intentos');
+      throw new Error('La descarga de datos no trae la cuenta, la aceptación, los encabezados y los intentos');
     }
     const docente = await llamar('/api/auth/microsoft', {
       method: 'POST',
@@ -1306,6 +1307,9 @@ async function runTests() {
       );
     const hoy = new Date('2027-06-15T00:00:00Z');
     await insertar('vencido', 'student', '2027-02-14T00:00:00Z');
+    await dbRun(
+      "INSERT INTO test_attempts (id, user_id, mode, mode_title, reading_correct, reading_total, math_correct, math_total, total_correct, total_questions, percentage, scaled_score, duration_seconds, answers_json, completed_at) VALUES ('att-vencido', 'vencido', 'simulacro', 'Simulacro', 0, 0, 0, 0, 0, 0, 0, 400, 10, '{}', '2027-02-14T01:00:00Z')"
+    );
     await insertar('vigente', 'student', '2027-02-16T00:00:00Z');
     await insertar('docente-viejo', 'teacher', '2026-01-01T00:00:00Z');
     await insertar('sin-aceptar', 'student', '2027-06-01T00:00:00Z', null);
@@ -1318,6 +1322,12 @@ async function runTests() {
     for (const id of ['vencido', 'vigente', 'docente-viejo', 'sin-aceptar', 'sin-aceptar-reciente']) {
       if (await dbGet('SELECT id FROM users WHERE id = ?', [id])) quedan.push(id);
     }
+    const intentosVencido = await dbGet('SELECT COUNT(*) as n FROM test_attempts WHERE user_id = ?', ['vencido']);
+    const cronInvalido = await invokeHandler(indexHandler, {
+      url: '/api/index.js?__pathname=/api/cron/purge',
+      query: { __pathname: '/api/cron/purge' },
+      headers: { authorization: 'Bearer secreto-incorrecto' },
+    });
     const cron = await invokeHandler(indexHandler, {
       url: '/api/index.js?__pathname=/api/cron/purge',
       query: { __pathname: '/api/cron/purge' },
@@ -1325,7 +1335,12 @@ async function runTests() {
     });
     delete process.env.CRON_SECRET;
     console.log('  8.2 Borrado a los 4 meses, quedan:', quedan.join(', '), '| tarea:', cron.statusCode);
-    if (quedan.join() !== 'vigente,docente-viejo,sin-aceptar-reciente' || cron.statusCode !== 200) {
+    if (
+      quedan.join() !== 'vigente,docente-viejo,sin-aceptar-reciente' ||
+      Number(intentosVencido.n) !== 0 ||
+      cronInvalido.statusCode !== 401 ||
+      cron.statusCode !== 200
+    ) {
       throw new Error('El borrado a los 4 meses no funciona como debe');
     }
 

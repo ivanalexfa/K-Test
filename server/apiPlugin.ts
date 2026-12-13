@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -48,6 +49,14 @@ function createApiError(message: string, statusCode: number, code?: string): Htt
   err.statusCode = statusCode;
   if (code) err.code = code;
   return err;
+}
+
+function matchesBearerSecret(authHeader: string, secret: string): boolean {
+  const expected = `Bearer ${secret}`;
+  const a = Buffer.from(authHeader, 'utf-8');
+  const b = Buffer.from(expected, 'utf-8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
 }
 
 function readJsonBody<T = Record<string, unknown>>(req: ApiRequest): Promise<T> {
@@ -462,7 +471,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
     // GET /api/cron/purge: lo mismo, llamado por la tarea programada de Vercel con CRON_SECRET.
     if (method === 'GET' && pathname === '/api/cron/purge') {
       const secreto = process.env.CRON_SECRET?.trim();
-      if (!secreto || getHeaderString(req, 'authorization') !== `Bearer ${secreto}`) {
+      if (!secreto || !matchesBearerSecret(getHeaderString(req, 'authorization'), secreto)) {
         sendJson(res, 401, { error: 'No autorizado.', code: 'UNAUTHENTICATED' });
         return true;
       }
@@ -476,7 +485,9 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
         return true;
       }
+      if (await enforceRateLimit('read:export', session.userId, 10, 60_000)) return true;
       const datos = await exportUserData(session.userId);
+      if (datos) res.setHeader('Cache-Control', 'no-store');
       sendJson(res, datos ? 200 : 404, datos ?? { error: 'Usuario no encontrado.' });
       return true;
     }
@@ -508,8 +519,14 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         return true;
       }
       if (await enforceRateLimit('write:users', session.userId, 30, 60_000)) return true;
-      const userId = pathname.replace('/api/users/', '').trim();
-      if (!(await deleteStudentAccount(userId))) {
+      const rawUserId = pathname.replace('/api/users/', '');
+      let userId = '';
+      try {
+        userId = decodeURIComponent(rawUserId).trim();
+      } catch {
+        userId = rawUserId.trim();
+      }
+      if (!userId || !(await deleteStudentAccount(userId))) {
         sendJson(res, 404, { error: 'Estudiante no encontrado.' });
         return true;
       }

@@ -15,7 +15,7 @@ import {
 import { isProdAuthEnforced, verifyTeacherPinConstantTime } from './auth.ts';
 import simulacroRaw from '../src/data/simulacroPaa.json' with { type: 'json' };
 import { SPRINTS_CATALOG } from '../src/data/sprintsCatalog.ts';
-import { MESES_DE_CONSERVACION, VERSION_LEGAL } from '../src/legal/version.ts';
+import { INICIO_DEL_CONSENTIMIENTO, MESES_DE_CONSERVACION, VERSION_LEGAL } from '../src/legal/version.ts';
 
 export const UPLOADS_DIR = getUploadsDir();
 
@@ -1832,8 +1832,6 @@ export async function exportUserData(userId: string) {
 
 /** Días que se guarda una cuenta que entró pero nunca aceptó los términos. */
 const DIAS_SIN_ACEPTAR = 7;
-/** Desde aquí se pide aceptar al entrar: las cuentas anteriores solo siguen la regla de 4 meses. */
-const INICIO_DEL_CONSENTIMIENTO = '2026-12-12T00:00:00Z';
 
 /**
  * Borra las cuentas de estudiantes (y sus intentos) creadas hace más de 4 meses, y las que
@@ -1851,7 +1849,16 @@ export async function purgeExpiredStudents(ahora: Date = new Date()): Promise<nu
      )`,
     [limite.toISOString(), sinAceptar.toISOString(), INICIO_DEL_CONSENTIMIENTO]
   );
-  for (const { id } of vencidos) await deleteStudentAccount(id);
+  if (vencidos.length === 0) return 0;
+  const CHUNK_SIZE = 100;
+  for (let i = 0; i < vencidos.length; i += CHUNK_SIZE) {
+    const ids = vencidos.slice(i, i + CHUNK_SIZE).map((v) => v.id);
+    const placeholders = ids.map(() => '?').join(',');
+    await dbBatch([
+      { sql: `DELETE FROM test_attempts WHERE user_id IN (${placeholders})`, args: ids },
+      { sql: `DELETE FROM users WHERE id IN (${placeholders}) AND role = 'student'`, args: ids },
+    ]);
+  }
   return vencidos.length;
 }
 

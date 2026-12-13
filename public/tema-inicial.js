@@ -1,5 +1,5 @@
 // Tema antes del primer pintado, sin parpadeo. Archivo aparte (no en línea) porque la CSP de Vercel
-// solo permite scripts de 'self' (ADR general/0012). Misma lógica que src/tema/tema.ts.
+// solo permite scripts de 'self' (ADR general/0016). Misma lógica que src/tema/tema.ts.
 (function () {
   try {
     var p = localStorage.getItem('ktest_tema');

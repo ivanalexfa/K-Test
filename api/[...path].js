@@ -15,6 +15,7 @@ if (typeof process !== 'undefined' && typeof process.on === 'function') {
 
 
 // server/apiPlugin.ts
+import crypto3 from "node:crypto";
 import fs3 from "node:fs";
 import path3 from "node:path";
 
@@ -4058,6 +4059,7 @@ var SPRINTS_CATALOG = [
 // src/legal/version.ts
 var VERSION_LEGAL = "2026-12-12";
 var MESES_DE_CONSERVACION = 4;
+var INICIO_DEL_CONSENTIMIENTO = "2026-12-12T00:00:00Z";
 var EDADES_DECLARADAS = ["mayor", "menor-con-permiso"];
 
 // server/database.ts
@@ -5433,7 +5435,6 @@ async function exportUserData(userId) {
   };
 }
 var DIAS_SIN_ACEPTAR = 7;
-var INICIO_DEL_CONSENTIMIENTO = "2026-12-12T00:00:00Z";
 async function purgeExpiredStudents(ahora = /* @__PURE__ */ new Date()) {
   await ensureDbReady();
   const limite = new Date(ahora);
@@ -5446,7 +5447,16 @@ async function purgeExpiredStudents(ahora = /* @__PURE__ */ new Date()) {
      )`,
     [limite.toISOString(), sinAceptar.toISOString(), INICIO_DEL_CONSENTIMIENTO]
   );
-  for (const { id } of vencidos) await deleteStudentAccount(id);
+  if (vencidos.length === 0) return 0;
+  const CHUNK_SIZE = 100;
+  for (let i = 0; i < vencidos.length; i += CHUNK_SIZE) {
+    const ids2 = vencidos.slice(i, i + CHUNK_SIZE).map((v) => v.id);
+    const placeholders = ids2.map(() => "?").join(",");
+    await dbBatch([
+      { sql: `DELETE FROM test_attempts WHERE user_id IN (${placeholders})`, args: ids2 },
+      { sql: `DELETE FROM users WHERE id IN (${placeholders}) AND role = 'student'`, args: ids2 }
+    ]);
+  }
   return vencidos.length;
 }
 
@@ -5456,6 +5466,13 @@ function createApiError(message, statusCode, code) {
   err.statusCode = statusCode;
   if (code) err.code = code;
   return err;
+}
+function matchesBearerSecret(authHeader, secret) {
+  const expected = `Bearer ${secret}`;
+  const a = Buffer.from(authHeader, "utf-8");
+  const b = Buffer.from(expected, "utf-8");
+  if (a.length !== b.length) return false;
+  return crypto3.timingSafeEqual(a, b);
 }
 function readJsonBody(req) {
   if (req.body !== void 0 && req.body !== null) {
@@ -5734,7 +5751,7 @@ async function handleApiRequest(req, res) {
     }
     if (method === "GET" && pathname === "/api/cron/purge") {
       const secreto = process.env.CRON_SECRET?.trim();
-      if (!secreto || getHeaderString(req, "authorization") !== `Bearer ${secreto}`) {
+      if (!secreto || !matchesBearerSecret(getHeaderString(req, "authorization"), secreto)) {
         sendJson(res, 401, { error: "No autorizado.", code: "UNAUTHENTICATED" });
         return true;
       }
@@ -5746,7 +5763,9 @@ async function handleApiRequest(req, res) {
         sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
         return true;
       }
+      if (await enforceRateLimit("read:export", session.userId, 10, 6e4)) return true;
       const datos = await exportUserData(session.userId);
+      if (datos) res.setHeader("Cache-Control", "no-store");
       sendJson(res, datos ? 200 : 404, datos ?? { error: "Usuario no encontrado." });
       return true;
     }
@@ -5776,8 +5795,14 @@ async function handleApiRequest(req, res) {
         return true;
       }
       if (await enforceRateLimit("write:users", session.userId, 30, 6e4)) return true;
-      const userId = pathname.replace("/api/users/", "").trim();
-      if (!await deleteStudentAccount(userId)) {
+      const rawUserId = pathname.replace("/api/users/", "");
+      let userId = "";
+      try {
+        userId = decodeURIComponent(rawUserId).trim();
+      } catch {
+        userId = rawUserId.trim();
+      }
+      if (!userId || !await deleteStudentAccount(userId)) {
         sendJson(res, 404, { error: "Estudiante no encontrado." });
         return true;
       }

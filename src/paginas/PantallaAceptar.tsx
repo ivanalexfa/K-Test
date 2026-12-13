@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useSesion } from '../estado/useSesion';
 import { useTituloPagina } from '../hooks/useTituloPagina';
 import { rutas } from '../rutas';
-import type { EdadDeclarada } from '../legal/version';
+import { INICIO_DEL_CONSENTIMIENTO, type EdadDeclarada } from '../legal/version';
 
 const claseEnlace = 'font-semibold text-key-azul-texto underline underline-offset-4';
 const claseOpcion = 'flex items-start gap-3 py-2';
@@ -23,14 +23,20 @@ const EDADES: { valor: EdadDeclarada; texto: string }[] = [
  */
 export const PantallaAceptar: React.FC = () => {
   useTituloPagina('Antes de empezar');
-  const { usuario, aceptarTerminos, borrarMiCuenta, salir } = useSesion();
+  const { usuario, intentos, aceptarTerminos, borrarMiCuenta, salir } = useSesion();
   const [acepta, setAcepta] = useState(false);
   const [edad, setEdad] = useState<EdadDeclarada | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
   const esEstudiante = usuario?.role === 'student';
-  // Solo quien nunca aceptó puede rechazar borrando: si cambió el texto, conserva su historial.
-  const primeraVez = esEstudiante && !usuario?.termsVersion;
+  // Solo quien entró desde el inicio del consentimiento y no tiene historial puede rechazar borrando;
+  // cuentas anteriores o con intentos conservan su historial y ven «Salir».
+  const creadaDesdeConsentimiento = Boolean(
+    usuario?.createdAt && Date.parse(usuario.createdAt) >= Date.parse(INICIO_DEL_CONSENTIMIENTO)
+  );
+  const tieneHistorial = Boolean(usuario && intentos.some((i) => i.userId === usuario.id));
+  const primeraVez =
+    esEstudiante && !usuario?.termsVersion && creadaDesdeConsentimiento && !tieneHistorial;
 
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,11 +88,11 @@ export const PantallaAceptar: React.FC = () => {
             />
             <label htmlFor="acepta-terminos" className="cursor-pointer text-key-texto">
               Acepto los{' '}
-              <Link to={rutas.terminos} target="_blank" className={claseEnlace}>
+              <Link to={rutas.terminos} target="_blank" rel="noopener noreferrer" className={claseEnlace}>
                 Términos del servicio
               </Link>{' '}
               y la{' '}
-              <Link to={rutas.privacidad} target="_blank" className={claseEnlace}>
+              <Link to={rutas.privacidad} target="_blank" rel="noopener noreferrer" className={claseEnlace}>
                 Política de privacidad
               </Link>
               , incluido que mis datos se guarden en servidores fuera de El Salvador.
