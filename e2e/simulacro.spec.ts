@@ -87,7 +87,7 @@ test.describe('Simulacro de la PAA', () => {
 
     await terminarAhora(page);
     await expect(page).toHaveURL(/\/resultados\//);
-    await expect(page.getByText('Puntaje estimado', { exact: true })).toBeVisible();
+    await expect(page.getByText('Tu puntaje', { exact: true })).toBeVisible();
     await expect(page.getByRole('list', { name: 'Niveles de la PAA' }).locator('[aria-current="step"]')).toContainText(
       'Emergente',
     );

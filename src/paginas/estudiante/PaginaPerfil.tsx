@@ -11,6 +11,8 @@ import { SelectorApariencia } from '../../tema/SelectorApariencia';
 import { NumeroRodante } from '../../movimiento/NumeroRodante';
 import { indiceNivel, lineaNivel, resumenPerfil } from '../../estado/perfil';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { TusDatos } from '../../components/estudiante/TusDatos';
+import { AVISO_PUNTAJE } from '../../legal/avisos';
 
 /**
  * Perfil (/inicio/perfil), ADR estudiante/0002: tu nombre y nivel, cuatro datos, la ruta de
@@ -87,6 +89,7 @@ export const PaginaPerfil: React.FC = () => {
 
         <Seccion id="perfil-puntajes" titulo="Tus puntajes" className="border-t-[0.8px] border-key-linea">
           <LineaPuntajes simulacros={r.simulacros} />
+          <p className="mt-4 max-w-[75ch] text-sm text-key-texto-suave">{AVISO_PUNTAJE}</p>
         </Seccion>
       </div>
 
@@ -130,6 +133,8 @@ export const PaginaPerfil: React.FC = () => {
         <p className="mt-1 text-sm text-key-texto-suave">Vale dentro de K-Test. La página de inicio y la de entrada siempre son claras.</p>
         <SelectorApariencia className="mt-4" />
       </section>
+
+      <TusDatos />
     </div>
   );
 };

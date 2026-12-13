@@ -154,3 +154,15 @@ export function eliminarIntentoPendiente(userId: string, idLocal: string): void 
     // Ignorar fallo de almacenamiento.
   }
 }
+
+/** Quita de este dispositivo los borradores y envíos pendientes de un usuario que borró su cuenta. */
+export function olvidarUsuario(userId: string): void {
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k === claveCola(userId) || k.startsWith(claveBorrador(userId, '')))
+      .forEach((k) => localStorage.removeItem(k));
+  } catch {
+    // Sin almacenamiento: no hay nada que borrar.
+  }
+}
+

@@ -1,4 +1,4 @@
-# 0012 · Encabezados HTTP de seguridad, fuentes locales, CI y auditoría
+# 0016 · Encabezados HTTP de seguridad, fuentes locales, CI y auditoría
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-12

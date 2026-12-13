@@ -71,7 +71,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
           <section aria-labelledby="inicio-resultados" className="px-6 sm:px-7 py-6 border-b-[0.8px] border-key-linea">
             <EncabezadoBloque
               id="inicio-resultados"
-              titulo="Mis resultados"
+              titulo="Tu nivel"
               enlace={{ texto: 'Ver perfil', ruta: rutas.perfil }}
             />
             <div className="mt-4">
@@ -90,7 +90,7 @@ export const PaginaInicioEstudiante: React.FC = () => {
             {mios.length === 0 ? (
               <div className="mt-4">
                 <Vacio
-                  texto="Todavía no tienes resultados. Empieza con un sprint de 15 minutos."
+                  texto="Todavía no has hecho pruebas. Empieza con un sprint de 15 minutos."
                   accion={<BotonPastilla to={rutas.pruebas}>Ir a pruebas</BotonPastilla>}
                 />
               </div>

@@ -9,6 +9,8 @@ export const rutas = {
   /** Landing pública. */
   inicio: '/',
   entrar: '/entrar',
+  privacidad: '/privacidad',
+  terminos: '/terminos',
   estudiante: '/inicio',
   pruebas: '/inicio/pruebas',
   material: '/inicio/material',

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -17,7 +18,12 @@ import {
   getTestAttemptById,
   createTestAttempt,
   consumeRateLimit,
+  acceptTerms,
+  deleteStudentAccount,
+  exportUserData,
+  purgeExpiredStudents,
 } from './database.ts';
+import { EDADES_DECLARADAS, VERSION_LEGAL, type EdadDeclarada } from '../src/legal/version.ts';
 import { isTursoConfigured, type HttpError } from './dbDriver.ts';
 import {
   createLogoutCookieHeader,
@@ -43,6 +49,14 @@ function createApiError(message: string, statusCode: number, code?: string): Htt
   err.statusCode = statusCode;
   if (code) err.code = code;
   return err;
+}
+
+function matchesBearerSecret(authHeader: string, secret: string): boolean {
+  const expected = `Bearer ${secret}`;
+  const a = Buffer.from(authHeader, 'utf-8');
+  const b = Buffer.from(expected, 'utf-8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
 }
 
 function readJsonBody<T = Record<string, unknown>>(req: ApiRequest): Promise<T> {
@@ -274,6 +288,8 @@ function isAttachmentTooLarge(body: MaterialRequestBody): boolean {
   return size > MAX_ATTACHMENT_BYTES || base64Len > MAX_ATTACHMENT_BASE64_CHARS;
 }
 
+let ultimaRevisionPurga = 0;
+
 export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promise<boolean> {
   const urlObj = new URL(req.url || '/', 'http://localhost');
   const queryParam = req.query?.__pathname;
@@ -441,9 +457,99 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return false;
     };
 
+    // Borrado de respaldo (ADR general/0013), por si falta la tarea diaria: cada instancia lo revisa
+    // como mucho una vez por hora, y entre todas solo una vez al día llega a borrar.
+    if (isTursoConfigured() && Date.now() - ultimaRevisionPurga > 3_600_000) {
+      ultimaRevisionPurga = Date.now();
+      try {
+        if ((await consumeRateLimit('purga:diaria', 1, 86_400_000)).allowed) await purgeExpiredStudents();
+      } catch (err) {
+        console.error('No se pudo borrar las cuentas vencidas:', err);
+      }
+    }
+
+    // GET /api/cron/purge: lo mismo, llamado por la tarea programada de Vercel con CRON_SECRET.
+    if (method === 'GET' && pathname === '/api/cron/purge') {
+      const secreto = process.env.CRON_SECRET?.trim();
+      if (!secreto || !matchesBearerSecret(getHeaderString(req, 'authorization'), secreto)) {
+        sendJson(res, 401, { error: 'No autorizado.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      sendJson(res, 200, { borrados: await purgeExpiredStudents() });
+      return true;
+    }
+
+    // Derechos sobre los datos propios: descargarlos o borrar la cuenta. No exigen aceptar antes.
+    if (pathname === '/api/me/export' && method === 'GET') {
+      if (!session) {
+        sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      if (await enforceRateLimit('read:export', session.userId, 10, 60_000)) return true;
+      const datos = await exportUserData(session.userId);
+      if (datos) res.setHeader('Cache-Control', 'no-store');
+      sendJson(res, datos ? 200 : 404, datos ?? { error: 'Usuario no encontrado.' });
+      return true;
+    }
+    if (pathname === '/api/me' && method === 'DELETE') {
+      if (!session) {
+        sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      if (await enforceRateLimit('write:users', session.userId, 30, 60_000)) return true;
+      if (!(await deleteStudentAccount(session.userId))) {
+        sendJson(res, 403, {
+          error: 'Solo las cuentas de estudiante se borran desde aquí.',
+          code: 'FORBIDDEN_ROLE',
+        });
+        return true;
+      }
+      res.setHeader('Set-Cookie', createLogoutCookieHeader());
+      sendJson(res, 200, { ok: true });
+      return true;
+    }
+
+    // DELETE /api/users/:id — un docente elimina a un estudiante y sus intentos.
+    if (method === 'DELETE' && pathname.startsWith('/api/users/')) {
+      if (!session || session.role !== 'teacher') {
+        sendJson(res, session ? 403 : 401, {
+          error: 'Solo un docente puede eliminar estudiantes.',
+          code: session ? 'FORBIDDEN_ROLE' : 'UNAUTHENTICATED',
+        });
+        return true;
+      }
+      if (await enforceRateLimit('write:users', session.userId, 30, 60_000)) return true;
+      const rawUserId = pathname.replace('/api/users/', '');
+      let userId = '';
+      try {
+        userId = decodeURIComponent(rawUserId).trim();
+      } catch {
+        userId = rawUserId.trim();
+      }
+      if (!userId || !(await deleteStudentAccount(userId))) {
+        sendJson(res, 404, { error: 'Estudiante no encontrado.' });
+        return true;
+      }
+      const [users, attempts] = await Promise.all([getAllUsers(), getAllTestAttempts()]);
+      sendJson(res, 200, { users, attempts });
+      return true;
+    }
+
+    // Un estudiante que no ha aceptado los términos no puede usar la plataforma (ADR general/0012).
+    const requireTerms = async (): Promise<boolean> => {
+      if (session?.role !== 'student') return false;
+      const user = await getUserById(session.userId);
+      if (user?.termsVersion === VERSION_LEGAL) return false;
+      sendJson(res, 403, {
+        error: 'Acepta los términos y la política de privacidad para continuar.',
+        code: 'TERMS_REQUIRED',
+      });
+      return true;
+    };
+
     // Serve uploaded study material files: GET /api/uploads/:filename
     if (method === 'GET' && pathname.startsWith('/api/uploads/')) {
-      if (requireAuth()) return true;
+      if (requireAuth() || (await requireTerms())) return true;
       const encodedName = pathname.replace('/api/uploads/', '').trim();
       if (!encodedName) {
         sendJson(res, 400, { error: 'Nombre de archivo requerido' });
@@ -532,10 +638,11 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
             ? getAllTestAttempts()
             : getAllTestAttempts(currentUser.id),
         ]);
+        const pendiente = currentUser.role === 'student' && currentUser.termsVersion !== VERSION_LEGAL;
         sendJson(res, 200, {
           user: currentUser,
           users,
-          materials,
+          materials: pendiente ? [] : materials,
           attempts,
           authConfig,
         });
@@ -644,13 +751,38 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       return true;
     }
 
+    // POST /api/consent
+    if (method === 'POST' && pathname === '/api/consent') {
+      if (!session) {
+        sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      if (await enforceRateLimit('write:consent', session.userId, 10, 60_000)) return true;
+      const body = await readJsonBody<{ version?: string; acepta?: boolean; edad?: EdadDeclarada }>(req);
+      if (
+        body.acepta !== true ||
+        body.version !== VERSION_LEGAL ||
+        (session.role === 'student' && !EDADES_DECLARADAS.includes(body.edad as EdadDeclarada))
+      ) {
+        sendJson(res, 400, { error: 'Falta aceptar los términos vigentes.', code: 'INVALID_CONSENT' });
+        return true;
+      }
+      const user = await acceptTerms(session.userId, VERSION_LEGAL, session.role === 'student' ? body.edad ?? null : null);
+      if (!user) {
+        sendJson(res, 404, { error: 'Usuario no encontrado.' });
+        return true;
+      }
+      sendJson(res, 200, { user });
+      return true;
+    }
+
     // PUT /api/users/:id/cohort
     if (
       method === 'PUT' &&
       pathname.startsWith('/api/users/') &&
       pathname.endsWith('/cohort')
     ) {
-      if (requireAuth()) return true;
+      if (requireAuth() || (await requireTerms())) return true;
       if (await enforceRateLimit('write:users', session?.userId || getClientIp(req), 30, 60_000)) {
         return true;
       }
@@ -699,7 +831,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // GET /api/materials
     if (method === 'GET' && pathname === '/api/materials') {
-      if (requireAuth()) return true;
+      if (requireAuth() || (await requireTerms())) return true;
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
       return true;
@@ -877,7 +1009,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
 
     // POST /api/attempts
     if (method === 'POST' && pathname === '/api/attempts') {
-      if (requireAuth()) return true;
+      if (requireAuth() || (await requireTerms())) return true;
       if (await enforceRateLimit('write:attempts', session?.userId || getClientIp(req), 30, 60_000)) {
         return true;
       }

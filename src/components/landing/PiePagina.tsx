@@ -1,5 +1,7 @@
 import React from 'react';
 import { LogoKey } from '../brand/LogoKey';
+import { EnlacesLegales } from '../../legal/EnlacesLegales';
+import { AVISO_AFILIACION, AVISO_PUNTAJE, CORREO_CONTACTO, TELEFONO_CONTACTO } from '../../legal/avisos';
 
 /** Pie de la landing: gris de Key, logo, enlaces útiles y redes oficiales. */
 const ENLACES = [
@@ -60,10 +62,26 @@ export const PiePagina: React.FC = () => (
       </nav>
     </div>
     <div className="border-t-[0.8px] border-key-linea/30">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-6 flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <p className="text-sm text-key-texto">
           © {ANIO} Key Institute. <span className="whitespace-nowrap">K-Test</span> es la plataforma de práctica de la PAA
           de Key Institute.
+        </p>
+        <EnlacesLegales />
+        <p className="w-full text-sm text-key-texto">
+          Contacto:{' '}
+          <a href={`mailto:${CORREO_CONTACTO}`} className={claseEnlace}>
+            {CORREO_CONTACTO}
+          </a>{' '}
+          <span className="whitespace-nowrap">
+            ·{' '}
+            <a href={`tel:${TELEFONO_CONTACTO.replace(/[^+\d]/g, '')}`} className={claseEnlace}>
+              {TELEFONO_CONTACTO}
+            </a>
+          </span>
+        </p>
+        <p className="w-full max-w-[90ch] text-sm text-key-texto">
+          {AVISO_PUNTAJE} {AVISO_AFILIACION}
         </p>
       </div>
     </div>

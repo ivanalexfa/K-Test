@@ -7,6 +7,7 @@ import { EscalaNiveles } from './progreso/EscalaNiveles';
 import { esCorrecta, parteDe } from '../estado/banco';
 import { formatoFechaHora } from './estudiante/formato';
 import { NIVEL_NINGUNO, contestadas, escalaArea, nivelDe, textoMeta } from '../estado/puntaje';
+import { AVISO_AFILIACION, AVISO_PUNTAJE } from '../legal/avisos';
 import { LayoutGroup } from 'motion/react';
 import { NumeroRodante } from '../movimiento/NumeroRodante';
 import { FondoActivo } from '../movimiento/FondoActivo';
@@ -27,7 +28,7 @@ type Filtro = 'todas' | ParteId | 'reforzar';
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
 /**
- * Resultados y solucionario (ADR examen/0004). El simulacro da el puntaje estimado de 400 a 1600 y
+ * Resultados y solucionario (ADR examen/0004). El simulacro da el puntaje de 400 a 1600 y
  * su nivel; un sprint da un nivel estimado del tema, que no cuenta para el progreso. Debajo, cada
  * pregunta con la respuesta del estudiante y la clave oficial.
  */
@@ -111,7 +112,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               </p>
             </div>
             <div className="shrink-0 md:text-right">
-              <p className="text-sm font-medium">{esSimulacro ? 'Puntaje estimado' : 'Nivel estimado del tema'}</p>
+              <p className="text-sm font-medium">{esSimulacro ? 'Tu puntaje' : 'Nivel estimado del tema'}</p>
               {esSimulacro && !sinRespuestas ? (
                 <p className="font-mono-num text-5xl font-bold leading-none mt-1">
                   <NumeroRodante valor={puntaje} desde={0} />
@@ -124,6 +125,10 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ testMode, preguntas, a
               </p>
             </div>
           </div>
+
+          <p className="px-6 sm:px-9 py-4 border-t-[0.8px] border-key-linea text-sm text-key-texto">
+            {AVISO_PUNTAJE} {AVISO_AFILIACION}
+          </p>
 
           <div className="px-6 sm:px-9 py-5 border-t-[0.8px] border-key-linea">
             <EscalaNiveles puntaje={sinRespuestas ? null : puntaje} compacta />

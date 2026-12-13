@@ -9,6 +9,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { PantallaError } from './components/PantallaError';
 import { PaginaAcceso } from './paginas/PaginaAcceso';
 import { PaginaLanding } from './paginas/PaginaLanding';
+import { PaginaLegal } from './paginas/PaginaLegal';
 import { PaginaNoEncontrada } from './paginas/PaginaNoEncontrada';
 import { LayoutEstudiante } from './paginas/estudiante/LayoutEstudiante';
 import { PaginaInicioEstudiante } from './paginas/estudiante/PaginaInicioEstudiante';
@@ -38,6 +39,7 @@ import { rutas } from './rutas';
  * | /entrar                 | Acceso con Google o Microsoft    | Todos        |
  * | /inicio                 | Inicio: pruebas, material y      | Estudiante   |
  * |                         | resultados a la vista            |              |
+ * | /privacidad, /terminos   | Documentos legales               | Todos        |
  * | /inicio/pruebas         | Simulacro y sprints              | Estudiante   |
  * | /inicio/material        | Material de estudio              | Estudiante   |
  * | /inicio/perfil          | Perfil (datos, ruta, historial)  | Estudiante   |
@@ -82,6 +84,8 @@ const Rutas: React.FC = () => {
         <Routes location={ubicacion}>
           <Route path={rutas.inicio} element={<PaginaLanding />} />
           <Route path={rutas.entrar} element={<PaginaAcceso />} />
+          <Route path={rutas.privacidad} element={<PaginaLegal key="privacidad" documento="privacidad" />} />
+          <Route path={rutas.terminos} element={<PaginaLegal key="terminos" documento="terminos" />} />
 
           <Route element={<RequiereSesion rol="student" />}>
             <Route element={<LayoutEstudiante />}>

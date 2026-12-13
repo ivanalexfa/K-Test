@@ -15,6 +15,7 @@ if (typeof process !== 'undefined' && typeof process.on === 'function') {
 
 
 // server/apiPlugin.ts
+import crypto3 from "node:crypto";
 import fs3 from "node:fs";
 import path3 from "node:path";
 
@@ -4055,6 +4056,12 @@ var SPRINTS_CATALOG = [
   }
 ];
 
+// src/legal/version.ts
+var VERSION_LEGAL = "2026-12-12";
+var MESES_DE_CONSERVACION = 4;
+var INICIO_DEL_CONSENTIMIENTO = "2026-12-12T00:00:00Z";
+var EDADES_DECLARADAS = ["mayor", "menor-con-permiso"];
+
 // server/database.ts
 var UPLOADS_DIR = getUploadsDir();
 var dbInitPromise = null;
@@ -4064,6 +4071,11 @@ function createDbHttpError(message, statusCode, code) {
   if (code) err.code = code;
   return err;
 }
+var CUENTAS_DE_EJEMPLO = [
+  "tch-1",
+  "tch-2",
+  ...Array.from({ length: 12 }, (_, i) => `stu-${i + 1}`)
+];
 async function ensureDbReady() {
   if (!dbInitPromise) {
     dbInitPromise = initializeSchemaAndSeed().catch((err) => {
@@ -4086,6 +4098,9 @@ async function initializeSchemaAndSeed() {
         microsoft_oid TEXT,
         google_id TEXT,
         auth_provider TEXT DEFAULT 'local',
+        terms_version TEXT,
+        terms_accepted_at TEXT,
+        terms_age TEXT,
         created_at TEXT NOT NULL
       )`
     },
@@ -4197,6 +4212,37 @@ async function initializeSchemaAndSeed() {
       [(/* @__PURE__ */ new Date()).toISOString()]
     );
   }
+  const migTerms = await dbGet(
+    `SELECT version FROM schema_migrations WHERE version = 'v3_terms'`
+  );
+  if (!migTerms) {
+    for (const sql of [
+      `ALTER TABLE users ADD COLUMN terms_version TEXT`,
+      `ALTER TABLE users ADD COLUMN terms_accepted_at TEXT`
+    ]) {
+      try {
+        await dbRun(sql);
+      } catch {
+      }
+    }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v3_terms', ?)`,
+      [(/* @__PURE__ */ new Date()).toISOString()]
+    );
+  }
+  const migEdad = await dbGet(
+    `SELECT version FROM schema_migrations WHERE version = 'v4_terms_age'`
+  );
+  if (!migEdad) {
+    try {
+      await dbRun(`ALTER TABLE users ADD COLUMN terms_age TEXT`);
+    } catch {
+    }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v4_terms_age', ?)`,
+      [(/* @__PURE__ */ new Date()).toISOString()]
+    );
+  }
   if (isTursoConfigured()) {
     return;
   }
@@ -4204,7 +4250,24 @@ async function initializeSchemaAndSeed() {
   const isCleanLocalSeed = (process.env.VITE_ENABLE_DEMO_ACCOUNTS || "true").trim().toLowerCase() === "false";
   if (!isCleanLocalSeed) {
     await ensureScaleSampleData();
+    if (!isProdAuthEnforced()) {
+      await dbRun(
+        `UPDATE users SET terms_version = ?, terms_accepted_at = ?
+         WHERE id IN (${CUENTAS_DE_EJEMPLO.map(() => "?").join(",")}) AND COALESCE(terms_version, '') != ?`,
+        [VERSION_LEGAL, (/* @__PURE__ */ new Date()).toISOString(), ...CUENTAS_DE_EJEMPLO, VERSION_LEGAL]
+      );
+    }
   }
+}
+async function acceptTerms(userId, version, edad = null) {
+  await ensureDbReady();
+  await dbRun(`UPDATE users SET terms_version = ?, terms_accepted_at = ?, terms_age = ? WHERE id = ?`, [
+    version,
+    (/* @__PURE__ */ new Date()).toISOString(),
+    edad,
+    userId
+  ]);
+  return getUserById(userId);
 }
 var INITIAL_FACULTY_TEACHERS = [
   [
@@ -4631,6 +4694,7 @@ async function getUserById(userId) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE id = ?`,
@@ -4649,6 +4713,7 @@ async function getAllUsers() {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      ORDER BY role ASC, name ASC`
@@ -4681,6 +4746,7 @@ async function updateUserCohort(userId, cohort, options) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE id = ?`,
@@ -4785,6 +4851,7 @@ async function authenticateMicrosoftUser(payload) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -4849,6 +4916,7 @@ async function authenticateMicrosoftUser(payload) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -4923,6 +4991,7 @@ async function authenticateGoogleUser(payload) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -4956,6 +5025,7 @@ async function authenticateGoogleUser(payload) {
        microsoft_oid as microsoftOid,
        google_id as googleId,
        auth_provider as authProvider,
+       terms_version as termsVersion,
        created_at as createdAt
      FROM users
      WHERE LOWER(email) = ?`,
@@ -5335,6 +5405,60 @@ async function consumeRateLimit(key, limit, windowMs) {
   }
   return { allowed, count, retryAfterSeconds };
 }
+async function deleteStudentAccount(userId) {
+  await ensureDbReady();
+  const user = await getUserById(userId);
+  if (!user || user.role !== "student") return false;
+  await dbBatch([
+    { sql: `DELETE FROM test_attempts WHERE user_id = ?`, args: [userId] },
+    { sql: `DELETE FROM users WHERE id = ? AND role = 'student'`, args: [userId] }
+  ]);
+  return true;
+}
+async function exportUserData(userId) {
+  await ensureDbReady();
+  const usuario = await getUserById(userId);
+  if (!usuario) return null;
+  const aceptacion = await dbGet(
+    `SELECT terms_accepted_at as fecha, terms_age as edad FROM users WHERE id = ?`,
+    [userId]
+  );
+  return {
+    generado: (/* @__PURE__ */ new Date()).toISOString(),
+    usuario,
+    terminos: {
+      version: usuario.termsVersion ?? null,
+      aceptadosEl: aceptacion?.fecha ?? null,
+      edadDeclarada: aceptacion?.edad ?? null
+    },
+    intentos: await getAllTestAttempts(userId)
+  };
+}
+var DIAS_SIN_ACEPTAR = 7;
+async function purgeExpiredStudents(ahora = /* @__PURE__ */ new Date()) {
+  await ensureDbReady();
+  const limite = new Date(ahora);
+  limite.setUTCMonth(limite.getUTCMonth() - MESES_DE_CONSERVACION);
+  const sinAceptar = new Date(ahora.getTime() - DIAS_SIN_ACEPTAR * 864e5);
+  const vencidos = await dbAll(
+    `SELECT id FROM users WHERE role = 'student' AND (
+       datetime(created_at) < datetime(?)
+       OR (terms_version IS NULL AND datetime(created_at) < datetime(?) AND datetime(created_at) >= datetime(?))
+     )`,
+    [limite.toISOString(), sinAceptar.toISOString(), INICIO_DEL_CONSENTIMIENTO]
+  );
+  if (vencidos.length === 0) return 0;
+  const CHUNK_SIZE = 100;
+  for (let i = 0; i < vencidos.length; i += CHUNK_SIZE) {
+    const ids2 = vencidos.slice(i, i + CHUNK_SIZE).map((v) => v.id);
+    const placeholders = ids2.map(() => "?").join(",");
+    await dbBatch([
+      { sql: `DELETE FROM test_attempts WHERE user_id IN (${placeholders})`, args: ids2 },
+      { sql: `DELETE FROM users WHERE id IN (${placeholders}) AND role = 'student'`, args: ids2 }
+    ]);
+  }
+  return vencidos.length;
+}
 
 // server/apiPlugin.ts
 function createApiError(message, statusCode, code) {
@@ -5342,6 +5466,13 @@ function createApiError(message, statusCode, code) {
   err.statusCode = statusCode;
   if (code) err.code = code;
   return err;
+}
+function matchesBearerSecret(authHeader, secret) {
+  const expected = `Bearer ${secret}`;
+  const a = Buffer.from(authHeader, "utf-8");
+  const b = Buffer.from(expected, "utf-8");
+  if (a.length !== b.length) return false;
+  return crypto3.timingSafeEqual(a, b);
 }
 function readJsonBody(req) {
   if (req.body !== void 0 && req.body !== null) {
@@ -5495,6 +5626,7 @@ function isAttachmentTooLarge(body) {
   const base64Len = typeof body.attachmentDataBase64 === "string" ? body.attachmentDataBase64.length : 0;
   return size > MAX_ATTACHMENT_BYTES || base64Len > MAX_ATTACHMENT_BASE64_CHARS;
 }
+var ultimaRevisionPurga = 0;
 async function handleApiRequest(req, res) {
   const urlObj = new URL(req.url || "/", "http://localhost");
   const queryParam = req.query?.__pathname;
@@ -5609,8 +5741,87 @@ async function handleApiRequest(req, res) {
       }
       return false;
     };
+    if (isTursoConfigured() && Date.now() - ultimaRevisionPurga > 36e5) {
+      ultimaRevisionPurga = Date.now();
+      try {
+        if ((await consumeRateLimit("purga:diaria", 1, 864e5)).allowed) await purgeExpiredStudents();
+      } catch (err) {
+        console.error("No se pudo borrar las cuentas vencidas:", err);
+      }
+    }
+    if (method === "GET" && pathname === "/api/cron/purge") {
+      const secreto = process.env.CRON_SECRET?.trim();
+      if (!secreto || !matchesBearerSecret(getHeaderString(req, "authorization"), secreto)) {
+        sendJson(res, 401, { error: "No autorizado.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      sendJson(res, 200, { borrados: await purgeExpiredStudents() });
+      return true;
+    }
+    if (pathname === "/api/me/export" && method === "GET") {
+      if (!session) {
+        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      if (await enforceRateLimit("read:export", session.userId, 10, 6e4)) return true;
+      const datos = await exportUserData(session.userId);
+      if (datos) res.setHeader("Cache-Control", "no-store");
+      sendJson(res, datos ? 200 : 404, datos ?? { error: "Usuario no encontrado." });
+      return true;
+    }
+    if (pathname === "/api/me" && method === "DELETE") {
+      if (!session) {
+        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      if (await enforceRateLimit("write:users", session.userId, 30, 6e4)) return true;
+      if (!await deleteStudentAccount(session.userId)) {
+        sendJson(res, 403, {
+          error: "Solo las cuentas de estudiante se borran desde aqu\xED.",
+          code: "FORBIDDEN_ROLE"
+        });
+        return true;
+      }
+      res.setHeader("Set-Cookie", createLogoutCookieHeader());
+      sendJson(res, 200, { ok: true });
+      return true;
+    }
+    if (method === "DELETE" && pathname.startsWith("/api/users/")) {
+      if (!session || session.role !== "teacher") {
+        sendJson(res, session ? 403 : 401, {
+          error: "Solo un docente puede eliminar estudiantes.",
+          code: session ? "FORBIDDEN_ROLE" : "UNAUTHENTICATED"
+        });
+        return true;
+      }
+      if (await enforceRateLimit("write:users", session.userId, 30, 6e4)) return true;
+      const rawUserId = pathname.replace("/api/users/", "");
+      let userId = "";
+      try {
+        userId = decodeURIComponent(rawUserId).trim();
+      } catch {
+        userId = rawUserId.trim();
+      }
+      if (!userId || !await deleteStudentAccount(userId)) {
+        sendJson(res, 404, { error: "Estudiante no encontrado." });
+        return true;
+      }
+      const [users, attempts] = await Promise.all([getAllUsers(), getAllTestAttempts()]);
+      sendJson(res, 200, { users, attempts });
+      return true;
+    }
+    const requireTerms = async () => {
+      if (session?.role !== "student") return false;
+      const user = await getUserById(session.userId);
+      if (user?.termsVersion === VERSION_LEGAL) return false;
+      sendJson(res, 403, {
+        error: "Acepta los t\xE9rminos y la pol\xEDtica de privacidad para continuar.",
+        code: "TERMS_REQUIRED"
+      });
+      return true;
+    };
     if (method === "GET" && pathname.startsWith("/api/uploads/")) {
-      if (requireAuth()) return true;
+      if (requireAuth() || await requireTerms()) return true;
       const encodedName = pathname.replace("/api/uploads/", "").trim();
       if (!encodedName) {
         sendJson(res, 400, { error: "Nombre de archivo requerido" });
@@ -5686,10 +5897,11 @@ async function handleApiRequest(req, res) {
           getAllStudyMaterials(),
           currentUser.role === "teacher" ? getAllTestAttempts() : getAllTestAttempts(currentUser.id)
         ]);
+        const pendiente = currentUser.role === "student" && currentUser.termsVersion !== VERSION_LEGAL;
         sendJson(res, 200, {
           user: currentUser,
           users: users2,
-          materials: materials2,
+          materials: pendiente ? [] : materials2,
           attempts: attempts2,
           authConfig
         });
@@ -5777,8 +5989,27 @@ async function handleApiRequest(req, res) {
       });
       return true;
     }
+    if (method === "POST" && pathname === "/api/consent") {
+      if (!session) {
+        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      if (await enforceRateLimit("write:consent", session.userId, 10, 6e4)) return true;
+      const body = await readJsonBody(req);
+      if (body.acepta !== true || body.version !== VERSION_LEGAL || session.role === "student" && !EDADES_DECLARADAS.includes(body.edad)) {
+        sendJson(res, 400, { error: "Falta aceptar los t\xE9rminos vigentes.", code: "INVALID_CONSENT" });
+        return true;
+      }
+      const user = await acceptTerms(session.userId, VERSION_LEGAL, session.role === "student" ? body.edad ?? null : null);
+      if (!user) {
+        sendJson(res, 404, { error: "Usuario no encontrado." });
+        return true;
+      }
+      sendJson(res, 200, { user });
+      return true;
+    }
     if (method === "PUT" && pathname.startsWith("/api/users/") && pathname.endsWith("/cohort")) {
-      if (requireAuth()) return true;
+      if (requireAuth() || await requireTerms()) return true;
       if (await enforceRateLimit("write:users", session?.userId || getClientIp(req), 30, 6e4)) {
         return true;
       }
@@ -5825,7 +6056,7 @@ async function handleApiRequest(req, res) {
       return true;
     }
     if (method === "GET" && pathname === "/api/materials") {
-      if (requireAuth()) return true;
+      if (requireAuth() || await requireTerms()) return true;
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, { materials });
       return true;
@@ -5981,7 +6212,7 @@ async function handleApiRequest(req, res) {
       return true;
     }
     if (method === "POST" && pathname === "/api/attempts") {
-      if (requireAuth()) return true;
+      if (requireAuth() || await requireTerms()) return true;
       if (await enforceRateLimit("write:attempts", session?.userId || getClientIp(req), 30, 6e4)) {
         return true;
       }

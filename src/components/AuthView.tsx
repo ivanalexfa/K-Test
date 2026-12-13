@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronDown, ChevronUp, AlertCircle, X } from 'lucide-react'
 import { UserRecord, UserRole } from '../types/exam';
 import { LogoKey } from './brand/LogoKey';
 import { rutas } from '../rutas';
+import { EnlacesLegales } from '../legal/EnlacesLegales';
 import {
   isDemoAccountsEnabled,
   isRealMsalConfigured,
@@ -332,6 +333,10 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             Volver al inicio
           </Link>
+          <EnlacesLegales
+            className="mt-1"
+            claseEnlace="text-key-fijo-blanco/85 hover:text-key-fijo-blanco focus-visible:outline-key-fijo-blanco"
+          />
 
           {/* Acceso rápido con cuentas demo: solo con VITE_ENABLE_DEMO_ACCOUNTS=true (desarrollo). */}
           {showDemoSection && (
