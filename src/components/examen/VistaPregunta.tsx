@@ -1,4 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { LayoutGroup } from 'motion/react';
+import { FondoActivo } from '../../movimiento/FondoActivo';
 import type { GrupoPaa, PreguntaPaa } from '../../types/exam';
 import { grupoDe } from '../../estado/banco';
 import { respuestaAbiertaValida } from '../../estado/banco';
@@ -24,7 +26,7 @@ const Figura: React.FC<{ src: string; descripcion?: string }> = ({ src, descripc
     <img
       src={src}
       alt={descripcion ?? 'Figura del ejercicio'}
-      className="max-h-[38vh] w-auto max-w-full object-contain"
+      className="max-h-[38vh] w-auto max-w-full object-contain oscuro:bg-key-fijo-blanco oscuro:p-2"
       loading="lazy"
     />
   </figure>
@@ -67,7 +69,7 @@ const RespuestaAbierta: React.FC<{
   const invalida = respuesta !== '' && !respuestaAbiertaValida(respuesta);
   const casillas = Array.from({ length: 4 }, (_, i) => respuesta[i] ?? '');
   return (
-    <div className="border-[0.8px] border-key-negro p-5">
+    <div className="border-[0.8px] border-key-linea p-5">
       <label htmlFor={id} className="block font-semibold text-key-tinta">
         Tu respuesta a la pregunta {pregunta.numero}
       </label>
@@ -84,19 +86,19 @@ const RespuestaAbierta: React.FC<{
           placeholder="7/12"
           aria-describedby={invalida ? `${id}-error` : undefined}
           className={`w-40 h-14 px-4 border-[0.8px] font-mono-num text-2xl text-key-tinta text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
-            invalida ? 'border-estado-error' : 'border-key-negro'
+            invalida ? 'border-estado-error' : 'border-key-linea'
           }`}
         />
         <div
           aria-hidden="true"
-          className="grid grid-cols-4 border-[0.8px] border-key-negro h-14 w-36 shrink-0"
+          className="grid grid-cols-4 border-[0.8px] border-key-linea h-14 w-36 shrink-0"
         >
           {casillas.map((ch, idx) => (
             <div
               key={idx}
               className={`flex items-center justify-center font-mono-num text-lg transition-colors duration-200 ${
-                idx > 0 ? 'border-l-[0.8px] border-key-negro' : ''
-              } ${ch ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-texto-suave'}`}
+                idx > 0 ? 'border-l-[0.8px] border-key-linea' : ''
+              } ${ch ? 'bg-key-azul text-key-fijo-blanco font-semibold' : 'bg-key-blanco text-key-texto-suave'}`}
             >
               {ch || '·'}
             </div>
@@ -179,28 +181,32 @@ export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, resp
   }
 
   const celda = (activa: boolean) =>
-    `h-11 border-[0.8px] border-key-negro -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
-      activa ? 'bg-key-azul text-key-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
+    `relative isolate h-11 border-[0.8px] border-key-linea -ml-[0.8px] first:ml-0 text-sm cursor-pointer pulsa-celda focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-key-azul ${
+      activa ? 'bg-key-blanco text-key-fijo-blanco font-semibold' : 'bg-key-blanco text-key-tinta hover:bg-key-gris-claro'
     }`;
   const etiquetaTexto = pregunta.parte === 'redaccion' ? 'Texto' : 'Lectura';
 
   return (
     <div ref={raiz} className="h-full flex flex-col max-w-7xl mx-auto w-full lg:px-6 lg:py-5">
+      <LayoutGroup id="vista-pregunta">
       <div role="group" aria-label="Ver" className="lg:hidden grid grid-cols-2 px-5 py-3 shrink-0">
         <button type="button" aria-pressed={vista === 'texto'} onClick={() => setVista('texto')} className={celda(vista === 'texto')}>
+          {vista === 'texto' && <FondoActivo id="fondo-vista-pregunta" />}
           {etiquetaTexto}
         </button>
         <button type="button" aria-pressed={vista === 'pregunta'} onClick={() => setVista('pregunta')} className={celda(vista === 'pregunta')}>
+          {vista === 'pregunta' && <FondoActivo id="fondo-vista-pregunta" />}
           Pregunta {pregunta.numero}
         </button>
       </div>
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:border-[0.8px] border-key-negro">
+      </LayoutGroup>
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:border-[0.8px] border-key-linea">
         <section
           // El texto se desplaza: con Tab se puede recorrer con el teclado (axe).
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
           aria-label={etiquetaTexto}
-          className={`min-h-0 overflow-y-auto custom-scrollbar px-5 sm:px-7 py-6 lg:border-r-[0.8px] border-key-negro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
+          className={`min-h-0 overflow-y-auto custom-scrollbar px-5 sm:px-7 py-6 lg:border-r-[0.8px] border-key-linea focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
             vista === 'texto' ? 'block max-lg:animate-[aparece_200ms_both]' : 'hidden lg:block'
           }`}
         >

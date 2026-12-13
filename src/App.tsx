@@ -1,5 +1,6 @@
-import React from 'react';
-import { Route, Routes } from 'react-router';
+import React, { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
+import { aplicarTemaDeRuta } from './tema/tema';
 import { SesionProvider } from './estado/SesionContext';
 import { useSesion } from './estado/useSesion';
 import { ExamenProvider } from './estado/ExamenContext';
@@ -13,7 +14,7 @@ import { LayoutEstudiante } from './paginas/estudiante/LayoutEstudiante';
 import { PaginaInicioEstudiante } from './paginas/estudiante/PaginaInicioEstudiante';
 import { PaginaPruebas } from './paginas/estudiante/PaginaPruebas';
 import { PaginaMaterial } from './paginas/estudiante/PaginaMaterial';
-import { PaginaMisResultados } from './paginas/estudiante/PaginaMisResultados';
+import { PaginaPerfil } from './paginas/estudiante/PaginaPerfil';
 import { LayoutDocente } from './paginas/docente/LayoutDocente';
 import { PaginaEstudiantesDocente } from './paginas/docente/PaginaEstudiantesDocente';
 import { PaginaFichaEstudiante } from './paginas/docente/PaginaFichaEstudiante';
@@ -23,6 +24,9 @@ import { PaginaFormularioMaterial } from './paginas/docente/PaginaFormularioMate
 import { PaginaExamen } from './paginas/PaginaExamen';
 import { PaginaResultados } from './paginas/PaginaResultados';
 import { RequiereCualquierSesion, RequiereSesion } from './paginas/RequiereSesion';
+import { TransicionRutas } from './movimiento/TransicionRutas';
+import { AvisosProvider } from './components/Avisos';
+import { PanelAtajos } from './atajos/PanelAtajos';
 import { rutas } from './rutas';
 
 /**
@@ -36,7 +40,8 @@ import { rutas } from './rutas';
  * |                         | resultados a la vista            |              |
  * | /inicio/pruebas         | Simulacro y sprints              | Estudiante   |
  * | /inicio/material        | Material de estudio              | Estudiante   |
- * | /inicio/resultados      | Mis resultados                   | Estudiante   |
+ * | /inicio/perfil          | Perfil (datos, ruta, historial)  | Estudiante   |
+ * | /inicio/resultados      | Redirige a /inicio/perfil        | Estudiante   |
  * | /examen/:clave          | Examen en curso                  | Estudiante   |
  * | /resultados/:intentoId  | Resultado y solucionario         | Ambos        |
  * | /docente                | Estudiantes (inicio del docente) | Docente      |
@@ -47,6 +52,15 @@ import { rutas } from './rutas';
  * | /docente/material/:id   | Editar material                  | Docente      |
  * | *                       | Página no encontrada (404)       | Todos        |
  */
+/** Las pantallas públicas van siempre en claro; al navegar se re-aplica el tema que toca. */
+const TemaPorRuta: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    aplicarTemaDeRuta();
+  }, [pathname]);
+  return null;
+};
+
 const Rutas: React.FC = () => {
   const { cargando, errorCarga } = useSesion();
   if (cargando) return <Cargando />;
@@ -63,47 +77,56 @@ const Rutas: React.FC = () => {
   }
 
   return (
-    <Routes>
-      <Route path={rutas.inicio} element={<PaginaLanding />} />
-      <Route path={rutas.entrar} element={<PaginaAcceso />} />
+    <TransicionRutas>
+      {(ubicacion) => (
+        <Routes location={ubicacion}>
+          <Route path={rutas.inicio} element={<PaginaLanding />} />
+          <Route path={rutas.entrar} element={<PaginaAcceso />} />
 
-      <Route element={<RequiereSesion rol="student" />}>
-        <Route element={<LayoutEstudiante />}>
-          <Route path={rutas.estudiante} element={<PaginaInicioEstudiante />} />
-          <Route path={rutas.pruebas} element={<PaginaPruebas />} />
-          <Route path={rutas.material} element={<PaginaMaterial />} />
-          <Route path={rutas.misResultados} element={<PaginaMisResultados />} />
-        </Route>
-        <Route path="/examen/:clave" element={<PaginaExamen />} />
-      </Route>
+          <Route element={<RequiereSesion rol="student" />}>
+            <Route element={<LayoutEstudiante />}>
+              <Route path={rutas.estudiante} element={<PaginaInicioEstudiante />} />
+              <Route path={rutas.pruebas} element={<PaginaPruebas />} />
+              <Route path={rutas.material} element={<PaginaMaterial />} />
+              <Route path={rutas.perfil} element={<PaginaPerfil />} />
+              <Route path={rutas.resultadosAntiguo} element={<Navigate to={rutas.perfil} replace />} />
+            </Route>
+            <Route path="/examen/:clave" element={<PaginaExamen />} />
+          </Route>
 
-      <Route element={<RequiereSesion rol="teacher" />}>
-        <Route element={<LayoutDocente />}>
-          <Route path={rutas.docente} element={<PaginaEstudiantesDocente />} />
-          <Route path="/docente/estudiantes/:id" element={<PaginaFichaEstudiante />} />
-          <Route path={rutas.intentosDocente} element={<PaginaIntentosDocente />} />
-          <Route path={rutas.materialDocente} element={<PaginaMaterialDocente />} />
-          <Route path={rutas.materialNuevo} element={<PaginaFormularioMaterial key="nuevo" />} />
-          <Route path="/docente/material/:id" element={<PaginaFormularioMaterial />} />
-        </Route>
-      </Route>
+          <Route element={<RequiereSesion rol="teacher" />}>
+            <Route element={<LayoutDocente />}>
+              <Route path={rutas.docente} element={<PaginaEstudiantesDocente />} />
+              <Route path="/docente/estudiantes/:id" element={<PaginaFichaEstudiante />} />
+              <Route path={rutas.intentosDocente} element={<PaginaIntentosDocente />} />
+              <Route path={rutas.materialDocente} element={<PaginaMaterialDocente />} />
+              <Route path={rutas.materialNuevo} element={<PaginaFormularioMaterial key="nuevo" />} />
+              <Route path="/docente/material/:id" element={<PaginaFormularioMaterial />} />
+            </Route>
+          </Route>
 
-      <Route element={<RequiereCualquierSesion />}>
-        <Route path="/resultados/:intentoId" element={<PaginaResultados />} />
-      </Route>
+          <Route element={<RequiereCualquierSesion />}>
+            <Route path="/resultados/:intentoId" element={<PaginaResultados />} />
+          </Route>
 
-      <Route path="*" element={<PaginaNoEncontrada />} />
-    </Routes>
+          <Route path="*" element={<PaginaNoEncontrada />} />
+        </Routes>
+      )}
+    </TransicionRutas>
   );
 };
 
 export const App: React.FC = () => (
   <ErrorBoundary>
-    <SesionProvider>
-      <ExamenProvider>
-        <Rutas />
-      </ExamenProvider>
-    </SesionProvider>
+    <AvisosProvider>
+      <SesionProvider>
+        <ExamenProvider>
+          <TemaPorRuta />
+          <Rutas />
+          <PanelAtajos />
+        </ExamenProvider>
+      </SesionProvider>
+    </AvisosProvider>
   </ErrorBoundary>
 );
 

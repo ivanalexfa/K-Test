@@ -30,7 +30,7 @@ export const PaginaResultados: React.FC = () => {
     if (usuario?.role === 'teacher') {
       if (key !== 'default') navigate(-1);
       else navigate(rutas.docente);
-    } else navigate(rutas.misResultados);
+    } else navigate(rutas.perfil);
   };
   const etiquetaVolver = usuario?.role === 'teacher' ? 'Volver' : 'Volver a mis resultados';
 
@@ -85,12 +85,12 @@ export const PaginaResultados: React.FC = () => {
   if (!intento || !puedeVerlo) {
     return (
       <main className="min-h-dvh flex items-center justify-center bg-key-blanco px-5">
-        <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-negro p-8 space-y-5 text-center">
+        <div className="w-full max-w-md bg-key-blanco border-[0.8px] border-key-linea p-8 space-y-5 text-center">
           <h1 className="text-2xl font-semibold text-key-tinta">No encontramos este resultado</h1>
           <p className="text-key-texto">Puede que el enlace sea viejo o que sea de otra cuenta.</p>
           <Link
-            to={usuario?.role === 'teacher' ? rutas.docente : rutas.misResultados}
-            className="h-12 inline-flex w-full items-center justify-center rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+            to={usuario?.role === 'teacher' ? rutas.docente : rutas.perfil}
+            className="h-12 inline-flex w-full items-center justify-center rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-fijo-blanco font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
           >
             {usuario?.role === 'teacher' ? 'Ir a estudiantes' : 'Ver mis resultados'}
           </Link>

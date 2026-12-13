@@ -17,7 +17,7 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35  # la e2e pasó de ~180 a ~264 pruebas con transiciones y modo oscuro (#58, #59)
     steps:
       - uses: actions/checkout@v7
 

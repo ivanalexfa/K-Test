@@ -40,8 +40,10 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0006](general/decisiones/0006-pagina-404-propia.md) | Página 404 propia con el bloque azul de Key | Aceptada |
 | [0007](general/decisiones/0007-seo-y-vista-previa.md) | SEO: vista previa al compartir, títulos por pantalla y robots.txt | Aceptada |
 | [0008](general/decisiones/0008-skills-de-diseno-y-pruebas-en-navegador.md) | Skills de diseño de terceros y pruebas en el navegador | Aceptada |
-| [0009](general/decisiones/0009-endurecimiento-api-seguridad.md) | Endurecimiento de la API: contraseñas, CORS, límite de peticiones y pruebas | Aceptada |
-| [0010](general/decisiones/0010-encabezados-ci-y-auditoria-seguridad.md) | Encabezados HTTP de seguridad, fuentes locales, CI y auditoría | Aceptada |
+| [0009](general/decisiones/0009-transiciones-entre-pantallas.md) | Transiciones entre pantallas con Motion | Aceptada |
+| [0010](general/decisiones/0010-modo-oscuro.md) | Modo oscuro con apariencia Claro, Oscuro y Automático | Aceptada |
+| [0011](general/decisiones/0011-endurecimiento-api-seguridad.md) | Endurecimiento de la API: contraseñas, CORS, límite de peticiones y pruebas | Aceptada |
+| [0012](general/decisiones/0012-encabezados-ci-y-auditoria-seguridad.md) | Encabezados HTTP de seguridad, fuentes locales, CI y auditoría | Aceptada |
 | [0015](general/decisiones/0015-base-local-fuera-del-repo.md) | La base de datos local no va al repositorio | Aceptada |
 
 ### Marca
@@ -73,6 +75,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | # | Decisión | Estado |
 | :--- | :--- | :--- |
 | [0001](estudiante/decisiones/0001-inicio-con-todo-a-la-vista.md) | Inicio del estudiante: el simulacro como acción protagonista y todo a un clic | Aceptada (A1) |
+| [0002](estudiante/decisiones/0002-perfil-del-estudiante.md) | Perfil del estudiante, apariencia solo ahí y tarjetas centradas | Aceptada |
 
 ### Docente
 

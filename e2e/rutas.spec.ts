@@ -45,8 +45,8 @@ test.describe('Estudiante', () => {
   test('cada pantalla del portal tiene su título', async ({ page }) => {
     await page.goto('/inicio');
     await expect(page).toHaveTitle('Inicio · K-Test');
-    await page.goto('/inicio/resultados');
-    await expect(page).toHaveTitle('Mis resultados · K-Test');
+    await page.goto('/inicio/perfil');
+    await expect(page).toHaveTitle('Perfil · K-Test');
   });
 
   test('el acceso con sesión lleva a su inicio', async ({ page }) => {
@@ -60,8 +60,8 @@ test.describe('Estudiante', () => {
     await menu.getByRole('link', { name: 'Material' }).click();
     await expect(page).toHaveURL(/\/inicio\/material$/);
 
-    await menu.getByRole('link', { name: 'Resultados' }).click();
-    await expect(page).toHaveURL(/\/inicio\/resultados$/);
+    await menu.getByRole('link', { name: 'Perfil' }).click();
+    await expect(page).toHaveURL(/\/inicio\/perfil$/);
 
     await page.goBack();
     await expect(page).toHaveURL(/\/inicio\/material$/);
@@ -115,7 +115,7 @@ test.describe('Estudiante', () => {
 
     await expect(page).toHaveURL(/\/resultados\/att-[\w-]+$/);
     await page.getByRole('button', { name: 'Volver a mis resultados' }).click();
-    await expect(page).toHaveURL(/\/inicio\/resultados$/);
+    await expect(page).toHaveURL(/\/inicio\/perfil$/);
   });
 
   test('la 404 con sesión lleva a su inicio', async ({ page }) => {

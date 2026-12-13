@@ -1,4 +1,5 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useId, useState } from 'react';
+import { Hoja } from '../Hoja';
 import { KEY_ADMISSION_COHORTS } from '../../data/cohortsCatalog';
 import { claseCampo } from './datos';
 import type { UserRecord } from '../../types/exam';
@@ -54,7 +55,7 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
   );
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 sm:p-7 space-y-5">
+    <form onSubmit={handleSubmit} className="p-6 pt-8 md:pt-7 sm:p-7 space-y-5">
       <div>
         <h2 id={titleId} className="text-xl sm:text-2xl font-semibold text-key-tinta">
           Editar información del estudiante
@@ -109,24 +110,24 @@ const FormularioEditarEstudiante: React.FC<FormularioEditarEstudianteProps> = ({
         <span className="block text-sm font-medium text-key-texto-suave mb-1">
           Correo electrónico
         </span>
-        <p className="text-sm font-mono-num text-key-tinta break-all px-3.5 py-2.5 bg-key-gris-claro border-[0.8px] border-key-negro/30">
+        <p className="text-sm font-mono-num text-key-tinta break-all px-3.5 py-2.5 bg-key-gris-claro border-[0.8px] border-key-linea/30">
           {estudiante.email}
         </p>
       </div>
 
-      <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 pt-3 border-t-[0.8px] border-key-negro/20">
+      <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 pt-3 border-t-[0.8px] border-key-linea/20">
         <button
           type="button"
           onClick={onCancelar}
           disabled={guardando}
-          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea bg-key-blanco hover:bg-key-gris-claro text-sm font-semibold text-key-tinta cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={guardando}
-          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-blanco cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+          className="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-sm font-semibold text-key-fijo-blanco cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
         >
           {guardando ? 'Guardando…' : 'Guardar cambios'}
         </button>
@@ -141,58 +142,20 @@ export const ModalEditarEstudiante: React.FC<ModalEditarEstudianteProps> = ({
   estudiante,
   onGuardar,
 }) => {
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (isOpen && !dialog.open) {
-      dialog.showModal();
-    } else if (!isOpen && dialog.open) {
-      dialog.close();
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      const handleBackdropClick = (event: MouseEvent) => {
-        if (event.target !== dialog) return;
-        const rect = dialog.getBoundingClientRect();
-        const isInDialog =
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width;
-        if (!isInDialog) {
-          dialog.close();
-        }
-      };
-
-      dialog.addEventListener('click', handleBackdropClick);
-      return () => dialog.removeEventListener('click', handleBackdropClick);
-    }
-  }, []);
-
   return (
-    <dialog
-      ref={dialogRef}
-      onClose={onClose}
-      className="paa-dialog w-[92vw] max-w-lg overflow-hidden"
-    >
-      <div className="bg-key-blanco text-key-tinta border-[0.8px] border-key-negro overflow-hidden">
-        {isOpen && (
-          <FormularioEditarEstudiante
-            key={`${estudiante.id}-${estudiante.name}-${estudiante.cohort}`}
-            estudiante={estudiante}
-            onGuardar={onGuardar}
-            onCancelar={() => dialogRef.current?.close()}
-          />
-        )}
-      </div>
-    </dialog>
+    <Hoja abierta={isOpen} onCerrar={onClose} ancho="md:max-w-lg">
+      {({ cerrar }) => (
+        <div className="bg-key-blanco text-key-tinta border-[0.8px] border-key-linea overflow-hidden">
+          {isOpen && (
+            <FormularioEditarEstudiante
+              key={`${estudiante.id}-${estudiante.name}-${estudiante.cohort}`}
+              estudiante={estudiante}
+              onGuardar={onGuardar}
+              onCancelar={() => cerrar()}
+            />
+          )}
+        </div>
+      )}
+    </Hoja>
   );
 };

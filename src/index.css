@@ -27,17 +27,27 @@
   line-gap-override: 0%;
 }
 
+/* Ratón de verdad (pasar el cursor): el detalle de las filas se despliega solo ahí. */
+@custom-variant raton (@media (hover: hover) and (pointer: fine));
+
+/* Tema oscuro (ADR general/0010): `oscuro:` aplica solo con html[data-tema="oscuro"]. Úsalo para un
+   ajuste puntual; lo normal es que el color cambie solo, porque los tokens key-* son semánticos. */
+@custom-variant oscuro (&:where([data-tema="oscuro"], [data-tema="oscuro"] *));
+
 @theme {
   /* Tipografía: Albert Sans en todo; JetBrains Mono solo para cifras y cronómetro. */
   --font-sans: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
   --font-display: 'Albert Sans', 'Albert Sans Reserva', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Principales */
-  --color-key-negro: #000000;
-  --color-key-blanco: #ffffff;
-  --color-key-azul: #006dff;        /* blanco encima: 4.53:1 (AA) */
+  /* Colores semánticos: los valores de abajo son los del tema claro y el bloque
+     html[data-tema="oscuro"] (más abajo) los cambia. Mismos nombres de clase en los dos temas:
+     key-blanco es «el fondo» y key-negro «la tinta», se inviertan o no. */
+  --color-key-negro: #000000;       /* tinta y líneas; fondo de botones invertidos */
+  --color-key-blanco: #ffffff;      /* fondo de página; texto sobre key-negro */
+  --color-key-azul: #006dff;        /* RELLENO (blanco fijo encima: 4.53:1 AA). No cambia con el tema */
   --color-key-azul-hover: #0058d1;  /* blanco encima: 6.33:1 */
+  --color-key-azul-texto: #005ce0;  /* azul como TEXTO o enlace: 5.8:1 sobre blanco, 5.4:1 sobre gris claro, 4.7:1 sobre gris */
 
   /* Neutros */
   --color-key-tinta: #111111;       /* titulares, fondos oscuros */
@@ -45,6 +55,12 @@
   --color-key-texto-suave: #5c6670; /* texto secundario: 5.85:1 sobre blanco */
   --color-key-gris: #e3e7e8;        /* footer, divisores suaves */
   --color-key-gris-claro: #f5f7fa;  /* fondos de sección */
+  --color-key-linea: #000000;       /* bordes finos de la marca (border-key-linea) */
+
+  /* Siempre igual, en cualquier tema: texto blanco sobre el azul de relleno, fotos con velo,
+     bloques que deben quedar negros. */
+  --color-key-fijo-blanco: #ffffff;
+  --color-key-fijo-negro: #000000;
 
   /* Carreras: solo acentos. Texto negro encima (amarillo y verde no admiten blanco). */
   --color-carrera-computacion: #31e083;
@@ -87,8 +103,42 @@
   --default-transition-timing-function: var(--ease-key);
 }
 
+/* Tema oscuro (docs/marca/DESIGN.md §1, ADR general/0010). Key es negro, blanco y azul: se invierten
+   los neutros y el azul se queda. La profundidad sale de superficies un poco más claras y de bordes,
+   no de sombras negras. Contrastes sobre #0b0b0c / #151618: tinta 17.6 / 16.2, texto 14.3 / 13.2,
+   texto suave 7.7 / 7.1, azul texto 7.0 / 6.4, línea 4.2 / 3.9 (bordes de campos, mínimo 3:1). */
+html[data-tema='oscuro'] {
+  color-scheme: dark;
+  --color-key-negro: #f2f2f2;
+  --color-key-blanco: #0b0b0c;
+  --color-key-tinta: #f5f5f7;
+  --color-key-texto: #d9dcdf;
+  --color-key-texto-suave: #9aa3ab;
+  --color-key-gris: #2a2d31;
+  --color-key-gris-claro: #151618;
+  --color-key-linea: #6e757d;
+  --color-key-azul-texto: #4d9bff;
+  --color-estado-exito: #5fd99a;
+  --color-estado-exito-fondo: #0f2a1d;
+  --color-estado-alerta: #f0c24a;
+  --color-estado-alerta-fondo: #2a2208;
+  --color-estado-error: #ff8a82;
+  --color-estado-error-fondo: #2e1311;
+  --key-degradado: linear-gradient(90deg, var(--color-key-azul), #c58bd6 63%, var(--color-carrera-industrial));
+}
+
+/* Diálogos y hojas: superficie elevada (un poco más clara que la página) con borde fino. */
+html[data-tema='oscuro'] dialog.paa-dialog {
+  --color-key-blanco: #1b1c1f;
+  --color-key-gris-claro: #232428;
+  --color-key-gris: #2f3237;
+}
+
 @layer base {
   :root {
+    color-scheme: light;
+    /* Casillas, radios y controles nativos con el azul de Key. */
+    accent-color: var(--color-key-azul);
     /* Borde fino característico de Key (celdas del menú, campos, divisores). */
     --key-borde: 0.8px;
     --key-degradado: linear-gradient(90deg, var(--color-key-azul), #fbd2ff 63%, var(--color-carrera-industrial));
@@ -139,7 +189,6 @@ dialog.paa-dialog {
   border: none;
   padding: 0;
   background: transparent;
-  max-width: 100vw;
   max-height: 100dvh;
   margin: auto;
   opacity: 0;
@@ -165,7 +214,7 @@ dialog.paa-dialog[open] {
 }
 
 dialog.paa-dialog::backdrop {
-  background: color-mix(in srgb, var(--color-key-negro) 60%, transparent);
+  background: color-mix(in srgb, var(--color-key-fijo-negro) 60%, transparent);
   backdrop-filter: blur(4px);
   opacity: 0;
   transition:
@@ -177,6 +226,9 @@ dialog.paa-dialog::backdrop {
 dialog.paa-dialog[open]::backdrop {
   opacity: 1;
   transition-duration: 260ms;
+}
+html[data-tema='oscuro'] dialog.paa-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-key-fijo-negro) 72%, transparent);
 }
 
 @starting-style {
@@ -194,6 +246,84 @@ dialog.paa-dialog[open]::backdrop {
   @starting-style {
     dialog.paa-dialog[open] {
       transform: none;
+    }
+  }
+}
+
+/* Hoja (src/components/Hoja.tsx): en el celular el diálogo sale desde abajo como una hoja con asa;
+   en computadora no cambia nada. Arrastrándola, el velo de atrás sigue a `--hoja-fondo` sin transición. */
+.paa-hoja-asa {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  dialog.paa-dialog.paa-hoja {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100vw;
+    overflow: visible;
+    opacity: 1;
+    transform: translateY(100%);
+    transition:
+      transform 200ms var(--ease-key-salida),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  dialog.paa-dialog.paa-hoja[open] {
+    transform: none;
+    transition-duration: 320ms;
+  }
+  @starting-style {
+    dialog.paa-dialog.paa-hoja[open] {
+      transform: translateY(100%);
+      opacity: 1;
+    }
+  }
+  dialog.paa-hoja[data-arrastrando] {
+    transition: none;
+  }
+  .paa-hoja-cuerpo {
+    max-height: 92dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-key-blanco);
+    padding-bottom: env(safe-area-inset-bottom);
+    /* Al jalarla hacia arriba no queda un hueco debajo. */
+    box-shadow: 0 64px 0 var(--color-key-blanco);
+  }
+  html[data-tema='oscuro'] .paa-hoja-cuerpo {
+    border-top: 0.8px solid var(--color-key-gris);
+  }
+  .paa-hoja-asa {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 28px;
+    margin-bottom: -28px;
+    padding-top: 8px;
+    justify-content: center;
+    align-items: flex-start;
+    touch-action: none;
+  }
+  [data-hoja-asa] {
+    touch-action: none;
+  }
+}
+dialog.paa-dialog.paa-hoja[open]::backdrop {
+  opacity: var(--hoja-fondo, 1);
+}
+dialog.paa-hoja[data-arrastrando]::backdrop {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.paa-dialog.paa-hoja,
+  dialog.paa-dialog.paa-hoja[open] {
+    transform: none;
+  }
+  @starting-style {
+    dialog.paa-dialog.paa-hoja[open] {
+      transform: none;
+      opacity: 0;
     }
   }
 }
@@ -219,6 +349,10 @@ dialog.paa-dialog[open]::backdrop {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--color-key-texto-suave);
+}
+/* En oscuro el pulgar gris casi no se distingue de la pista: sube a la línea (≥3:1). */
+html[data-tema='oscuro'] .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-key-linea);
 }
 
 /* Smooth KaTeX overflow handling on narrow mobile viewports */
@@ -270,7 +404,7 @@ dialog.paa-dialog[open]::backdrop {
   margin: 0 0.35em;
   padding: 0 0.2em;
   font-family: var(--font-mono);
-  font-size: 0.72em;
+  font-size: 0.8125rem; /* 13 px: el mínimo de las cifras (DESIGN §2); antes 0.72em = 11.5 px */
   line-height: 1.2;
   text-align: center;
   color: var(--color-key-texto-suave);
@@ -377,18 +511,14 @@ dialog.paa-dialog[open]::backdrop {
   }
 }
 
-/* Utilidades de pulsación (DESIGN §9, Emil: la interfaz «oye» el toque).
-   pulsa: pastillas y botones, se encoge a 0.97. pulsa-celda: celdas con borde compartido
-   (sin escala, para no separar los bordes de 0.8 px), solo pasan a gris. */
+/* Utilidades de pulsación (DESIGN §9). El hundimiento y el rebote de cada botón, fila y celda
+   los pone `src/movimiento/peso.ts` (un solo sistema, con resorte). Aquí quedan solo las
+   transiciones de color. pulsa: pastillas y botones. pulsa-celda: celdas con borde compartido,
+   que además pasan a gris mientras se pulsan. */
 @utility pulsa {
-  transition-property: background-color, border-color, color, transform, opacity;
+  transition-property: background-color, border-color, color, opacity;
   transition-duration: 200ms;
   transition-timing-function: var(--ease-key);
-  @media (prefers-reduced-motion: no-preference) {
-    &:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-  }
 }
 
 @utility pulsa-celda {
@@ -400,15 +530,11 @@ dialog.paa-dialog[open]::backdrop {
   }
 }
 
-/* Red de seguridad: ninguna animación infinita nueva ignora «reducir movimiento».
-   No se pone transition-duration:0 global para conservar los fundidos de color y opacidad. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  ::before,
-  ::after {
-    animation-iteration-count: 1 !important;
-  }
+/* Cambio de tema (src/tema/tema.ts): fundido corto de toda la pantalla. Solo existe mientras dura
+   la transición, y no se pide con «reducir movimiento». */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--ease-key-salida);
+  mix-blend-mode: normal;
 }

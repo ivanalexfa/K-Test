@@ -10,7 +10,7 @@ type Variante = 'principal' | 'secundario';
 type Tamano = 'normal' | 'grande';
 
 const VARIANTES: Record<Variante, string> = {
-  principal: 'bg-key-azul text-key-blanco hover:bg-key-azul-hover',
+  principal: 'bg-key-azul text-key-fijo-blanco hover:bg-key-azul-hover',
   secundario: 'bg-key-negro text-key-blanco hover:bg-key-tinta',
 };
 
@@ -27,6 +27,8 @@ interface Props {
   className?: string;
   /** Al pasar el cursor o enfocar, crece con el rebote de Key y entra una flecha que empuja. */
   flecha?: boolean;
+  /** La pantalla a la que lleva crece desde este botón (transformación de contenedor). */
+  origen?: boolean;
 }
 
 export const BotonPastilla: React.FC<Props> = ({
@@ -36,12 +38,14 @@ export const BotonPastilla: React.FC<Props> = ({
   tamano = 'normal',
   className = '',
   flecha = false,
+  origen = false,
 }) => (
   <Link
     to={to}
+    data-origen={origen || undefined}
     className={`inline-flex items-center justify-center rounded-full font-semibold whitespace-nowrap
-      transition-[background-color,transform] duration-200 ease-key motion-safe:active:scale-[0.97]
-      ${flecha ? 'group motion-safe:hover:scale-[1.06] motion-safe:focus-visible:scale-[1.06] motion-safe:active:hover:scale-[0.97]' : ''}
+      transition-[background-color] duration-200 ease-key 
+      ${flecha ? 'group motion-safe:hover:scale-[1.06] motion-safe:focus-visible:scale-[1.06]' : ''}
       focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul
       ${VARIANTES[variante]} ${TAMANOS[tamano]} ${className}`}
   >

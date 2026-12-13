@@ -31,6 +31,9 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       strictPort: false,
       open: true,
+      // Las copias de trabajo de los agentes (.claude/worktrees) y los resultados de Playwright viven dentro
+      // del repo: si Vite los vigila, cada archivo que escriben las pruebas recarga la página sin parar.
+      watch: { ignored: ['**/.claude/worktrees/**', '**/e2e/.tmp/**'] },
     },
   }
 })

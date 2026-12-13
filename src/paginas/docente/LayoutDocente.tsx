@@ -1,7 +1,10 @@
 import React from 'react';
-import { Outlet, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { EncabezadoPortal } from '../../components/EncabezadoPortal';
 import { useFocoAlNavegar } from '../../hooks/useFocoAlNavegar';
+import { DeslizarPestanas } from '../../movimiento/DeslizarPestanas';
+import { DeslizarVolver } from '../../movimiento/DeslizarVolver';
+import { OutletAnimado } from '../../movimiento/OutletAnimado';
 import { useSesion } from '../../estado/useSesion';
 import { MENU_DOCENTE, rutas } from '../../rutas';
 
@@ -29,15 +32,20 @@ export const LayoutDocente: React.FC = () => {
         inicio={rutas.docente}
         nombre={usuario.name}
         detalle="Docente"
+        conApariencia
         onSalir={() => {
           salir();
           navigate(rutas.entrar, { replace: true });
         }}
       />
-      <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
-          <Outlet />
-        </div>
+      <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none max-md:pb-[calc(5.25rem+env(safe-area-inset-bottom))]">
+        <DeslizarVolver>
+        <DeslizarPestanas menu={MENU_DOCENTE}>
+          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
+            <OutletAnimado />
+          </div>
+        </DeslizarPestanas>
+        </DeslizarVolver>
       </main>
     </div>
   );

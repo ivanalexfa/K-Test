@@ -1,4 +1,4 @@
-# 0009 · Endurecimiento de la API: contraseñas, CORS, límite de peticiones y pruebas
+# 0011 · Endurecimiento de la API: contraseñas, CORS, límite de peticiones y pruebas
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-11

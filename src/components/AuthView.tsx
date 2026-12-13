@@ -262,21 +262,23 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
   const ocupado = loadingGoogle || loadingMs;
   const claseBotonProveedor =
-    'w-full h-14 rounded-full px-5 flex items-center justify-center gap-3 text-base font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-200 ease-key motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer';
+    'w-full h-14 rounded-full px-5 flex items-center justify-center gap-3 text-base font-semibold whitespace-nowrap transition-[background-color,border-color] duration-200 ease-key focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-key-azul disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer';
 
   return (
-    <div className="min-h-dvh flex flex-col bg-key-negro">
+    <div className="min-h-dvh flex flex-col bg-key-fijo-negro">
       <main className="flex-1 flex items-center justify-center px-5 py-12 sm:py-16">
         <div className="w-full max-w-[460px]">
-          <div className="relative overflow-hidden bg-key-blanco text-key-tinta px-5 py-8 min-[380px]:px-7 min-[380px]:py-9 sm:px-10 sm:py-11">
+          <div className="relative overflow-hidden bg-key-blanco oscuro:bg-key-gris-claro oscuro:border-[0.8px] oscuro:border-key-gris text-key-tinta px-5 py-8 min-[380px]:px-7 min-[380px]:py-9 sm:px-10 sm:py-11">
             <span aria-hidden="true" className="absolute inset-x-0 top-0 block h-1.5 bg-[image:var(--key-degradado)]" />
-            <Link
-              to={rutas.inicio}
-              aria-label="K-Test, inicio"
-              className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-azul max-[379px]:[&_img]:h-7"
-            >
-              <LogoKey theme="light" variant="mark-only" />
-            </Link>
+            <div className="flex items-start justify-between gap-3">
+              <Link
+                to={rutas.inicio}
+                aria-label="K-Test, inicio"
+                className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-azul max-[379px]:[&_img]:h-7"
+              >
+                <LogoKey theme="light" variant="mark-only" />
+              </Link>
+            </div>
 
             <h1 className="mt-9 text-h1-movil sm:text-h1 font-semibold tracking-[-0.01em] text-balance">
               Te damos la bienvenida
@@ -300,7 +302,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 type="button"
                 disabled={ocupado}
                 onClick={handleClickGoogleLogin}
-                className={`${claseBotonProveedor} bg-key-blanco text-key-tinta border-[0.8px] border-key-negro hover:bg-key-gris-claro`}
+                className={`${claseBotonProveedor} bg-key-blanco text-key-tinta border-[0.8px] border-key-linea hover:bg-key-gris-claro`}
               >
                 <GoogleLogoSvg className="w-5 h-5 shrink-0" />
                 <span>{loadingGoogle ? 'Conectando con Google…' : 'Continuar con Google'}</span>
@@ -310,7 +312,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 type="button"
                 disabled={ocupado}
                 onClick={handleClickMicrosoftLogin}
-                className={`${claseBotonProveedor} bg-key-blanco text-key-tinta border-[0.8px] border-key-negro hover:bg-key-gris-claro`}
+                className={`${claseBotonProveedor} bg-key-blanco text-key-tinta border-[0.8px] border-key-linea hover:bg-key-gris-claro`}
               >
                 <MicrosoftLogoSvg className="w-5 h-5 shrink-0" />
                 <span>{loadingMs ? 'Conectando con Microsoft…' : 'Continuar con Microsoft'}</span>
@@ -325,7 +327,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
           <Link
             to={rutas.inicio}
-            className="mt-3 inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-key-blanco/85 hover:text-key-blanco rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-blanco"
+            className="mt-3 inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-key-fijo-blanco/85 hover:text-key-fijo-blanco rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-key-fijo-blanco"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             Volver al inicio
@@ -333,12 +335,12 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
           {/* Acceso rápido con cuentas demo: solo con VITE_ENABLE_DEMO_ACCOUNTS=true (desarrollo). */}
           {showDemoSection && (
-            <div className="mt-8 border-[0.8px] border-key-blanco/30 text-key-blanco">
+            <div className="mt-8 border-[0.8px] border-key-fijo-blanco/30 text-key-fijo-blanco">
               <button
                 type="button"
                 aria-expanded={demoPanelOpen}
                 onClick={() => setDemoPanelOpen((v) => !v)}
-                className="w-full px-4 py-3 flex items-center justify-between text-sm font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-blanco"
+                className="w-full px-4 py-3 flex items-center justify-between text-sm font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-fijo-blanco"
               >
                 <span>Cuentas de prueba (solo desarrollo)</span>
                 {demoPanelOpen ? (
@@ -349,17 +351,17 @@ export const AuthView: React.FC<AuthViewProps> = ({
               </button>
 
               {demoPanelOpen && (
-                <ul className="max-h-64 overflow-y-auto border-t-[0.8px] border-key-blanco/30">
+                <ul className="max-h-64 overflow-y-auto border-t-[0.8px] border-key-fijo-blanco/30">
                   {users.map((u) => (
                     <li key={u.id}>
                       <button
                         type="button"
                         onClick={() => onSelectUser(u)}
-                        className="w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-key-blanco/10 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-blanco"
+                        className="w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-key-fijo-blanco/10 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-fijo-blanco"
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold">{u.name}</span>
-                          <span className="block truncate text-sm text-key-blanco/70">
+                          <span className="block truncate text-sm text-key-fijo-blanco/70">
                             {u.role === 'teacher' ? 'Docente' : 'Estudiante'} · {u.cohort}
                           </span>
                         </span>
@@ -419,7 +421,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   value={simEmail}
                   onChange={(e) => setSimEmail(e.target.value)}
                   placeholder="usuario@keyinstitute.edu.sv o usuario@outlook.com"
-                  className="w-full h-11 px-3 rounded-none border-[0.8px] border-key-negro text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-key-azul"
+                  className="w-full h-11 px-3 rounded-none border-[0.8px] border-key-linea text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-key-azul"
                 />
               </div>
 
@@ -436,7 +438,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   value={simName}
                   onChange={(e) => setSimName(e.target.value)}
                   placeholder="Nombre y apellido"
-                  className="w-full h-11 px-3 rounded-none border-[0.8px] border-key-negro text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-key-azul"
+                  className="w-full h-11 px-3 rounded-none border-[0.8px] border-key-linea text-base focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-key-azul"
                 />
               </div>
             </div>
@@ -445,14 +447,14 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <button
                 type="button"
                 onClick={() => msDialogRef.current?.close()}
-                className="h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                className="h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold cursor-pointer hover:bg-key-gris-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={loadingMs}
-                className="h-11 px-6 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-blanco text-sm font-semibold cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+                className="h-11 px-6 rounded-full pulsa bg-key-azul hover:bg-key-azul-hover text-key-fijo-blanco text-sm font-semibold cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
               >
                 Entrar
               </button>

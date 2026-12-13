@@ -1,5 +1,5 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import React, { useId, useState } from 'react';
+import { Link } from 'react-router';
 import { Paperclip } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
@@ -8,6 +8,8 @@ import { MATERIA } from '../../components/estudiante/formato';
 import { BotonPastilla } from '../../components/landing/BotonPastilla';
 import type { StudyMaterial } from '../../types/exam';
 import { useTituloPagina } from '../../hooks/useTituloPagina';
+import { Hoja } from '../../components/Hoja';
+import { useAvisos } from '../../hooks/useAvisos';
 
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul';
 
@@ -19,7 +21,7 @@ export const PaginaMaterialDocente: React.FC = () => {
   useTituloPagina('Material');
   const { materiales, eliminarMaterial } = useSesion();
   const [porEliminar, setPorEliminar] = useState<StudyMaterial | null>(null);
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso;
+  const avisos = useAvisos();
 
   return (
     <>
@@ -32,15 +34,6 @@ export const PaginaMaterialDocente: React.FC = () => {
         }
       />
 
-      {/* Hueco reservado: el aviso no empuja la lista, solo cambia su opacidad. */}
-      <div className="mt-6 min-h-[3rem]" role="status" aria-live="polite">
-        <p
-          className={`bg-estado-exito-fondo text-estado-exito px-4 py-3 text-sm font-semibold transition-opacity duration-200 ${aviso ? 'opacity-100' : 'opacity-0'}`}
-        >
-          {aviso}
-        </p>
-      </div>
-
       <div className="mt-8">
         {materiales.length === 0 ? (
           <Vacio
@@ -48,15 +41,16 @@ export const PaginaMaterialDocente: React.FC = () => {
             accion={<BotonPastilla to={rutas.materialNuevo}>Publicar material</BotonPastilla>}
           />
         ) : (
-          <ul aria-label="Material publicado" className="border-[0.8px] border-key-negro">
+          <ul aria-label="Material publicado" className="border-[0.8px] border-key-linea">
             {materiales.map((m) => (
               <li
                 key={m.id}
-                className="border-b-[0.8px] border-key-negro last:border-b-0 px-5 sm:px-6 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6"
+                className="border-b-[0.8px] border-key-linea last:border-b-0 px-5 sm:px-6 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-6"
               >
                 <div className="min-w-0 flex-1">
                   <Link
                     to={rutas.editarMaterial(m.id)}
+                    data-origen
                     className={`text-lg font-semibold text-key-tinta hover:underline underline-offset-4 ${foco}`}
                   >
                     {m.title}
@@ -75,7 +69,8 @@ export const PaginaMaterialDocente: React.FC = () => {
                 <div className="flex gap-2 shrink-0">
                   <Link
                     to={rutas.editarMaterial(m.id)}
-                    className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro ${foco}`}
+                    data-origen
+                    className={`inline-flex items-center gap-1.5 h-11 px-4 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro ${foco}`}
                   >
                     Editar
                   </Link>
@@ -98,7 +93,10 @@ export const PaginaMaterialDocente: React.FC = () => {
         material={porEliminar}
         onCancelar={() => setPorEliminar(null)}
         onConfirmar={async () => {
-          if (porEliminar) await eliminarMaterial(porEliminar.id);
+          if (porEliminar) {
+            await eliminarMaterial(porEliminar.id);
+            avisos.mostrar('Material eliminado');
+          }
           setPorEliminar(null);
         }}
       />
@@ -112,26 +110,22 @@ const ConfirmarEliminar: React.FC<{
   onCancelar: () => void;
   onConfirmar: () => Promise<void>;
 }> = ({ material, onCancelar, onConfirmar }) => {
-  const ref = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   const [borrando, setBorrando] = useState(false);
   const [error, setError] = useState(false);
 
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (material && !d.open) d.showModal();
-    if (!material && d.open) d.close();
-  }, [material]);
-
   return (
-    <dialog ref={ref} aria-labelledby={titulo} onClose={() => {
+    <Hoja
+      abierta={material !== null}
+      onCerrar={() => {
         setError(false);
         onCancelar();
       }}
-      className="paa-dialog w-[92vw] max-w-md"
+      etiquetadaPor={titulo}
+      ancho="md:max-w-md"
     >
-      <div className="bg-key-blanco border-[0.8px] border-key-negro p-6">
+      {({ cerrar }) => (
+      <div className="bg-key-blanco border-[0.8px] border-key-linea p-6 pt-8 md:pt-6">
         <h2 id={titulo} className="text-xl font-semibold text-key-tinta">
           ¿Eliminar este material?
         </h2>
@@ -146,8 +140,8 @@ const ConfirmarEliminar: React.FC<{
         <div className="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-2">
           <button
             type="button"
-            onClick={() => ref.current?.close()}
-            className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-negro text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
+            onClick={() => cerrar()}
+            className={`h-11 px-5 rounded-full pulsa border-[0.8px] border-key-linea text-sm font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer ${foco}`}
           >
             Cancelar
           </button>
@@ -172,6 +166,7 @@ const ConfirmarEliminar: React.FC<{
           </button>
         </div>
       </div>
-    </dialog>
+      )}
+    </Hoja>
   );
 };

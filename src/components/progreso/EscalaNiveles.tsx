@@ -8,15 +8,15 @@ import { NIVELES, nivelDe } from '../../estado/puntaje';
 export const EscalaNiveles: React.FC<{ puntaje: number | null; compacta?: boolean }> = ({ puntaje, compacta = false }) => {
   const actual = puntaje === null ? null : nivelDe(puntaje);
   return (
-    <ol aria-label="Niveles de la PAA" className="grid grid-cols-2 sm:grid-cols-4 border-t-[0.8px] border-l-[0.8px] border-key-negro">
+    <ol aria-label="Niveles de la PAA" className="grid grid-cols-2 sm:grid-cols-4 border-t-[0.8px] border-l-[0.8px] border-key-linea">
       {NIVELES.map((n) => {
         const activo = actual?.id === n.id;
         return (
           <li
             key={n.id}
             aria-current={activo ? 'step' : undefined}
-            className={`border-r-[0.8px] border-b-[0.8px] border-key-negro min-w-0 ${compacta ? 'px-2.5 py-2' : 'px-4 py-3'} ${
-              activo ? 'bg-key-azul text-key-blanco' : 'bg-key-blanco text-key-tinta'
+            className={`border-r-[0.8px] border-b-[0.8px] border-key-linea min-w-0 ${compacta ? 'px-2.5 py-2' : 'px-4 py-3'} ${
+              activo ? 'bg-key-azul text-key-fijo-blanco' : 'bg-key-blanco text-key-tinta'
             }`}
           >
             <span className={`block font-semibold ${compacta ? 'text-nota break-words' : ''}`}>{n.nombre}</span>

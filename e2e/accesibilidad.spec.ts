@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';
-import { test, expect, empezarParte, terminarAhora } from './ayudantes';
+import { test, expect, empezarParte, terminarAhora, esperarPantallaLista } from './ayudantes';
 
 /**
  * Revisión automática de accesibilidad (WCAG 2.1 A y AA) con axe-core en cada pantalla.
@@ -17,9 +17,15 @@ interface Problema {
 }
 
 async function revisar(page: Page) {
+  // Con la transición de pantalla terminada: axe mide el color final y no uno a mitad del fundido.
+  await esperarPantallaLista(page);
   // Sin transiciones ni animaciones: axe mide el color final, no uno a mitad de camino.
   await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
-  await page.waitForTimeout(50);
+  // Motion anima por JavaScript (opacidad de la pantalla, números que ruedan): se espera a que terminen.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('[data-pantalla]')].every((el) => getComputedStyle(el).opacity === '1'),
+  );
+  await page.waitForTimeout(700);
   await page.addScriptTag({ path: rutaAxe });
   const problemas = await page.evaluate(async () => {
     // @ts-expect-error axe se inyecta en la página
@@ -87,9 +93,19 @@ test.describe('Accesibilidad (axe, WCAG AA)', () => {
     }
   });
 
+  test('landing y acceso siguen claros aunque esté guardado Oscuro', async ({ page }) => {
+    await page.addInitScript(() => window.localStorage.setItem('ktest_tema', 'oscuro'));
+    for (const ruta of ['/', '/entrar', '/no-existe']) {
+      await page.goto(ruta);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('data-tema', 'claro');
+      expect(await revisar(page), `${ruta} (claro forzado)`).toEqual([]);
+    }
+  });
+
   test('portal del estudiante', async ({ page }) => {
     await entrarComo(page, 'stu-1');
-    for (const ruta of ['/inicio', '/inicio/pruebas', '/inicio/material', '/inicio/resultados']) {
+    for (const ruta of ['/inicio', '/inicio/pruebas', '/inicio/material', '/inicio/perfil']) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       expect(await revisar(page), ruta).toEqual([]);
@@ -118,6 +134,55 @@ test.describe('Accesibilidad (axe, WCAG AA)', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     expect(await revisar(page), 'resultados').toEqual([]);
     for (const ruta of ['/docente/estudiantes/stu-1', '/docente/intentos', '/docente/material', '/docente/material/nuevo']) {
+      await page.goto(ruta);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      expect(await revisar(page), ruta).toEqual([]);
+    }
+  });
+});
+
+test.describe('Accesibilidad en modo oscuro (axe, WCAG AA)', () => {
+  test.describe.configure({ timeout: 90_000 });
+
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => window.localStorage.setItem('ktest_tema', 'oscuro'));
+  });
+
+  test('portal del estudiante', async ({ page }) => {
+    await entrarComo(page, 'stu-1');
+    for (const ruta of ['/inicio', '/inicio/pruebas', '/inicio/material', '/inicio/perfil']) {
+      await page.goto(ruta);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro');
+      expect(await revisar(page), ruta).toEqual([]);
+    }
+  });
+
+  test('examen (con figura y fórmulas), mapa y solucionario', async ({ page }) => {
+    await entrarComo(page, 'stu-1');
+    await page.goto('/examen/sprint-m1');
+    expect(await revisar(page), 'empezar examen').toEqual([]);
+    await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
+    await empezarParte(page);
+    expect(await revisar(page), 'pregunta con figura').toEqual([]);
+
+    await page.getByRole('button', { name: /Marcar para revisar/ }).click();
+    await page.getByRole('button', { name: 'Descartar opción B' }).click();
+    await page.getByRole('radio').first().click();
+    await page.getByRole('button', { name: /Mapa de preguntas/ }).click();
+    await expect(page.getByRole('heading', { name: 'Mapa de preguntas' })).toBeVisible();
+    expect(await revisar(page), 'mapa de preguntas').toEqual([]);
+    await page.getByRole('button', { name: 'Seguir respondiendo' }).click();
+
+    await terminarAhora(page);
+    await expect(page).toHaveURL(/\/resultados\//);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await revisar(page), 'solucionario').toEqual([]);
+  });
+
+  test('portal del docente', async ({ page }) => {
+    await entrarComo(page, 'tch-1');
+    for (const ruta of ['/docente', '/docente/estudiantes/stu-1', '/docente/intentos', '/docente/material', '/docente/material/nuevo']) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       expect(await revisar(page), ruta).toEqual([]);

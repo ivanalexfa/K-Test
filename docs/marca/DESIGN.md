@@ -63,12 +63,34 @@ Key no define colores de estado. Para resultados, pistas y descartes del examen:
 | Alerta | `#7A5A00` `estado-alerta` | `#FEFBD6` `estado-alerta-fondo` | 6.4:1 |
 | Error | `#C2261E` `estado-error` | `#FDECEB` `estado-error-fondo` | 5.9:1 |
 
+### Modo oscuro (**Decisión K-test**, ADR general/0010)
+Mismos tokens, otro valor bajo `html[data-tema="oscuro"]`. Se invierten los neutros y el azul de Key se queda. La profundidad sale de superficies más claras y bordes, no de sombras.
+
+| Token | Claro | Oscuro |
+| :--- | :--- | :--- |
+| `key-blanco` (fondo) | `#FFFFFF` | `#0B0B0C` |
+| `key-gris-claro` (fondo de sección) | `#F5F7FA` | `#151618` |
+| `key-gris` | `#E3E7E8` | `#2A2D31` |
+| `key-negro` (líneas, botón secundario) | `#000000` | `#F2F2F2` |
+| `key-tinta` (titulares) | `#111111` | `#F5F5F7` |
+| `key-texto` | `#333333` | `#D9DCDF` (14.3:1) |
+| `key-texto-suave` | `#5C6670` | `#9AA3AB` (7.7:1) |
+| `key-azul` (fondo con blanco encima) | `#006DFF` | `#006DFF` |
+| `key-azul-texto` (enlaces y texto azul) | `#005CE0` | `#4D9BFF` (7.0:1) |
+| `key-linea` (bordes de campos) | — | `#6E757D` (≥ 3:1) |
+| Éxito / alerta / error (texto) | ver arriba | `#5FD99A` / `#F0C24A` / `#FF8A82` sobre fondos tenues |
+| Diálogos y hojas | `key-blanco` | `#1B1C1F` (superficie elevada) |
+
+- `key-fijo-blanco` y `key-fijo-negro` no cambian con el tema: texto sobre azul, foto del inicio, fichas de colores, reloj tipo Dynamic Island y velos.
+- Las figuras de las preguntas van sobre un panel claro; no se invierten.
+- Ajustes solo de oscuro: variante `oscuro:` de Tailwind.
+
 ### Contraste (WCAG 2.1 AA)
 | Combinación | Ratio | ¿Se puede? |
 | :--- | :--- | :--- |
 | Blanco sobre azul Key | 4.53:1 | Sí, cualquier tamaño (justo: no aclarar el azul) |
 | Azul Key sobre blanco | 4.53:1 | Sí |
-| Azul Key sobre gris claro `#F5F7FA` | 4.2:1 | **No** en texto chico: usar `key-azul-hover` (`#0058D1`) o tinta. Lo revisa `e2e/accesibilidad.spec.ts` |
+| Azul Key sobre gris claro `#F5F7FA` | 4.2:1 | **No** en texto chico: el texto azul usa `key-azul-texto` (`#005CE0`, 5.4:1). Lo revisa `e2e/accesibilidad.spec.ts` |
 | Negro sobre verde / amarillo / naranja / morado | 12.1 / 17.9 / 8.5 / 4.6 | Sí |
 | Blanco sobre verde o amarillo | 1.7 / 1.1 | **Nunca** |
 | Blanco sobre morado | 4.53:1 | Sí, pero Key usa negro; seguimos a Key |
@@ -183,6 +205,7 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
 
 - Hover de botones: 0.2 s, `cubic-bezier(0.175, 0.885, 0.32, 1.275)` (`--ease-key`), leve rebote.
 - Cambios de fondo: 0.2–0.3 s.
+- **Cambio de tema** (desde 2.0): fundido de ~250 ms con View Transitions donde existan, solo cuando la persona elige; si no, instantáneo. Con «reducir movimiento», sin animación. El indicador del selector «Apariencia» se desliza con el resorte de Key. Desde 2.2 el selector está solo en el perfil y la landing, la entrada y la 404 siempre son claras (el paso a ellas no tiene fundido).
 - **Decisión K-test** (skills de Emil Kowalski, desde 1.8): el movimiento es vivo, pero cada movimiento tiene una razón.
   - **Al presionar:** todo lo que se toca se hunde un poco (utilidades `pulsa` y `pulsa-celda`) y vuelve con el rebote de Key.
   - **Ventanas:** los modales salen del centro con escala y opacidad. Entran en 260 ms y salen en 160 ms, más rápido de lo que entran.
@@ -192,6 +215,21 @@ En Instagram, Key usa fondos azul Key o negros con titular blanco en negrita, el
   - **Hover:** el efecto al pasar el cursor va solo con `(hover: hover)`, así que en celular no se dispara con el primer toque.
   - **Reducir movimiento:** todo lo que se desplaza pasa a un fundido. Nada desaparece sin reemplazo.
   - **Sin saltos de layout:** se reserva espacio para los avisos y los textos que se abren.
+- **Decisión K-test, transiciones entre pantallas** (ADR general/0009, desde 1.9): la pantalla se mueve desde donde viene y vuelve a ese lugar. Se hace con Motion, no con View Transitions nativas, para que funcione en iPhones viejos. Nunca hay una capa de color.
+
+  | Tipo | Cuándo | Cómo se mueve | Duración o resorte |
+  | :--- | :--- | :--- | :--- |
+  | Lateral | Cambiar de pestaña del portal | Se desliza hacia el lado de la pestaña, según su orden, y la otra sale al lado contrario | Salida 150 ms, entrada 210 ms, movimiento 400 ms con `--ease-key` |
+  | Jerarquía | Entrar a un detalle y volver | Entra desde la derecha y sale hacia ella | Salida 150 ms, entrada 210 ms |
+  | Crece desde el botón | Examen, sprints, material, fichas y solucionario | La pantalla real crece desde la caja del botón con las esquinas redondeadas que se enderezan; la de atrás se atenúa. Al cerrar vuelve por el mismo camino y se encoge hasta el botón | Resorte de layout (rigidez 380, amortiguación 34); la de atrás, 440 ms |
+  | Pulsación con peso | Todo lo interactivo, al bajar el puntero | Se hunde (celdas 0,92, botones 0,96, filas 0,985) y se oscurece un poco. Vuelve con rebote al soltar y se cancela si el puntero se aleja más de 10 px | Resorte que baja sin rebote y sube con el de Key |
+  | Deslizar entre pestañas | Celular, gesto horizontal | La pantalla sigue al dedo 1:1 desde unos 10 px. Cambia si pasas del 40 % o con un gesto rápido; si no, regresa. Banda elástica en los bordes | Resorte al soltar |
+  | Detalle al seleccionar | Filas con mucha información | En computadora se despliega al pasar el cursor o con el foco. En el celular, al mantener presionado unos 450 ms, sale una vista previa con el fondo oscurecido | 150 ms de espera con cursor |
+  | Pestañas con íconos | Navegación del portal | La activa se ensancha y muestra su nombre; las demás son solo ícono | Resorte de layout |
+  | Tarjeta que sube (2.2) | Tarjetas de sprints y material, con ratón | Tras la intención de hover (150 ms; instantáneo entre tarjetas) o con el foco, el bloque central sube 24 px y la descripción entra desde abajo con opacidad. La tarjeta no cambia de tamaño. En táctil, la descripción queda en la vista previa | `RESORTE_TARJETA` (rigidez 420, amortiguación 32) |
+  | Ruta de niveles (2.2) | Perfil, al entrar | La línea recorrida se llena de izquierda a derecha hasta tu nivel. Con «reducir movimiento» aparece llena | Resorte de layout |
+
+  Con «reducir movimiento» todo pasa a un fundido de 150 ms. El detalle oculto siempre está disponible para lectores de pantalla.
 - **Decisión K-Test, landing** (ADR landing/0002): la landing reacciona al cursor y al foco, nunca sola al hacer scroll.
   - «Empezar a practicar» crece con rebote y muestra una flecha que empuja a la derecha (`BotonPastilla flecha`, keyframe `empujon`).
   - Las celdas y fichas se levantan 6 px **siempre con sombra** (`0 18px 36px -12px rgb(0 0 0 / .35)`) y se llenan de color desde abajo. Las fichas de Key además se inclinan siguiendo el cursor, hasta unos 6°, solo con cursor y sin «reducir movimiento».
@@ -228,7 +266,9 @@ Todo lo que ve un usuario con sesión (estudiante y, desde la Fase 6, docente, e
 | Páginas | Cada vista con su URL; el detalle de algo (la ficha de un estudiante, un formulario) es una página propia con «← Volver», no un bloque encima de la lista (ADR docente/0002) |
 | Sin | Sombras, degradados, tarjetas flotantes ni etiquetas en mayúsculas |
 
-Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`, `FilaSprint`, `FilaIntento`, `DatosEstudiante`, `EncabezadoBloque`, `TituloPagina`, `Pastilla` y `Vacio`. El encabezado de los dos portales es `EncabezadoPortal`. El examen usa `src/components/examen/piezas.tsx` (`BarraPregunta`, `Pista`, `Opciones`).
+**Perfil y tarjetas (2.2, ADR estudiante/0002).** `/inicio/perfil` agrupa en un marco la cabecera (círculo azul de 72 px con la inicial), cuatro datos en líneas finas, la ruta de niveles (`RutaNiveles`: nodos circulares, línea recorrida en azul y halo en tu nivel) y la línea de puntajes (`LineaPuntajes`, SVG propio con franjas suaves por nivel). Los sprints y el material son tarjetas centradas de 176 px en una cuadrícula de líneas finas (`Tarjeta.tsx`), con radio 0; los círculos y las pastillas son las únicas formas redondeadas.
+
+Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`, `FilaSprint` (tarjeta), `FilaIntento`, `EncabezadoBloque`, `TituloPagina`, `Pastilla` y `Vacio`. El encabezado de los dos portales es `EncabezadoPortal`. El examen usa `src/components/examen/piezas.tsx` (`BarraPregunta`, `Pista`, `Opciones`).
 
 ## Historial
 
@@ -246,3 +286,7 @@ Piezas compartidas en `src/components/estudiante/piezas.tsx`: `BloqueSimulacro`,
   - «Sin responder» va en gris y no en rojo. Un intento sin respuestas dice «Aún sin nivel».
   - Nada de bordes punteados: la zona para subir archivos también lleva línea continua.
 - **1.8 (2026-12-11):** movimiento con las skills de Emil (ver §9), mejoras de Impeccable, Taste y las demás skills (estados de error visibles, «Correcta» y «Tu respuesta» en texto, escala de texto y `--size-control` de 44 px en `@theme`, textos de la interfaz en frase) y fichas de «¿Por qué estudiar en Key?» que conservan su color al pasar el cursor (#44, `feat/movimiento-emil`). Fuente de reserva «Albert Sans Reserva» (Arial ajustada a las medidas de Albert Sans) para que el texto no brinque mientras carga.
+- **1.9 (2026-12-11):** transiciones entre pantallas con Motion (ver §9 y ADR general/0009): pestañas que se deslizan de lado, la pantalla real que crece desde el botón y vuelve a él, pulsación con peso al bajar el puntero, deslizar entre pestañas en el celular, detalle al pasar el cursor o al mantener presionado, pestañas del portal con íconos, apertura como Mac en computadora y como iPhone en el celular, barra de pestañas abajo en el celular, título grande que se encoge, deslizar desde el borde para volver, hojas que se arrastran, reloj tipo Dynamic Island, avisos desde arriba y atajos de teclado (#44, `feat/transiciones`).
+- **2.0 (2026-12-11):** modo oscuro con apariencia «Claro», «Oscuro» y «Automático» como en Apple (ver §1 «Modo oscuro», §9 y ADR general/0010): tokens semánticos, `key-azul-texto`, `key-fijo-*`, selector con miniaturas y cambio sin parpadeo (#44, `feat/modo-oscuro`).
+- **2.1 (2026-12-11):** tercera pasada de la auditoría con el detector de Impeccable corrido desde sus reglas (#44, `feat/pendientes-diseno`): los números de línea de las lecturas, las teclas del panel de atajos y la segunda línea de los avisos pasan a 13 y 14 px; los avisos duran 4 s (6 con segunda línea, 8 los informativos) y los errores se quedan hasta cerrarlos; en oscuro el aviso y la isla no llevan sombra; áreas táctiles de 44 px en el logo, los títulos de «Beneficios» y «π».
+- **2.2 (2026-12-12):** perfil del estudiante en `/inicio/perfil` (antes «Mis resultados»), con ruta de niveles y línea de puntajes; tarjetas centradas que suben al acercar el cursor en sprints y material; el selector de apariencia vive solo en el perfil y la landing, la entrada y la 404 siempre son claras (`feat/perfil-estudiante`, ADR estudiante/0002).
