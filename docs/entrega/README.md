@@ -44,5 +44,5 @@ En celular, las mismas pantallas están en `capturas/*-celular.jpg`.
 - **Fotos oficiales y visto bueno de Key** para usar su logo, textos y fotos. Una foto que no se podía usar quedó en el historial de git.
 - **Filtro por ciclo del docente:** el estudiante ya no elige ciclo, así que los nuevos aparecen sin ciclo. ¿Se quita el filtro o el ciclo viene del portal de admisiones?
 - **`SPEC.md`** describe otro stack (React 19, Supabase, Zustand): hay que actualizarlo.
-- **`data/paa_platform.sqlite` está en git** y cambia al usar la app en local; conviene sacarlo y crear la base desde un script.
+- **La base local ya no está en git** (#69): la app la crea con los datos de ejemplo.
 - **Lint del backend** (`server/`, `scripts/`) y los `any` que quedan en `src/` (avisos, no errores).

@@ -5,13 +5,13 @@ import fs from 'node:fs';
 import http from 'node:http';
 import { Writable } from 'node:stream';
 
+// La base local no está en git: las pruebas parten de una vacía, que la app llena con los datos de ejemplo.
 const origDbPath = path.resolve(process.cwd(), 'data', 'paa_platform.sqlite');
-const origDbStatBefore = fs.statSync(origDbPath);
+const origDbStatBefore = fs.statSync(origDbPath, { throwIfNoEntry: false });
 const tmpTestDb = path.join(
   os.tmpdir(),
   `ktest-test-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.sqlite`
 );
-fs.copyFileSync(origDbPath, tmpTestDb);
 
 process.env.SQLITE_DB_PATH = tmpTestDb;
 process.env.TURSO_DATABASE_URL = '';
@@ -1224,10 +1224,10 @@ async function runTests() {
       }
     } catch {}
 
-    const origDbStatAfter = fs.statSync(origDbPath);
+    const origDbStatAfter = fs.statSync(origDbPath, { throwIfNoEntry: false });
     if (
-      origDbStatBefore.mtimeMs !== origDbStatAfter.mtimeMs ||
-      origDbStatBefore.size !== origDbStatAfter.size
+      origDbStatBefore?.mtimeMs !== origDbStatAfter?.mtimeMs ||
+      origDbStatBefore?.size !== origDbStatAfter?.size
     ) {
       console.error('FATAL: data/paa_platform.sqlite was modified by test run!');
       process.exit(1);
