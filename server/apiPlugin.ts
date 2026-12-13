@@ -32,6 +32,11 @@ import {
   readSessionFromRequest,
   type SessionPayload,
 } from './auth.ts';
+import {
+  buildAttemptsWorkbook,
+  buildStudentsWorkbook,
+  exportDateStamp,
+} from './exportExcel.ts';
 
 export interface ApiRequest extends IncomingMessage {
   query?: Record<string, string | string[] | undefined>;
@@ -124,6 +129,26 @@ function sendJson(res: ApiResponse, statusCode: number, payload: unknown): void 
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(JSON.stringify(payload));
+}
+
+function sendExcelBuffer(res: ApiResponse, filename: string, buffer: Buffer): void {
+  if (res.writableEnded) return;
+  res.statusCode = 200;
+  res.setHeader(
+    'Content-Type',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  );
+  res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+  res.setHeader('Content-Length', buffer.length);
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(buffer);
+}
+
+function getQueryParam(req: ApiRequest, urlObj: URL, key: string): string {
+  const raw = req.query?.[key];
+  if (typeof raw === 'string') return raw;
+  if (Array.isArray(raw) && typeof raw[0] === 'string') return raw[0];
+  return urlObj.searchParams.get(key) || '';
 }
 
 function getHeaderString(req: ApiRequest, key: string): string {
@@ -489,6 +514,46 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       const datos = await exportUserData(session.userId);
       if (datos) res.setHeader('Cache-Control', 'no-store');
       sendJson(res, datos ? 200 : 404, datos ?? { error: 'Usuario no encontrado.' });
+      return true;
+    }
+
+    // Exportación a Excel (.xlsx) solo para docentes (#45)
+    if (
+      method === 'GET' &&
+      (pathname === '/api/export/students' || pathname === '/api/export/attempts')
+    ) {
+      if (!session) {
+        sendJson(res, 401, { error: 'Sesión requerida.', code: 'UNAUTHENTICATED' });
+        return true;
+      }
+      if (session.role !== 'teacher') {
+        sendJson(res, 403, {
+          error: 'Solo los docentes pueden exportar datos de estudiantes e intentos.',
+          code: 'FORBIDDEN_ROLE',
+        });
+        return true;
+      }
+      if (await enforceRateLimit('read:export', session.userId, 20, 60_000)) return true;
+
+      const stamp = exportDateStamp();
+      if (pathname === '/api/export/students') {
+        const [users, attempts] = await Promise.all([getAllUsers(), getAllTestAttempts()]);
+        const buffer = buildStudentsWorkbook(users, attempts, {
+          q: getQueryParam(req, urlObj, 'q'),
+          ciclo: getQueryParam(req, urlObj, 'ciclo'),
+          nivel: getQueryParam(req, urlObj, 'nivel'),
+        });
+        sendExcelBuffer(res, `ktest-estudiantes-${stamp}.xlsx`, buffer);
+        return true;
+      }
+
+      const attempts = await getAllTestAttempts();
+      const buffer = buildAttemptsWorkbook(attempts, {
+        q: getQueryParam(req, urlObj, 'q'),
+        prueba: getQueryParam(req, urlObj, 'prueba'),
+        nivel: getQueryParam(req, urlObj, 'nivel'),
+      });
+      sendExcelBuffer(res, `ktest-intentos-${stamp}.xlsx`, buffer);
       return true;
     }
     if (pathname === '/api/me' && method === 'DELETE') {

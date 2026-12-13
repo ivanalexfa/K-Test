@@ -56,11 +56,13 @@ async function invokeHandler(handler, { url, method = 'GET', body = null, header
       const done = () => {
         if (resolved) return;
         resolved = true;
-        responseBody = Buffer.concat(chunks).toString('utf-8');
+        const rawBody = Buffer.concat(chunks);
+        responseBody = rawBody.toString('utf-8');
         resolve({
           statusCode: res.statusCode || statusCode,
           headers: responseHeaders,
           body: responseBody,
+          rawBody,
         });
       };
       res.once('finish', done);
@@ -1209,9 +1211,146 @@ async function runTests() {
     }
 
     // ==========================================
-    // Section 7: Términos y privacidad (ADR general/0012)
+    // Section 7: Excel Exports for Admissions / Teachers (#45)
     // ==========================================
-    console.log('--- Section 7: Aceptación de términos ---');
+    console.log('\n--- Section 7: Excel Exports (.xlsx) ---');
+    const zlib = await import('node:zlib');
+    const extractZipEntries = (buf) => {
+      const files = new Map();
+      let offset = 0;
+      while (offset + 30 <= buf.length && buf.readUInt32LE(offset) === 0x04034b50) {
+        const compMethod = buf.readUInt16LE(offset + 8);
+        const compSize = buf.readUInt32LE(offset + 18);
+        const nameLen = buf.readUInt16LE(offset + 26);
+        const extraLen = buf.readUInt16LE(offset + 28);
+        const name = buf.subarray(offset + 30, offset + 30 + nameLen).toString('utf-8');
+        const dataStart = offset + 30 + nameLen + extraLen;
+        const dataSlice = buf.subarray(dataStart, dataStart + compSize);
+        const content =
+          compMethod === 8
+            ? zlib.inflateRawSync(dataSlice).toString('utf-8')
+            : dataSlice.toString('utf-8');
+        files.set(name, content);
+        offset = dataStart + compSize;
+      }
+      return files;
+    };
+
+    const { createSessionCookieHeader: makeExportCookie } = await import('../server/auth.ts');
+    const expStuCookie = makeExportCookie({
+      userId: 'stu-1',
+      role: 'student',
+      email: 'sofia.martinez@keyinstitute.edu.sv',
+    }).split(';')[0];
+    const expTchCookie = makeExportCookie({
+      userId: 'tch-1',
+      role: 'teacher',
+      email: 'roberto.mendez@keyinstitute.edu.sv',
+    }).split(';')[0];
+    const expExpiredCookie = makeExportCookie(
+      {
+        userId: 'tch-1',
+        role: 'teacher',
+        email: 'roberto.mendez@keyinstitute.edu.sv',
+      },
+      -60
+    ).split(';')[0];
+
+    for (const exportPath of ['/api/export/students', '/api/export/attempts']) {
+      const unauth = await invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=${exportPath}`,
+        query: { __pathname: exportPath },
+      });
+      const expired = await invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=${exportPath}`,
+        query: { __pathname: exportPath },
+        headers: { cookie: expExpiredCookie },
+      });
+      const studentRes = await invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=${exportPath}`,
+        query: { __pathname: exportPath },
+        headers: { cookie: expStuCookie },
+      });
+      if (
+        unauth.statusCode !== 401 ||
+        expired.statusCode !== 401 ||
+        studentRes.statusCode !== 403
+      ) {
+        throw new Error(
+          `RBAC failed on ${exportPath}: unauth=${unauth.statusCode}, expired=${expired.statusCode}, student=${studentRes.statusCode}`
+        );
+      }
+    }
+
+    const resExpStudentsAll = await invokeHandler(indexHandler, {
+      url: '/api/index.js?__pathname=/api/export/students',
+      query: { __pathname: '/api/export/students' },
+      headers: { cookie: expTchCookie },
+    });
+    const resExpStudentsFiltered = await invokeHandler(indexHandler, {
+      url: '/api/index.js?__pathname=/api/export/students',
+      query: { __pathname: '/api/export/students', q: 'Sofía' },
+      headers: { cookie: expTchCookie },
+    });
+    const studentsFilesAll = extractZipEntries(resExpStudentsAll.rawBody);
+    const studentsFilesFilt = extractZipEntries(resExpStudentsFiltered.rawBody);
+    const studentsSheetAll = studentsFilesAll.get('xl/worksheets/sheet1.xml') || '';
+    const studentsSheetFilt = studentsFilesFilt.get('xl/worksheets/sheet1.xml') || '';
+
+    if (
+      resExpStudentsAll.statusCode !== 200 ||
+      resExpStudentsAll.headers['content-type'] !==
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+      !String(resExpStudentsAll.headers['content-disposition'] || '').includes(
+        'ktest-estudiantes-'
+      ) ||
+      resExpStudentsAll.headers['cache-control'] !== 'no-store' ||
+      resExpStudentsAll.rawBody.subarray(0, 4).readUInt32LE(0) !== 0x04034b50 ||
+      !studentsFilesAll.has('[Content_Types].xml') ||
+      !studentsFilesAll.has('xl/styles.xml') ||
+      !studentsSheetAll.includes('Sofía Martínez') ||
+      !studentsSheetFilt.includes('Sofía Martínez') ||
+      studentsSheetFilt.includes('Diego')
+    ) {
+      throw new Error('GET /api/export/students failed .xlsx or filter verification');
+    }
+
+    const resExpAttemptsSimulacro = await invokeHandler(indexHandler, {
+      url: '/api/index.js?__pathname=/api/export/attempts',
+      query: { __pathname: '/api/export/attempts', prueba: 'simulacro' },
+      headers: { cookie: expTchCookie },
+    });
+    const attemptsFiles = extractZipEntries(resExpAttemptsSimulacro.rawBody);
+    const attemptsSheet = attemptsFiles.get('xl/worksheets/sheet1.xml') || '';
+    if (
+      resExpAttemptsSimulacro.statusCode !== 200 ||
+      !String(resExpAttemptsSimulacro.headers['content-disposition'] || '').includes(
+        'ktest-intentos-'
+      ) ||
+      !attemptsSheet.includes('Simulacro completo') ||
+      attemptsSheet.includes('Sprint M-01')
+    ) {
+      throw new Error('GET /api/export/attempts failed .xlsx or filter verification');
+    }
+
+    const { buildXlsxBuffer } = await import('../server/xlsx.ts');
+    const formulaEntries = extractZipEntries(
+      buildXlsxBuffer({
+        sheetName: 'Prueba',
+        columns: [{ header: 'Nombre' }],
+        rows: [['=1+1'], ['+SUM(A1:A2)']],
+      })
+    );
+    const formulaXml = formulaEntries.get('xl/worksheets/sheet1.xml') || '';
+    if (!formulaXml.includes('&apos;=1+1') || !formulaXml.includes('&apos;+SUM(A1:A2)')) {
+      throw new Error('Excel formula injection sanitization check failed');
+    }
+    console.log('  7.1 Teacher-only RBAC, native .xlsx OOXML structure, filters, and formula neutralization passed.');
+
+    // ==========================================
+    // Section 8: Términos y privacidad (ADR general/0012)
+    // ==========================================
+    console.log('--- Section 8: Aceptación de términos ---');
     // Las secciones anteriores agotan el límite de inicios de sesión por IP.
     const { dbRun } = await import('../server/dbDriver.ts');
     await dbRun('DELETE FROM rate_limits');
@@ -1257,9 +1396,9 @@ async function runTests() {
     }
 
     // ==========================================
-    // Section 8: Acceso, eliminación y conservación (ADR general/0013)
+    // Section 9: Acceso, eliminación y conservación (ADR general/0013)
     // ==========================================
-    console.log('--- Section 8: Datos propios, eliminación y borrado a los 4 meses ---');
+    console.log('--- Section 9: Datos propios, eliminación y borrado a los 4 meses ---');
     const exportado = await llamar('/api/me/export', { cookie: galleta });
     const copia = JSON.parse(exportado.body);
     if (
