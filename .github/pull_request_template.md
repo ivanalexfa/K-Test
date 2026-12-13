@@ -31,6 +31,7 @@
 - [ ] Probado de 320 a 1440 px, con teclado y con `prefers-reduced-motion`
 - [ ] Una pantalla o un flujo nuevo lleva su prueba en `e2e/`
 - [ ] Sin bases de datos ni datos de personas en el cambio
+- [ ] Si el PR toca `server/` o `api/`, se ejecutó `/security-review` y `npm audit --audit-level=high`
 
 ## Pendientes
 
