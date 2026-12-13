@@ -292,3 +292,82 @@ export async function apiEliminarEstudiante(
     'No se pudo eliminar al estudiante'
   );
 }
+
+async function downloadExcelEndpoint(
+  endpoint: string,
+  params: Record<string, string | undefined>,
+  fallbackFilename: string,
+  devUserId?: string | null
+): Promise<void> {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    const clean = (value ?? '').trim();
+    if (clean && clean !== 'all') {
+      search.set(key, clean);
+    }
+  }
+  const qs = search.toString();
+  const url = qs ? `${endpoint}?${qs}` : endpoint;
+
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      credentials: 'include',
+      headers: devUserId ? { 'X-KTest-Dev-User': devUserId } : undefined,
+    });
+  } catch (networkErr: unknown) {
+    const message = networkErr instanceof Error ? networkErr.message : 'Error de red';
+    throw new Error(`No se pudo conectar con el servidor: ${message}`);
+  }
+
+  if (!res.ok) {
+    let message = 'No se pudo descargar el archivo de Excel.';
+    try {
+      const data = (await res.json()) as { error?: string } | null;
+      if (data?.error) message = data.error;
+    } catch {
+      // Mantiene mensaje por defecto si la respuesta no trae JSON
+    }
+    throw new Error(message);
+  }
+
+  const disposition = res.headers.get('content-disposition') || '';
+  const match = disposition.match(/filename="?([^"]+)"?/i);
+  const filename = match?.[1] || fallbackFilename;
+
+  const blob = await res.blob();
+  const blobUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = blobUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+}
+
+/** Descarga un archivo .xlsx con los estudiantes que coinciden con los filtros activos. */
+export async function apiDescargarEstudiantesExcel(
+  filtros: { q?: string; ciclo?: string; nivel?: string },
+  devUserId?: string | null
+): Promise<void> {
+  return downloadExcelEndpoint(
+    '/api/export/students',
+    filtros,
+    'ktest-estudiantes.xlsx',
+    devUserId
+  );
+}
+
+/** Descarga un archivo .xlsx con los intentos que coinciden con los filtros activos. */
+export async function apiDescargarIntentosExcel(
+  filtros: { q?: string; prueba?: string; nivel?: string },
+  devUserId?: string | null
+): Promise<void> {
+  return downloadExcelEndpoint(
+    '/api/export/attempts',
+    filtros,
+    'ktest-intentos.xlsx',
+    devUserId
+  );
+}

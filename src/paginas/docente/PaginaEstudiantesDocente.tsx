@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
-import { Search } from 'lucide-react';
+import { AlertCircle, Download, Search } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
+import { apiDescargarEstudiantesExcel } from '../../services/api';
 import { Pastilla, SinDato, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { FilaEstudianteDocente } from '../../components/docente/FilasTabla';
 import {
@@ -74,11 +75,48 @@ export const PaginaEstudiantesDocente: React.FC = () => {
     : null;
   const emergentes = conSimulacro.filter((r) => nivelDe(r.puntaje ?? 0).id === 'emergente').length;
 
+  const [descargando, setDescargando] = useState(false);
+  const [errorDescarga, setErrorDescarga] = useState<string | null>(null);
+
+  const descargarExcel = async () => {
+    setErrorDescarga(null);
+    setDescargando(true);
+    try {
+      await apiDescargarEstudiantesExcel({ q, ciclo, nivel }, usuario?.id);
+    } catch (err: unknown) {
+      setErrorDescarga(
+        err instanceof Error ? err.message : 'No se pudo descargar la lista de estudiantes.'
+      );
+    } finally {
+      setDescargando(false);
+    }
+  };
+
   return (
     <>
       <TituloPagina
         titulo={`Hola, ${saludo(usuario?.name ?? '')}`}
+        accion={
+          <Pastilla
+            variante="borde"
+            disabled={descargando || visibles.length === 0}
+            onClick={descargarExcel}
+          >
+            <Download aria-hidden="true" className="h-4 w-4 mr-2" />
+            {descargando ? 'Descargando…' : 'Descargar en Excel'}
+          </Pastilla>
+        }
       />
+
+      {errorDescarga && (
+        <div
+          role="alert"
+          className="mt-4 flex items-start gap-2.5 border-[0.8px] border-estado-error bg-estado-error-fondo p-3.5 text-sm text-estado-error"
+        >
+          <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+          <p className="flex-1 font-medium">{errorDescarga}</p>
+        </div>
+      )}
 
       <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 border-[0.8px] border-key-linea">
         {(

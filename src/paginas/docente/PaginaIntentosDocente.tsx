@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Search } from 'lucide-react';
+import { AlertCircle, Download, Search } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
+import { apiDescargarIntentosExcel } from '../../services/api';
 import { SPRINTS_CATALOG } from '../../data/sprintsCatalog';
 import { Pastilla, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { FilaIntentoDocente } from '../../components/docente/FilasTabla';
@@ -19,7 +20,7 @@ const PAGINA = 10;
  */
 export const PaginaIntentosDocente: React.FC = () => {
   useTituloPagina('Intentos');
-  const { intentos } = useSesion();
+  const { usuario, intentos } = useSesion();
   const [parametros, setParametros] = useSearchParams();
   const q = parametros.get('q') ?? '';
   const prueba = parametros.get('prueba') ?? 'all';
@@ -61,9 +62,48 @@ export const PaginaIntentosDocente: React.FC = () => {
   const mostrados = visibles.slice(0, limite);
   const hayFiltros = Boolean(texto) || prueba !== 'all' || nivel !== 'all';
 
+  const [descargando, setDescargando] = useState(false);
+  const [errorDescarga, setErrorDescarga] = useState<string | null>(null);
+
+  const descargarExcel = async () => {
+    setErrorDescarga(null);
+    setDescargando(true);
+    try {
+      await apiDescargarIntentosExcel({ q, prueba, nivel }, usuario?.id);
+    } catch (err: unknown) {
+      setErrorDescarga(
+        err instanceof Error ? err.message : 'No se pudo descargar la lista de intentos.'
+      );
+    } finally {
+      setDescargando(false);
+    }
+  };
+
   return (
     <>
-      <TituloPagina titulo="Intentos" />
+      <TituloPagina
+        titulo="Intentos"
+        accion={
+          <Pastilla
+            variante="borde"
+            disabled={descargando || visibles.length === 0}
+            onClick={descargarExcel}
+          >
+            <Download aria-hidden="true" className="h-4 w-4 mr-2" />
+            {descargando ? 'Descargando…' : 'Descargar en Excel'}
+          </Pastilla>
+        }
+      />
+
+      {errorDescarga && (
+        <div
+          role="alert"
+          className="mt-4 flex items-start gap-2.5 border-[0.8px] border-estado-error bg-estado-error-fondo p-3.5 text-sm text-estado-error"
+        >
+          <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+          <p className="flex-1 font-medium">{errorDescarga}</p>
+        </div>
+      )}
 
       <section role="search" aria-label="Filtrar intentos" className="mt-8">
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_minmax(0,1fr)_auto] gap-3 items-end">
