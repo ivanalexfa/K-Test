@@ -5580,6 +5580,28 @@ function getMimeTypeByExtension(filename) {
   };
   return map[ext] || "application/octet-stream";
 }
+function isInlinePreviewableMime(mime) {
+  const normalized = mime.split(";")[0].trim().toLowerCase();
+  return normalized === "application/pdf" || normalized.startsWith("image/") && normalized !== "image/svg+xml";
+}
+function applyApiSecurityHeaders(res, pathname, prodEnforced) {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  if (prodEnforced) {
+    res.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
+  }
+  if (pathname.startsWith("/api/uploads/")) {
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'none'; img-src 'self'; object-src 'self'; frame-ancestors 'self'"
+    );
+    res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  } else {
+    res.setHeader("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
+    res.setHeader("X-Frame-Options", "DENY");
+  }
+}
 var MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
 var MAX_ATTACHMENT_BASE64_CHARS = 43e5;
 function isAttachmentTooLarge(body) {
@@ -5612,6 +5634,7 @@ async function handleApiRequest(req, res) {
   const method = (req.method || "GET").toUpperCase();
   const prodEnforced = isProdAuthEnforced();
   if (typeof res.setHeader === "function") {
+    applyApiSecurityHeaders(res, pathname, prodEnforced);
     const requestOrigin = normalizeOrigin(getHeaderString(req, "origin"));
     if (requestOrigin) {
       res.setHeader("Vary", "Origin");
@@ -5797,7 +5820,7 @@ async function handleApiRequest(req, res) {
         res.statusCode = 200;
         res.setHeader("Content-Type", mime2);
         res.setHeader("Content-Length", stat.size);
-        const isInlinePreviewable2 = mime2 === "application/pdf" || mime2.startsWith("image/");
+        const isInlinePreviewable2 = isInlinePreviewableMime(mime2);
         res.setHeader(
           "Content-Disposition",
           `${isInlinePreviewable2 ? "inline" : "attachment"}; filename="${encodeURIComponent(
@@ -5817,7 +5840,7 @@ async function handleApiRequest(req, res) {
       res.statusCode = 200;
       res.setHeader("Content-Type", mime);
       res.setHeader("Content-Length", dbFile.buffer.length);
-      const isInlinePreviewable = mime === "application/pdf" || mime.startsWith("image/");
+      const isInlinePreviewable = isInlinePreviewableMime(mime);
       res.setHeader(
         "Content-Disposition",
         `${isInlinePreviewable ? "inline" : "attachment"}; filename="${encodeURIComponent(

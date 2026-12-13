@@ -1091,6 +1091,114 @@ async function runTests() {
           headers: { cookie: tch1Cookie },
         });
       }
+
+      // 6.7 (#33, #40) API & Vercel security headers, SVG upload attachment hardening & self-hosted fonts
+      const resSecHealth = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/health',
+        query: { __pathname: '/api/health' },
+      });
+      if (
+        resSecHealth.headers['x-content-type-options'] !== 'nosniff' ||
+        resSecHealth.headers['referrer-policy'] !== 'strict-origin-when-cross-origin' ||
+        !String(resSecHealth.headers['permissions-policy'] || '').includes('camera=()') ||
+        !String(resSecHealth.headers['permissions-policy'] || '').includes('microphone=()') ||
+        !String(resSecHealth.headers['permissions-policy'] || '').includes('geolocation=()') ||
+        resSecHealth.headers['x-frame-options'] !== 'DENY' ||
+        !String(resSecHealth.headers['content-security-policy'] || '').includes("frame-ancestors 'none'") ||
+        resSecHealth.headers['strict-transport-security'] !== 'max-age=63072000; includeSubDomains'
+      ) {
+        throw new Error('API security headers missing or invalid on GET /api/health');
+      }
+
+      const svgPayload = '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>';
+      const resSvgMat = await invokeHandler(indexHandler, {
+        url: '/api/index.js?__pathname=/api/materials',
+        method: 'POST',
+        query: { __pathname: '/api/materials' },
+        headers: { cookie: tch1Cookie },
+        body: {
+          title: 'Material SVG',
+          section: 'math',
+          category: 'Seguridad',
+          summary: 'Prueba SVG',
+          content: 'Prueba',
+          readingTimeMinutes: 1,
+          attachmentName: 'diagrama.svg',
+          attachmentMime: 'image/svg+xml',
+          attachmentSize: svgPayload.length,
+          attachmentDataBase64: Buffer.from(svgPayload, 'utf-8').toString('base64'),
+        },
+      });
+      const svgMat = JSON.parse(resSvgMat.body).material;
+      if (resSvgMat.statusCode !== 201 || !svgMat?.attachmentUrl) {
+        throw new Error('Expected SVG test material upload to succeed');
+      }
+      const resSvgGet = await invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=${svgMat.attachmentUrl}`,
+        method: 'GET',
+        query: { __pathname: svgMat.attachmentUrl },
+        headers: { cookie: stu1Cookie },
+      });
+      await invokeHandler(indexHandler, {
+        url: `/api/index.js?__pathname=/api/materials/${svgMat.id}`,
+        method: 'DELETE',
+        query: { __pathname: `/api/materials/${svgMat.id}` },
+        headers: { cookie: tch1Cookie },
+      });
+      if (
+        resSvgGet.statusCode !== 200 ||
+        !String(resSvgGet.headers['content-disposition'] || '').startsWith('attachment;') ||
+        resSvgGet.headers['x-frame-options'] !== 'SAMEORIGIN' ||
+        !String(resSvgGet.headers['content-security-policy'] || '').includes("frame-ancestors 'self'")
+      ) {
+        throw new Error('SVG uploads must force Content-Disposition: attachment and SAMEORIGIN/self framing');
+      }
+
+      const vercelConfig = JSON.parse(
+        fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8')
+      );
+      const rootHeaderRule = (vercelConfig.headers || []).find((h) => h.source === '/(.*)');
+      const uploadsHeaderRule = (vercelConfig.headers || []).find(
+        (h) => h.source === '/api/uploads/(.*)'
+      );
+      const headerMap = new Map(
+        (rootHeaderRule?.headers || []).map((item) => [item.key, item.value])
+      );
+      const uploadsMap = new Map(
+        (uploadsHeaderRule?.headers || []).map((item) => [item.key, item.value])
+      );
+      const csp = String(headerMap.get('Content-Security-Policy') || '');
+      const scriptSrcMatch = csp.match(/script-src\s+([^;]+)/);
+      if (
+        !csp.includes("frame-ancestors 'none'") ||
+        !csp.includes('https://accounts.google.com') ||
+        !csp.includes('https://login.microsoftonline.com') ||
+        !csp.includes('https://www.youtube.com') ||
+        !csp.includes('https://www.youtube-nocookie.com') ||
+        !csp.includes("font-src 'self' data:") ||
+        csp.includes('fonts.googleapis.com') ||
+        csp.includes('fonts.gstatic.com') ||
+        !scriptSrcMatch ||
+        scriptSrcMatch[1].includes("'unsafe-inline'") ||
+        headerMap.get('Strict-Transport-Security') !== 'max-age=63072000; includeSubDomains' ||
+        headerMap.get('X-Content-Type-Options') !== 'nosniff' ||
+        headerMap.get('Referrer-Policy') !== 'strict-origin-when-cross-origin' ||
+        headerMap.get('Permissions-Policy') !== 'camera=(), microphone=(), geolocation=()' ||
+        headerMap.get('X-Frame-Options') !== 'DENY' ||
+        !String(uploadsMap.get('Content-Security-Policy') || '').includes("frame-ancestors 'self'") ||
+        uploadsMap.get('X-Frame-Options') !== 'SAMEORIGIN'
+      ) {
+        throw new Error('vercel.json security headers configuration failed validation');
+      }
+
+      const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+      if (
+        indexHtml.includes('fonts.googleapis.com') ||
+        indexHtml.includes('fonts.gstatic.com')
+      ) {
+        throw new Error('index.html must not reference Google Fonts; fonts must be self-hosted');
+      }
+      console.log('  6.7 Security headers, SVG attachment hardening, and self-hosted fonts verified.');
     } finally {
       if (prevProd2 === undefined) delete process.env.ENFORCE_PROD_AUTH;
       else process.env.ENFORCE_PROD_AUTH = prevProd2;

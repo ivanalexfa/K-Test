@@ -186,6 +186,37 @@ function getMimeTypeByExtension(filename: string): string {
   return map[ext] || 'application/octet-stream';
 }
 
+function isInlinePreviewableMime(mime: string): boolean {
+  const normalized = mime.split(';')[0].trim().toLowerCase();
+  return (
+    normalized === 'application/pdf' ||
+    (normalized.startsWith('image/') && normalized !== 'image/svg+xml')
+  );
+}
+
+function applyApiSecurityHeaders(
+  res: ApiResponse,
+  pathname: string,
+  prodEnforced: boolean
+): void {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (prodEnforced) {
+    res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains');
+  }
+  if (pathname.startsWith('/api/uploads/')) {
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'none'; img-src 'self'; object-src 'self'; frame-ancestors 'self'"
+    );
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  } else {
+    res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+    res.setHeader('X-Frame-Options', 'DENY');
+  }
+}
+
 interface AuthRequestBody {
   name?: string;
   email?: string;
@@ -310,8 +341,9 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
   const method = (req.method || 'GET').toUpperCase();
   const prodEnforced = isProdAuthEnforced();
 
-  // Inject strict CORS headers only for allowlisted origins
+  // Inject API security headers and strict CORS headers only for allowlisted origins
   if (typeof res.setHeader === 'function') {
+    applyApiSecurityHeaders(res, pathname, prodEnforced);
     const requestOrigin = normalizeOrigin(getHeaderString(req, 'origin'));
     if (requestOrigin) {
       res.setHeader('Vary', 'Origin');
@@ -525,8 +557,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         res.statusCode = 200;
         res.setHeader('Content-Type', mime);
         res.setHeader('Content-Length', stat.size);
-        const isInlinePreviewable =
-          mime === 'application/pdf' || mime.startsWith('image/');
+        const isInlinePreviewable = isInlinePreviewableMime(mime);
         res.setHeader(
           'Content-Disposition',
           `${isInlinePreviewable ? 'inline' : 'attachment'}; filename="${encodeURIComponent(
@@ -550,8 +581,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
       res.statusCode = 200;
       res.setHeader('Content-Type', mime);
       res.setHeader('Content-Length', dbFile.buffer.length);
-      const isInlinePreviewable =
-        mime === 'application/pdf' || mime.startsWith('image/');
+      const isInlinePreviewable = isInlinePreviewableMime(mime);
       res.setHeader(
         'Content-Disposition',
         `${isInlinePreviewable ? 'inline' : 'attachment'}; filename="${encodeURIComponent(
