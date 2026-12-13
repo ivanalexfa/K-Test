@@ -167,6 +167,6 @@ Amarillo y verde no llevan texto blanco (no llegan a AA); Key usa texto negro so
 - Login único con el portal de admisiones de Key: requiere a TI de Key.
 - Fotos oficiales y el visto bueno de Key para usar su logo, textos y fotos (el logo en vector ya se tomó del sitio).
 - `SPEC.md` describe otro stack (React 19, Supabase, Zustand, Recharts): hay que actualizarlo.
-- `data/paa_platform.sqlite` está en git y cambia al usar la app en local.
+- ~~`data/paa_platform.sqlite` está en git~~: sale del repo en #69 (ADR general/0015).
 - Lint del backend (`server/`, `scripts/`) y los `any` que quedan en `src/`.
 - Ya no se pide el ciclo de admisión al estudiante: los filtros por ciclo del portal del docente verán vacíos a los estudiantes nuevos. ¿Se quita el filtro o el ciclo sale de otro lado (portal de admisiones)?

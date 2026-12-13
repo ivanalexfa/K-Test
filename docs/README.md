@@ -44,6 +44,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0010](general/decisiones/0010-modo-oscuro.md) | Modo oscuro con apariencia Claro, Oscuro y Automático | Aceptada |
 | [0011](general/decisiones/0011-endurecimiento-api-seguridad.md) | Endurecimiento de la API: contraseñas, CORS, límite de peticiones y pruebas | Aceptada |
 | [0012](general/decisiones/0012-encabezados-ci-y-auditoria-seguridad.md) | Encabezados HTTP de seguridad, fuentes locales, CI y auditoría | Aceptada |
+| [0015](general/decisiones/0015-base-local-fuera-del-repo.md) | La base de datos local no va al repositorio | Aceptada |
 
 ### Marca
 
