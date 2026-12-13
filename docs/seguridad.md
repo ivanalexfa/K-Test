@@ -6,13 +6,13 @@ Estado de seguridad previo a la apertura a aspirantes (**#40**), cubriendo los c
 
 | Issue | Control | Implementación | Verificación |
 | :--- | :--- | :--- | :--- |
-| **#31** | Sin contraseñas en texto plano ni login local | Migración `v2_clear_passwords` en `server/database.ts`, `DEFAULT ''`, `POST /api/auth/login` y `/api/auth/register` responden `403 LOCAL_AUTH_DISABLED` en todos los entornos ([ADR 0009](general/decisiones/0009-endurecimiento-api-seguridad.md)) | `scripts/test-api.mjs` (5.2b, 6.1) |
+| **#31** | Sin contraseñas en texto plano ni login local | Migración `v2_clear_passwords` en `server/database.ts`, `DEFAULT ''`, `POST /api/auth/login` y `/api/auth/register` responden `403 LOCAL_AUTH_DISABLED` en todos los entornos ([ADR 0011](general/decisiones/0011-endurecimiento-api-seguridad.md)) | `scripts/test-api.mjs` (5.2b, 6.1) |
 | **#32** | Lista blanca CORS estricta | `getAllowedOrigins` en `server/apiPlugin.ts` (`ALLOWED_ORIGINS`, `VITE_SITIO_URL`, `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL` y localhost solo sin producción forzada) | `scripts/test-api.mjs` (6.2) |
 | **#33** | Encabezados HTTP de seguridad y CSP | `vercel.json` (`headers` en `/(.*)` y `/api/uploads/(.*)`) + `applyApiSecurityHeaders` en `server/apiPlugin.ts`; adjuntos `image/svg+xml` forzados a `Content-Disposition: attachment` | `scripts/test-api.mjs` (6.7) y `e2e/seguridad.spec.ts` |
 | **#34** | Límite de peticiones (rate limiting) | Tabla `rate_limits` y `consumeRateLimit` atómico en SQLite/Turso (`10/min/IP` en auth, `30/min/usuario` en escrituras, `10/min/usuario` en adjuntos base64 → `429` + `Retry-After`) | `scripts/test-api.mjs` (6.3a, 6.3b) |
 | **#35** | Seguridad en CI y dependencias | Job `seguridad` en `.github/workflows/verificar.yml` (`npm audit --audit-level=high` + Gitleaks `v8.30.1`), `.gitleaks.toml`, `.github/dependabot.yml` y checklist en `.github/pull_request_template.md` | Workflow `Verificar` en cada PR |
 | **#36** | Lecturas protegidas, IDOR y XSS | `requireAuth()` en `GET /api/materials` y `GET /api/uploads/:filename` en producción; pruebas de IDOR, cookies expiradas/manipuladas y escape `<script>` en KaTeX | `scripts/test-api.mjs` (5.3–5.8, 6.4–6.6) y `LatexRenderer.test.tsx` |
-| **#40** | Fuentes locales, dependencias y auditoría | Fuentes `Albert Sans` y `JetBrains Mono` servidas localmente vía `@fontsource/*` sin llamadas a Google Fonts; actualización de `vite` y `vitest` (`0` fallas altas/críticas); documentación en este archivo y [ADR 0010](general/decisiones/0010-encabezados-ci-y-auditoria-seguridad.md) | `e2e/seguridad.spec.ts`, `npm audit --audit-level=high` y `npm run build` |
+| **#40** | Fuentes locales, dependencias y auditoría | Fuentes `Albert Sans` y `JetBrains Mono` servidas localmente vía `@fontsource/*` sin llamadas a Google Fonts; actualización de `vite` y `vitest` (`0` fallas altas/críticas); documentación en este archivo y [ADR 0016](general/decisiones/0016-encabezados-ci-y-auditoria-seguridad.md) | `e2e/seguridad.spec.ts`, `npm audit --audit-level=high` y `npm run build` |
 
 ## 2. Revisión de `server/`, `api/` y `src/services/`
 

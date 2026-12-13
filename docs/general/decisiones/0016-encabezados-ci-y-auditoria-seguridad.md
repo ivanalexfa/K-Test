@@ -1,4 +1,4 @@
-# 0010 · Encabezados HTTP de seguridad, fuentes locales, CI y auditoría
+# 0016 · Encabezados HTTP de seguridad, fuentes locales, CI y auditoría
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-12
@@ -7,7 +7,7 @@
 
 ## Contexto
 
-Con el endurecimiento de la API ya integrado ([#31, #32, #34, #36](0009-endurecimiento-api-seguridad.md)), faltaba proteger la capa de entrega en Vercel (**#33**), automatizar la detección de vulnerabilidades y secretos en cada PR (**#35**), eliminar peticiones externas innecesarias de tipografía y cerrar la auditoría previa al lanzamiento (**#40**).
+Con el endurecimiento de la API ya integrado ([#31, #32, #34, #36](0011-endurecimiento-api-seguridad.md)), faltaba proteger la capa de entrega en Vercel (**#33**), automatizar la detección de vulnerabilidades y secretos en cada PR (**#35**), eliminar peticiones externas innecesarias de tipografía y cerrar la auditoría previa al lanzamiento (**#40**).
 
 En concreto:
 1. `vercel.json` no emitía `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy` ni `Permissions-Policy`.

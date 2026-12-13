@@ -27,7 +27,7 @@ Para repetir la revisión: `npm ls --omit=dev --all` y el campo `license` de cad
 
 | Qué | Licencia | Nota |
 | :--- | :--- | :--- |
-| Albert Sans y JetBrains Mono | SIL Open Font License 1.1 | Vienen en `@fontsource/*` y se sirven desde K-Test (ADR general/0010, encabezados): ningún tercero recibe la IP de quien visita |
+| Albert Sans y JetBrains Mono | SIL Open Font License 1.1 | Vienen en `@fontsource/*` y se sirven desde K-Test (ADR general/0016): ningún tercero recibe la IP de quien visita |
 | Fuentes de KaTeX | SIL Open Font License 1.1 | Vienen con `katex` |
 | Mapa del Complejo FEPADE (`public/brand/mapa-fepade.webp`) | Datos de OpenStreetMap, ODbL | Lleva el crédito «© Colaboradores de OpenStreetMap» con enlace a su licencia |
 | Skills de terceros (`.claude/skills/`) | La de cada carpeta (`LICENSE` y `ORIGEN.md`) | No forman parte de la app |
