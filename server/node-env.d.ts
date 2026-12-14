@@ -72,3 +72,8 @@ declare module 'node:http' {
     end(chunk?: string | Uint8Array): void;
   }
 }
+
+declare module 'node:zlib' {
+  export function deflateRawSync(buf: Uint8Array): Buffer;
+  export function inflateRawSync(buf: Uint8Array): Buffer;
+}

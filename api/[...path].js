@@ -5460,6 +5460,396 @@ async function purgeExpiredStudents(ahora = /* @__PURE__ */ new Date()) {
   return vencidos.length;
 }
 
+// src/estado/puntaje.ts
+var NIVELES = [
+  { id: "emergente", nombre: "Emergente", desde: 400, hasta: 799 },
+  { id: "desarrollo", nombre: "En desarrollo", desde: 800, hasta: 1099 },
+  { id: "satisfactorio", nombre: "Satisfactorio", desde: 1100, hasta: 1299 },
+  { id: "competente", nombre: "Competente", desde: 1300, hasta: 1600 }
+];
+var PUNTAJE_MAXIMO = 1600;
+function escalaArea(correctas, total) {
+  if (total <= 0) return 200;
+  return Math.round(200 + correctas / total * 600);
+}
+function nivelDe(puntaje) {
+  return NIVELES.find((n) => puntaje <= n.hasta) ?? NIVELES[NIVELES.length - 1];
+}
+function puntajeDeIntento(intento) {
+  if (intento.mode === "simulacro") return { puntaje: intento.scaledScore, estimado: false };
+  return { puntaje: Math.min(PUNTAJE_MAXIMO, intento.scaledScore * 2), estimado: true };
+}
+var contestadas = (respuestas) => Object.values(respuestas ?? {}).filter((r) => r !== void 0 && r !== null && String(r).trim() !== "").length;
+var NIVEL_NINGUNO = "A\xFAn sin nivel";
+function nombreNivelDeIntento(intento) {
+  if (contestadas(intento.answers) === 0) return NIVEL_NINGUNO;
+  return nivelDe(puntajeDeIntento(intento).puntaje).nombre;
+}
+
+// server/xlsx.ts
+import { deflateRawSync } from "node:zlib";
+var textEncoder = new TextEncoder();
+var CRC32_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) {
+      c = (c & 1) !== 0 ? 3988292384 ^ c >>> 1 : c >>> 1;
+    }
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+function crc32(bytes) {
+  let crc = 4294967295;
+  for (let i = 0; i < bytes.length; i++) {
+    crc = CRC32_TABLE[(crc ^ bytes[i]) & 255] ^ crc >>> 8;
+  }
+  return (crc ^ 4294967295) >>> 0;
+}
+function getDosTimestamp(date) {
+  const year = Math.max(1980, date.getFullYear());
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  const hours = date.getHours();
+  const minutes = date.getMinutes();
+  const seconds = Math.floor(date.getSeconds() / 2);
+  const dosTime = (hours & 31) << 11 | (minutes & 63) << 5 | seconds & 31;
+  const dosDate = (year - 1980 & 127) << 9 | (month & 15) << 5 | day & 31;
+  return { dosTime, dosDate };
+}
+function buildZipBuffer(entries) {
+  const { dosTime, dosDate } = getDosTimestamp(/* @__PURE__ */ new Date());
+  const localChunks = [];
+  const centralChunks = [];
+  let offset = 0;
+  for (const entry of entries) {
+    const nameBytes = textEncoder.encode(entry.name);
+    const rawBytes = textEncoder.encode(entry.content);
+    const compressedBytes = deflateRawSync(rawBytes);
+    const checksum = crc32(rawBytes);
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(localHeader.buffer);
+    lv.setUint32(0, 67324752, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 2048, true);
+    lv.setUint16(8, 8, true);
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, checksum, true);
+    lv.setUint32(18, compressedBytes.length, true);
+    lv.setUint32(22, rawBytes.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    localHeader.set(nameBytes, 30);
+    localChunks.push(localHeader, compressedBytes);
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(centralHeader.buffer);
+    cv.setUint32(0, 33639248, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 2048, true);
+    cv.setUint16(10, 8, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, checksum, true);
+    cv.setUint32(20, compressedBytes.length, true);
+    cv.setUint32(24, rawBytes.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    centralHeader.set(nameBytes, 46);
+    centralChunks.push(centralHeader);
+    offset += localHeader.length + compressedBytes.length;
+  }
+  let centralSize = 0;
+  for (const chunk of centralChunks) centralSize += chunk.length;
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 101010256, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+  return Buffer.concat([...localChunks, ...centralChunks, eocd]);
+}
+function stripIllegalXmlChars(value) {
+  let out = "";
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    const valid = code === 9 || code === 10 || code === 13 || code >= 32 && code !== 127;
+    if (valid) out += value[i];
+  }
+  return out;
+}
+function escapeXml(value) {
+  return stripIllegalXmlChars(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+function sanitizeExcelFormula(value) {
+  if (!value) return "";
+  const first = value[0];
+  if (first === "=" || first === "+" || first === "-" || first === "@" || first === "	" || first === "\r") {
+    return `'${value}`;
+  }
+  return value;
+}
+function sanitizeSheetName(raw) {
+  const cleaned = stripIllegalXmlChars(raw).replace(/[\\/*?:[\]]/g, " ").replace(/\s+/g, " ").trim();
+  const sliced = cleaned.slice(0, 31).trim();
+  return sliced || "Datos";
+}
+function toExcelColName(zeroBasedIndex) {
+  let n = zeroBasedIndex + 1;
+  let col = "";
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    col = String.fromCharCode(65 + rem) + col;
+    n = Math.floor((n - 1) / 26);
+  }
+  return col;
+}
+function formatCellXml(ref, value, styleIndex, isDataCell) {
+  if (value === null || value === void 0 || value === "") {
+    return `<c r="${ref}" s="${styleIndex}"/>`;
+  }
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return `<c r="${ref}" s="${styleIndex}" t="n"><v>${value}</v></c>`;
+  }
+  const rawStr = String(value);
+  const safeStr = isDataCell ? sanitizeExcelFormula(rawStr) : rawStr;
+  return `<c r="${ref}" s="${styleIndex}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(
+    safeStr
+  )}</t></is></c>`;
+}
+function computeColumnWidths(columns, rows) {
+  return columns.map((col, colIdx) => {
+    let maxLen = col.header.length;
+    for (const row of rows) {
+      const cell = row[colIdx];
+      if (cell !== null && cell !== void 0) {
+        const len = String(cell).length;
+        if (len > maxLen) maxLen = len;
+      }
+    }
+    const autoWidth = Math.min(48, Math.max(12, maxLen + 4));
+    return col.width ?? autoWidth;
+  });
+}
+function buildWorksheetXml(columns, rows) {
+  const colCount = Math.max(1, columns.length);
+  const lastCol = toExcelColName(colCount - 1);
+  const lastRow = rows.length + 1;
+  const dimensionRef = `A1:${lastCol}${lastRow}`;
+  const widths = computeColumnWidths(columns, rows);
+  const colsXml = widths.map((w, idx) => `<col min="${idx + 1}" max="${idx + 1}" width="${w}" customWidth="1"/>`).join("");
+  const headerCells = columns.map((col, colIdx) => formatCellXml(`${toExcelColName(colIdx)}1`, col.header, 1, false)).join("");
+  const headerRowXml = `<row r="1" ht="24" customHeight="1">${headerCells}</row>`;
+  const bodyRowsXml = rows.map((row, rowOffset) => {
+    const rowNum = rowOffset + 2;
+    const cellsXml = columns.map(
+      (_, colIdx) => formatCellXml(`${toExcelColName(colIdx)}${rowNum}`, row[colIdx], 0, true)
+    ).join("");
+    return `<row r="${rowNum}">${cellsXml}</row>`;
+  }).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="${dimensionRef}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="19"/><cols>${colsXml}</cols><sheetData>${headerRowXml}${bodyRowsXml}</sheetData><autoFilter ref="A1:${lastCol}1"/></worksheet>`;
+}
+var CONTENT_TYPES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+var ROOT_RELS_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+var WORKBOOK_RELS_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+var STYLES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><color rgb="FF111111"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF111111"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF5F7FA"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FF111111"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs></styleSheet>';
+function buildWorkbookXml(sheetName) {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${escapeXml(sanitizeSheetName(sheetName))}" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+}
+function buildXlsxBuffer(options) {
+  return buildZipBuffer([
+    { name: "[Content_Types].xml", content: CONTENT_TYPES_XML },
+    { name: "_rels/.rels", content: ROOT_RELS_XML },
+    { name: "xl/workbook.xml", content: buildWorkbookXml(options.sheetName) },
+    { name: "xl/_rels/workbook.xml.rels", content: WORKBOOK_RELS_XML },
+    { name: "xl/styles.xml", content: STYLES_XML },
+    {
+      name: "xl/worksheets/sheet1.xml",
+      content: buildWorksheetXml(options.columns, options.rows)
+    }
+  ]);
+}
+
+// server/exportExcel.ts
+var SV_DATE_PARTS = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/El_Salvador",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23"
+});
+function extractDateParts(date) {
+  const parts = {};
+  for (const part of SV_DATE_PARTS.formatToParts(date)) {
+    if (part.type !== "literal") parts[part.type] = part.value;
+  }
+  return parts;
+}
+function formatDateYmd(iso) {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const p = extractDateParts(date);
+  return `${p.year}-${p.month}-${p.day}`;
+}
+function formatDateTimeYmdHm(iso) {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const p = extractDateParts(date);
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+}
+function exportDateStamp(now = /* @__PURE__ */ new Date()) {
+  const p = extractDateParts(now);
+  return `${p.year}-${p.month}-${p.day}`;
+}
+function matchesLevelFilter(score, nivel) {
+  if (!nivel || nivel === "all") return true;
+  if (score === null) return nivel === "sin";
+  return nivelDe(score).id === nivel;
+}
+function buildStudentsWorkbook(users, attempts, filters = {}) {
+  const texto = (filters.q ?? "").trim().toLowerCase();
+  const ciclo = (filters.ciclo ?? "all").trim() || "all";
+  const nivel = (filters.nivel ?? "all").trim() || "all";
+  const attemptsByUser = /* @__PURE__ */ new Map();
+  for (const attempt of attempts) {
+    const list = attemptsByUser.get(attempt.userId) ?? [];
+    list.push(attempt);
+    attemptsByUser.set(attempt.userId, list);
+  }
+  const summaries = users.filter((u) => u.role === "student").sort((a, b) => a.name.localeCompare(b.name, "es")).map((student) => {
+    const studentAttempts = (attemptsByUser.get(student.id) ?? []).sort(
+      (a, b) => b.completedAt.localeCompare(a.completedAt)
+    );
+    const simulacros = studentAttempts.filter(
+      (a) => a.mode === "simulacro" && contestadas(a.answers) > 0
+    );
+    const latestSimulacro = simulacros[0];
+    const puntaje = latestSimulacro ? latestSimulacro.scaledScore : null;
+    const lectura = latestSimulacro && latestSimulacro.readingTotal ? escalaArea(latestSimulacro.readingCorrect, latestSimulacro.readingTotal) : null;
+    const matematicas = latestSimulacro && latestSimulacro.mathTotal ? escalaArea(latestSimulacro.mathCorrect, latestSimulacro.mathTotal) : null;
+    return {
+      student,
+      attemptsCount: studentAttempts.length,
+      puntaje,
+      lectura,
+      matematicas,
+      lastAttemptAt: studentAttempts[0]?.completedAt ?? null
+    };
+  });
+  const filtered = summaries.filter(({ student, puntaje }) => {
+    if (texto && !student.name.toLowerCase().includes(texto) && !student.email.toLowerCase().includes(texto)) {
+      return false;
+    }
+    if (ciclo !== "all") {
+      const hasCohort = Boolean(student.cohort && student.cohort.trim() !== "");
+      if (ciclo === "sin-ciclo") {
+        if (hasCohort) return false;
+      } else if (student.cohort !== ciclo) {
+        return false;
+      }
+    }
+    return matchesLevelFilter(puntaje, nivel);
+  });
+  const rows = filtered.map(
+    ({ student, attemptsCount, puntaje, lectura, matematicas, lastAttemptAt }) => [
+      student.name,
+      student.email,
+      student.cohort && student.cohort.trim() !== "" ? student.cohort : "Sin ciclo",
+      "Sin definir",
+      puntaje !== null ? puntaje : "Sin simulacro",
+      puntaje !== null ? nivelDe(puntaje).nombre : "Sin simulacro",
+      attemptsCount,
+      lectura !== null ? lectura : "Sin dato",
+      matematicas !== null ? matematicas : "Sin dato",
+      lastAttemptAt ? formatDateYmd(lastAttemptAt) : "Sin pruebas"
+    ]
+  );
+  return buildXlsxBuffer({
+    sheetName: "Estudiantes",
+    columns: [
+      { header: "Nombre", width: 28 },
+      { header: "Correo", width: 34 },
+      { header: "Ciclo", width: 18 },
+      { header: "Carrera", width: 16 },
+      { header: "\xDAltimo puntaje", width: 16 },
+      { header: "Nivel", width: 16 },
+      { header: "N\xFAmero de intentos", width: 20 },
+      { header: "Lectura y Redacci\xF3n", width: 20 },
+      { header: "Matem\xE1ticas", width: 15 },
+      { header: "\xDAltima actividad", width: 18 }
+    ],
+    rows
+  });
+}
+function buildAttemptsWorkbook(attempts, filters = {}) {
+  const texto = (filters.q ?? "").trim().toLowerCase();
+  const prueba = (filters.prueba ?? "all").trim() || "all";
+  const nivel = (filters.nivel ?? "all").trim() || "all";
+  const ordered = [...attempts].sort(
+    (a, b) => b.completedAt.localeCompare(a.completedAt)
+  );
+  const filtered = ordered.filter((a) => {
+    if (texto && !a.userName.toLowerCase().includes(texto) && !a.userEmail.toLowerCase().includes(texto)) {
+      return false;
+    }
+    if (prueba.startsWith("code:")) {
+      if (!a.modeTitle.startsWith(prueba.slice(5))) return false;
+    } else if (prueba !== "all" && a.mode !== prueba) {
+      return false;
+    }
+    const levelScore = contestadas(a.answers) === 0 ? null : puntajeDeIntento(a).puntaje;
+    return matchesLevelFilter(levelScore, nivel);
+  });
+  const rows = filtered.map((a) => {
+    const answered = contestadas(a.answers);
+    const tipo = a.mode === "simulacro" ? "Simulacro completo" : "Sprint";
+    const scoreCell = a.mode !== "simulacro" ? "Solo en simulacro" : answered > 0 ? a.scaledScore : "Sin respuestas";
+    return [
+      a.userName,
+      a.userEmail,
+      a.userCohort && a.userCohort.trim() !== "" ? a.userCohort : "Sin ciclo",
+      a.modeTitle,
+      tipo,
+      formatDateTimeYmdHm(a.completedAt),
+      `${a.totalCorrect}/${a.totalQuestions}`,
+      scoreCell,
+      nombreNivelDeIntento(a),
+      Math.round(a.durationSeconds / 60 * 10) / 10
+    ];
+  });
+  return buildXlsxBuffer({
+    sheetName: "Intentos",
+    columns: [
+      { header: "Estudiante", width: 28 },
+      { header: "Correo", width: 34 },
+      { header: "Ciclo", width: 18 },
+      { header: "Prueba", width: 34 },
+      { header: "Tipo", width: 20 },
+      { header: "Fecha", width: 18 },
+      { header: "Correctas", width: 14 },
+      { header: "Puntaje", width: 18 },
+      { header: "Nivel", width: 18 },
+      { header: "Duraci\xF3n (min)", width: 16 }
+    ],
+    rows
+  });
+}
+
 // server/apiPlugin.ts
 function createApiError(message, statusCode, code) {
   const err = new Error(message);
@@ -5536,6 +5926,24 @@ function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.end(JSON.stringify(payload));
+}
+function sendExcelBuffer(res, filename, buffer) {
+  if (res.writableEnded) return;
+  res.statusCode = 200;
+  res.setHeader(
+    "Content-Type",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  );
+  res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+  res.setHeader("Content-Length", buffer.length);
+  res.setHeader("Cache-Control", "no-store");
+  res.end(buffer);
+}
+function getQueryParam(req, urlObj, key) {
+  const raw = req.query?.[key];
+  if (typeof raw === "string") return raw;
+  if (Array.isArray(raw) && typeof raw[0] === "string") return raw[0];
+  return urlObj.searchParams.get(key) || "";
 }
 function getHeaderString(req, key) {
   const val = req.headers?.[key];
@@ -5767,6 +6175,39 @@ async function handleApiRequest(req, res) {
       const datos = await exportUserData(session.userId);
       if (datos) res.setHeader("Cache-Control", "no-store");
       sendJson(res, datos ? 200 : 404, datos ?? { error: "Usuario no encontrado." });
+      return true;
+    }
+    if (method === "GET" && (pathname === "/api/export/students" || pathname === "/api/export/attempts")) {
+      if (!session) {
+        sendJson(res, 401, { error: "Sesi\xF3n requerida.", code: "UNAUTHENTICATED" });
+        return true;
+      }
+      if (session.role !== "teacher") {
+        sendJson(res, 403, {
+          error: "Solo los docentes pueden exportar datos de estudiantes e intentos.",
+          code: "FORBIDDEN_ROLE"
+        });
+        return true;
+      }
+      if (await enforceRateLimit("read:export", session.userId, 20, 6e4)) return true;
+      const stamp = exportDateStamp();
+      if (pathname === "/api/export/students") {
+        const [users, attempts2] = await Promise.all([getAllUsers(), getAllTestAttempts()]);
+        const buffer2 = buildStudentsWorkbook(users, attempts2, {
+          q: getQueryParam(req, urlObj, "q"),
+          ciclo: getQueryParam(req, urlObj, "ciclo"),
+          nivel: getQueryParam(req, urlObj, "nivel")
+        });
+        sendExcelBuffer(res, `ktest-estudiantes-${stamp}.xlsx`, buffer2);
+        return true;
+      }
+      const attempts = await getAllTestAttempts();
+      const buffer = buildAttemptsWorkbook(attempts, {
+        q: getQueryParam(req, urlObj, "q"),
+        prueba: getQueryParam(req, urlObj, "prueba"),
+        nivel: getQueryParam(req, urlObj, "nivel")
+      });
+      sendExcelBuffer(res, `ktest-intentos-${stamp}.xlsx`, buffer);
       return true;
     }
     if (pathname === "/api/me" && method === "DELETE") {
