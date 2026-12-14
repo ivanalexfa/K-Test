@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 366" width="640" height="366" font-family="Arial, Helvetica, sans-serif" fill="#000">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <text x="320" y="26" font-size="16" font-weight="bold" text-anchor="middle">Temperaturas de referencia y límites de la ameba de fuego</text>
+  <text x="24" y="56" font-size="15">Umbral para considerar termófilo a un organismo</text>
+  <rect x="24" y="64" width="370.3" height="26" fill="#c8c8c8" stroke="#000" stroke-width="1"/>
+  <text x="400.3" y="82" font-size="15">45 °C</text>
+  <text x="24" y="118" font-size="15">Récord de hongos y algas rojas</text>
+  <rect x="24" y="126" width="493.7" height="26" fill="#c8c8c8" stroke="#000" stroke-width="1"/>
+  <text x="523.7" y="144" font-size="15">60 °C</text>
+  <text x="24" y="180" font-size="15">Ameba de fuego: se reproduce hasta</text>
+  <rect x="24" y="188" width="518.4" height="26" fill="#c8c8c8" stroke="#000" stroke-width="1"/>
+  <text x="548.4" y="206" font-size="15">63 °C</text>
+  <text x="24" y="242" font-size="15">Ameba de fuego: se mantiene activa hasta</text>
+  <rect x="24" y="250" width="526.6" height="26" fill="#c8c8c8" stroke="#000" stroke-width="1"/>
+  <text x="556.6" y="268" font-size="15">64 °C</text>
+  <line x1="24" y1="304" x2="600" y2="304" stroke="#000"/>
+  <line x1="24.0" y1="304" x2="24.0" y2="310" stroke="#000"/><text x="24.0" y="326" font-size="13" text-anchor="middle">0</text>
+  <line x1="106.3" y1="304" x2="106.3" y2="310" stroke="#000"/><text x="106.3" y="326" font-size="13" text-anchor="middle">10</text>
+  <line x1="188.6" y1="304" x2="188.6" y2="310" stroke="#000"/><text x="188.6" y="326" font-size="13" text-anchor="middle">20</text>
+  <line x1="270.9" y1="304" x2="270.9" y2="310" stroke="#000"/><text x="270.9" y="326" font-size="13" text-anchor="middle">30</text>
+  <line x1="353.1" y1="304" x2="353.1" y2="310" stroke="#000"/><text x="353.1" y="326" font-size="13" text-anchor="middle">40</text>
+  <line x1="435.4" y1="304" x2="435.4" y2="310" stroke="#000"/><text x="435.4" y="326" font-size="13" text-anchor="middle">50</text>
+  <line x1="517.7" y1="304" x2="517.7" y2="310" stroke="#000"/><text x="517.7" y="326" font-size="13" text-anchor="middle">60</text>
+  <line x1="600.0" y1="304" x2="600.0" y2="310" stroke="#000"/><text x="600.0" y="326" font-size="13" text-anchor="middle">70</text>
+  <text x="320" y="356" font-size="13" font-style="italic" text-anchor="middle">Datos tomados del mismo artículo de NASA Ciencia.</text>
+</svg>

@@ -75,8 +75,8 @@ const TEMA_POR_PREGUNTA = (() => {
 })();
 
 /**
- * Agrupa las preguntas respondidas en los intentos del estudiante por bloque temático del catálogo
- * (y «Lectura: narrativa y ensayo» para los pasajes literarios exclusivos del simulacro).
+ * Agrupa las preguntas respondidas en los intentos del estudiante por el sprint al que pertenecen:
+ * tema en Matemáticas, lectura o segmento en Lectura y Redacción (ADR examen/0006).
  */
 export function desglosarPorTema(intentos: TestAttemptRecord[]): DesgloseTema[] {
   const acumulado = new Map<string, { clave: string; tema: string; area: string; respondidas: number; correctas: number }>();
@@ -87,11 +87,11 @@ export function desglosarPorTema(intentos: TestAttemptRecord[]): DesgloseTema[] 
       const pregunta = preguntaDe(qId);
       if (!pregunta) continue;
 
-      const meta =
-        TEMA_POR_PREGUNTA.get(qId) ??
-        (pregunta.parte === 'lectura'
-          ? { clave: 'lectura-literaria', tema: 'Lectura: narrativa y ensayo', area: 'Lectura' }
-          : { clave: pregunta.parte, tema: parteDe(pregunta.parte).titulo, area: parteDe(pregunta.parte).titulo });
+      const meta = TEMA_POR_PREGUNTA.get(qId) ?? {
+        clave: pregunta.parte,
+        tema: parteDe(pregunta.parte).titulo,
+        area: parteDe(pregunta.parte).titulo,
+      };
 
       const actual = acumulado.get(meta.clave) ?? { ...meta, respondidas: 0, correctas: 0 };
       actual.respondidas += 1;

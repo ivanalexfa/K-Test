@@ -282,6 +282,12 @@ const PreguntaResuelta: React.FC<{ pregunta: PreguntaPaa; respuesta?: string }> 
             })}
           </div>
         )}
+        {q.retroalimentacion && (
+          <div className="border-l-2 border-key-azul bg-key-gris-claro px-4 py-3.5">
+            <p className="text-sm font-semibold text-key-tinta mb-1.5">Explicación</p>
+            <TextoPaa texto={q.retroalimentacion} className="text-sm leading-relaxed text-key-texto" />
+          </div>
+        )}
       </div>
     </article>
   );

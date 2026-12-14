@@ -27,6 +27,8 @@ K-test es la plataforma de práctica de la PAA (College Board) para los admitido
 | `impeccable` | Auditoría y crítica de diseño: tipografía, espaciado, accesibilidad y lo que delata una web hecha con IA (copia fija, sin sus scripts; no correr `init`, `document` ni `new-work`) |
 | `vercel-react-view-transitions` | Reglas de transiciones entre pantallas (relación espacial, elemento compartido, dirección al entrar y volver, movimiento reducido). Copia fija: en K-Test se traducen a Motion (React 18), no se usa su API `<ViewTransition>` |
 | `design-taste-frontend` | Criterios de «buen gusto» para revisar páginas (Taste, copia fija, sin sus herramientas ni su hook) |
+| `paa-lectura` | Crear simulacros de Lectura con el formato y la dificultad de la PAA: textos reales verificados, clave y retroalimentación (skill propia de Key) |
+| `paa-redaccion` | Crear simulacros de Redacción (Parte 2) de la PAA con textos reales, clave y retroalimentación (skill propia de Key) |
 
 Las skills de terceros tienen su `ORIGEN.md` con el repo, el commit y lo que se dejó fuera (ADR `general/0008`). Para probar en el navegador, `.mcp.json` trae **Playwright MCP**: Claude Code lo pide aprobar la primera vez que se abre el repo.
 

@@ -1,14 +1,31 @@
 # Cómo cargar o corregir el simulacro
 
-El simulacro sale de la transcripción en Markdown de la Prueba de práctica de la PAA (ADR examen/0003).
+El simulacro tiene dos orígenes:
 
-## Volver a importar
+- **Lectura y Redacción:** las pruebas de Key que crean las skills `paa-lectura` y `paa-redaccion` (ADR examen/0006).
+- **Matemáticas:** la transcripción en Markdown de la Prueba de práctica de la PAA (ADR examen/0003).
+
+## Lectura y Redacción (pruebas de Key)
+
+1. Se genera o corrige la prueba con su skill. El resultado es un `.md` con los textos, los ejercicios, la clave y la retroalimentación.
+2. Se reemplaza el archivo en `docs/examen/simulacro-key/`: `lectura-prueba-completa-1.md` o `redaccion-prueba-2.md`. Si se usan otros nombres, se pasan las rutas al importador.
+3. Se importa:
+
+```bash
+npm run importar-simulacro-key
+```
+
+El script cambia solo Lectura y Redacción en `src/data/simulacroPaa.json`. Se detiene si falta una clave, una opción o una retroalimentación, o si la numeración salta. Dibuja en SVG la gráfica de la lectura que la tenga.
+
+Si una prueba nueva cambia sus lecturas o sus segmentos, también hay que actualizar sus sprints en `src/data/sprintsCatalog.ts`: uno por lectura o segmento. Para una versión nueva de la prueba, se sube el prefijo (`key1` → `key2`) en el importador y en el catálogo, y así los intentos viejos quedan como «versión anterior».
+
+## Matemáticas (Prueba de práctica)
 
 ```bash
 node scripts/importar-simulacro.mjs "ruta/a/prueba_de_practica_paa.md"
 ```
 
-El script escribe `src/data/simulacroPaa.json` y dice cuántas preguntas encontró por parte. Después:
+El script escribe `src/data/simulacroPaa.json` completo, con las tres partes del folleto. Por eso, después hay que volver a correr `npm run importar-simulacro-key` para que Lectura y Redacción sigan siendo las de Key. Luego:
 
 ```bash
 npm run test:web

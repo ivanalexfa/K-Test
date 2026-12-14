@@ -1,0 +1,742 @@
+[
+ {
+  "n": 1,
+  "lect": "L1",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “saetas” (línea 8) se puede sustituir por",
+  "opts": [
+   "manecillas.",
+   "rayos.",
+   "chispas.",
+   "señales."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    8,
+    "saetas"
+   ]
+  ]
+ },
+ {
+  "n": 2,
+  "lect": "L1",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “ronzal” (línea 36) se refiere a",
+  "opts": [
+   "látigo.",
+   "freno.",
+   "cuerda.",
+   "silla."
+  ],
+  "key": "C",
+  "refs": [
+   [
+    36,
+    "ronzal"
+   ]
+  ]
+ },
+ {
+  "n": 3,
+  "lect": "L1",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “cenagosa” (línea 59) se puede sustituir por",
+  "opts": [
+   "fangosa.",
+   "salobre.",
+   "tibia.",
+   "escasa."
+  ],
+  "key": "A",
+  "refs": [
+   [
+    59,
+    "cenagosa"
+   ]
+  ]
+ },
+ {
+  "n": 4,
+  "lect": "L1",
+  "cat": "Ideas",
+  "stem": "¿Cuál de las siguientes opciones resume MEJOR la lectura?",
+  "opts": [
+   "La lucha de un caballo por adaptarse a la luz",
+   "El trabajo de un caballo en las galerías de una mina",
+   "El abandono de un caballo viejo fuera de la mina",
+   "La búsqueda de agua de un caballo en la llanura"
+  ],
+  "key": "C",
+  "refs": []
+ },
+ {
+  "n": 5,
+  "lect": "L1",
+  "cat": "AII",
+  "stem": "Según la lectura, se puede INFERIR que la luz del sol cegaba al caballo porque",
+  "opts": [
+   "una enfermedad le había dañado la vista hacía tiempo.",
+   "había pasado mucho tiempo en la penumbra de la mina.",
+   "el humo de la mina enturbiaba el aire de la superficie.",
+   "las moscas que lo acosaban le impedían abrir los ojos."
+  ],
+  "key": "B",
+  "refs": []
+ },
+ {
+  "n": 6,
+  "lect": "L1",
+  "cat": "AII",
+  "stem": "De la lectura se puede INFERIR que, ya en la superficie, el caballo",
+  "opts": [
+   "se tranquilizaba al sentir por fin el aire libre.",
+   "reconocía poco a poco los objetos que lo rodeaban.",
+   "se orientaba gracias al olfato entre los obstáculos.",
+   "conservaba los hábitos que adquirió en las galerías."
+  ],
+  "key": "D",
+  "refs": []
+ },
+ {
+  "n": 7,
+  "lect": "L1",
+  "cat": "Evid",
+  "stem": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
+  "opts": [
+   "Líneas 5-8 (“Deslumbrado... delanteras”)",
+   "Líneas 16-18 (“Pareció sorprendido... de inquietud”)",
+   "Líneas 22-24 (“Al andar... de arrastre”)",
+   "Líneas 33-36 (“Su estadía... del ronzal”)"
+  ],
+  "key": "C",
+  "refs": []
+ },
+ {
+  "n": 8,
+  "lect": "L1",
+  "cat": "Lit",
+  "stem": "En la lectura, la expresión “como un ciego que ha perdido su lazarillo” (líneas 21-22) es un ejemplo de",
+  "opts": [
+   "metáfora.",
+   "símil.",
+   "hipérbole.",
+   "personificación."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    22,
+    "lazarillo"
+   ]
+  ]
+ },
+ {
+  "n": 9,
+  "lect": "L1",
+  "cat": "AII",
+  "stem": "En la lectura, la expresión “aquella presa que les deparaba su buena estrella” (líneas 46-47) se refiere a que los buitres",
+  "opts": [
+   "veían al caballo como un regalo de la suerte.",
+   "consideraban al caballo una presa difícil de alcanzar.",
+   "atacaban a los animales que ya habían muerto.",
+   "temían acercarse a un animal que seguía vivo."
+  ],
+  "key": "A",
+  "refs": [
+   [
+    47,
+    "buena estrella"
+   ]
+  ]
+ },
+ {
+  "n": 10,
+  "lect": "L1",
+  "cat": "Ideas",
+  "stem": "Según la lectura, el conductor le dio una palmada al caballo en el anca para que",
+  "opts": [
+   "se detuviera al borde de la hondonada.",
+   "buscara el camino de regreso a la mina.",
+   "bebiera el agua de la hondonada.",
+   "siguiera su camino sin el conductor."
+  ],
+  "key": "D",
+  "refs": [
+   [
+    50,
+    "anca"
+   ]
+  ]
+ },
+ {
+  "n": 11,
+  "lect": "L1",
+  "cat": "Ideas",
+  "stem": "Según la lectura, durante el estío la hondonada",
+  "opts": [
+   "conservaba la capa de agua de las lluvias.",
+   "tenía vegetación verde y abundante.",
+   "retenía un poco de humedad en el fondo.",
+   "ofrecía charcas a los animales más ágiles."
+  ],
+  "key": "C",
+  "refs": [
+   [
+    54,
+    "lluvias"
+   ]
+  ]
+ },
+ {
+  "n": 12,
+  "lect": "L2",
+  "cat": "Ideas",
+  "stem": "De acuerdo con la lectura, el magma es",
+  "opts": [
+   "roca derretida del interior terrestre.",
+   "gas que sube desde la corteza terrestre.",
+   "ceniza que expulsan los volcanes activos.",
+   "lava que se enfría en la superficie."
+  ],
+  "key": "A",
+  "refs": [
+   [
+    7,
+    "magma"
+   ]
+  ]
+ },
+ {
+  "n": 13,
+  "lect": "L2",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “frondosos” (línea 10) se refiere a",
+  "opts": [
+   "muy altos.",
+   "cubiertos de flores.",
+   "abundantes en hojas.",
+   "de tronco grueso."
+  ],
+  "key": "C",
+  "refs": [
+   [
+    10,
+    "frondosos"
+   ]
+  ]
+ },
+ {
+  "n": 14,
+  "lect": "L2",
+  "cat": "Vocab",
+  "stem": "En la lectura, la expresión “instrumentos aerotransportados” (líneas 12-13) se refiere a",
+  "opts": [
+   "satélites que giran alrededor de la Tierra.",
+   "aparatos de medición que viajan en aeronaves.",
+   "sensores instalados en las laderas de los volcanes.",
+   "equipos que miden la calidad del aire."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    13,
+    "aerotransportados"
+   ]
+  ]
+ },
+ {
+  "n": 15,
+  "lect": "L2",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “susceptibles” (línea 17) se puede sustituir por",
+  "opts": [
+   "cercanas.",
+   "ajenas.",
+   "habituadas.",
+   "expuestas."
+  ],
+  "key": "D",
+  "refs": [
+   [
+    17,
+    "susceptibles"
+   ]
+  ]
+ },
+ {
+  "n": 16,
+  "lect": "L2",
+  "cat": "Ideas",
+  "stem": "Según la lectura, ¿qué peligros enfrentan quienes viven lejos de una erupción?",
+  "opts": [
+   "La expulsión de rocas y la caída de polvo",
+   "Las oleadas de gases calientes y los tsunamis",
+   "Los derrumbes de terreno y la caída de ceniza",
+   "Los deslizamientos de tierra y los gases tóxicos"
+  ],
+  "key": "C",
+  "refs": []
+ },
+ {
+  "n": 17,
+  "lect": "L2",
+  "cat": "AII",
+  "stem": "De la lectura se puede INFERIR que detectar desde el espacio el cambio en los árboles",
+  "opts": [
+   "permitiría impedir que un volcán entre en erupción.",
+   "serviría para alertar a tiempo a la población.",
+   "reemplazaría la vigilancia de los volcanes desde tierra.",
+   "revelaría la cantidad de magma de cada volcán."
+  ],
+  "key": "B",
+  "refs": []
+ },
+ {
+  "n": 18,
+  "lect": "L2",
+  "cat": "Evid",
+  "stem": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
+  "opts": [
+   "Líneas 1-4 (“Los científicos... erupción”)",
+   "Líneas 9-10 (“Los árboles... frondosos”)",
+   "Líneas 16-18 (“El diez por ciento... volcanes”)",
+   "Líneas 24-27 (“No hay forma... seguridad pública”)"
+  ],
+  "key": "D",
+  "refs": []
+ },
+ {
+  "n": 19,
+  "lect": "L3",
+  "cat": "Ideas",
+  "stem": "Según la lectura, las altas temperaturas son un problema para las células complejas porque",
+  "opts": [
+   "pueden dañar partes vitales de la célula.",
+   "alteran el pH del agua en que viven.",
+   "aceleran su reproducción por división.",
+   "les impiden desplazarse en busca de alimento."
+  ],
+  "key": "A",
+  "refs": []
+ },
+ {
+  "n": 20,
+  "lect": "L3",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “previo” (línea 20) se puede sustituir por",
+  "opts": [
+   "provisional.",
+   "posterior.",
+   "anterior.",
+   "oficial."
+  ],
+  "key": "C",
+  "refs": [
+   [
+    20,
+    "previo"
+   ]
+  ]
+ },
+ {
+  "n": 21,
+  "lect": "L3",
+  "cat": "Ideas",
+  "stem": "De acuerdo con la lectura, los eucariotas son organismos",
+  "opts": [
+   "que resisten temperaturas muy altas sin morir.",
+   "con células que poseen un núcleo bien definido.",
+   "que habitan en las aguas termales.",
+   "cuya información genética resiste el calor."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    14,
+    "eucariotas"
+   ]
+  ]
+ },
+ {
+  "n": 22,
+  "lect": "L3",
+  "cat": "Ideas",
+  "stem": "¿Cuál es el propósito principal de la lectura?",
+  "opts": [
+   "Explicar por qué el calor destruye las células complejas",
+   "Describir cómo se estudia la vida en otros planetas",
+   "Comparar la ameba de fuego con hongos y algas rojas",
+   "Informar sobre un organismo complejo resistente al calor"
+  ],
+  "key": "D",
+  "refs": []
+ },
+ {
+  "n": 23,
+  "lect": "L3",
+  "cat": "Cuant",
+  "stem": "Según la gráfica, ¿qué afirmación sobre los límites de la ameba de fuego es correcta?",
+  "opts": [
+   "El de reproducción está 18 grados sobre el umbral termófilo",
+   "El de actividad está 1 grado bajo el récord de los hongos",
+   "El de actividad está 2 grados sobre el de reproducción",
+   "El de reproducción está 19 grados sobre el umbral termófilo"
+  ],
+  "key": "A",
+  "refs": []
+ },
+ {
+  "n": 24,
+  "lect": "L3",
+  "cat": "Cuant",
+  "stem": "Según la gráfica, ¿cuántos grados por encima del récord de hongos y algas rojas está el límite de reproducción de la ameba de fuego?",
+  "opts": [
+   "1 grado",
+   "3 grados",
+   "4 grados",
+   "15 grados"
+  ],
+  "key": "B",
+  "refs": []
+ },
+ {
+  "n": 25,
+  "lect": "L3",
+  "cat": "AII",
+  "stem": "En la lectura predomina un discurso",
+  "opts": [
+   "narrativo.",
+   "expositivo.",
+   "argumentativo.",
+   "descriptivo."
+  ],
+  "key": "B",
+  "refs": []
+ },
+ {
+  "n": 26,
+  "lect": "L4",
+  "cat": "Lit",
+  "stem": "En el texto, la expresión “yo fui el arquitecto de mi propio destino” (verso 5) es un ejemplo de",
+  "opts": [
+   "símil.",
+   "hipérbole.",
+   "metáfora.",
+   "paradoja."
+  ],
+  "key": "C",
+  "refs": [
+   [
+    5,
+    "arquitecto"
+   ]
+  ]
+ },
+ {
+  "n": 27,
+  "lect": "L4",
+  "cat": "Vocab",
+  "stem": "En el texto, la palabra “fallida” (verso 2) se puede sustituir por",
+  "opts": [
+   "frustrada.",
+   "ingenua.",
+   "lejana.",
+   "breve."
+  ],
+  "key": "A",
+  "refs": [
+   [
+    2,
+    "fallida"
+   ]
+  ]
+ },
+ {
+  "n": 28,
+  "lect": "L4",
+  "cat": "AII",
+  "stem": "En el texto, la expresión “cuando planté rosales coseché siempre rosas” (verso 8) se refiere a que el hablante",
+  "opts": [
+   "se dedicó al cultivo de flores durante años.",
+   "recibió de la vida lo mismo que él dio.",
+   "obtuvo más de lo que había esperado.",
+   "fue premiado aunque no lo mereciera."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    8,
+    "rosales"
+   ]
+  ]
+ },
+ {
+  "n": 29,
+  "lect": "L4",
+  "cat": "Vocab",
+  "stem": "En el texto, la palabra “lozanías” (verso 9) se refiere a",
+  "opts": [
+   "alegría.",
+   "ilusión.",
+   "cosecha.",
+   "juventud."
+  ],
+  "key": "D",
+  "refs": [
+   [
+    9,
+    "lozanías"
+   ]
+  ]
+ },
+ {
+  "n": 30,
+  "lect": "L4",
+  "cat": "Ideas",
+  "stem": "El tema principal del texto es",
+  "opts": [
+   "el miedo del hablante a la llegada de la vejez.",
+   "el reclamo a la Vida por las penas sufridas.",
+   "la aceptación serena del hablante ante su vida.",
+   "la nostalgia por un amor perdido en la juventud."
+  ],
+  "key": "C",
+  "refs": []
+ },
+ {
+  "n": 31,
+  "lect": "L4",
+  "cat": "Evid",
+  "stem": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
+  "opts": [
+   "Versos 4-5 (“porque veo... propio destino”)",
+   "Versos 6-7 (“que si extraje... mieles sabrosas”)",
+   "Verso 9 (“Cierto... invierno”)",
+   "Versos 14-15 (“Amé... en paz!”)"
+  ],
+  "key": "D",
+  "refs": []
+ },
+ {
+  "n": 32,
+  "lect": "L4",
+  "cat": "Lit",
+  "stem": "¿De qué está compuesto el texto?",
+  "opts": [
+   "Cuatro estrofas de versos alejandrinos",
+   "Tres estrofas de versos endecasílabos",
+   "Cuatro estrofas de versos octosílabos",
+   "Cinco estrofas de versos alejandrinos"
+  ],
+  "key": "A",
+  "refs": []
+ },
+ {
+  "n": 33,
+  "lect": "L5A",
+  "cat": "Vocab",
+  "stem": "En la lectura A, la palabra “dilatados” (línea 1) se puede sustituir por",
+  "opts": [
+   "aplazados.",
+   "extensos.",
+   "costosos.",
+   "difíciles."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    1,
+    "dilatados"
+   ]
+  ]
+ },
+ {
+  "n": 34,
+  "lect": "L5A",
+  "cat": "Vocab",
+  "stem": "En la lectura A, la palabra “Dómines” (línea 15) se refiere a",
+  "opts": [
+   "maestros pedantes.",
+   "sacerdotes rurales.",
+   "conversadores instruidos.",
+   "inspectores escolares."
+  ],
+  "key": "A",
+  "refs": [
+   [
+    15,
+    "Dómines"
+   ]
+  ]
+ },
+ {
+  "n": 35,
+  "lect": "L5A",
+  "cat": "AII",
+  "stem": "De la lectura A se puede INFERIR que los maestros que propone el autor debían",
+  "opts": [
+   "impartir cursos largos de gramática y literatura.",
+   "enseñar primero a leer y escribir a los campesinos.",
+   "animar a los campesinos a aprender lo útil.",
+   "corregir primero las malas pasiones de los campesinos."
+  ],
+  "key": "C",
+  "refs": []
+ },
+ {
+  "n": 36,
+  "lect": "L5A",
+  "cat": "Evid",
+  "stem": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
+  "opts": [
+   "Líneas 1-3 (“Cursos dilatados... ideas gérmenes”)",
+   "Líneas 7-10 (“porque como el maestro... su interés”)",
+   "Líneas 22-24 (“En suma... maestros misioneros”)",
+   "Líneas 35-37 (“Se pierde... vacíos”)"
+  ],
+  "key": "B",
+  "refs": []
+ },
+ {
+  "n": 37,
+  "lect": "L5A",
+  "cat": "Ideas",
+  "stem": "¿Cuál de las siguientes opciones resume MEJOR la lectura A?",
+  "opts": [
+   "Una defensa de la enseñanza científica a través de los libros",
+   "Una crítica a los campesinos por su ignorancia y sus pasiones",
+   "Un plan para abrir escuelas normales en las ciudades",
+   "Una propuesta de educación práctica y cercana para el campo"
+  ],
+  "key": "D",
+  "refs": []
+ },
+ {
+  "n": 38,
+  "lect": "L5B",
+  "cat": "Ideas",
+  "stem": "¿Cuál de las siguientes opciones NO aparece en la lectura B?",
+  "opts": [
+   "El predominio de la utilidad en la sociedad actual",
+   "Una exhortación a conservar la libertad interior",
+   "Una crítica a la vida dominada por lo material",
+   "Una propuesta para llevar maestros al campo"
+  ],
+  "key": "D",
+  "refs": []
+ },
+ {
+  "n": 39,
+  "lect": "L5B",
+  "cat": "Ideas",
+  "stem": "Según la lectura B, la meditación desinteresada permanece ignorada para muchas personas debido a",
+  "opts": [
+   "la formación recibida o los hábitos adquiridos.",
+   "la falta de tiempo libre por el trabajo.",
+   "el desinterés de quienes cultivan los ideales.",
+   "la pobreza material en que viven."
+  ],
+  "key": "A",
+  "refs": [
+   [
+    56,
+    "educación"
+   ]
+  ]
+ },
+ {
+  "n": 40,
+  "lect": "L5B",
+  "cat": "AII",
+  "stem": "Según la lectura B, se puede INFERIR que el autor considera que el trabajo",
+  "opts": [
+   "es la principal fuente de la libertad interior.",
+   "debe abandonarse para dedicarse a la contemplación.",
+   "ha de ocupar una parte limitada del espíritu.",
+   "tiene valor cuando produce bienes materiales."
+  ],
+  "key": "C",
+  "refs": []
+ },
+ {
+  "n": 41,
+  "lect": "L5B",
+  "cat": "Vocab",
+  "stem": "En la lectura B, la palabra “funestos” (línea 43) se puede sustituir por",
+  "opts": [
+   "previos.",
+   "dañinos.",
+   "lejanos.",
+   "indiferentes."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    43,
+    "funestos"
+   ]
+  ]
+ },
+ {
+  "n": 42,
+  "lect": "L5B",
+  "cat": "Vocab",
+  "stem": "En la lectura B, ¿cuál de las siguientes opciones NO tiene el mismo significado que el de la palabra “oprobiosa” (línea 59)?",
+  "opts": [
+   "vergonzosa.",
+   "deshonrosa.",
+   "humillante.",
+   "dolorosa."
+  ],
+  "key": "D",
+  "refs": [
+   [
+    59,
+    "oprobiosa"
+   ]
+  ]
+ },
+ {
+  "n": 43,
+  "lect": "L5",
+  "cat": "AII",
+  "stem": "A diferencia de la lectura B, la lectura A",
+  "opts": [
+   "propone medidas concretas para reformar la enseñanza.",
+   "rechaza la enseñanza de la ciencia en el campo.",
+   "prefiere los libros a la naturaleza para enseñar.",
+   "defiende la contemplación desinteresada frente al trabajo."
+  ],
+  "key": "A",
+  "refs": []
+ },
+ {
+  "n": 44,
+  "lect": "L5",
+  "cat": "AII",
+  "stem": "En las lecturas A y B, se expresa que la educación",
+  "opts": [
+   "ha de basarse en el contacto con la naturaleza.",
+   "puede encerrar a las personas en una actividad material.",
+   "influye en la manera en que viven las personas.",
+   "determina el valor económico de un pueblo."
+  ],
+  "key": "C",
+  "refs": []
+ },
+ {
+  "n": 45,
+  "lect": "L5",
+  "cat": "AII",
+  "stem": "En las lecturas A y B, se recoge la opinión de",
+  "opts": [
+   "dos autores que defienden la vida del campo.",
+   "dos autores que critican una tendencia de su época.",
+   "dos autores que proponen dejar el trabajo manual.",
+   "dos autores que rechazan la enseñanza de lo útil."
+  ],
+  "key": "B",
+  "refs": []
+ }
+]

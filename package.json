@@ -18,6 +18,7 @@
     "test:e2e:ui": "playwright test --ui",
     "verificar": "npm run lint && npm run typecheck && npm run test:web && npm run test:api && npm run test:e2e",
     "importar-simulacro": "node scripts/importar-simulacro.mjs",
+    "importar-simulacro-key": "node scripts/importar-simulacro-key.mjs",
     "pruebas-usuario": "node scripts/pruebas-usuario.mjs",
     "db:turso:check": "node scripts/turso-admin.mjs check",
     "db:turso:init": "node scripts/turso-admin.mjs init",

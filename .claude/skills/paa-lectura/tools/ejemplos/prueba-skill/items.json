@@ -1,0 +1,115 @@
+[
+ {
+  "n": 1,
+  "lect": "L1",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “clorofila” (línea 2) se refiere a",
+  "opts": [
+   "un mineral.",
+   "un pigmento.",
+   "un nutriente.",
+   "un alga."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    2,
+    "clorofila"
+   ]
+  ]
+ },
+ {
+  "n": 2,
+  "lect": "L1",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “arrastrados” (línea 6) se puede sustituir por",
+  "opts": [
+   "retenidos.",
+   "atraídos.",
+   "transportados.",
+   "hundidos."
+  ],
+  "key": "C",
+  "refs": [
+   [
+    6,
+    "arrastrados"
+   ]
+  ]
+ },
+ {
+  "n": 3,
+  "lect": "L1",
+  "cat": "Ideas",
+  "stem": "¿Cuál de las siguientes opciones describe MEJOR el tema de la lectura?",
+  "opts": [
+   "Las causas de que el fitoplancton abunde más en unas regiones",
+   "Los daños que causan las algas nocivas en las costas",
+   "El afloramiento de aguas profundas cerca del ecuador",
+   "La importancia del fitoplancton para la vida en el mar"
+  ],
+  "key": "A",
+  "refs": []
+ },
+ {
+  "n": 4,
+  "lect": "L1",
+  "cat": "Vocab",
+  "stem": "En la lectura, la palabra “mancha” (línea 20) se puede sustituir por",
+  "opts": [
+   "suciedad.",
+   "deshonra.",
+   "bandada.",
+   "zona."
+  ],
+  "key": "D",
+  "refs": [
+   [
+    20,
+    "mancha"
+   ]
+  ]
+ },
+ {
+  "n": 5,
+  "lect": "L1",
+  "cat": "Ideas",
+  "stem": "Según la lectura, ¿qué consecuencia puede tener el crecimiento acelerado de algunos tipos de fitoplancton cerca de la costa?",
+  "opts": [
+   "Se acumula más clorofila en las aguas polares",
+   "Corren peligro los peces y la salud humana",
+   "Aumentan los nutrientes que llegan desde el suelo",
+   "Las floraciones resultan inofensivas para los peces"
+  ],
+  "key": "B",
+  "refs": []
+ },
+ {
+  "n": 6,
+  "lect": "L1",
+  "cat": "AII",
+  "stem": "Según la lectura, se puede INFERIR que, durante el invierno polar, los nutrientes abundan porque",
+  "opts": [
+   "el fitoplancton crece poco y apenas los consume.",
+   "las corrientes los arrastran desde las costas cercanas.",
+   "la forma del fondo marino impide que se dispersen.",
+   "el afloramiento ecuatorial los desplaza hacia los polos."
+  ],
+  "key": "A",
+  "refs": []
+ },
+ {
+  "n": 7,
+  "lect": "L1",
+  "cat": "Evid",
+  "stem": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
+  "opts": [
+   "Líneas 1-4 (“Las diferencias regionales… de nutrientes.”)",
+   "Líneas 4-8 (“Cerca de las costas… del océano.”)",
+   "Líneas 15-19 (“Algunas de las concentraciones… fitoplancton prolifera.”)",
+   "Líneas 23-25 (“Este proceso… el año.”)"
+  ],
+  "key": "C",
+  "refs": []
+ }
+]

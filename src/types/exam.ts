@@ -46,6 +46,8 @@ export interface PreguntaPaa {
   clave: string;
   /** Respuestas abiertas aceptadas (por ejemplo, «1/9» y «.111»). */
   aceptadas?: string[];
+  /** Por qué la clave es la correcta y por qué tientan las otras; solo se ve en el solucionario. */
+  retroalimentacion?: string;
 }
 
 /** Un bloque de la prueba: una lectura, un segmento de redacción o un grupo de ejercicios. */
@@ -57,9 +59,11 @@ export interface GrupoPaa {
   cuerpo?: string;
   figura?: string;
   descripcionFigura?: string;
+  /** De dónde se tomó el texto (autor, obra y enlace), en letra pequeña debajo de la lectura. */
+  fuente?: string;
   notas: string[];
-  /** Lecturas dobles (Lectura A y Lectura B). */
-  textos: { titulo: string; cuerpo: string }[];
+  /** Lecturas dobles (Lectura A y Lectura B), cada una con su introducción y su fuente. */
+  textos: { titulo: string; cuerpo: string; introduccion?: string; fuente?: string }[];
   preguntas: string[];
 }
 

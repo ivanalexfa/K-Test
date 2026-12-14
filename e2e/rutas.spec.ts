@@ -93,7 +93,7 @@ test.describe('Estudiante', () => {
     await page.getByRole('radio').first().click();
     await expect
       .poll(() => page.locator('[data-numero-pregunta]').getAttribute('data-numero-pregunta'))
-      .toBe('redaccion-2');
+      .toBe('redaccion-key1-2');
 
     await page.reload();
     await expect(page.getByText(/1 pregunta respondida/)).toBeVisible();
