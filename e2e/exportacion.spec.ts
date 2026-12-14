@@ -30,6 +30,9 @@ test.describe('Exportación a Excel del docente', () => {
     });
     expect(estudiante.status()).toBe(403);
 
+    const logout = await request.post('/api/auth/logout');
+    expect(logout.status()).toBe(200);
+
     const docente = await request.get('/api/export/students', {
       headers: { 'X-KTest-Dev-User': 'tch-1' },
     });
