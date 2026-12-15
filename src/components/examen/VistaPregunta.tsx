@@ -32,6 +32,24 @@ const Figura: React.FC<{ src: string; descripcion?: string }> = ({ src, descripc
   </figure>
 );
 
+/** La fuente del texto, como la línea de crédito del folleto: chica, en cursiva y con el enlace activo. */
+const Fuente: React.FC<{ texto: string }> = ({ texto }) => {
+  const partes = texto.split(/(https?:\/\/\S+)/);
+  return (
+    <p className="mt-4 text-sm italic leading-snug text-key-texto-suave break-words">
+      {partes.map((p, i) =>
+        /^https?:\/\//.test(p) ? (
+          <a key={i} href={p} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-key-tinta">
+            {p}
+          </a>
+        ) : (
+          p
+        ),
+      )}
+    </p>
+  );
+};
+
 /** El texto de un grupo: la lectura (o las lecturas A y B), el segmento de Redacción o la gráfica. */
 const TextoGrupo: React.FC<{ grupo: GrupoPaa; parte: PreguntaPaa['parte'] }> = ({ grupo, parte }) => {
   const marcadores = parte === 'redaccion' ? 'enunciados' : parte === 'lectura' ? 'lineas' : undefined;
@@ -43,7 +61,9 @@ const TextoGrupo: React.FC<{ grupo: GrupoPaa; parte: PreguntaPaa['parte'] }> = (
       {grupo.textos.map((t) => (
         <section key={t.titulo} className="mt-6 first:mt-0">
           <h3 className="text-base font-semibold text-key-tinta mb-2">{t.titulo}</h3>
+          {t.introduccion && <p className="italic text-key-texto-suave mb-5">{t.introduccion}</p>}
           <TextoPaa texto={t.cuerpo} marcadores={marcadores} />
+          {t.fuente && <Fuente texto={t.fuente} />}
         </section>
       ))}
       {grupo.figura && <Figura src={grupo.figura} descripcion={grupo.descripcionFigura} />}
@@ -54,6 +74,7 @@ const TextoGrupo: React.FC<{ grupo: GrupoPaa; parte: PreguntaPaa['parte'] }> = (
           ))}
         </div>
       )}
+      {grupo.fuente && <Fuente texto={grupo.fuente} />}
     </div>
   );
 };

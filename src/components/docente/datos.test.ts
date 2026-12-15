@@ -3,7 +3,7 @@ import { desglosarPorTema } from './datos';
 import type { TestAttemptRecord } from '../../types/exam';
 
 describe('desglosarPorTema', () => {
-  it('agrupa preguntas respondidas por bloque temático de SPRINTS_CATALOG y lectura literaria', () => {
+  it('agrupa preguntas respondidas por el sprint al que pertenecen', () => {
     const intentos: TestAttemptRecord[] = [
       {
         id: 'att-test-1',
@@ -26,8 +26,8 @@ describe('desglosarPorTema', () => {
           'matematicas-1': 'D', // M-01 correcta
           'matematicas-2': 'A', // M-01 incorrecta (clave es B)
           'matematicas-46': '6', // M-01 abierta correcta
-          'lectura-1': 'A', // Lectura: narrativa y ensayo
-          'redaccion-1': 'B', // R-01
+          'lectura-key1-1': 'B', // L-01 correcta
+          'redaccion-key1-1': 'B', // R-01 incorrecta (clave es A)
         },
         completedAt: '2026-11-18T10:00:00Z',
       },
@@ -35,7 +35,7 @@ describe('desglosarPorTema', () => {
 
     const desglose = desglosarPorTema(intentos);
     const m1 = desglose.find((d) => d.clave === 'sprint-m1');
-    const literaria = desglose.find((d) => d.clave === 'lectura-literaria');
+    const l1 = desglose.find((d) => d.clave === 'sprint-l1');
     const r1 = desglose.find((d) => d.clave === 'sprint-r1');
 
     expect(m1).toMatchObject({
@@ -45,7 +45,7 @@ describe('desglosarPorTema', () => {
       correctas: 2,
       porcentaje: 67,
     });
-    expect(literaria).toBeDefined();
-    expect(r1).toBeDefined();
+    expect(l1).toMatchObject({ tema: 'Lectura 1 · Los inválidos', area: 'Lectura', respondidas: 1, correctas: 1 });
+    expect(r1).toMatchObject({ tema: 'Segmento I · La barraca', area: 'Redacción', respondidas: 1, correctas: 0 });
   });
 });

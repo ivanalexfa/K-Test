@@ -1,0 +1,120 @@
+[
+ {
+  "n": 1,
+  "lect": "L4",
+  "cat": "Lit",
+  "stem": "En el texto, la expresión “negras como la noche” (verso 2) es un ejemplo de",
+  "opts": [
+   "metáfora.",
+   "hipérbole.",
+   "símil.",
+   "personificación."
+  ],
+  "key": "C",
+  "refs": [
+   [
+    2,
+    "negras como la noche"
+   ]
+  ]
+ },
+ {
+  "n": 2,
+  "lect": "L4",
+  "cat": "Vocab",
+  "stem": "En el texto, la palabra “sutil” (verso 7) se puede sustituir por",
+  "opts": [
+   "tenue.",
+   "intenso.",
+   "perspicaz.",
+   "inquietante."
+  ],
+  "key": "A",
+  "refs": [
+   [
+    7,
+    "sutil"
+   ]
+  ]
+ },
+ {
+  "n": 3,
+  "lect": "L4",
+  "cat": "Lit",
+  "stem": "En el texto, la expresión “¡Golondrinas, venid!” (verso 13) se conoce como",
+  "opts": [
+   "hipérbole.",
+   "apóstrofe.",
+   "onomatopeya.",
+   "metáfora."
+  ],
+  "key": "B",
+  "refs": [
+   [
+    13,
+    "¡Golondrinas, venid!"
+   ]
+  ]
+ },
+ {
+  "n": 4,
+  "lect": "L4",
+  "cat": "Vocab",
+  "stem": "En el texto, la palabra “extrañas” (verso 11) se puede sustituir por",
+  "opts": [
+   "raras.",
+   "frías.",
+   "solitarias.",
+   "ajenas."
+  ],
+  "key": "D",
+  "refs": [
+   [
+    11,
+    "extrañas"
+   ]
+  ]
+ },
+ {
+  "n": 5,
+  "lect": "L4",
+  "cat": "Ideas",
+  "stem": "El tema principal del texto es",
+  "opts": [
+   "el anhelo de marcharse lejos con las aves.",
+   "la alegría por el regreso de la primavera.",
+   "la dura vida de los emigrantes pobres.",
+   "el abandono del nido en pleno invierno."
+  ],
+  "key": "A",
+  "refs": []
+ },
+ {
+  "n": 6,
+  "lect": "L4",
+  "cat": "Evid",
+  "stem": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
+  "opts": [
+   "Versos 5-6 (“y que dejan... el mar!”)",
+   "Versos 8-9 (“¡Oh! ¡Negras... abril!”)",
+   "Versos 11-12 (“como los... de pan!”)",
+   "Versos 16-18 (“Sostenedme en... mar…”)"
+  ],
+  "key": "D",
+  "refs": []
+ },
+ {
+  "n": 7,
+  "lect": "L4",
+  "cat": "Lit",
+  "stem": "¿De qué está compuesto el texto?",
+  "opts": [
+   "Tres estrofas de seis versos",
+   "Cuatro estrofas de cuatro versos",
+   "Seis estrofas de tres versos",
+   "Nueve estrofas de dos versos"
+  ],
+  "key": "C",
+  "refs": []
+ }
+]

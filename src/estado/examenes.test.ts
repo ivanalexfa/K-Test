@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { claveDeExamen, examenDeClave, tituloDeExamen } from './examenes';
 import { SPRINTS_CATALOG } from '../data/sprintsCatalog';
-import { esCorrecta, preguntasDeParte, respuestaAbiertaValida, simulacro } from './banco';
+import { esCorrecta, parteDe, preguntasDeIntento, preguntasDeParte, respuestaAbiertaValida, simulacro } from './banco';
 import { escalaArea, nivelDe, puntajeDeIntento, siguienteNivel } from './puntaje';
 import { rutaDeRol, rutas } from '../rutas';
 import type { TestAttemptRecord } from '../types/exam';
@@ -37,8 +37,38 @@ describe('banco del simulacro', () => {
     }
   });
 
-  it('los ocho sprints duran 15 minutos y usan preguntas que existen', () => {
-    expect(SPRINTS_CATALOG).toHaveLength(8);
+  it('Lectura y Redacción son las pruebas de Key y cada pregunta trae su retroalimentación', () => {
+    for (const parte of ['lectura', 'redaccion'] as const) {
+      for (const q of preguntasDeParte(parte)) {
+        expect(q.id, q.id).toMatch(new RegExp(`^${parte}-key1-\\d+$`));
+        expect(q.retroalimentacion?.length ?? 0, q.id).toBeGreaterThan(100);
+        expect(q.retroalimentacion, q.id).toContain(`(${q.clave})`);
+      }
+    }
+    expect(preguntasDeParte('matematicas').every((q) => !q.retroalimentacion)).toBe(true);
+  });
+
+  it('hay un sprint por lectura y por segmento, con todas sus preguntas', () => {
+    for (const [parte, letra] of [['lectura', 'L'], ['redaccion', 'R']] as const) {
+      const sprints = SPRINTS_CATALOG.filter((s) => s.parte === parte);
+      const grupos = parteDe(parte).grupos;
+      expect(sprints.map((s) => s.code)).toEqual(grupos.map((_, i) => `${letra}-0${i + 1}`));
+      sprints.forEach((s, i) => expect(s.questionIds).toEqual(grupos[i].preguntas));
+    }
+  });
+
+  it('los intentos con preguntas de la versión anterior no tienen solucionario', () => {
+    const base = { mode: 'simulacro', modeTitle: 'Simulacro PAA' } as TestAttemptRecord;
+    expect(preguntasDeIntento({ ...base, answers: { 'lectura-1': 'B', 'matematicas-1': 'D' } })).toBeNull();
+    expect(preguntasDeIntento({ ...base, answers: { 'lectura-key1-1': 'B' } })).toHaveLength(125);
+    const sprint = { mode: 'sprint_reading', modeTitle: 'Sprint R-01: Redacción: segmentos I y II' } as TestAttemptRecord;
+    expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-1': 'B' } })).toBeNull();
+    expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-key1-14': 'B' } })).toBeNull();
+    expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-key1-2': 'C' } })).toHaveLength(9);
+  });
+
+  it('los trece sprints duran 15 minutos y usan preguntas que existen', () => {
+    expect(SPRINTS_CATALOG).toHaveLength(13);
     for (const s of SPRINTS_CATALOG) {
       expect(s.durationMinutes).toBe(15);
       for (const id of s.questionIds) expect(simulacro.preguntas[id], id).toBeDefined();

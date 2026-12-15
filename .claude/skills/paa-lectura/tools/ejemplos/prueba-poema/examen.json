@@ -1,0 +1,23 @@
+{
+ "nombre": "bloque4_poema",
+ "titulo": "Bloque 4 de Lectura (formato PAA): poema",
+ "institucion": "KEY INSTITUTE",
+ "lecturas": [
+  {
+   "id": "L4",
+   "tipo": "poema",
+   "genero": "poema",
+   "archivo": "fuentes/storni_golondrinas.txt",
+   "autor": "Alfonsina Storni",
+   "titulo": "Golondrinas",
+   "obra": "",
+   "url": "https://ciudadseva.com/texto/golondrinas-2/",
+   "fragmento": "estrofas 1-6 de 11",
+   "intro": "La lectura es un fragmento de un poema.",
+   "items": [
+    1,
+    7
+   ]
+  }
+ ]
+}

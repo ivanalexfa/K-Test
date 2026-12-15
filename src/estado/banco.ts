@@ -12,8 +12,9 @@ import type {
 } from '../types/exam';
 
 /**
- * Banco del simulacro: la Prueba de práctica de la PAA (Lectura, Redacción y Matemáticas),
- * importada de la transcripción con `scripts/importar-simulacro.mjs`. ADR examen/0003.
+ * Banco del simulacro. Lectura y Redacción: las pruebas de Key con su retroalimentación
+ * (`scripts/importar-simulacro-key.mjs`, ADR examen/0006). Matemáticas: la Prueba de práctica de la
+ * PAA (`scripts/importar-simulacro.mjs`, ADR examen/0003).
  */
 export const simulacro = datos as unknown as SimulacroPaa;
 
@@ -98,13 +99,14 @@ export function respuestaAbiertaValida(texto: string): boolean {
  * código en el título, «Sprint M-01: …»). Null si el intento es de la versión anterior del banco.
  */
 export function preguntasDeIntento(intento: TestAttemptRecord): PreguntaPaa[] | null {
-  if (intento.mode === 'simulacro') {
-    const todas = preguntasDelExamen('simulacro', null);
-    const ids = Object.keys(intento.answers ?? {});
-    // Un simulacro del banco anterior no tiene ninguna respuesta con los ids de ahora.
-    return ids.length === 0 || ids.some((id) => simulacro.preguntas[id]) ? todas : null;
-  }
+  // Un intento de una versión anterior tiene respuestas con ids que el banco ya no tiene: las de la
+  // Prueba de práctica en Lectura y Redacción (lectura-12) o las del banco de ejemplo (ADR examen/0006).
+  const ids = Object.keys(intento.answers ?? {});
+  if (ids.some((id) => !simulacro.preguntas[id])) return null;
+  if (intento.mode === 'simulacro') return preguntasDelExamen('simulacro', null);
   const codigo = intento.modeTitle.match(/^Sprint ([A-Z]-\d{2}):/)?.[1];
   const sprint = SPRINTS_CATALOG.find((s) => s.code === codigo);
-  return sprint ? preguntasDelExamen(intento.mode, sprint) : null;
+  if (!sprint) return null;
+  // Un sprint anterior con el mismo código (R-01 era «Segmentos I y II») tampoco es este.
+  return ids.every((id) => sprint.questionIds.includes(id)) ? preguntasDelExamen(intento.mode, sprint) : null;
 }
