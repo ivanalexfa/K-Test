@@ -16,6 +16,7 @@ import { isProdAuthEnforced, verifyTeacherPinConstantTime } from './auth.ts';
 import simulacroRaw from '../src/data/simulacroPaa.json' with { type: 'json' };
 import { SPRINTS_CATALOG } from '../src/data/sprintsCatalog.ts';
 import { INICIO_DEL_CONSENTIMIENTO, MESES_DE_CONSERVACION, VERSION_LEGAL } from '../src/legal/version.ts';
+import { normalizarUrlYoutube } from '../src/utils/youtube.ts';
 
 export const UPLOADS_DIR = getUploadsDir();
 
@@ -54,6 +55,7 @@ export interface DbStudyMaterialRow {
   attachmentMime?: string | null;
   attachmentSize?: number | null;
   attachmentUrl?: string | null;
+  youtubeUrl?: string | null;
   createdAt: string;
 }
 
@@ -140,6 +142,7 @@ async function initializeSchemaAndSeed(): Promise<void> {
         attachment_mime TEXT,
         attachment_size INTEGER,
         attachment_url TEXT,
+        youtube_url TEXT,
         created_at TEXT NOT NULL,
         FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE
       )`,
@@ -270,6 +273,21 @@ async function initializeSchemaAndSeed(): Promise<void> {
     }
     await dbRun(
       `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v4_terms_age', ?)`,
+      [new Date().toISOString()]
+    );
+  }
+
+  const migYoutube = await dbGet<{ version: string }>(
+    `SELECT version FROM schema_migrations WHERE version = 'v5_material_youtube'`
+  );
+  if (!migYoutube) {
+    try {
+      await dbRun(`ALTER TABLE study_materials ADD COLUMN youtube_url TEXT`);
+    } catch {
+      // La columna ya existe
+    }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v5_material_youtube', ?)`,
       [new Date().toISOString()]
     );
   }
@@ -1297,6 +1315,7 @@ export async function getAllStudyMaterials(): Promise<DbStudyMaterialRow[]> {
        attachment_mime as attachmentMime,
        attachment_size as attachmentSize,
        attachment_url as attachmentUrl,
+       youtube_url as youtubeUrl,
        created_at as createdAt
      FROM study_materials
      ORDER BY datetime(created_at) DESC`
@@ -1410,19 +1429,21 @@ export async function createStudyMaterial(payload: {
   attachmentMime?: string | null;
   attachmentSize?: number | null;
   attachmentDataBase64?: string | null;
+  youtubeUrl?: string | null;
 }): Promise<DbStudyMaterialRow | undefined> {
   await ensureDbReady();
   const id = `mat-${crypto.randomUUID().slice(0, 8)}`;
   const createdAt = new Date().toISOString();
   const att = await saveBase64AttachmentIfPresent(payload);
+  const youtubeUrl = payload.youtubeUrl ? normalizarUrlYoutube(payload.youtubeUrl) : null;
 
   await dbRun(
     `INSERT INTO study_materials (
        id, title, section, category, summary, content,
        reading_time_minutes, author_id, author_name,
-       attachment_name, attachment_mime, attachment_size, attachment_url,
+       attachment_name, attachment_mime, attachment_size, attachment_url, youtube_url,
        created_at
-     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       id,
       payload.title.trim(),
@@ -1437,6 +1458,7 @@ export async function createStudyMaterial(payload: {
       att.attachmentMime,
       att.attachmentSize,
       att.attachmentUrl,
+      youtubeUrl,
       createdAt,
     ]
   );
@@ -1460,6 +1482,7 @@ export async function updateStudyMaterial(
     attachmentDataBase64?: string | null;
     attachmentUrl?: string | null;
     removeAttachment?: boolean;
+    youtubeUrl?: string | null;
   }
 ): Promise<DbStudyMaterialRow | undefined> {
   await ensureDbReady();
@@ -1488,6 +1511,11 @@ export async function updateStudyMaterial(
     }
   }
 
+  let youtubeUrl = existing?.youtubeUrl ?? null;
+  if (payload.youtubeUrl !== undefined) {
+    youtubeUrl = payload.youtubeUrl ? normalizarUrlYoutube(payload.youtubeUrl) : null;
+  }
+
   await dbRun(
     `UPDATE study_materials
      SET title = ?,
@@ -1499,7 +1527,8 @@ export async function updateStudyMaterial(
          attachment_name = ?,
          attachment_mime = ?,
          attachment_size = ?,
-         attachment_url = ?
+         attachment_url = ?,
+         youtube_url = ?
      WHERE id = ?`,
     [
       payload.title.trim(),
@@ -1512,6 +1541,7 @@ export async function updateStudyMaterial(
       att.attachmentMime,
       att.attachmentSize,
       att.attachmentUrl,
+      youtubeUrl,
       id,
     ]
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { FileText, Paperclip } from 'lucide-react';
+import { FileText, Paperclip, Play } from 'lucide-react';
 import type { StudyMaterial } from '../../types/exam';
 import { rutas } from '../../rutas';
 import { claseFilaDetalle, useDetalleFila } from '../detalle/DetalleFila';
@@ -29,15 +29,17 @@ function metaMaterial(m: StudyMaterial): React.ReactNode {
 
 function useDetalleMaterial(m: StudyMaterial, abrir: React.ReactNode | ((cerrarYa: () => void) => React.ReactNode)) {
   const minutos = `${m.readingTimeMinutes} min de lectura`;
+  const video = m.youtubeUrl ? 'Video de YouTube' : null;
   const adjunto = m.attachmentName ? extension(m.attachmentName) : null;
   return useDetalleFila({
     titulo: m.title,
-    resumen: [MATERIA[m.section], m.category, minutos, adjunto].filter(Boolean).join(' · '),
+    resumen: [MATERIA[m.section], m.category, minutos, video, adjunto].filter(Boolean).join(' · '),
     descripcion: m.summary,
     datos: [
       ['Materia', MATERIA[m.section]],
       ['Categoría', m.category],
       ['Lectura', minutos],
+      ...(video ? ([['Video', 'YouTube']] as [string, string][]) : []),
       ...(adjunto ? ([['Archivo', adjunto]] as [string, string][]) : []),
     ],
     acciones: ({ cerrar, cerrarYa }) => (
@@ -73,7 +75,13 @@ export const FilaMaterialInicio: React.FC<{ material: StudyMaterial; entrada: { 
       >
         <ContenidoTarjeta
           abierto={d.abierto}
-          icono={<FileText aria-hidden="true" strokeWidth={1.5} className="size-6" />}
+          icono={
+            m.youtubeUrl ? (
+              <Play aria-hidden="true" strokeWidth={1.5} className="size-6" />
+            ) : (
+              <FileText aria-hidden="true" strokeWidth={1.5} className="size-6" />
+            )
+          }
           titulo={m.title}
           meta={metaMaterial(m)}
           descripcion={m.summary}
@@ -116,7 +124,9 @@ export const FilaMaterialLista: React.FC<{
         <ContenidoTarjeta
           abierto={d.abierto}
           icono={
-            m.attachmentName ? (
+            m.youtubeUrl ? (
+              <Play aria-hidden="true" strokeWidth={1.5} className="size-6" />
+            ) : m.attachmentName ? (
               <Paperclip aria-hidden="true" strokeWidth={1.5} className="size-6" />
             ) : (
               <FileText aria-hidden="true" strokeWidth={1.5} className="size-6" />

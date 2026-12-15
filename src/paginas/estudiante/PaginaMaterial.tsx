@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { Download } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { LatexRenderer } from '../../components/LatexRenderer';
+import { VideoYoutube } from '../../components/material/VideoYoutube';
 import { Pastilla, TituloPagina, Vacio } from '../../components/estudiante/piezas';
 import { FilaMaterialLista } from '../../components/estudiante/FilasMaterial';
 import { CuadriculaTarjetas } from '../../components/estudiante/Tarjeta';
@@ -139,6 +140,10 @@ export const PaginaMaterial: React.FC = () => {
               </h2>
               <p className="mt-3 text-lg leading-7 text-key-texto">{abierto.summary}</p>
 
+              {abierto.youtubeUrl && (
+                <VideoYoutube url={abierto.youtubeUrl} titulo={abierto.title} className="mt-6" />
+              )}
+
               {abierto.attachmentUrl && abierto.attachmentName && (
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-[0.8px] border-key-linea p-4">
                   <div className="flex items-center gap-3 min-w-0">
@@ -180,9 +185,11 @@ export const PaginaMaterial: React.FC = () => {
                 />
               )}
 
-              <div className="mt-7 border-t-[0.8px] border-key-linea pt-6 text-base leading-[28px] text-key-texto max-w-[72ch] whitespace-normal">
-                <LatexRenderer content={abierto.content} />
-              </div>
+              {abierto.content.trim() && (
+                <div className="mt-7 border-t-[0.8px] border-key-linea pt-6 text-base leading-[28px] text-key-texto max-w-[72ch] whitespace-normal">
+                  <LatexRenderer content={abierto.content} />
+                </div>
+              )}
             </article>
           )}
         </div>

@@ -87,6 +87,7 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0001](docente/decisiones/0001-portal-docente-con-lineas-de-key.md) | Portal del docente con el estilo de líneas de Key | Reemplazada en su estructura por 0002 |
 | [0002](docente/decisiones/0002-portal-docente-por-paginas.md) | Portal del docente por páginas, con la ficha del estudiante como pantalla propia | Aceptada |
 | [0003](docente/decisiones/0003-exportacion-excel-admisiones.md) | Exportación nativa a Excel (.xlsx) para Admisiones | Aceptada |
+| [0004](docente/decisiones/0004-videos-youtube-en-materiales.md) | Videos y enlaces de YouTube en Material de estudio | Aceptada |
 
 ### Examen
 

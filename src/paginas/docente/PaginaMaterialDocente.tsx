@@ -1,6 +1,6 @@
 import React, { useId, useState } from 'react';
 import { Link } from 'react-router';
-import { Paperclip } from 'lucide-react';
+import { Paperclip, Play } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
 import { TituloPagina, Vacio } from '../../components/estudiante/piezas';
@@ -59,12 +59,20 @@ export const PaginaMaterialDocente: React.FC = () => {
                     {MATERIA[m.section]} · {m.category} · <span className="font-mono-num">{m.readingTimeMinutes}&nbsp;min</span>{' '}
                     · {m.authorName}
                   </p>
-                  {m.attachmentName && (
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-key-texto">
-                      <Paperclip aria-hidden="true" className="w-4 h-4 text-key-texto-suave" />
-                      {m.attachmentName}
-                    </p>
-                  )}
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    {m.youtubeUrl && (
+                      <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-key-texto">
+                        <Play aria-hidden="true" className="w-4 h-4 text-key-azul-texto" />
+                        Video de YouTube
+                      </p>
+                    )}
+                    {m.attachmentName && (
+                      <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-key-texto">
+                        <Paperclip aria-hidden="true" className="w-4 h-4 text-key-texto-suave" />
+                        {m.attachmentName}
+                      </p>
+                    )}
+                  </div>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <Link

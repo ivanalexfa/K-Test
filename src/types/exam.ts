@@ -113,6 +113,7 @@ export interface StudyMaterial {
   attachmentMime?: string | null;
   attachmentSize?: number | null;
   attachmentUrl?: string | null;
+  youtubeUrl?: string | null;
   createdAt: string;
 }
 

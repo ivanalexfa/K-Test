@@ -1483,6 +1483,236 @@ async function runTests() {
       throw new Error('El borrado a los 4 meses no funciona como debe');
     }
 
+    // ==========================================
+    // Section 10: Enlaces de YouTube en Materiales y migración v5 (ADR docente/0004)
+    // ==========================================
+    console.log('--- Section 10: Videos de YouTube en Materiales y migración v5 ---');
+    await dbRun('DELETE FROM rate_limits');
+
+    // 10.1 Verificar migración v5_material_youtube sobre una base heredada sin columna youtube_url
+    const legacyDbPath = path.join(
+      os.tmpdir(),
+      `ktest-legacy-yt-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.sqlite`
+    );
+    const prevDbPath = process.env.SQLITE_DB_PATH;
+    const { createRequire } = await import('node:module');
+    const requireFn = createRequire(import.meta.url);
+    const { DatabaseSync } = requireFn('node:sqlite');
+    const legacyDb = new DatabaseSync(legacyDbPath);
+    legacyDb.exec(`
+      CREATE TABLE users (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        password TEXT NOT NULL DEFAULT '',
+        role TEXT NOT NULL CHECK(role IN ('student', 'teacher')),
+        cohort TEXT NOT NULL DEFAULT '',
+        microsoft_oid TEXT,
+        google_id TEXT,
+        auth_provider TEXT DEFAULT 'local',
+        terms_version TEXT,
+        terms_accepted_at TEXT,
+        terms_age TEXT,
+        created_at TEXT NOT NULL
+      );
+      CREATE TABLE study_materials (
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        section TEXT NOT NULL CHECK(section IN ('reading', 'math')),
+        category TEXT NOT NULL,
+        summary TEXT NOT NULL,
+        content TEXT NOT NULL,
+        reading_time_minutes INTEGER NOT NULL,
+        author_id TEXT NOT NULL,
+        author_name TEXT NOT NULL,
+        attachment_name TEXT,
+        attachment_mime TEXT,
+        attachment_size INTEGER,
+        attachment_url TEXT,
+        created_at TEXT NOT NULL
+      );
+      CREATE TABLE test_attempts (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        mode TEXT NOT NULL,
+        mode_title TEXT NOT NULL,
+        reading_correct INTEGER NOT NULL,
+        reading_total INTEGER NOT NULL,
+        math_correct INTEGER NOT NULL,
+        math_total INTEGER NOT NULL,
+        total_correct INTEGER NOT NULL,
+        total_questions INTEGER NOT NULL,
+        percentage INTEGER NOT NULL,
+        scaled_score INTEGER NOT NULL,
+        duration_seconds INTEGER NOT NULL,
+        answers_json TEXT NOT NULL,
+        completed_at TEXT NOT NULL
+      );
+      CREATE TABLE uploaded_files (
+        filename TEXT PRIMARY KEY,
+        mime_type TEXT NOT NULL,
+        size INTEGER NOT NULL,
+        data_base64 TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+      CREATE TABLE schema_migrations (
+        version TEXT PRIMARY KEY,
+        applied_at TEXT NOT NULL
+      );
+      CREATE TABLE rate_limits (
+        key TEXT PRIMARY KEY,
+        count INTEGER NOT NULL,
+        reset_at INTEGER NOT NULL
+      );
+      INSERT INTO schema_migrations (version, applied_at) VALUES
+        ('v1_columns', '2026-11-18T00:00:00Z'),
+        ('v2_clear_passwords', '2026-12-11T00:00:00Z'),
+        ('v3_terms', '2026-12-12T00:00:00Z'),
+        ('v4_terms_age', '2026-12-12T00:00:00Z');
+      INSERT INTO users (id, name, email, password, role, cohort, created_at)
+        VALUES ('tch-1', 'Docente', 'doc@keyinstitute.edu.sv', '', 'teacher', 'Docentes', '2026-11-01T00:00:00Z');
+      INSERT INTO study_materials (id, title, section, category, summary, content, reading_time_minutes, author_id, author_name, created_at)
+        VALUES ('mat-legacy', 'Material previo', 'math', 'Álgebra', 'Resumen', 'Contenido', 5, 'tch-1', 'Docente', '2026-11-10T00:00:00Z');
+    `);
+    legacyDb.close();
+
+    const dbDriverMod = await import('../server/dbDriver.ts');
+    const dbMod = await import('../server/database.ts');
+    try {
+      dbDriverMod.resetLocalDbInstance();
+      dbMod.resetDbInitPromise();
+      process.env.SQLITE_DB_PATH = legacyDbPath;
+      await dbMod.ensureDbReady();
+      const migRow = await dbDriverMod.dbGet(
+        "SELECT version FROM schema_migrations WHERE version = 'v5_material_youtube'"
+      );
+      const legacyMats = await dbMod.getAllStudyMaterials();
+      const legacyItem = legacyMats.find((m) => m.id === 'mat-legacy');
+      if (!migRow || !legacyItem || legacyItem.youtubeUrl !== null) {
+        throw new Error('La migración v5_material_youtube no actualizó correctamente la base previa');
+      }
+      console.log('  10.1 Migración v5_material_youtube sobre base previa sin youtube_url verificada.');
+    } finally {
+      dbDriverMod.resetLocalDbInstance();
+      dbMod.resetDbInitPromise();
+      process.env.SQLITE_DB_PATH = prevDbPath;
+      try {
+        if (fs.existsSync(legacyDbPath)) fs.unlinkSync(legacyDbPath);
+      } catch {}
+    }
+
+    // 10.2 Crear, validar, actualizar y limpiar youtubeUrl en /api/materials
+    const resBadYtCreate = await llamar('/api/materials', {
+      method: 'POST',
+      cookie: galletaDocente,
+      body: {
+        title: 'Video inválido',
+        section: 'math',
+        category: 'Álgebra',
+        summary: 'Prueba inválida',
+        content: '',
+        readingTimeMinutes: 5,
+        youtubeUrl: 'https://evil.com/watch?v=dQw4w9WgXcQ',
+      },
+    });
+    const resJsYtCreate = await llamar('/api/materials', {
+      method: 'POST',
+      cookie: galletaDocente,
+      body: {
+        title: 'Video XSS',
+        section: 'math',
+        category: 'Álgebra',
+        summary: 'Prueba XSS',
+        content: '',
+        readingTimeMinutes: 5,
+        youtubeUrl: 'javascript:alert(1)',
+      },
+    });
+    const resGoodYtCreate = await llamar('/api/materials', {
+      method: 'POST',
+      cookie: galletaDocente,
+      body: {
+        title: 'Video de factorización',
+        section: 'math',
+        category: 'Álgebra',
+        summary: 'Video explicativo paso a paso',
+        content: '',
+        readingTimeMinutes: 8,
+        youtubeUrl: 'https://youtu.be/dQw4w9WgXcQ?t=15',
+      },
+    });
+    const ytMat = JSON.parse(resGoodYtCreate.body).material;
+    if (
+      resBadYtCreate.statusCode !== 400 ||
+      JSON.parse(resBadYtCreate.body).code !== 'INVALID_YOUTUBE_URL' ||
+      resJsYtCreate.statusCode !== 400 ||
+      resGoodYtCreate.statusCode !== 201 ||
+      ytMat?.youtubeUrl !== 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    ) {
+      throw new Error('POST /api/materials con youtubeUrl no validó o normalizó correctamente');
+    }
+
+    const resListYt = await llamar('/api/materials', { cookie: galletaDocente });
+    const listYt = JSON.parse(resListYt.body).materials || [];
+    if (!listYt.some((m) => m.id === ytMat.id && m.youtubeUrl === 'https://www.youtube.com/watch?v=dQw4w9WgXcQ')) {
+      throw new Error('GET /api/materials no devolvió el campo youtubeUrl guardado');
+    }
+
+    const resBadYtPut = await llamar(`/api/materials/${ytMat.id}`, {
+      method: 'PUT',
+      cookie: galletaDocente,
+      body: {
+        title: ytMat.title,
+        section: 'math',
+        category: 'Álgebra',
+        summary: ytMat.summary,
+        content: '',
+        readingTimeMinutes: 8,
+        youtubeUrl: 'https://vimeo.com/123456',
+      },
+    });
+    const resShortYtPut = await llamar(`/api/materials/${ytMat.id}`, {
+      method: 'PUT',
+      cookie: galletaDocente,
+      body: {
+        title: ytMat.title,
+        section: 'math',
+        category: 'Álgebra',
+        summary: ytMat.summary,
+        content: '',
+        readingTimeMinutes: 8,
+        youtubeUrl: 'https://www.youtube.com/shorts/abcdefghijk',
+      },
+    });
+    const resClearYtPut = await llamar(`/api/materials/${ytMat.id}`, {
+      method: 'PUT',
+      cookie: galletaDocente,
+      body: {
+        title: ytMat.title,
+        section: 'math',
+        category: 'Álgebra',
+        summary: ytMat.summary,
+        content: 'Ahora con guía escrita',
+        readingTimeMinutes: 8,
+        youtubeUrl: null,
+      },
+    });
+    const resDelYt = await llamar(`/api/materials/${ytMat.id}`, {
+      method: 'DELETE',
+      cookie: galletaDocente,
+    });
+    if (
+      resBadYtPut.statusCode !== 400 ||
+      resShortYtPut.statusCode !== 200 ||
+      JSON.parse(resShortYtPut.body).material?.youtubeUrl !== 'https://www.youtube.com/watch?v=abcdefghijk' ||
+      resClearYtPut.statusCode !== 200 ||
+      JSON.parse(resClearYtPut.body).material?.youtubeUrl !== null ||
+      resDelYt.statusCode !== 200
+    ) {
+      throw new Error('PUT/DELETE /api/materials/:id con youtubeUrl falló');
+    }
+    console.log('  10.2 Creación, validación, normalización, edición y borrado de enlace YouTube en API verificado.');
+
     console.log('\n======================================================');
     console.log('🎉 ALL VERIFICATION TESTS PASSED SUCCESSFULLY!');
     console.log('======================================================');

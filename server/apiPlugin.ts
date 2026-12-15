@@ -24,6 +24,7 @@ import {
   purgeExpiredStudents,
 } from './database.ts';
 import { EDADES_DECLARADAS, VERSION_LEGAL, type EdadDeclarada } from '../src/legal/version.ts';
+import { normalizarUrlYoutube } from '../src/utils/youtube.ts';
 import { isTursoConfigured, type HttpError } from './dbDriver.ts';
 import {
   createLogoutCookieHeader,
@@ -285,6 +286,22 @@ interface MaterialRequestBody {
   attachmentDataBase64?: string | null;
   attachmentUrl?: string | null;
   removeAttachment?: boolean;
+  youtubeUrl?: string | null;
+}
+
+function parseOptionalYoutubeUrl(raw: unknown): {
+  provided: boolean;
+  value?: string | null;
+  error?: boolean;
+} {
+  if (raw === undefined) return { provided: false, value: undefined };
+  if (raw === null) return { provided: true, value: null };
+  if (typeof raw !== 'string') return { provided: true, error: true };
+  const trimmed = raw.trim();
+  if (!trimmed) return { provided: true, value: null };
+  const normalized = normalizarUrlYoutube(trimmed);
+  if (!normalized) return { provided: true, error: true };
+  return { provided: true, value: normalized };
 }
 
 interface AttemptRequestBody {
@@ -922,6 +939,14 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         });
         return true;
       }
+      const yt = parseOptionalYoutubeUrl(body.youtubeUrl);
+      if (yt.error) {
+        sendJson(res, 400, {
+          error: 'El enlace debe ser un video válido de YouTube (youtube.com o youtu.be).',
+          code: 'INVALID_YOUTUBE_URL',
+        });
+        return true;
+      }
       const created = await createStudyMaterial({
         title: body.title || '',
         section: body.section === 'reading' ? 'reading' : 'math',
@@ -935,6 +960,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         attachmentMime: body.attachmentMime,
         attachmentSize: body.attachmentSize,
         attachmentDataBase64: body.attachmentDataBase64,
+        youtubeUrl: yt.value ?? null,
       });
       const materials = await getAllStudyMaterials();
       sendJson(res, 201, {
@@ -974,6 +1000,14 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         });
         return true;
       }
+      const yt = parseOptionalYoutubeUrl(body.youtubeUrl);
+      if (yt.error) {
+        sendJson(res, 400, {
+          error: 'El enlace debe ser un video válido de YouTube (youtube.com o youtu.be).',
+          code: 'INVALID_YOUTUBE_URL',
+        });
+        return true;
+      }
       const updated = await updateStudyMaterial(id, {
         title: body.title || '',
         section: body.section === 'reading' ? 'reading' : 'math',
@@ -987,6 +1021,7 @@ export async function handleApiRequest(req: ApiRequest, res: ApiResponse): Promi
         attachmentDataBase64: body.attachmentDataBase64,
         attachmentUrl: body.attachmentUrl,
         removeAttachment: body.removeAttachment,
+        youtubeUrl: yt.provided ? yt.value : undefined,
       });
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, {
