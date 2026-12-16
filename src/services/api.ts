@@ -165,6 +165,7 @@ export async function apiCreateStudyMaterial(payload: {
   attachmentMime?: string | null;
   attachmentSize?: number | null;
   attachmentDataBase64?: string | null;
+  youtubeUrl?: string | null;
 }): Promise<{ material: StudyMaterial; materials: StudyMaterial[] }> {
   return safeFetchJson(
     '/api/materials',
@@ -191,6 +192,7 @@ export async function apiUpdateStudyMaterial(
     attachmentSize?: number | null;
     attachmentDataBase64?: string | null;
     removeAttachment?: boolean;
+    youtubeUrl?: string | null;
   }
 ): Promise<{ material: StudyMaterial; materials: StudyMaterial[] }> {
   return safeFetchJson(

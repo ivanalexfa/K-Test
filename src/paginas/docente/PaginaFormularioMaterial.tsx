@@ -4,6 +4,8 @@ import { ArrowLeft, Paperclip, Upload, X } from 'lucide-react';
 import { useSesion } from '../../estado/useSesion';
 import { rutas } from '../../rutas';
 import { LatexRenderer } from '../../components/LatexRenderer';
+import { VideoYoutube } from '../../components/material/VideoYoutube';
+import { normalizarUrlYoutube } from '../../utils/youtube';
 import { MATERIA } from '../../components/estudiante/formato';
 import { claseCampo, tamanoArchivo } from '../../components/docente/datos';
 import type { SectionType } from '../../types/exam';
@@ -28,7 +30,7 @@ const ATAJOS = [
   { texto: 'π', fragmento: '\\pi', cursor: 3 },
 ];
 
-type Errores = Partial<Record<'titulo' | 'tema' | 'resumen' | 'contenido', string>>;
+type Errores = Partial<Record<'titulo' | 'tema' | 'resumen' | 'contenido' | 'youtube', string>>;
 
 /**
  * Publicar o editar material (/docente/material/nuevo y /docente/material/<id>): una página
@@ -51,6 +53,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
   const minutos = Math.min(120, Math.max(1, Math.round(Number(minutosTxt)) || 1));
   const [resumen, setResumen] = useState(existente?.summary ?? '');
   const [contenido, setContenido] = useState(existente?.content ?? '');
+  const [youtubeUrl, setYoutubeUrl] = useState(existente?.youtubeUrl ?? '');
   const [archivo, setArchivo] = useState<{ nombre: string; tipo: string; tamano: number; datos: string | null } | null>(
     existente?.attachmentName
       ? {
@@ -120,10 +123,17 @@ export const PaginaFormularioMaterial: React.FC = () => {
 
   const validar = (): Errores => {
     const e: Errores = {};
+    const ytLimpio = youtubeUrl.trim();
+    const ytNormalizado = ytLimpio ? normalizarUrlYoutube(ytLimpio) : null;
     if (!titulo.trim()) e.titulo = 'Escribe un título.';
     if (!tema.trim()) e.tema = 'Escribe el tema, por ejemplo «Geometría».';
     if (!resumen.trim()) e.resumen = 'Escribe en una línea qué aprenderá el estudiante.';
-    if (!contenido.trim()) e.contenido = 'Escribe el contenido de la guía.';
+    if (ytLimpio && !ytNormalizado) {
+      e.youtube = 'Pega un enlace válido de YouTube (youtube.com o youtu.be).';
+    }
+    if (!contenido.trim() && !ytNormalizado) {
+      e.contenido = 'Escribe el contenido de la guía o agrega un video de YouTube.';
+    }
     return e;
   };
 
@@ -131,7 +141,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
     ev.preventDefault();
     const e = validar();
     setErrores(e);
-    const primero = (['titulo', 'tema', 'resumen', 'contenido'] as const).find((k) => e[k]);
+    const primero = (['titulo', 'tema', 'resumen', 'contenido', 'youtube'] as const).find((k) => e[k]);
     if (primero) {
       setVista('editar');
       requestAnimationFrame(() => document.getElementById(`material-${primero}`)?.focus());
@@ -153,6 +163,7 @@ export const PaginaFormularioMaterial: React.FC = () => {
         summary: resumen.trim(),
         content: contenido,
         readingTimeMinutes: minutos,
+        youtubeUrl: normalizarUrlYoutube(youtubeUrl) ?? null,
       };
       if (existente) {
         await editarMaterial(existente.id, { ...base, ...adjunto, removeAttachment: quitarArchivo });
@@ -422,10 +433,50 @@ export const PaginaFormularioMaterial: React.FC = () => {
           </fieldset>
 
           <fieldset className="px-5 sm:px-7 py-6 border-t-[0.8px] border-key-linea">
-            <legend className="sr-only">Archivo</legend>
+            <legend className="sr-only">Video o archivo</legend>
             <h2 aria-hidden="true" className="text-lg font-semibold text-key-tinta mb-4">
-              3 · Archivo <span className="font-normal text-key-texto-suave">(opcional)</span>
+              3 · Video o archivo <span className="font-normal text-key-texto-suave">(opcional)</span>
             </h2>
+            <div className="mb-5">
+              <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                <label htmlFor="material-youtube" className="block text-sm font-medium text-key-tinta">
+                  Enlace de YouTube
+                </label>
+                {youtubeUrl.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setYoutubeUrl('');
+                      setErrores((prev) => ({ ...prev, youtube: undefined }));
+                      setCambios(true);
+                    }}
+                    className={`inline-flex items-center gap-1 min-h-11 px-2 text-sm font-semibold text-key-tinta hover:underline underline-offset-4 cursor-pointer ${foco}`}
+                  >
+                    <X aria-hidden="true" className="w-3.5 h-3.5" />
+                    Quitar enlace
+                  </button>
+                )}
+              </div>
+              <input
+                id="material-youtube"
+                name="youtube"
+                type="url"
+                autoComplete="off"
+                value={youtubeUrl}
+                onChange={(e) => {
+                  marcar(setYoutubeUrl)(e.target.value);
+                  if (errores.youtube) setErrores((prev) => ({ ...prev, youtube: undefined }));
+                }}
+                placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/..."
+                aria-invalid={Boolean(errores.youtube)}
+                aria-describedby={errores.youtube ? 'error-youtube ayuda-youtube' : 'ayuda-youtube'}
+                className={campo('youtube')}
+              />
+              <p id="ayuda-youtube" className="mt-1.5 text-sm text-key-texto-suave">
+                Opcional. Si agregas un video de YouTube, puedes publicar sin escribir una guía.
+              </p>
+              {errorDe('youtube')}
+            </div>
             {archivo && !quitarArchivo ? (
               <div className="flex items-center justify-between gap-3 border-[0.8px] border-key-linea px-4 py-3">
                 <span className="flex items-center gap-2 min-w-0">
@@ -502,13 +553,22 @@ export const PaginaFormularioMaterial: React.FC = () => {
               ) : (
                 <p className="mt-2 bg-key-gris-claro px-3 py-2 text-key-texto-suave">El resumen aparece aquí.</p>
               )}
-              <div className="mt-5 text-key-tinta leading-relaxed">
-                {contenido.trim() ? (
-                  <LatexRenderer content={contenido} />
-                ) : (
-                  <p className="bg-key-gris-claro px-3 py-2 text-key-texto-suave">El contenido aparece aquí mientras escribes.</p>
-                )}
-              </div>
+              {normalizarUrlYoutube(youtubeUrl) && (
+                <VideoYoutube
+                  url={youtubeUrl}
+                  titulo={titulo || 'Video del material'}
+                  className="mt-4"
+                />
+              )}
+              {(contenido.trim() || !normalizarUrlYoutube(youtubeUrl)) && (
+                <div className="mt-5 text-key-tinta leading-relaxed">
+                  {contenido.trim() ? (
+                    <LatexRenderer content={contenido} />
+                  ) : (
+                    <p className="bg-key-gris-claro px-3 py-2 text-key-texto-suave">El contenido aparece aquí mientras escribes.</p>
+                  )}
+                </div>
+              )}
               {archivo && !quitarArchivo && (
                 <p className="mt-5 inline-flex items-center gap-1.5 text-sm text-key-tinta">
                   <Paperclip aria-hidden="true" className="w-4 h-4" />

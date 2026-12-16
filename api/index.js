@@ -391,8 +391,8 @@ function verifyTeacherPinConstantTime(candidatePin) {
 
 // src/data/simulacroPaa.json
 var simulacroPaa_default = {
-  titulo: "Prueba de pr\xE1ctica de la PAA",
-  fuente: "College Board Puerto Rico y Am\xE9rica Latina \xB7 transcripci\xF3n de Key Institute",
+  titulo: "Simulacro de la PAA",
+  fuente: "Lectura y Redacci\xF3n: pruebas de Key Institute con textos reales (skills paa-lectura y paa-redaccion) \xB7 Matem\xE1ticas: Prueba de pr\xE1ctica de la PAA, College Board Puerto Rico y Am\xE9rica Latina",
   partes: [
     {
       id: "lectura",
@@ -404,113 +404,119 @@ var simulacroPaa_default = {
       instrucciones: "**NOTA**\n\nLas lecturas para esta prueba se tomaron de material impreso que presenta planteamientos significativos para el an\xE1lisis o evaluaci\xF3n. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.\n\n**INSTRUCCIONES**\n\nLos ejercicios siguientes est\xE1n basados en el contenido de las lecturas. Despu\xE9s de leerlas, seleccione la mejor respuesta para cada ejercicio y oscurezca el espacio correspondiente en la hoja de respuestas. Conteste todos los ejercicios bas\xE1ndose en lo que las lecturas afirman o sugieren.",
       grupos: [
         {
-          id: "lectura-g1",
+          id: "lectura-key1-g1",
           encabezado: "Los ejercicios del 1 al 11 se basan en la siguiente lectura:",
-          introduccion: "La lectura trata sobre lo que acontece en una oficina m\xE9dica.",
-          cuerpo: 'Fue ternura a primera vista. Lleg\xF3 de la mano de su padre, hurg\xF3 en el nuevo espacio intentando hacer un reconocimiento hasta que se dio cuenta de que era un espacio peque\xF1o. Hab\xEDa bebido de la ma\xF1ana su mejor (5) parte y se le escapaban rayitos de sol por los ojos. Parec\xEDa perderse entre las part\xEDculas de aire, como hilvanando ficciones en un mundo alterno.\n\n\u2014Iiiiiiii \u2014era su \xFAnica palabra, su \xFAnica oraci\xF3n. La repet\xEDa una y otra vez con distintos tonos, como si (10) el cambio de tonos diera sentidos distintos a esa vocal.\n\nY Guillermo se convirti\xF3 en el explorador de aquella ma\xF1ana de verano. Su mano, a veces, sin querer, tomaba la m\xEDa como buscando afianzarse en un puente de amor inadvertido. Al mismo tiempo, alzaba un vuelo (15) particular... escapando, lejos, muy lejos, de aquella extra\xF1a y fr\xEDa oficina. Su turno no llegaba y al parecer tardar\xEDa mucho m\xE1s. Mientras el padre completaba unos formularios que exig\xEDa el protocolo de la oficina, Guillermo caminaba; daba vueltas; se pon\xEDa en cuclillas; (20) empezaba a contar los sue\xF1os que llevaba entre sus dedos, dedos que se transformaban en alas de duende; luego, daba con las manos tres golpes en el piso y segu\xEDa volando.\n\n\u2014Iiiiiiiiiiiiii \u2014sub\xEDa el tono de su melod\xEDa. (25) Buscaba su "juguete" para decirle a su padre que se quer\xEDa ir. "Caminar" \u2014dec\xEDa la m\xE1quina, pero su padre no escuchaba, segu\xEDa llenando hojas y hojas detallando los pormenores de su historial. Creo que buscaba aliento entre el papel y la tinta, antes de seguir imponiendo amor (30) a su hijo nacido para despertar mariposas.\n\n\u2014Iiiiiiiiiiiii \u2014arg\xFC\xEDa con car\xE1cter. Y cuando la puerta se abr\xEDa, se escapaba para ir o para volver a cualquier parte, con su mirada llena de luz.\n\nYo estaba esperando tambi\xE9n a que llamaran a (35) mi hija. Hab\xEDamos ido all\xED busc\xE1ndole soluci\xF3n a un problema raro.\n\nGuillermo tropezaba una y otra vez con nuestras piernas y retomaba su vuelo, perdido en el tiempo y en el espacio. Al ritmo de esta danza regresaba con sus alitas (40) de duende a decirle a su padre iiiiiiiiiiiii. Era evidente que quer\xEDa irse. Quise abrazarlo, pero no me atrev\xED. En un mundo en el que se intenta resguardar a los ni\xF1os de la maldad cotidiana, no lo consider\xE9 apropiado.\n\nUuufff, hice un esfuerzo para contener las ganas, (45) aunque lo abrac\xE9 con el pensamiento, dirigida por su zigzagueante y profunda mirada, buscando conectar con su frecuencia, con su hermosa vibraci\xF3n. Los ni\xF1os que esperaban su turno miraban a Guillermo asustados. Y s\xED, no hab\xEDa duda, Guillermo era especial. Por eso, quiz\xE1 sin (50) conocerlo me inspir\xF3 tanta ternura.\n\nLa oficina fue vaci\xE1ndose. Mi hija ya estaba dentro con la doctora. Entonces el iiiiiii iiiii iiiii de Guillermo se intensific\xF3, no quer\xEDa seguir esperando en ese lugar. Vi como sus manos se bamboleaban en el aire (55) intentando capturar sus sue\xF1os. Guillermo escapaba impetuosamente de la obligaci\xF3n de estar presente, daba tres golpes en el suelo, como agitando mariposas, le nac\xEDan alas entre los dedos y transformaba aquella oficina en un solemne y misterioso mariposario.',
           notas: [],
           textos: [],
           preguntas: [
-            "lectura-1",
-            "lectura-2",
-            "lectura-3",
-            "lectura-4",
-            "lectura-5",
-            "lectura-6",
-            "lectura-7",
-            "lectura-8",
-            "lectura-9",
-            "lectura-10",
-            "lectura-11"
-          ]
+            "lectura-key1-1",
+            "lectura-key1-2",
+            "lectura-key1-3",
+            "lectura-key1-4",
+            "lectura-key1-5",
+            "lectura-key1-6",
+            "lectura-key1-7",
+            "lectura-key1-8",
+            "lectura-key1-9",
+            "lectura-key1-10",
+            "lectura-key1-11"
+          ],
+          introduccion: "La lectura trata sobre Diamante, un caballo de una mina.",
+          cuerpo: "El caballo permaneci\xF3 en el mismo sitio, inm\xF3vil, sin cambiar de postura. El acompasado y l\xE1nguido vaiv\xE9n de sus orejas y el movimiento de los p\xE1rpados eran los \xFAnicos signos de vida de aquel cuerpo lleno de lacras y (5) protuberancias asquerosas. Deslumbrado y ciego por la v\xEDvida claridad que la transparencia del aire hac\xEDa m\xE1s radiante e intensa, agach\xF3 la cabeza, buscando entre sus patas delanteras un refugio contra las luminosas saetas que her\xEDan sus pupilas de nict\xE1lope, incapaces de soportar (10) otra luz que la d\xE9bil y mortecina de las l\xE1mparas de seguridad.\n\nPero aquel resplandor estaba en todas partes y penetraba victorioso a trav\xE9s de sus ca\xEDdos p\xE1rpados, ceg\xE1ndolo cada vez m\xE1s; atontado dio algunos pasos (15) hacia adelante, y su cabeza choc\xF3 contra la valla de tablas que limitaba la plataforma. Pareci\xF3 sorprendido ante el obst\xE1culo y enderezando las orejas olfate\xF3 el muro, lanzando breves resoplidos de inquietud; retrocedi\xF3 buscando una salida, y nuevos obst\xE1culos se interpusieron (20) a su paso; iba y ven\xEDa entre las pilas de madera, las vagonetas y las vigas de la cabr\xEDa como un ciego que ha perdido su lazarillo. Al andar levantaba los cascos doblando los jarretes como si caminase a\xFAn entre las traviesas de la v\xEDa de un t\xFAnel de arrastre; y un enjambre (25) de moscas que zumbaban a su alrededor sin inquietarse de las bruscas contracciones de la piel y el febril volteo del desnudo rabo, acos\xE1balo encarnizadamente, multiplicando sus feroces ataques.\n\nPor su cerebro de bestia deb\xEDa cruzar la vaga idea de (30) que estaba en un rinc\xF3n de la mina que a\xFAn no conoc\xEDa y donde un impenetrable velo rojo le ocultaba los objetos que le eran familiares.\n\nSu estad\xEDa all\xED termin\xF3 bien pronto: un caballerizo se present\xF3 con un rollo de cuerdas debajo del brazo y (35) yendo en derechura hacia \xE9l, lo at\xF3 por el cuello y, tirando del ronzal, tom\xF3 seguido del caballo la carretera cuya negra cinta iba a perderse en la abrasada llanura que dilataba por todas partes su \xE1rida superficie hacia el l\xEDmite del horizonte.\n\n(40) Diamante cojeaba atrozmente y por su vieja y oscura piel corr\xEDa un estremecimiento doloroso producido por el contacto de los rayos del sol, que desde la comba azulada de los cielos parec\xEDa complacerse en alumbrar aquel andrajo de carne palpitante para que pudieran sin duda (45) distinguirlo los voraces buitres que, como puntos casi imperceptibles perdidos en el vac\xEDo, acechaban ya aquella presa que les deparaba su buena estrella.\n\nEl conductor se detuvo al borde de una depresi\xF3n del terreno. Deshizo el nudo que oprim\xEDa el fl\xE1ccido cuello (50) del prisionero, imparti\xF3 una fuerte palmada en el anca para obligarlo a continuar adelante, dio media vuelta y se march\xF3 por donde hab\xEDa venido.\n\nAquella hondonada era cubierta por una capa de agua en la \xE9poca de las lluvias, pero los calores del est\xEDo la (55) evaporaban r\xE1pidamente. En las partes bajas conserv\xE1base alg\xFAn resto de humedad donde crec\xEDan peque\xF1os arbustos espinosos y uno que otro manojo de yerba reseca y polvorienta. En sitios ocultos hab\xEDa diminutas charcas de agua cenagosa, pero inaccesibles (60) para cualquier animal por \xE1gil y vigoroso que fuese.",
+          fuente: "Fuente: Baldomero Lillo, \u201CLos inv\xE1lidos\u201D. Fragmento (p\xE1rrafos 19-25 del cuento), sin modificaciones, verificable en: https://ciudadseva.com/texto/los-invalidos/"
         },
         {
-          id: "lectura-g2",
+          id: "lectura-key1-g2",
           encabezado: "Los ejercicios del 12 al 18 se basan en la siguiente lectura:",
-          introduccion: "La lectura trata sobre la relaci\xF3n entre los moluscos terrestres y la recuperaci\xF3n forestal.",
-          cuerpo: 'Un equipo de investigadores estudi\xF3 los cambios en la composici\xF3n de los animales despu\xE9s de un incendio y concluy\xF3 que la fauna malacol\xF3gica\xB9 es buena indicadora de la recuperaci\xF3n forestal.\n\n(5) Los investigadores realizaron un muestreo en los l\xEDmites de un incendio ocurrido en la periferia de un parque natural. Su objetivo era comprobar si los moluscos terrestres recolonizaban las zonas quemadas o creaban refugios donde viv\xEDan los sobrevivientes.\n\n(10) "El fuego forestal cambia radicalmente las condiciones del h\xE1bitat para los moluscos terrestres, como la estructura de la vegetaci\xF3n y la cantidad de humus\xB2, lo cual afecta significativamente la composici\xF3n de esta comunidad animal", se\xF1al\xF3 Xavier Santos.\n\n(15) Seg\xFAn el equipo, los moluscos terrestres son buenos indicadores del proceso de recuperaci\xF3n de la fauna en bosques afectados por incendios porque son especies muy sensibles a las condiciones del suelo y la estructura vegetal. Los cient\xEDficos encontraron que hab\xEDa grandes (20) diferencias entre las estaciones de control y las zonas quemadas en las 25 especies de moluscos terrestres identificados.\n\nEn las zonas quemadas se observ\xF3 una ausencia significativa de numerosas especies caracter\xEDsticas del (25) bosque y un incremento de especies propias de los ambientes m\xE1s secos. Los bi\xF3logos demostraron as\xED los efectos negativos de un incendio forestal sobre la riqueza de moluscos.',
           notas: [
-            "\xB9 *malacol\xF3gica: Parte de la zoolog\xEDa que trata sobre los moluscos.*",
-            "\xB2 *humus: Capa superficial del suelo, constituida por la descomposici\xF3n de materiales animales y vegetales.*"
+            "\xB9 *Magma: masa de roca fundida que se encuentra en el interior de la Tierra.*"
           ],
           textos: [],
           preguntas: [
-            "lectura-12",
-            "lectura-13",
-            "lectura-14",
-            "lectura-15",
-            "lectura-16",
-            "lectura-17",
-            "lectura-18"
-          ]
+            "lectura-key1-12",
+            "lectura-key1-13",
+            "lectura-key1-14",
+            "lectura-key1-15",
+            "lectura-key1-16",
+            "lectura-key1-17",
+            "lectura-key1-18"
+          ],
+          introduccion: "La lectura trata sobre una colaboraci\xF3n entre la NASA y el Instituto Smithsonian.",
+          cuerpo: "Los cient\xEDficos saben que el cambio en las hojas de los \xE1rboles puede indicar el momento en que un volc\xE1n cercano se est\xE1 volviendo m\xE1s activo y podr\xEDa entrar en erupci\xF3n. En una nueva colaboraci\xF3n entre la NASA y el (5) Instituto Smithsonian, un grupo de cient\xEDficos ahora cree que es posible detectar estos cambios desde el espacio.\n\nA medida que el magma\xB9 volc\xE1nico asciende a trav\xE9s de la corteza terrestre, libera di\xF3xido de carbono y otros gases que suben a la superficie. Los \xE1rboles que absorben (10) el di\xF3xido de carbono se vuelven m\xE1s verdes y frondosos. Estos cambios son visibles en im\xE1genes de sat\xE9lites de la NASA como el Landsat 8, junto con instrumentos aerotransportados que forman parte del Experimento Unificado de Validaci\xF3n desde el Aire: de la Tierra al (15) Oc\xE9ano (AVUELO, por sus siglas en ingl\xE9s).\n\nEl diez por ciento de la poblaci\xF3n mundial vive en zonas susceptibles a riesgos ocasionados por los volcanes. Los pobladores que viven o trabajan a pocos kil\xF3metros de una erupci\xF3n se enfrentan a peligros que (20) incluyen la expulsi\xF3n de rocas y polvo y oleadas de gases calientes y t\xF3xicos. A mayor distancia, los residentes y las propiedades son vulnerables a deslizamientos de tierra, lluvia de cenizas y tsunamis que pueden ocurrir despu\xE9s de las explosiones volc\xE1nicas. No hay forma de prevenir (25) las erupciones de los volcanes, lo que hace que las primeras se\xF1ales de actividad volc\xE1nica sean cruciales para la seguridad p\xFAblica. Seg\xFAn el Servicio Geol\xF3gico de Estados Unidos, socio de la misi\xF3n Landsat de la NASA, Estados Unidos es uno de los pa\xEDses con mayor actividad (30) volc\xE1nica del mundo.",
+          fuente: "Fuente: Equipo de redacci\xF3n de Ciencia de la NASA (James Riordon), \u201CIm\xE1genes satelitales de la NASA podr\xEDan proporcionar alertas tempranas de volcanes\u201D, NASA Ciencia. Fragmento (p\xE1rrafos 1-3), sin modificaciones, verificable en: https://ciencia.nasa.gov/ciencias-terrestres/imagenes-satelitales-de-la-nasa-podrian-proporcionar-alertas-tempranas-de-volcanes/"
         },
         {
-          id: "lectura-g3",
+          id: "lectura-key1-g3",
           encabezado: "Los ejercicios del 19 al 25 se basan en la siguiente lectura:",
-          introduccion: "La lectura trata sobre la contaminaci\xF3n ac\xFAstica.",
-          cuerpo: "La mayor\xEDa de las personas que viven en grandes ciudades considera que la contaminaci\xF3n ac\xFAstica es un factor medioambiental que influye significativamente en su calidad de vida. La contaminaci\xF3n ac\xFAstica urbana, o (5) ruido ambiental, es la indeseable consecuencia directa de las actividades que se desarrollan en las grandes ciudades.\n\nT\xE9cnicamente, el ruido es un tipo de energ\xEDa secundaria de los procesos o actividades, que se propaga por el ambiente desde el foco productor hasta el receptor. (10) La expresi\xF3n contaminaci\xF3n ac\xFAstica hace referencia al sonido molesto, o ruido, que puede producir efectos nocivos en las personas. Estos efectos pueden ser fisiol\xF3gicos, como p\xE9rdida de audici\xF3n, y sicol\xF3gicos, como una irritabilidad exagerada.\n\n(15) La contaminaci\xF3n ac\xFAstica altera las distintas actividades humanas: por un lado, entorpece la comunicaci\xF3n oral, que es la base de la convivencia; por el otro, perturba el sue\xF1o y el descanso, lo que impide la concentraci\xF3n y el aprendizaje, y crea (20) estados de cansancio y tensi\xF3n que pueden dar lugar a enfermedades de tipo nervioso y cardiovascular.\n\nDesde la antig\xFCedad, existe documentaci\xF3n sobre las molestias ocasionadas por los ruidos en las ciudades. Sin embargo, el problema de la contaminaci\xF3n ac\xFAstica (25) urbana surge realmente a partir de la Revoluci\xF3n Industrial, con el desarrollo de nuevos medios de transporte y el crecimiento de las ciudades. Las causas fundamentales son, entre otras, el aumento espectacular del n\xFAmero de autom\xF3viles y el hecho de que las ciudades (30) no hab\xEDan sido inicialmente planificadas para el tr\xE1fico vehicular.\n\nAdem\xE1s de estas fuentes de ruido, hay otras en nuestras ciudades que contribuyen a generar la contaminaci\xF3n ac\xFAstica urbana. Entre ellas, la actividad (35) industrial, la construcci\xF3n de obras p\xFAblicas y privadas, los servicios de limpieza y de recogido de basuras, las sirenas y alarmas, y las actividades l\xFAdicas y recreativas.",
-          figura: "/simulacro/figuras/lectura-g3.webp",
-          descripcionFigura: "Fuentes principales de los niveles de ruido urbano El gr\xE1fico de pastel muestra la distribuci\xF3n porcentual de las fuentes de ruido en una ciudad (totalizando $100\\%$): Veh\xEDculos tur\xEDsticos: $44\\%$ (sector gris claro, ocupa casi la mitad derecha del c\xEDrculo). Motocicletas: $14\\%$ (sector gris oscuro, ubicado en la parte inferior izquierda). Veh\xEDculos pesados: $12\\%$ (sector con rayas verticales, ubicado en la parte inferior central). Otras causas: $11\\%$ (sector con rayas horizontales, ubicado en la parte superior izquierda). Peatones: $6\\%$ (sector con lunares blancos sobre fondo negro, ubicado en el cuadrante superior izquierdo). Sirenas y bocinas: $5\\%$ (sector negro s\xF3lido, ubicado entre peatones y otras causas). Ventilaci\xF3n y aire acondicionado: $3\\%$ (sector gris medio, ubicado a la izquierda). Obras urbanas: $3\\%$ (sector gris claro, ubicado debajo de ventilaci\xF3n). Recogida de basuras: $2\\%$ (sector blanco, el m\xE1s delgado, ubicado entre obras urbanas y motocicletas).",
-          notas: [],
-          textos: [],
-          preguntas: [
-            "lectura-19",
-            "lectura-20",
-            "lectura-21",
-            "lectura-22",
-            "lectura-23",
-            "lectura-24",
-            "lectura-25"
-          ]
-        },
-        {
-          id: "lectura-g4",
-          encabezado: "Los ejercicios del 26 al 32 se basan en el siguiente texto:",
-          introduccion: "El texto trata sobre la vida.",
-          cuerpo: "Cuando mi pensamiento va hacia ti, se perfuma;\n\ntu mirar es tan dulce, que se torna profundo.\n\nBajo tus pies desnudos a\xFAn hay blancor de espuma,\n\ny en tus labios compendias la alegr\xEDa del mundo.\n\n(5) El amor pasajero tiene el encanto breve,\n\ny ofrece un igual t\xE9rmino para el gozo y la pena.\n\nHace una hora que un nombre grab\xE9 sobre la nieve;\n\nhace un minuto dije mi amor sobre la arena.\n\nLas hojas amarillas caen en la alameda,\n\n(10) en donde vagan tantas parejas amorosas.\n\nY en la copa de oto\xF1o un vago vino queda\n\nen que han de deshojarse, primavera, tus rosas.",
-          notas: [],
-          textos: [],
-          preguntas: [
-            "lectura-26",
-            "lectura-27",
-            "lectura-28",
-            "lectura-29",
-            "lectura-30",
-            "lectura-31",
-            "lectura-32"
-          ]
-        },
-        {
-          id: "lectura-g5",
-          encabezado: "Los ejercicios del 33 al 45 se basan en las siguientes lecturas y la relaci\xF3n entre ellas:",
-          introduccion: "Estas lecturas tratan sobre las matem\xE1ticas y las artes.",
           notas: [
-            "\xB9 *homotecias: Relaci\xF3n entre dos figuras, en la que sus puntos correspondientes se alinean en un punto fijo.*"
+            "\xB9 *Eucariotas: organismos cuyas c\xE9lulas tienen en su interior un n\xFAcleo celular diferenciado.*"
           ],
+          textos: [],
+          preguntas: [
+            "lectura-key1-19",
+            "lectura-key1-20",
+            "lectura-key1-21",
+            "lectura-key1-22",
+            "lectura-key1-23",
+            "lectura-key1-24",
+            "lectura-key1-25"
+          ],
+          introduccion: "La lectura trata sobre un descubrimiento cient\xEDfico en un parque nacional de California.",
+          cuerpo: "Cient\xEDficos financiados por la NASA han descubierto un organismo que vive a temperaturas extremas, condiciones que antes se consideraban imposibles para las formas de vida complejas. Las altas temperaturas pueden causar la (5) destrucci\xF3n de componentes celulares esenciales, lo cual representa un gran problema para las c\xE9lulas que poseen estructuras complejas, como un n\xFAcleo que contiene informaci\xF3n gen\xE9tica delicada.\n\nEn las aguas c\xE1lidas del Parque Nacional Volc\xE1nico (10) Lassen, en California, un equipo de cient\xEDficos observ\xF3 una ameba capaz de reproducirse por divisi\xF3n a una sorprendente temperatura de 63 grados Celsius (145 grados Fahrenheit), estableciendo as\xED un r\xE9cord del l\xEDmite superior de temperatura para todos los eucariotas\xB9 (15) conocidos. La Incendiamoeba cascadensis, tambi\xE9n conocida como ameba de fuego, deja de reproducirse por encima de los 63 grados cent\xEDgrados, pero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados cent\xEDgrados (147 Fahrenheit). El l\xEDmite (20) previo para los eucariotas, establecido en 60 grados Celsius (140 Fahrenheit), correspond\xEDa a unas pocas especies de hongos y algas rojas. Los resultados fueron publicados el martes en la revista cient\xEDfica Cell.\n\nDesde hace mucho tiempo, los astrobi\xF3logos han (25) estudiado los l\xEDmites de la supervivencia de la vida en la Tierra para determinar c\xF3mo podr\xEDan vivir los organismos en otros mundos, como Marte, donde las condiciones son menos hospitalarias que en nuestro planeta natal. Los organismos que sobreviven en los l\xEDmites de la (30) habitabilidad \u2014soportando temperaturas y niveles de pH extremos, radiaci\xF3n y otras condiciones ambientales adversas\u2014 se conocen como extrem\xF3filos. Estudiarlos ayuda a los cient\xEDficos a comprender de qu\xE9 es capaz la vida tal como la conocemos. Adem\xE1s, los extrem\xF3filos (35) producen prote\xEDnas \xFAnicas que pueden tener aplicaciones prometedoras en biotecnolog\xEDa, abarcando desde usos industriales hasta la medicina.",
+          fuente: "Fuente: Equipo de redacci\xF3n de Ciencia de la NASA, \u201CInvestigaci\xF3n financiada por la NASA descubre vida compleja que desaf\xEDa un calor r\xE9cord\u201D, NASA Ciencia. Fragmento (p\xE1rrafos 1-3), sin modificaciones, verificable en: https://ciencia.nasa.gov/ciencias-terrestres/investigacion-financiada-por-la-nasa-descubre-vida-compleja-que-desafia-un-calor-record/",
+          figura: "/simulacro/figuras/lectura-key1-g3.svg",
+          descripcionFigura: "Temperaturas de referencia y l\xEDmites de la ameba de fuego. Gr\xE1fica de barras horizontales en \xB0C, con un eje de 0 a 70: Umbral para considerar term\xF3filo a un organismo, 45 \xB0C; R\xE9cord de hongos y algas rojas, 60 \xB0C; Ameba de fuego: se reproduce hasta, 63 \xB0C; Ameba de fuego: se mantiene activa hasta, 64 \xB0C. Datos tomados del mismo art\xEDculo de NASA Ciencia."
+        },
+        {
+          id: "lectura-key1-g4",
+          encabezado: "Los ejercicios del 26 al 32 se basan en el siguiente texto:",
+          notas: [],
+          textos: [],
+          preguntas: [
+            "lectura-key1-26",
+            "lectura-key1-27",
+            "lectura-key1-28",
+            "lectura-key1-29",
+            "lectura-key1-30",
+            "lectura-key1-31",
+            "lectura-key1-32"
+          ],
+          introduccion: "La lectura es un poema en el que el hablante se dirige a la Vida.",
+          cuerpo: "Muy cerca de mi ocaso, yo te bendigo, Vida,\nporque nunca me diste ni esperanza fallida,\nni trabajos injustos, ni pena inmerecida;\nporque veo al final de mi rudo camino\n(5) que yo fui el arquitecto de mi propio destino;\nque si extraje la miel o la hiel de las cosas,\nfue porque en ellas puse hiel o mieles sabrosas:\ncuando plant\xE9 rosales cosech\xE9 siempre rosas.\n\nCierto, a mis lozan\xEDas va a seguir el invierno:\n(10) \xA1mas t\xFA no me dijiste que mayo fuese eterno!\n\nHall\xE9 sin duda largas las noches de mis penas;\nmas no me prometiste tan s\xF3lo noches buenas;\ny en cambio tuve algunas santamente serenas\u2026\n\nAm\xE9, fui amado, el sol acarici\xF3 mi faz.\n(15) \xA1Vida, nada me debes! \xA1Vida, estamos en paz!",
+          fuente: "Fuente: Amado Nervo, \u201CEn paz\u201D (poema completo (sin el ep\xEDgrafe)), sin modificaciones, verificable en: https://ciudadseva.com/texto/en-paz/"
+        },
+        {
+          id: "lectura-key1-g5",
+          encabezado: "Los ejercicios del 33 al 45 se basan en las siguientes lecturas y la relaci\xF3n entre ellas:",
+          notas: [],
           textos: [
             {
               titulo: "Lectura A",
-              cuerpo: "Durante siglos se ha debatido sobre el lugar que ocupan las matem\xE1ticas con respecto a las artes y las ciencias. Para los antiguos griegos, las artes y las matem\xE1ticas estaban estrechamente unidas. Siglos despu\xE9s, Galileo (5) Galilei afirmaba que el libro de la naturaleza est\xE1 escrito en s\xEDmbolos matem\xE1ticos. Y es que, en el Renacimiento, las matem\xE1ticas eran el principal fundamento del ideal de belleza plasmada en el arte. Un gran artista de este periodo, Giotto, logr\xF3 la perfecci\xF3n art\xEDstica a partir de (10) postulados matem\xE1ticos.\n\nHoy en d\xEDa, este debate sigue vivo. Hay matem\xE1ticos que sostienen que las matem\xE1ticas por su precisi\xF3n y exactitud solo pertenecen al \xE1mbito de las ciencias. Otros, sin embargo, las consideran mucho m\xE1s que una (15) ciencia, pues, aunque vinculadas al origen y desarrollo del pensamiento cient\xEDfico, est\xE1n presentes en todas las creaciones art\xEDsticas.\n\nAs\xED lo sostiene el matem\xE1tico y profesor honorario de la Universidad de Edimburgo Michael Atiyah, quien (20) explica que, en la dicotom\xEDa tradicional entre ciencias y artes, hay que situar las matem\xE1ticas entre ambas, ya que tienen en com\xFAn la necesidad humana de dar sentido al universo. Seg\xFAn \xE9l, es la arquitectura la disciplina que mejor puede compararse con las matem\xE1ticas, pues (25) en ella se manifiesta la belleza en todos sus niveles y funciones.\n\nPor otro lado, el tambi\xE9n matem\xE1tico Pablo Amster argumenta que las matem\xE1ticas tienen m\xE1s de arte que de ciencia, pues es el proceso creativo, es decir, (30) el arte, fundamental en la construcci\xF3n de distintos universos matem\xE1ticos. Afirma que la matem\xE1tica es una parte importante porque est\xE1 en la estructura del pensamiento humano y del lenguaje. Cita como ejemplo a Mozart quien manejaba inconscientemente conceptos (35) matem\xE1ticos muy abstractos. Al estudiar su obra se descubre la relaci\xF3n que guarda con las matem\xE1ticas, como el n\xFAmero Pi, las homotecias\xB9 y la combinatoria (un apartado del c\xE1lculo de probabilidades).\n\nEn definitiva, cuando se comprenden bien las (40) matem\xE1ticas, seg\xFAn Rusell, no solamente se puede acceder a la verdad, sino tambi\xE9n a la belleza suprema."
+              introduccion: "La lectura A es un fragmento de un art\xEDculo sobre la educaci\xF3n.",
+              cuerpo: "Cursos dilatados, claro es que no se podr\xEDan hacer; pero s\xED, bien estudiadas por los propagadores, podr\xEDan esparcirse e impregnarse las ideas g\xE9rmenes. Podr\xEDa abrirse el apetito del saber. Se dar\xEDa el \xEDmpetu.\n\n(5) Y esta ser\xEDa una invasi\xF3n dulce, hecha de acuerdo con lo que tiene de bajo e interesado el alma humana; porque como el maestro les ense\xF1ar\xEDa con modo suave cosas pr\xE1cticas y provechosas, se les ir\xEDa por gusto propio sin esfuerzo infiltrando una ciencia que comienza por (10) halagar y servir su inter\xE9s;\u2013que quien intente mejorar al hombre no ha de prescindir de sus malas pasiones, sino contarlas como factor important\xEDsimo, y ver de no obrar contra ellas, sino con ellas.\n\nNo enviar\xEDamos pedagogos por los campos, sino (15) conversadores. D\xF3mines no enviar\xEDamos, sino gente instruida que fuera respondiendo a las dudas que los ignorantes les presentasen o las preguntas que tuviesen preparadas para cuando vinieran, y observando d\xF3nde se comet\xEDan errores de cultivo o se desconoc\xEDan riquezas (20) explotables, para que revelasen estas y demostraran aquellos, con el remedio al pie de la demostraci\xF3n.\n\nEn suma, se necesita abrir una campa\xF1a de ternura y de ciencia, y crear para ella un cuerpo, que no existe, de maestros misioneros.\n\n(25) La escuela ambulante es la \xFAnica que puede remediar la ignorancia campesina.\n\nY en campos como en ciudades, urge sustituir al conocimiento indirecto y est\xE9ril de los libros, el conocimiento directo y fecundo de la naturaleza.\n\n(30) \xA1Urge abrir escuelas normales de maestros pr\xE1cticos, para regarlos luego por valles, montes y rincones, como cuentan los indios del Amazonas que para crear a los hombres y a las mujeres, reg\xF3 por toda la tierra las semillas de la palma moriche el Padre Amalivaca!\n\n(35) Se pierde el tiempo en la ense\xF1anza elemental literaria, y se crean pueblos de aspiradores perniciosos y vac\xEDos. El sol no es m\xE1s necesario que el establecimiento de la ense\xF1anza elemental cient\xEDfica.",
+              fuente: "Fuente: Jos\xE9 Mart\xED, \u201CMaestros ambulantes\u201D, La Am\xE9rica, Nueva York, mayo de 1884. Fragmento (\xFAltimos 8 p\xE1rrafos), sin modificaciones, verificable en: https://es.wikisource.org/w/index.php?title=Maestros_ambulantes&oldid=1419076"
             },
             {
               titulo: "Lectura B",
-              cuerpo: "Siempre ha resultado dif\xEDcil definir la belleza, pero, desde la \xE9poca de Plat\xF3n, la dotamos de una cualidad especial, casi externa a la de los individuos que la experimentan. (45) Sin embargo, ese placer que experimentamos al contemplar la belleza es puramente psicol\xF3gico.\n\nLa variedad de objetos, personas o situaciones que encontramos bellos es muy amplia. Incluso, en determinados contextos podemos considerar bellas (50) situaciones tristes o dolorosas; pues no siempre la belleza est\xE1 ligada a la felicidad o a la alegr\xEDa.\n\nQuiz\xE1s no pueda parecer bella una partida de ajedrez o una ecuaci\xF3n matem\xE1tica. Para los que estamos inmersos en el mundo de las matem\xE1ticas, encontramos (55) unas ecuaciones m\xE1s bellas que otras. Alg\xFAn f\xEDsico famoso se dej\xF3 llevar por consideraciones est\xE9ticas para lograr expresar una teor\xEDa con f\xF3rmulas matem\xE1ticas.\n\nSemir Zeki y sus colaboradores, de University College en Londres, se propusieron medir la percepci\xF3n (60) de la belleza mediante un sistema de resonancia magn\xE9tica nuclear funcional. Al parecer, la actividad cerebral de un matem\xE1tico mientras contempla f\xF3rmulas y ecuaciones es muy similar a la de cualquier persona ante la obra de un gran pintor o de quien escucha una (65) pieza musical.\n\nEstos investigadores sometieron a 16 matem\xE1ticos a una prueba para calificar la belleza de 60 ecuaciones matem\xE1ticas. Repitieron esta prueba dos semanas despu\xE9s con un sistema de resonancia magn\xE9tica (70) nuclear funcional para registrar la actividad cerebral. As\xED pudieron comprobar que cuanto m\xE1s bella les resultaba una ecuaci\xF3n matem\xE1tica a los participantes, m\xE1s activo estaba el campo A1 de la corteza orbitofrontal media, regi\xF3n cerebral asociada con las emociones. En estudios (75) previos, ya se hab\xEDa demostrado que el campo A1 est\xE1 relacionado con las respuestas emocionales a la belleza visual o auditiva."
+              introduccion: "La lectura B es un fragmento de un ensayo dirigido a la juventud.",
+              cuerpo: "Cuando el sentido de la utilidad material y el bienestar (40) domina en el car\xE1cter de las sociedades humanas con la energ\xEDa que tiene en lo presente, los resultados del esp\xEDritu estrecho y la cultura unilateral son particularmente funestos a la difusi\xF3n de aquellas preocupaciones puramente ideales que, siendo objeto de (45) amor para quienes les consagran las energ\xEDas m\xE1s nobles y perseverantes de su vida, se convierten en una remota y quiz\xE1 no sospechada regi\xF3n, para una inmensa parte de los otros.\n\nTodo g\xE9nero de meditaci\xF3n desinteresada, de (50) contemplaci\xF3n ideal, de tregua \xEDntima, en la que los diarios afanes por la utilidad cedan transitoriamente su imperio a una mirada noble y serena tendida de lo alto de la raz\xF3n sobre las cosas, permanece ignorado, en el estado actual de las sociedades humanas, para millones de almas (55) civilizadas y cultas, a quienes la influencia de la educaci\xF3n o la costumbre reduce al automatismo de una actividad, en definitiva, material.\n\nY bien: este g\xE9nero de servidumbre debe considerarse la m\xE1s triste y oprobiosa de todas las (60) condenaciones morales. Yo os ruego que os defend\xE1is, en la milicia de la vida, contra la mutilaci\xF3n de vuestro esp\xEDritu por la tiran\xEDa de un objetivo \xFAnico e interesado. No entregu\xE9is nunca a la utilidad o a la pasi\xF3n sino una parte de vosotros. Aun dentro de la esclavitud material (65) hay la posibilidad de salvar la libertad interior: la de la raz\xF3n y el sentimiento. No trat\xE9is, pues, de justificar, por la absorci\xF3n del trabajo o el combate, la esclavitud de vuestro esp\xEDritu.",
+              fuente: "Fuente: Jos\xE9 Enrique Rod\xF3, \u201CAriel, cap\xEDtulo III\u201D, Ariel (1900). Fragmento (p\xE1rrafos 12-14 del cap\xEDtulo III), sin modificaciones, verificable en: https://es.wikisource.org/w/index.php?title=Ariel/Cap%C3%ADtulo_III&oldid=1302348"
             }
           ],
           preguntas: [
-            "lectura-33",
-            "lectura-34",
-            "lectura-35",
-            "lectura-36",
-            "lectura-37",
-            "lectura-38",
-            "lectura-39",
-            "lectura-40",
-            "lectura-41",
-            "lectura-42",
-            "lectura-43",
-            "lectura-44",
-            "lectura-45"
+            "lectura-key1-33",
+            "lectura-key1-34",
+            "lectura-key1-35",
+            "lectura-key1-36",
+            "lectura-key1-37",
+            "lectura-key1-38",
+            "lectura-key1-39",
+            "lectura-key1-40",
+            "lectura-key1-41",
+            "lectura-key1-42",
+            "lectura-key1-43",
+            "lectura-key1-44",
+            "lectura-key1-45"
           ]
         }
       ]
@@ -522,67 +528,71 @@ var simulacroPaa_default = {
       area: "reading",
       minutos: 30,
       ejercicios: 25,
-      instrucciones: "**NOTA**\n\nLos textos para esta prueba se tomaron de material impreso que presenta planteamientos para el an\xE1lisis o evaluaci\xF3n. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.\n\n**INSTRUCCIONES**\n\nSeleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.\n\n**Ejemplo:**\n\n(1) La l\xEDrica popular no se diferencia en esencia de la l\xEDrica culta. (2) Utiliza la m\xE9trica y las figuras literarias de la misma forma. (3) Lo \xFAnico que la diferencia es cierta tendencia a ser m\xE1s sencilla, (4) a no buscar formas muy complicadas de expresi\xF3n (5) y a utilizar un lenguaje m\xE1s llano. (6) En la m\xE9trica, la l\xEDrica popular tiende a la rima asonante y a esquemas m\xE9tricos menos r\xEDgidos, que dependen de la m\xFAsica que sirve de soporte a la letra. (7) Los versos, a menudo, no tienen la misma medida.\n\nLos enunciados 6 y 7 tratan de la m\xE9trica en la l\xEDrica popular. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?\n(A) ... y a esquemas m\xE9tricos menos r\xEDgidos,... (6)\n(B) que dependen de la m\xFAsica... (6)\n(C) que sirve de soporte a la letra. (6)\n(D) Los versos, a menudo, no tienen la misma medida. (7)\n\n*(En la hoja de respuestas del ejemplo est\xE1 marcada la letra D).*",
+      instrucciones: "**NOTA**\n\nLos textos para esta prueba se tomaron de material impreso que presenta planteamientos para el an\xE1lisis o evaluaci\xF3n. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.\n\n**INSTRUCCIONES**\n\nSeleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.",
       grupos: [
         {
-          id: "redaccion-g1",
+          id: "redaccion-key1-g1",
           encabezado: "Utilice el siguiente texto (Segmento I) para contestar los ejercicios del 1 al 9.",
-          cuerpo: "(1) En la zona hist\xF3rica de Guayama, Ciudad de los Brujos, se encuentra el Teatro Guayama conocido antes como Teatro Calimano, una de las edificaciones m\xE1s destacadas de este pueblo costero del sur de Puerto Rico. (2) Es una antigua estructura que sobresale entre las abundantes construcciones de influencia criolla y francesa por su estilo Art Deco que rompe con el patr\xF3n arquitect\xF3nico tradicional del centro urbano. (3) Est\xE1 situado frente a la plaza p\xFAblica en la calle Derke, una de las calles del casco urbano del pueblo. (4) En sus paredes, parece haberse detenido el tiempo. (5) Fue construido en el 1938, (6) remodelado en el a\xF1o 1993 (7) y a\xFAn conserva su fachada original.\n\n(8) La estructura externa del teatro es digna de admirarse. (9) La edificaci\xF3n posee dos niveles de gran elegancia. (10) Lo primero que sorprende al que llega, visitante isle\xF1o o extranjero, es la solidez de sus formas; (11) pero, sobre todo, destaca el dise\xF1o utilizado en su decoraci\xF3n. (12) L\xEDneas horizontales y verticales en la fachada hacen gala de un armonioso contraste que recrea la vista e invita a examinar el resto de la estructura con detalle. (13) Se puede disfrutar de su amplia entrada, de sus estilizadas ventanas geom\xE9tricamente colocadas y de la amplitud del ventanal grande. (14) Asimismo, su boleter\xEDa llama la atenci\xF3n porque conserva su atractiva construcci\xF3n en madera, material utilizado para decorar en el estilo Art Deco. (15) Es como una invitaci\xF3n a disfrutar de los secretos que guarda el interior del Teatro.",
+          cuerpo: "(1) Desperez\xF3se la inmensa vega bajo el resplandor azulado del amanecer, ancha faja de luz que asomaba por la parte del Mediterr\xE1neo.\n\n(2) Los \xFAltimos ruise\xF1ores, cansados de animar con sus trinos aquella noche de oto\xF1o, que por lo tibio de su ambiente parec\xEDa de primavera, lanzaban el gorjeo final como si les hiriese la luz del alba con sus reflejos de acero. (3) De las techumbres de paja de las barracas sal\xEDan las bandadas de gorriones como un tropel de pilluelos perseguidos, (4) y las copas de los \xE1rboles empezaban \xE1 estremecerse bajo los primeros jugueteos de estos granujas del espacio, que todo lo alborotaban con el roce de sus blusas de plumas.\n\n(5) Apag\xE1banse lentamente los rumores que hab\xEDan poblado la noche: (6) el borboteo de las acequias, el murmullo de los ca\xF1averales, los ladridos de los mastines vigilantes.\n\n(7) Despertaba la huerta, y sus bostezos eran cada vez m\xE1s ruidosos. (8) Rodaba el canto del gallo de barraca en barraca. (9) Los campanarios de los pueblecitos devolv\xEDan con ruidoso badajeo el toque de misa primera que sonaba \xE1 lo lejos, en las torres de Valencia, esfumadas por la distancia. (10) De los corrales sal\xEDa un discordante concierto animal: (11) relinchos de caballos, mugidos de vacas, cloquear de gallinas, balidos de corderos, ronquidos de cerdos; (12) un despertar ruidoso de bestias que, al sentir la fresca caricia del alba cargada de acre perfume de vegetaci\xF3n, deseaban correr por los campos.\n\n(13) El espacio se empapaba de luz; (14) disolv\xEDanse las sombras, como tragadas por los abiertos surcos y las masas de follaje. (15) En la indecisa neblina del amanecer iban fijando sus contornos h\xFAmedos y brillantes las filas de moreras y frutales, las ondulantes l\xEDneas de ca\xF1as, los grandes cuadros de hortalizas, semejantes \xE1 enormes pa\xF1uelos verdes, y la tierra roja cuidadosamente labrada.",
+          fuente: "Fuente: Vicente Blasco Ib\xE1\xF1ez, La barraca (1898), cap. I, p\xE1rrafos 1-5. Valencia, Prometeo; Project Gutenberg #14944.",
           notas: [],
           textos: [],
           preguntas: [
-            "redaccion-1",
-            "redaccion-2",
-            "redaccion-3",
-            "redaccion-4",
-            "redaccion-5",
-            "redaccion-6",
-            "redaccion-7",
-            "redaccion-8",
-            "redaccion-9"
+            "redaccion-key1-1",
+            "redaccion-key1-2",
+            "redaccion-key1-3",
+            "redaccion-key1-4",
+            "redaccion-key1-5",
+            "redaccion-key1-6",
+            "redaccion-key1-7",
+            "redaccion-key1-8",
+            "redaccion-key1-9"
           ]
         },
         {
-          id: "redaccion-g2",
+          id: "redaccion-key1-g2",
           encabezado: "Utilice el siguiente texto (Segmento II) para contestar los ejercicios del 10 al 14.",
-          cuerpo: '(1) Espero mi turno para comprar un humeante capuchino con canela, (2) me distraigo escuchando los pedidos de los clientes que me anteceden en la fila. (3) Algunos nombres suenan raros para el visitante extranjero que tal vez solo conoce el capuchino, el expreso, el con leche, el cortadito. (4) Los expertos catadores de las mezclas de caf\xE9 suelen saborear "el frapuchino", "el para\xEDso tropical" o "la rumba antillana", batidos de caf\xE9 fr\xEDo que se pueden ordenar de diferentes sabores (5) y son adecuados para enga\xF1ar al calor en las c\xE1lidas noches veraniegas. (6) Los intr\xE9pidos aventureros solicitan "el \xE9xtasis", una mezcla de harinas arom\xE1ticas; "el para\xEDso", una combinaci\xF3n de caf\xE9s extranjeros con caf\xE9s puertorrique\xF1os; o "el criollo", tres variedades de caf\xE9s puertorrique\xF1os mezclados en cantidades iguales. (7) En el quiosco de don Flori\xE1n sirven una gran variedad de mezclas de caf\xE9. (8) Preparan cualquier combinaci\xF3n que el cliente exija. (9) Adem\xE1s, atienden los pedidos especiales. (10) Algunas personas bautizan su caf\xE9 con un chorrito de vainilla, de licor o de alg\xFAn otro de los m\xFAltiples consentidores del paladar. (11) No puede faltar el palito de canela, m\xE1gico sorbeto ideado por don Flori\xE1n para menear la bebida y a\xF1adirle sabor.',
+          cuerpo: "(1) Pas\xE1bamos el d\xEDa entero huroneando por la quinta bien que las higueras, demasiado tupidas al pie, nos inquietaran un poco. (2) El pozo tambi\xE9n suscitaba nuestras preocupaciones geogr\xE1ficas. (3) Era \xE9ste un viejo pozo inconcluso, cuyos trabajos se hab\xEDan detenido a los catorce metros sobre el fondo de piedra, y que desaparec\xEDa ahora entre los culantrillos y doradillas de sus paredes. (4) Era, sin embargo, menester explorarlo, (5) y por v\xEDa de avanzada logramos con infinitos esfuerzos llevar hasta su borde una gran piedra. (6) Como el pozo quedaba oculto tras un macizo de ca\xF1as, nos fu\xE9 permitida esta maniobra sin que mam\xE1 se enterase. (7) No obstante, Mar\xEDa, cuya inspiraci\xF3n po\xE9tica prim\xF3 siempre en nuestras empresas, obtuvo que aplaz\xE1ramos el fen\xF3meno hasta que una gran lluvia, llenando el pozo, nos proporcionara satisfacci\xF3n art\xEDstica, a la par que cient\xEDfica.\n\n(8) Pero lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal. (9) Tardamos dos semanas enteras en explorar como era debido aquel diluviano enredo de varas verdes, varas secas, varas verticales, varas dobladas, atravesadas, rotas hacia tierra. (10) Las hojas secas, detenidas en su ca\xEDda, entretej\xEDan el macizo, que llenaba el aire de polvo y briznas al menor contacto.\n\n(11) Aclaramos el secreto, sin embargo; (12) y sentados con mi hermana en la sombr\xEDa guarida de alg\xFAn rinc\xF3n, bien juntos y mudos en la semioscuridad, gozamos horas enteras el orgullo de no sentir miedo.",
+          fuente: 'Fuente: Horacio Quiroga, "Nuestro primer cigarro", en Cuentos de amor de locura y de muerte (1917). ed. de 1917; Project Gutenberg #13507.',
           notas: [],
           textos: [],
           preguntas: [
-            "redaccion-10",
-            "redaccion-11",
-            "redaccion-12",
-            "redaccion-13",
-            "redaccion-14"
+            "redaccion-key1-10",
+            "redaccion-key1-11",
+            "redaccion-key1-12",
+            "redaccion-key1-13",
+            "redaccion-key1-14"
           ]
         },
         {
-          id: "redaccion-g3",
+          id: "redaccion-key1-g3",
           encabezado: "Utilice el siguiente texto (Segmento III) para contestar los ejercicios del 15 al 20.",
-          cuerpo: "(1) Los virus han desarrollado a lo largo de su evoluci\xF3n m\xFAltiples estrategias para penetrar en el cuerpo humano. (2) Nuestro cuerpo, por su parte, no asiste desvalido a esa invasi\xF3n. (3) En realidad, en comparaci\xF3n con la cantidad de agentes pat\xF3genos que nos circundan constantemente, enfermamos muy pocas veces. (4) Para nuestra defensa poseemos posibilidades de defensa generales y espec\xEDficas. (5) La nariz y el tracto bronquial tienen unas barreras infranqueables para muchos virus. (6) En nuestra nariz, los peque\xF1os cilios nasales interceptan los virus y las bacterias que se encuentran en el aire. (7) Los agentes que logran introducirse son transportados hacia el exterior por la mucosidad de los \xF3rganos respiratorios. (8) En un ataque masivo de agentes pat\xF3genos se incrementa la producci\xF3n de mucosidad: (9) el enfermo padece entonces tos y rinitis. (10) Los \xE1cidos g\xE1stricos, la piel y una capa de c\xE9lulas especiales que recubren el intestino combaten tambi\xE9n a los intrusos. (11) Si esta primera l\xEDnea defensiva fracasa, el sistema inmunol\xF3gico entra en acci\xF3n. (12) Se trata de una complicada malla, cuyo funcionamiento no se ha conocido con detalle hasta hace muy pocos a\xF1os. (13) La defensa inmunol\xF3gica destruye los virus intrusos (14) e incluso puede inmunizarnos contra un nuevo ataque de un virus del mismo tipo. (15) Los leucocitos cumplen una funci\xF3n determinante en la respuesta inmunol\xF3gica. (16) Circulan en la sangre (17) y se mantienen en contacto para coordinar m\xFAltiples efectos rec\xEDprocos. (18) Los fagocitos, un tipo de leucocitos como su nombre indica, devoran literalmente a los virus intrusos. (19) Los fagocitos no solo patrullan en la sangre, sino que tambi\xE9n localizan a los enemigos en el sistema linf\xE1tico. (20) Estas c\xE9lulas devoradoras constituyen una respuesta inmunol\xF3gica r\xE1pida y no espec\xEDfica. (21) Reaccionan a las pocas horas de la infecci\xF3n (22) y lo hacen antes de que la respuesta espec\xEDfica entre en acci\xF3n.",
+          cuerpo: "(1) El borique\xF1o, ayudado de las mujeres, trabajaba el venenoso tub\xE9rculo de la *yucub\xEDa* para obtener su alimenticia harina. (2) Lavada la *yuca* y raspada la pel\xEDcula externa con una conchita de almejas, llamada *caguar\xE1*, reduc\xEDanla \xE1 una grosera harina, la *catib\xEDa*, (3) rayando el tub\xE9rculo en las asperezas de una tabla cuadrilonga de palma de yagua, sembrada de piedrecitas sil\xEDceas, que llamaban *guayo*. (4) Recog\xEDan los borique\xF1os la harina de la yuca en un sitio \xF3 artesa, llamado *guarikit\xE9n*, seg\xFAn iban rallando los tub\xE9rculos. (5) Luego, echaban esta harinosa masa en un saquito hecho de empleita de palmera, llamado *sibuc\xE1n*, (6) el cual colgaban de un \xE1rbol, (7) y dos indios \xF3 indias, mediante un palo enganchado en el otro extremo de la manga, seg\xFAn refiere Las Casas, \xF3 ayudado del peso de grandes piedras, como dice Oviedo, esprim\xEDan el saquito, (8) para extraer de la yuca el jugo venenoso, llamado *naiboa*. (9) Retirado el mort\xEDfero zumo, tomaban el farin\xE1ceo producto y lo cern\xEDan en el *jibi*, una especie de cedazo hecho de ca\xF1itas muy finas de carrizo; (10) obteniendo as\xED muy buena harina, (11) la que extend\xEDan en panes redondos, del grueso de dos dedos, en una cazuela \xF3 plato llano de barro, llamado *bur\xE9n*, (12) que pon\xEDan al fuego sobre piedras, (13) dando vueltas \xE1 las tortas con una tablilla, llamada *k\xFCisa*, hasta que el pan *casab\xED* quedaba hecho. (14) Con la mejor flor de harina de yuca hac\xEDan un casabe selecto, muy blanco, que llamaban *xau-xau*. (15) Sab\xEDan tambi\xE9n extraer el almid\xF3n de la harina de yuca, cuyo producto llamaban *anaiboa* y la utilizaban en sus comidas. (16) Era toda una industria de panader\xEDa, tanto \xF3 m\xE1s complicada que la de nuestros d\xEDas con la harina de trigo, (17) cuyo origen se pierde tambi\xE9n en la noche de los tiempos prehist\xF3ricos.",
+          fuente: "Fuente: Cayetano Coll y Toste, Prehistoria de Puerto-Rico (1907), cap. VIII. San Juan, Tip. Bolet\xEDn Mercantil, 1907; Project Gutenberg #73089.",
           notas: [],
           textos: [],
           preguntas: [
-            "redaccion-15",
-            "redaccion-16",
-            "redaccion-17",
-            "redaccion-18",
-            "redaccion-19",
-            "redaccion-20"
+            "redaccion-key1-15",
+            "redaccion-key1-16",
+            "redaccion-key1-17",
+            "redaccion-key1-18",
+            "redaccion-key1-19",
+            "redaccion-key1-20"
           ]
         },
         {
-          id: "redaccion-g4",
+          id: "redaccion-key1-g4",
           encabezado: "Utilice el siguiente texto (Segmento IV) para contestar los ejercicios del 21 al 25.",
-          cuerpo: "(1) Cultura era ante todo hasta la segunda mitad del siglo XIX lo que no era naturaleza. (2) Hab\xEDa un dualismo entre naturaleza y cultura. (3) De un lado estaba el cuerpo, el animal humano, que deglute alimentos, respira; (4) de otro lado, los procesos mentales, la capacidad simb\xF3lica. (5) Pero cultura y naturaleza son conceptos que tienen que pensarse conjuntamente y no aislados como ha sido habitual durante la modernidad. (6) Son inconcebibles la una sin la otra. (7) Naturaleza y cultura no son ontol\xF3gicamente \xE1mbitos opuestos sino un todo, nuestra herencia. (8) Resulta insostenible, lo mismo que en todo determinismo o esencialismo cultural y biol\xF3gico, que no se integre la historia natural en la social, los actos naturales en conductas culturales. (9) Igual que el concepto de cultura, la noci\xF3n de naturaleza es ajena a su concepci\xF3n esencialista, homog\xE9nea, unitaria, sustantiva y delimitada, conjugables con las ideas ilustradas de progreso, civilizaci\xF3n y universal cultural, y con la idiosincrasia, tradici\xF3n y dimensi\xF3n colectiva que supuestamente marcan de forma sistem\xE1tica las \xE1reas culturales y las fronteras geogr\xE1ficas. (10) La naturaleza nos aporta unos recursos que los individuos y grupos compartimos y que adquirimos como herencia del pasado, transform\xE1ndolos durante nuestra vida, (11) volvi\xE9ndolos a transmitir a generaciones futuras con los cambios introducidos. (12) Estos recursos no son ajenos a las diversidades, los cambios, las transformaciones, los contactos, las coexistencias, las hibridaciones y los procesos identitarios que experimentan los sujetos sociales. (13) El ser humano no puede ser definido s\xF3lo por sus aptitudes innatas, ni \xFAnicamente por sus formas de conducta efectivas, conforme plantean en gran medida las ciencias sociales contempor\xE1neas, (14) sino que debe verse como el puente que integra ambos dominios. (15) El ser humano expresa el modo en que la naturaleza se transforma en cultura, (16) y se define por la forma en que sus potencialidades gen\xE9ricas se encarnan en su conducta, emociones y maneras de pensar.",
+          cuerpo: "(1) Ning\xFAn fil\xF3sofo, estadista, sabio \xF3 poeta alcanza la genialidad mientras en su medio se siente ex\xF3tico \xF3 inoportuno; (2) necesita condiciones propicias de tiempo y de lugar para que su aptitud desempe\xF1e una funci\xF3n. (3) El ambiente constituye el \xABclima\xBB del genio y la oportunidad marca su \xABhora\xBB. (4) Sin ellos ning\xFAn cerebro excepcional puede elevarse \xE1 la genialidad; (5) pero el uno y la otra no bastan para creerla en un cerebro mediocre.\n\n(6) Nacen muchos ingenios excelentes en cada siglo. (7) Uno, entre cien, encuentra tal clima y tal hora que lo destina fatalmente \xE1 la culminaci\xF3n: (8) es como si la buena semilla cayera en terreno f\xE9rtil y en v\xEDsperas de lluvia. (9) \xC9se es el secreto de su gloria: coincidir con la oportunidad que necesita de \xE9l. (10) Se entreabre y crece, sintetizando un ideal impl\xEDcito en el porvenir inminente \xF3 remoto: presinti\xE9ndolo, instituy\xE9ndolo, ense\xF1\xE1ndolo, ilumin\xE1ndolo, imponi\xE9ndolo.\n\n(11) El genio no es un azar ni una enfermedad; ni es, tampoco, un capricho intercalado en el curso de la historia. (12) Es una convergencia de aptitudes personales y de circunstancias infinitas. (13) Cuando una raza, un arte, una ciencia \xF3 un credo preparan su advenimiento \xF3 atraviesan por una renovaci\xF3n fundamental, \xE9l aparece, extraordinario, personificando nuevas orientaciones de los pueblos \xF3 de las ideas. (14) Las anuncia como artista \xF3 profeta, las desentra\xF1a como inventor \xF3 fil\xF3sofo, las emprende como conquistador \xF3 estadista. (15) Sus obras le sobreviven y permiten reconocer su huella \xE1 trav\xE9s del tiempo. (16) Es rectil\xEDneo \xE9 incontrastable porque encuentra su clima y su hora: vuela y vuela, superior \xE1 todos los obst\xE1culos, hasta alcanzar la genialidad. (17) Llegando \xE1 deshoras vivir\xEDa inquieto, fluctuante, desorientado; ser\xEDa siempre intr\xEDnsecamente un ingenio, podr\xEDa llegar al talento si se acomodara \xE1 alguna de sus vocaciones adventicias, pero no ser\xEDa un genio. (18) No podr\xEDa serlo. Nunca.",
+          fuente: 'Fuente: Jos\xE9 Ingenieros, El hombre mediocre (1913), cap. VIII, "El clima del genio", p\xE1rrafos 3-5. Madrid, Renacimiento; Project Gutenberg #64974.',
           notas: [],
           textos: [],
           preguntas: [
-            "redaccion-21",
-            "redaccion-22",
-            "redaccion-23",
-            "redaccion-24",
-            "redaccion-25"
+            "redaccion-key1-21",
+            "redaccion-key1-22",
+            "redaccion-key1-23",
+            "redaccion-key1-24",
+            "redaccion-key1-25"
           ]
         }
       ]
@@ -691,210 +701,721 @@ var simulacroPaa_default = {
     }
   ],
   preguntas: {
-    "lectura-1": {
-      id: "lectura-1",
+    "lectura-key1-1": {
+      id: "lectura-key1-1",
       parte: "lectura",
       numero: 1,
-      grupo: "lectura-g1",
+      grupo: "lectura-key1-g1",
       tipo: "opcion",
-      enunciado: 'En la lectura, la palabra "hurg\xF3" (l\xEDnea 2) se puede sustituir por',
+      enunciado: "En la lectura, la palabra \u201Csaetas\u201D (l\xEDnea 8) se puede sustituir por",
       opciones: [
         {
           id: "A",
-          texto: "persigui\xF3."
+          texto: "manecillas."
         },
         {
           id: "B",
-          texto: "busc\xF3."
+          texto: "rayos."
         },
         {
           id: "C",
-          texto: "toc\xF3."
+          texto: "chispas."
         },
         {
           id: "D",
-          texto: "escondi\xF3."
+          texto: "se\xF1ales."
         }
       ],
-      clave: "B"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. Una \u201Csaeta\u201D es, en primer lugar, una flecha; aqu\xED el narrador la usa en sentido figurado, porque habla de \u201Clas luminosas saetas que her\xEDan sus pupilas\u201D: lo que hiere los ojos del caballo es la luz del sol. La opci\xF3n (A), manecillas, es el distractor m\xE1s fuerte, ya que es otra acepci\xF3n real de \u201Csaeta\u201D (las agujas del reloj), pero no tiene relaci\xF3n con la luz. Las opciones (C), chispas, y (D), se\xF1ales, no se ajustan, porque en la escena no hay fuego ni avisos. Por lo tanto, la respuesta correcta es la (B), rayos."
     },
-    "lectura-2": {
-      id: "lectura-2",
+    "lectura-key1-2": {
+      id: "lectura-key1-2",
       parte: "lectura",
       numero: 2,
-      grupo: "lectura-g1",
+      grupo: "lectura-key1-g1",
       tipo: "opcion",
-      enunciado: 'Seg\xFAn la lectura, la palabra "raro" (l\xEDnea 36) se refiere a',
+      enunciado: "En la lectura, la palabra \u201Cronzal\u201D (l\xEDnea 36) se refiere a",
       opciones: [
         {
           id: "A",
-          texto: "especial."
+          texto: "l\xE1tigo."
         },
         {
           id: "B",
-          texto: "dif\xEDcil."
+          texto: "freno."
         },
         {
           id: "C",
-          texto: "extra\xF1o."
+          texto: "cuerda."
         },
         {
           id: "D",
-          texto: "escaso."
+          texto: "silla."
         }
       ],
-      clave: "C"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El caballerizo llega \u201Ccon un rollo de cuerdas debajo del brazo\u201D, ata al caballo \u201Cpor el cuello\u201D y luego avanza \u201Ctirando del ronzal\u201D; el ronzal es, entonces, la cuerda con la que se lleva al animal. La opci\xF3n (B), freno, es el distractor m\xE1s fuerte, porque tambi\xE9n sirve para guiar un caballo, pero va en la boca y no se ata al cuello. Las opciones (A), l\xE1tigo, y (D), silla, no corresponden, ya que nadie azota ni monta al caballo. As\xED, la respuesta correcta es la (C), cuerda."
     },
-    "lectura-3": {
-      id: "lectura-3",
+    "lectura-key1-3": {
+      id: "lectura-key1-3",
       parte: "lectura",
       numero: 3,
-      grupo: "lectura-g1",
+      grupo: "lectura-key1-g1",
       tipo: "opcion",
-      enunciado: 'Seg\xFAn la lectura, la palabra "bamboleaban" (l\xEDnea 54) se refiere a',
+      enunciado: "En la lectura, la palabra \u201Ccenagosa\u201D (l\xEDnea 59) se puede sustituir por",
       opciones: [
         {
           id: "A",
-          texto: "trasladarse."
+          texto: "fangosa."
         },
         {
           id: "B",
-          texto: "moverse."
+          texto: "salobre."
         },
         {
           id: "C",
-          texto: "detenerse."
+          texto: "tibia."
         },
         {
           id: "D",
-          texto: "inclinarse."
+          texto: "escasa."
         }
       ],
-      clave: "B"
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. \u201CCenagosa\u201D viene de \u201Ccieno\u201D, el lodo que se forma en el fondo del agua estancada; el texto habla de \u201Cdiminutas charcas de agua cenagosa\u201D en una hondonada que el est\xEDo seca, es decir, de agua revuelta con tierra. La opci\xF3n (D), escasa, es el distractor m\xE1s fuerte, porque las charcas son \u201Cdiminutas\u201D, pero ese dato lo da el adjetivo de \u201Ccharcas\u201D, no el de \u201Cagua\u201D. La (B), salobre, alude a un sabor del que el texto no dice nada, y la (C), tibia, describe una temperatura del agua que el texto no menciona. En consecuencia, la mejor opci\xF3n es la (A), fangosa."
     },
-    "lectura-4": {
-      id: "lectura-4",
+    "lectura-key1-4": {
+      id: "lectura-key1-4",
       parte: "lectura",
       numero: 4,
-      grupo: "lectura-g1",
+      grupo: "lectura-key1-g1",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de las siguientes opciones resume MEJOR la lectura?",
       opciones: [
         {
           id: "A",
-          texto: "El ni\xF1o que cazaba mariposas"
+          texto: "La lucha de un caballo por adaptarse a la luz"
         },
         {
           id: "B",
-          texto: "El comportamiento de un ni\xF1o diferente"
+          texto: "El trabajo de un caballo en las galer\xEDas de una mina"
         },
         {
           id: "C",
-          texto: "Las fantas\xEDas de Guillermo"
+          texto: "El abandono de un caballo viejo fuera de la mina"
         },
         {
           id: "D",
-          texto: "La aburrida espera en una oficina m\xE9dica"
+          texto: "La b\xFAsqueda de agua de un caballo en la llanura"
         }
       ],
-      clave: "B"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de resumen. El fragmento empieza con el caballo deslumbrado en la superficie, sigue con el caballerizo que lo lleva a la llanura y se cierra con la hondonada sin agua accesible donde el conductor lo abandona. La opci\xF3n (A) es el distractor m\xE1s fuerte, pero solo resume los primeros p\xE1rrafos. La (B) se refiere a la vida anterior del caballo, que el fragmento solo evoca cuando recuerda \u201Clas l\xE1mparas de seguridad\u201D y los t\xFAneles. La (D) a\xF1ade una b\xFAsqueda que no aparece, pues las charcas son \u201Cinaccesibles\u201D y el caballo no llega a buscarlas. Por eso, la respuesta correcta es la (C), ya que todo el fragmento conduce a que un animal viejo y cojo, ya fuera de la mina, sea llevado a la llanura y abandonado."
     },
-    "lectura-5": {
-      id: "lectura-5",
+    "lectura-key1-5": {
+      id: "lectura-key1-5",
       parte: "lectura",
       numero: 5,
-      grupo: "lectura-g1",
+      grupo: "lectura-key1-g1",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, se puede INFERIR que la m\xE1quina que usaba Guillermo era un",
+      enunciado: "Seg\xFAn la lectura, se puede INFERIR que la luz del sol cegaba al caballo porque",
       opciones: [
         {
           id: "A",
-          texto: "juguete de la oficina con el que se entreten\xEDa mientras esperaba."
+          texto: "una enfermedad le hab\xEDa da\xF1ado la vista hac\xEDa tiempo."
         },
         {
           id: "B",
-          texto: "instrumento electr\xF3nico que utilizaba el padre para su trabajo."
+          texto: "hab\xEDa pasado mucho tiempo en la penumbra de la mina."
         },
         {
           id: "C",
-          texto: "procesador de palabras con el que jugaba todos los d\xEDas."
+          texto: "el humo de la mina enturbiaba el aire de la superficie."
         },
         {
           id: "D",
-          texto: "aparato que le permit\xEDa comunicarse porque no pod\xEDa hablar."
+          texto: "las moscas que lo acosaban le imped\xEDan abrir los ojos."
         }
       ],
-      clave: "D"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El narrador llama a las pupilas del caballo \u201Cpupilas de nict\xE1lope\u201D, propias de quien ve mejor en la sombra, y a\xF1ade que eran \u201Cincapaces de soportar otra luz que la d\xE9bil y mortecina de las l\xE1mparas de seguridad\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el cuerpo del animal est\xE1 \u201Clleno de lacras\u201D, pero el texto no relaciona esas lacras con la vista. La (C) contradice el texto, que habla de \u201Cla transparencia del aire\u201D. La (D) confunde dos molestias: las moscas lo acosan, pero el texto atribuye la ceguera a la \u201Cv\xEDvida claridad\u201D del aire. Por lo tanto, la respuesta correcta es la (B): tras mucho tiempo en la penumbra de la mina, sus ojos ya no toleraban la luz."
     },
-    "lectura-6": {
-      id: "lectura-6",
+    "lectura-key1-6": {
+      id: "lectura-key1-6",
       parte: "lectura",
       numero: 6,
-      grupo: "lectura-g1",
+      grupo: "lectura-key1-g1",
       tipo: "opcion",
-      enunciado: "De la lectura se puede INFERIR que Guillermo era un ni\xF1o que",
+      enunciado: "De la lectura se puede INFERIR que, ya en la superficie, el caballo",
       opciones: [
         {
           id: "A",
-          texto: "se mov\xEDa continuamente en su mundo imaginario."
+          texto: "se tranquilizaba al sentir por fin el aire libre."
         },
         {
           id: "B",
-          texto: "ten\xEDa dificultad para comunicarse con sus hermanos."
+          texto: "reconoc\xEDa poco a poco los objetos que lo rodeaban."
         },
         {
           id: "C",
-          texto: "todos los d\xEDas jugaba con un amigo inventado."
+          texto: "se orientaba gracias al olfato entre los obst\xE1culos."
         },
         {
           id: "D",
-          texto: "sufr\xEDa alucinaciones debido a los medicamentos."
+          texto: "conservaba los h\xE1bitos que adquiri\xF3 en las galer\xEDas."
         }
       ],
-      clave: "A"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. Ya en la superficie, el caballo choca con la valla y retrocede, y \u201CAl andar levantaba los cascos doblando los jarretes como si caminase a\xFAn entre las traviesas de la v\xEDa\u201D: su cuerpo repite, en la superficie, los movimientos que aprendi\xF3 en los t\xFAneles. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el caballo se mueve entre objetos propios de la mina, como \u201Clas vagonetas y las vigas de la cabr\xEDa\u201D; sin embargo, el narrador supone que por su cerebro cruzaba \u201Cla vaga idea\u201D de estar donde \u201Cun impenetrable velo rojo le ocultaba los objetos que le eran familiares\u201D, es decir, no los reconoce. La (A) contradice los \u201Cbreves resoplidos de inquietud\u201D, y la (C) no se sostiene: aunque \u201Colfate\xF3 el muro\u201D, enseguida \u201Cnuevos obst\xE1culos se interpusieron a su paso\u201D. As\xED, la respuesta correcta es la (D)."
     },
-    "lectura-7": {
-      id: "lectura-7",
+    "lectura-key1-7": {
+      id: "lectura-key1-7",
       parte: "lectura",
       numero: 7,
-      grupo: "lectura-g1",
+      grupo: "lectura-key1-g1",
       tipo: "opcion",
       enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
       opciones: [
         {
           id: "A",
-          texto: 'L\xEDneas 4-5 ("Hab\xEDa bebido... los ojos")'
+          texto: "L\xEDneas 5-8 (\u201CDeslumbrado... delanteras\u201D)"
         },
         {
           id: "B",
-          texto: 'L\xEDnea 8 ("Iiiiii... su \xFAnica oraci\xF3n")'
+          texto: "L\xEDneas 16-18 (\u201CPareci\xF3 sorprendido... de inquietud\u201D)"
         },
         {
           id: "C",
-          texto: 'L\xEDneas 19-23 ("Guillermo... volando")'
+          texto: "L\xEDneas 22-24 (\u201CAl andar... de arrastre\u201D)"
         },
         {
           id: "D",
-          texto: 'L\xEDneas 26-28 ("su padre... historial")'
+          texto: "L\xEDneas 33-36 (\u201CSu estad\xEDa... del ronzal\u201D)"
         }
       ],
-      clave: "C"
+      clave: "C",
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La opci\xF3n (A) muestra que la luz lo deslumbraba y que agachaba la cabeza, pero no relaciona su manera de moverse con la mina. La (B) es el distractor m\xE1s fuerte, porque describe c\xF3mo reacciona el caballo ante el obst\xE1culo, pero muestra su inquietud, no h\xE1bitos de la mina. La (D) describe al caballerizo que se lo lleva, no la conducta del animal. La mejor opci\xF3n es la (C), porque es el \xFAnico pasaje que compara su andar con el de la mina: levantaba los cascos \u201Ccomo si caminase a\xFAn entre las traviesas de la v\xEDa de un t\xFAnel de arrastre\u201D."
     },
-    "lectura-8": {
-      id: "lectura-8",
+    "lectura-key1-8": {
+      id: "lectura-key1-8",
       parte: "lectura",
       numero: 8,
-      grupo: "lectura-g1",
+      grupo: "lectura-key1-g1",
       tipo: "opcion",
-      enunciado: 'En la lectura, la expresi\xF3n "se le escapaban rayitos de sol por los ojos" (l\xEDnea 5) es un ejemplo de',
+      enunciado: "En la lectura, la expresi\xF3n \u201Ccomo un ciego que ha perdido su lazarillo\u201D (l\xEDneas 21-22) es un ejemplo de",
       opciones: [
         {
           id: "A",
-          texto: "hip\xE9rbole."
+          texto: "met\xE1fora."
         },
         {
           id: "B",
+          texto: "s\xEDmil."
+        },
+        {
+          id: "C",
+          texto: "hip\xE9rbole."
+        },
+        {
+          id: "D",
           texto: "personificaci\xF3n."
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de figuras ret\xF3ricas. La met\xE1fora identifica directamente un elemento con otro sin usar un nexo comparativo; la hip\xE9rbole exagera de forma intencional; la personificaci\xF3n atribuye cualidades humanas a seres o cosas que no las tienen. En la expresi\xF3n, el narrador compara al caballo, que \u201Ciba y ven\xEDa entre las pilas de madera, las vagonetas y las vigas\u201D, con \u201Cun ciego que ha perdido su lazarillo\u201D, y lo hace mediante el nexo \u201Ccomo\u201D. La opci\xF3n (A), met\xE1fora, es el distractor m\xE1s fuerte, porque tambi\xE9n hay una relaci\xF3n de semejanza, pero aqu\xED la comparaci\xF3n es expl\xEDcita. La (C) no corresponde, ya que la imagen describe con exactitud la desorientaci\xF3n del animal sin exagerarla, y la (D) tampoco, porque no se atribuyen al caballo acciones humanas: solo se le compara con un ser humano. Por lo tanto, la respuesta correcta es la (B), s\xEDmil, que compara dos elementos mediante un nexo como \u201Ccomo\u201D, \u201Ccual\u201D o \u201Csemejante a\u201D."
+    },
+    "lectura-key1-9": {
+      id: "lectura-key1-9",
+      parte: "lectura",
+      numero: 9,
+      grupo: "lectura-key1-g1",
+      tipo: "opcion",
+      enunciado: "En la lectura, la expresi\xF3n \u201Caquella presa que les deparaba su buena estrella\u201D (l\xEDneas 46-47) se refiere a que los buitres",
+      opciones: [
+        {
+          id: "A",
+          texto: "ve\xEDan al caballo como un regalo de la suerte."
+        },
+        {
+          id: "B",
+          texto: "consideraban al caballo una presa dif\xEDcil de alcanzar."
+        },
+        {
+          id: "C",
+          texto: "atacaban a los animales que ya hab\xEDan muerto."
+        },
+        {
+          id: "D",
+          texto: "tem\xEDan acercarse a un animal que segu\xEDa vivo."
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. Tener \u201Cbuena estrella\u201D significa tener suerte; los buitres, que \u201Cacechaban ya aquella presa\u201D, ven en el caballo moribundo un alimento que les llega sin esfuerzo. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque los buitres aparecen \u201Ccomo puntos casi imperceptibles perdidos en el vac\xEDo\u201D, lejos del caballo; sin embargo, el animal \u201Ccojeaba atrozmente\u201D y no podr\xEDa escapar. La (C) es falsa: el caballo todav\xEDa est\xE1 vivo, es un \u201Candrajo de carne palpitante\u201D, y aun as\xED los buitres ya lo acechan. La (D) contradice el adjetivo \u201Cvoraces\u201D y el verbo \u201Cacechaban\u201D: los buitres esperan, no temen. Por lo tanto, la respuesta correcta es la (A): para los buitres, el caballo es un regalo de la suerte."
+    },
+    "lectura-key1-10": {
+      id: "lectura-key1-10",
+      parte: "lectura",
+      numero: 10,
+      grupo: "lectura-key1-g1",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la lectura, el conductor le dio una palmada al caballo en el anca para que",
+      opciones: [
+        {
+          id: "A",
+          texto: "se detuviera al borde de la hondonada."
+        },
+        {
+          id: "B",
+          texto: "buscara el camino de regreso a la mina."
+        },
+        {
+          id: "C",
+          texto: "bebiera el agua de la hondonada."
+        },
+        {
+          id: "D",
+          texto: "siguiera su camino sin el conductor."
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y finalidad. El texto dice que el conductor deshizo el nudo, imparti\xF3 la palmada \u201Cpara obligarlo a continuar adelante\u201D, dio media vuelta y regres\xF3 solo. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque alguien regresa, pero quien \u201Cse march\xF3 por donde hab\xEDa venido\u201D es el conductor, no el caballo. La (A) confunde al caballo con el conductor, que es quien \u201Cse detuvo al borde de una depresi\xF3n del terreno\u201D. La (C) no tiene apoyo: nada indica que el conductor quisiera que bebiera, y las charcas son \u201Cinaccesibles para cualquier animal\u201D. En consecuencia, la mejor opci\xF3n es la (D): la palmada busca que el caballo siga su camino mientras el conductor se va."
+    },
+    "lectura-key1-11": {
+      id: "lectura-key1-11",
+      parte: "lectura",
+      numero: 11,
+      grupo: "lectura-key1-g1",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la lectura, durante el est\xEDo la hondonada",
+      opciones: [
+        {
+          id: "A",
+          texto: "conservaba la capa de agua de las lluvias."
+        },
+        {
+          id: "B",
+          texto: "ten\xEDa vegetaci\xF3n verde y abundante."
+        },
+        {
+          id: "C",
+          texto: "reten\xEDa un poco de humedad en el fondo."
+        },
+        {
+          id: "D",
+          texto: "ofrec\xEDa charcas a los animales m\xE1s \xE1giles."
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles. El \xFAltimo p\xE1rrafo explica que la hondonada se cubr\xEDa de agua en la \xE9poca de las lluvias, pero que \u201Clos calores del est\xEDo la evaporaban r\xE1pidamente\u201D, y a\xF1ade: \u201CEn las partes bajas conserv\xE1base alg\xFAn resto de humedad\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque en las lluvias la hondonada \u201Cera cubierta por una capa de agua\u201D; sin embargo, en el est\xEDo esa agua desaparec\xEDa. La (B) contradice que all\xED crecieran apenas \u201Cpeque\xF1os arbustos espinosos y uno que otro manojo de yerba reseca y polvorienta\u201D. La (D) es falsa, ya que las charcas son inaccesibles \u201Cpara cualquier animal por \xE1gil y vigoroso que fuese\u201D. Por eso, la respuesta correcta es la (C), que reformula ese dato."
+    },
+    "lectura-key1-12": {
+      id: "lectura-key1-12",
+      parte: "lectura",
+      numero: 12,
+      grupo: "lectura-key1-g2",
+      tipo: "opcion",
+      enunciado: "De acuerdo con la lectura, el magma es",
+      opciones: [
+        {
+          id: "A",
+          texto: "roca derretida del interior terrestre."
+        },
+        {
+          id: "B",
+          texto: "gas que sube desde la corteza terrestre."
+        },
+        {
+          id: "C",
+          texto: "ceniza que expulsan los volcanes activos."
+        },
+        {
+          id: "D",
+          texto: "lava que se enfr\xEDa en la superficie."
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles presentados en una nota al pie. La nota define el magma como una \u201Cmasa de roca fundida que se encuentra en el interior de la Tierra\u201D. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el texto dice que el magma \u201Clibera di\xF3xido de carbono y otros gases que suben a la superficie\u201D; sin embargo, el gas es lo que el magma libera, no el magma mismo. La (C) confunde el magma con la ceniza que cae \u201CA mayor distancia\u201D tras una explosi\xF3n. La (D) confunde el magma con la lava, que es lo que sale y se enfr\xEDa fuera; la nota lo sit\xFAa \u201Cen el interior de la Tierra\u201D. Por lo tanto, la respuesta correcta es la (A), que reformula la nota: roca derretida del interior de la Tierra."
+    },
+    "lectura-key1-13": {
+      id: "lectura-key1-13",
+      parte: "lectura",
+      numero: 13,
+      grupo: "lectura-key1-g2",
+      tipo: "opcion",
+      enunciado: "En la lectura, la palabra \u201Cfrondosos\u201D (l\xEDnea 10) se refiere a",
+      opciones: [
+        {
+          id: "A",
+          texto: "muy altos."
+        },
+        {
+          id: "B",
+          texto: "cubiertos de flores."
+        },
+        {
+          id: "C",
+          texto: "abundantes en hojas."
+        },
+        {
+          id: "D",
+          texto: "de tronco grueso."
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El texto explica que los \xE1rboles que absorben el di\xF3xido de carbono \u201Cse vuelven m\xE1s verdes y frondosos\u201D, cambio visible desde los sat\xE9lites. \u201CFrondoso\u201D viene de \u201Cfronda\u201D, el conjunto de hojas de una planta. La opci\xF3n (A), muy altos, es el distractor m\xE1s fuerte, porque un \xE1rbol frondoso suele parecer grande, pero la palabra se refiere al follaje y no a la altura. La (B), cubiertos de flores, y la (D), de tronco grueso, no se relacionan con \u201Cel cambio en las hojas\u201D que el texto describe. As\xED, la respuesta correcta es la (C), abundantes en hojas."
+    },
+    "lectura-key1-14": {
+      id: "lectura-key1-14",
+      parte: "lectura",
+      numero: 14,
+      grupo: "lectura-key1-g2",
+      tipo: "opcion",
+      enunciado: "En la lectura, la expresi\xF3n \u201Cinstrumentos aerotransportados\u201D (l\xEDneas 12-13) se refiere a",
+      opciones: [
+        {
+          id: "A",
+          texto: "sat\xE9lites que giran alrededor de la Tierra."
+        },
+        {
+          id: "B",
+          texto: "aparatos de medici\xF3n que viajan en aeronaves."
+        },
+        {
+          id: "C",
+          texto: "sensores instalados en las laderas de los volcanes."
+        },
+        {
+          id: "D",
+          texto: "equipos que miden la calidad del aire."
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. La palabra \u201Caerotransportados\u201D une \u201Caero-\u201D, aire, y \u201Ctransportados\u201D, llevados: son instrumentos llevados por el aire en aeronaves. El texto los presenta \u201Cjunto con\u201D las im\xE1genes de sat\xE9lites como el Landsat 8, es decir, como un recurso distinto. Por eso, la opci\xF3n (A) es el distractor m\xE1s fuerte, pero confunde los dos medios que el texto separa. La (C) contradice el prefijo, porque un sensor fijo en una ladera no viaja por el aire, y la (D) toma \u201Caero-\u201D como si se refiriera a la calidad del aire. Por lo tanto, la respuesta correcta es la (B)."
+    },
+    "lectura-key1-15": {
+      id: "lectura-key1-15",
+      parte: "lectura",
+      numero: 15,
+      grupo: "lectura-key1-g2",
+      tipo: "opcion",
+      enunciado: "En la lectura, la palabra \u201Csusceptibles\u201D (l\xEDnea 17) se puede sustituir por",
+      opciones: [
+        {
+          id: "A",
+          texto: "cercanas."
+        },
+        {
+          id: "B",
+          texto: "ajenas."
+        },
+        {
+          id: "C",
+          texto: "habituadas."
+        },
+        {
+          id: "D",
+          texto: "expuestas."
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El texto afirma que el diez por ciento de la poblaci\xF3n vive en \u201Czonas susceptibles a riesgos ocasionados por los volcanes\u201D, y luego enumera esos peligros. La opci\xF3n (A), cercanas, es el distractor m\xE1s fuerte, porque el texto habla de quienes viven \u201Ca pocos kil\xF3metros de una erupci\xF3n\u201D, pero la palabra no indica distancia, sino estar a merced del peligro. La (B), ajenas, dice lo contrario, pues all\xED los pobladores enfrentan \u201Cpeligros\u201D, y la (C), habituadas, supone una costumbre que el texto no menciona. Por eso, la respuesta correcta es la (D), expuestas."
+    },
+    "lectura-key1-16": {
+      id: "lectura-key1-16",
+      parte: "lectura",
+      numero: 16,
+      grupo: "lectura-key1-g2",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la lectura, \xBFqu\xE9 peligros enfrentan quienes viven lejos de una erupci\xF3n?",
+      opciones: [
+        {
+          id: "A",
+          texto: "La expulsi\xF3n de rocas y la ca\xEDda de polvo"
+        },
+        {
+          id: "B",
+          texto: "Las oleadas de gases calientes y los tsunamis"
+        },
+        {
+          id: "C",
+          texto: "Los derrumbes de terreno y la ca\xEDda de ceniza"
+        },
+        {
+          id: "D",
+          texto: "Los deslizamientos de tierra y los gases t\xF3xicos"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles. El texto separa dos grupos: quienes est\xE1n \u201Ca pocos kil\xF3metros de una erupci\xF3n\u201D enfrentan la expulsi\xF3n de rocas y polvo y oleadas de gases, mientras que, \u201CA mayor distancia\u201D, los riesgos son \u201Cdeslizamientos de tierra, lluvia de cenizas y tsunamis\u201D. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque su primer elemento es correcto, pero los gases t\xF3xicos pertenecen al grupo cercano. La (B) comete el mismo error a la inversa: acierta con los tsunamis y falla con los gases. La (A) describe solo los peligros de la cercan\xEDa. Por lo tanto, la respuesta correcta es la (C), la \xFAnica cuyos dos elementos, derrumbes y ceniza, corresponden a la distancia mayor."
+    },
+    "lectura-key1-17": {
+      id: "lectura-key1-17",
+      parte: "lectura",
+      numero: 17,
+      grupo: "lectura-key1-g2",
+      tipo: "opcion",
+      enunciado: "De la lectura se puede INFERIR que detectar desde el espacio el cambio en los \xE1rboles",
+      opciones: [
+        {
+          id: "A",
+          texto: "permitir\xEDa impedir que un volc\xE1n entre en erupci\xF3n."
+        },
+        {
+          id: "B",
+          texto: "servir\xEDa para alertar a tiempo a la poblaci\xF3n."
+        },
+        {
+          id: "C",
+          texto: "reemplazar\xEDa la vigilancia de los volcanes desde tierra."
+        },
+        {
+          id: "D",
+          texto: "revelar\xEDa la cantidad de magma de cada volc\xE1n."
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El texto afirma que el cambio en las hojas \u201Cpuede indicar el momento en que un volc\xE1n cercano se est\xE1 volviendo m\xE1s activo\u201D y que las primeras se\xF1ales son \u201Ccruciales para la seguridad p\xFAblica\u201D; si los sat\xE9lites detectan esas se\xF1ales, la poblaci\xF3n puede ser advertida antes. La opci\xF3n (C) es el distractor m\xE1s fuerte, porque los sat\xE9lites vigilan desde el espacio; sin embargo, el texto no menciona la vigilancia desde tierra ni propone sustituirla. La (A) contradice que \u201CNo hay forma de prevenir las erupciones de los volcanes\u201D. La (D) tampoco: el texto no dice que los sat\xE9lites midan el magma, sino sus efectos en los \xE1rboles. Por eso, la respuesta correcta es la (B), que une la detecci\xF3n temprana con la protecci\xF3n de las personas."
+    },
+    "lectura-key1-18": {
+      id: "lectura-key1-18",
+      parte: "lectura",
+      numero: 18,
+      grupo: "lectura-key1-g2",
+      tipo: "opcion",
+      enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
+      opciones: [
+        {
+          id: "A",
+          texto: "L\xEDneas 1-4 (\u201CLos cient\xEDficos... erupci\xF3n\u201D)"
+        },
+        {
+          id: "B",
+          texto: "L\xEDneas 9-10 (\u201CLos \xE1rboles... frondosos\u201D)"
+        },
+        {
+          id: "C",
+          texto: "L\xEDneas 16-18 (\u201CEl diez por ciento... volcanes\u201D)"
+        },
+        {
+          id: "D",
+          texto: "L\xEDneas 24-27 (\u201CNo hay forma... seguridad p\xFAblica\u201D)"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque explica que el cambio en las hojas puede anunciar una erupci\xF3n, pero solo repite la premisa del enunciado y no habla de proteger a las personas. La (B) describe c\xF3mo reaccionan los \xE1rboles al di\xF3xido de carbono, sin relaci\xF3n con la alerta. La (C) muestra cu\xE1ntas personas viven en zonas de riesgo, aunque no dice para qu\xE9 sirve detectar las se\xF1ales. La mejor opci\xF3n es la (D), porque une la imposibilidad de evitar las erupciones con la utilidad de anticiparlas: \u201CNo hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras se\xF1ales de actividad volc\xE1nica sean cruciales para la seguridad p\xFAblica\u201D."
+    },
+    "lectura-key1-19": {
+      id: "lectura-key1-19",
+      parte: "lectura",
+      numero: 19,
+      grupo: "lectura-key1-g3",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la lectura, las altas temperaturas son un problema para las c\xE9lulas complejas porque",
+      opciones: [
+        {
+          id: "A",
+          texto: "pueden da\xF1ar partes vitales de la c\xE9lula."
+        },
+        {
+          id: "B",
+          texto: "alteran el pH del agua en que viven."
+        },
+        {
+          id: "C",
+          texto: "aceleran su reproducci\xF3n por divisi\xF3n."
+        },
+        {
+          id: "D",
+          texto: "les impiden desplazarse en busca de alimento."
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y efecto. El primer p\xE1rrafo explica que las altas temperaturas \u201Cpueden causar la destrucci\xF3n de componentes celulares esenciales\u201D, lo cual es un problema para las c\xE9lulas con estructuras complejas, como un n\xFAcleo con informaci\xF3n gen\xE9tica delicada. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el texto menciona \u201Cniveles de pH extremos\u201D, pero como otra condici\xF3n extrema, no como efecto del calor. La (C) no tiene apoyo, ya que el texto no dice que el calor acelere la reproducci\xF3n, y la (D) tampoco: la ameba \u201Cse desplaza en busca de alimento\u201D aun a 64 grados. Por lo tanto, la respuesta correcta es la (A): el calor da\xF1a partes de la c\xE9lula sin las cuales esta no puede vivir."
+    },
+    "lectura-key1-20": {
+      id: "lectura-key1-20",
+      parte: "lectura",
+      numero: 20,
+      grupo: "lectura-key1-g3",
+      tipo: "opcion",
+      enunciado: "En la lectura, la palabra \u201Cprevio\u201D (l\xEDnea 20) se puede sustituir por",
+      opciones: [
+        {
+          id: "A",
+          texto: "provisional."
+        },
+        {
+          id: "B",
+          texto: "posterior."
+        },
+        {
+          id: "C",
+          texto: "anterior."
+        },
+        {
+          id: "D",
+          texto: "oficial."
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El texto presenta un r\xE9cord nuevo, 63 grados, y luego menciona \u201CEl l\xEDmite previo para los eucariotas, establecido en 60 grados\u201D: es el l\xEDmite que exist\xEDa antes del descubrimiento. La opci\xF3n (A), provisional, es el distractor m\xE1s fuerte, porque el l\xEDmite de 60 grados fue superado; pero \u201Cprevio\u201D indica que exist\xEDa antes, no que fuera temporal. La (B), posterior, invierte la relaci\xF3n de tiempo, y la (D), oficial, indica qui\xE9n reconoce el l\xEDmite, no cu\xE1ndo reg\xEDa, que es lo que expresa \u201Cprevio\u201D. Por eso, la respuesta correcta es la (C), anterior."
+    },
+    "lectura-key1-21": {
+      id: "lectura-key1-21",
+      parte: "lectura",
+      numero: 21,
+      grupo: "lectura-key1-g3",
+      tipo: "opcion",
+      enunciado: "De acuerdo con la lectura, los eucariotas son organismos",
+      opciones: [
+        {
+          id: "A",
+          texto: "que resisten temperaturas muy altas sin morir."
+        },
+        {
+          id: "B",
+          texto: "con c\xE9lulas que poseen un n\xFAcleo bien definido."
+        },
+        {
+          id: "C",
+          texto: "que habitan en las aguas termales."
+        },
+        {
+          id: "D",
+          texto: "cuya informaci\xF3n gen\xE9tica resiste el calor."
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles presentados en una nota al pie. La nota define a los eucariotas como organismos cuyas c\xE9lulas tienen \u201Cen su interior un n\xFAcleo celular diferenciado\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque la lectura trata de un eucariota que resiste el calor, pero esa es una propiedad de la ameba de fuego y no de todo el grupo; de hecho, el calor es un problema para estas c\xE9lulas. La (C) a\xF1ade una restricci\xF3n de h\xE1bitat que la nota no contiene, y la (D) contradice el primer p\xE1rrafo: el calor puede causar \u201Cla destrucci\xF3n de componentes celulares esenciales\u201D en c\xE9lulas cuyo n\xFAcleo guarda informaci\xF3n gen\xE9tica \u201Cdelicada\u201D. Por lo tanto, la respuesta correcta es la (B), que reformula la definici\xF3n de la nota."
+    },
+    "lectura-key1-22": {
+      id: "lectura-key1-22",
+      parte: "lectura",
+      numero: 22,
+      grupo: "lectura-key1-g3",
+      tipo: "opcion",
+      enunciado: "\xBFCu\xE1l es el prop\xF3sito principal de la lectura?",
+      opciones: [
+        {
+          id: "A",
+          texto: "Explicar por qu\xE9 el calor destruye las c\xE9lulas complejas"
+        },
+        {
+          id: "B",
+          texto: "Describir c\xF3mo se estudia la vida en otros planetas"
+        },
+        {
+          id: "C",
+          texto: "Comparar la ameba de fuego con hongos y algas rojas"
+        },
+        {
+          id: "D",
+          texto: "Informar sobre un organismo complejo resistente al calor"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente del prop\xF3sito del texto. La lectura da a conocer el hallazgo de la Incendiamoeba cascadensis, un eucariota que se reproduce a 63 grados, y explica para qu\xE9 sirve estudiar organismos como este. La opci\xF3n (A) es el distractor m\xE1s fuerte, pero el da\xF1o que el calor causa a las c\xE9lulas es solo el punto de partida del primer p\xE1rrafo. La (B) toma el tema del tercer p\xE1rrafo, que explica para qu\xE9 sirve estudiar organismos extrem\xF3filos, no de qu\xE9 trata la lectura. La (C) reduce el texto a un dato: los hongos y las algas rojas aparecen solo como referencia del r\xE9cord anterior. Por eso, la respuesta correcta es la (D), porque recoge el n\xFAcleo de la lectura: el hallazgo de un eucariota que resiste un calor r\xE9cord."
+    },
+    "lectura-key1-23": {
+      id: "lectura-key1-23",
+      parte: "lectura",
+      numero: 23,
+      grupo: "lectura-key1-g3",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la gr\xE1fica, \xBFqu\xE9 afirmaci\xF3n sobre los l\xEDmites de la ameba de fuego es correcta?",
+      opciones: [
+        {
+          id: "A",
+          texto: "El de reproducci\xF3n est\xE1 18 grados sobre el umbral term\xF3filo"
+        },
+        {
+          id: "B",
+          texto: "El de actividad est\xE1 1 grado bajo el r\xE9cord de los hongos"
+        },
+        {
+          id: "C",
+          texto: "El de actividad est\xE1 2 grados sobre el de reproducci\xF3n"
+        },
+        {
+          id: "D",
+          texto: "El de reproducci\xF3n est\xE1 19 grados sobre el umbral term\xF3filo"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis de informaci\xF3n cuantitativa o de gr\xE1ficos, espec\xEDficamente de interpretaci\xF3n de gr\xE1ficas. La gr\xE1fica muestra que la ameba de fuego se reproduce hasta 63 \xB0C y que el umbral para considerar term\xF3filo a un organismo es de 45 \xB0C, un dato que no aparece en el texto; la diferencia es de 18 grados. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque 19 grados resulta de tomar la temperatura a la que la ameba permanece activa, 64 \xB0C, y no la de reproducci\xF3n. La (B) yerra el sentido y la cifra: el l\xEDmite de actividad, 64 \xB0C, est\xE1 4 grados por encima de los 60 \xB0C del r\xE9cord. La (C) yerra la diferencia: entre las dos barras de la ameba hay solo 1 grado (64 \u2212 63). Por lo tanto, la respuesta correcta es la (A), que se obtiene al restar 45 de 63."
+    },
+    "lectura-key1-24": {
+      id: "lectura-key1-24",
+      parte: "lectura",
+      numero: 24,
+      grupo: "lectura-key1-g3",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la gr\xE1fica, \xBFcu\xE1ntos grados por encima del r\xE9cord de hongos y algas rojas est\xE1 el l\xEDmite de reproducci\xF3n de la ameba de fuego?",
+      opciones: [
+        {
+          id: "A",
+          texto: "1 grado"
+        },
+        {
+          id: "B",
+          texto: "3 grados"
+        },
+        {
+          id: "C",
+          texto: "4 grados"
+        },
+        {
+          id: "D",
+          texto: "15 grados"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis de informaci\xF3n cuantitativa o de gr\xE1ficos, espec\xEDficamente de c\xE1lculo a partir de una gr\xE1fica. Las barras que pide comparar el enunciado son el l\xEDmite de reproducci\xF3n de la ameba, 63 \xB0C, y el r\xE9cord de hongos y algas rojas, 60 \xB0C; la resta da 3 grados. La opci\xF3n (C), 4 grados, es el distractor m\xE1s fuerte, porque resulta de tomar la temperatura m\xE1xima a la que la ameba permanece activa, 64 \xB0C, y no la de reproducci\xF3n. La (A), 1 grado, compara las dos barras de la ameba entre s\xED, y la (D), 15 grados, compara el r\xE9cord de hongos y algas rojas con el umbral term\xF3filo de 45 \xB0C. La mejor opci\xF3n es la (B), 3 grados."
+    },
+    "lectura-key1-25": {
+      id: "lectura-key1-25",
+      parte: "lectura",
+      numero: 25,
+      grupo: "lectura-key1-g3",
+      tipo: "opcion",
+      enunciado: "En la lectura predomina un discurso",
+      opciones: [
+        {
+          id: "A",
+          texto: "narrativo."
+        },
+        {
+          id: "B",
+          texto: "expositivo."
+        },
+        {
+          id: "C",
+          texto: "argumentativo."
+        },
+        {
+          id: "D",
+          texto: "descriptivo."
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de tipos de discurso. La lectura presenta informaci\xF3n cient\xEDfica de forma objetiva: define los extrem\xF3filos, da datos precisos de temperatura y explica para qu\xE9 se estudian. La opci\xF3n (A), narrativo, es el distractor m\xE1s fuerte, porque el texto relata que un equipo \u201Cobserv\xF3 una ameba\u201D y que los resultados \u201Cfueron publicados el martes\u201D, pero esos hechos solo enmarcan la informaci\xF3n. La (C) no corresponde, ya que el autor no defiende una opini\xF3n, y la (D) tampoco, porque no se detiene a describir c\xF3mo es la ameba ni el parque. Por eso, la respuesta correcta es la (B), expositivo."
+    },
+    "lectura-key1-26": {
+      id: "lectura-key1-26",
+      parte: "lectura",
+      numero: 26,
+      grupo: "lectura-key1-g4",
+      tipo: "opcion",
+      enunciado: "En el texto, la expresi\xF3n \u201Cyo fui el arquitecto de mi propio destino\u201D (verso 5) es un ejemplo de",
+      opciones: [
+        {
+          id: "A",
+          texto: "s\xEDmil."
+        },
+        {
+          id: "B",
+          texto: "hip\xE9rbole."
         },
         {
           id: "C",
@@ -902,319 +1423,415 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "onomatopeya."
+          texto: "paradoja."
         }
       ],
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de figuras ret\xF3ricas. El s\xEDmil compara dos elementos mediante un nexo como \u201Ccomo\u201D o \u201Ccual\u201D; la hip\xE9rbole exagera de forma intencional; la paradoja une ideas que parecen contradictorias. En el verso, el hablante no dice que fue como un arquitecto, sino que lo fue: identifica directamente su manera de vivir con el trabajo de quien dise\xF1a y construye un edificio, y as\xED expresa que su destino fue obra de sus propias decisiones. La opci\xF3n (A), s\xEDmil, es el distractor m\xE1s fuerte, porque hay una semejanza, pero no aparece ning\xFAn nexo comparativo. La (B) no corresponde, ya que la idea no se exagera, y la (D) tampoco, porque no hay ninguna contradicci\xF3n aparente. Por lo tanto, la respuesta correcta es la (C), met\xE1fora, que identifica un elemento con otro sin usar un nexo comparativo."
     },
-    "lectura-9": {
-      id: "lectura-9",
+    "lectura-key1-27": {
+      id: "lectura-key1-27",
       parte: "lectura",
-      numero: 9,
-      grupo: "lectura-g1",
+      numero: 27,
+      grupo: "lectura-key1-g4",
       tipo: "opcion",
-      enunciado: 'En la lectura, la expresi\xF3n "nacido para despertar mariposas" (l\xEDnea 30) se refiere a que Guillermo',
+      enunciado: "En el texto, la palabra \u201Cfallida\u201D (verso 2) se puede sustituir por",
       opciones: [
         {
           id: "A",
-          texto: "tiene una sensibilidad especial con los animales."
+          texto: "frustrada."
         },
         {
           id: "B",
-          texto: "posee una delicadeza y fragilidad especiales."
+          texto: "ingenua."
         },
         {
           id: "C",
-          texto: "pasa inadvertido por su car\xE1cter t\xEDmido."
+          texto: "lejana."
         },
         {
           id: "D",
-          texto: "es un ni\xF1o con atributos diferentes a los dem\xE1s."
+          texto: "breve."
         }
       ],
-      clave: "C"
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El hablante agradece a la Vida porque nunca le dio \u201Cesperanza fallida\u201D, es decir, que no lleg\xF3 a cumplirse; la expresi\xF3n forma, con el verso 3, una serie con \u201Ctrabajos injustos\u201D y \u201Cpena inmerecida\u201D, todas desgracias que el hablante no padeci\xF3. La opci\xF3n (B), ingenua, es el distractor m\xE1s fuerte, porque puede parecer poco realista, pero \u201Cingenua\u201D describe c\xF3mo es la esperanza, no si se cumpli\xF3, que es lo que indica \u201Cfallida\u201D. Las opciones (C), lejana, y (D), breve, no tienen relaci\xF3n con el fracaso que expresa la palabra. Por eso, la respuesta correcta es la (A), frustrada."
     },
-    "lectura-10": {
-      id: "lectura-10",
+    "lectura-key1-28": {
+      id: "lectura-key1-28",
       parte: "lectura",
-      numero: 10,
-      grupo: "lectura-g1",
+      numero: 28,
+      grupo: "lectura-key1-g4",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, Guillermo repite el sonido porque",
+      enunciado: "En el texto, la expresi\xF3n \u201Ccuando plant\xE9 rosales cosech\xE9 siempre rosas\u201D (verso 8) se refiere a que el hablante",
       opciones: [
         {
           id: "A",
-          texto: "quiere marcharse de la oficina."
+          texto: "se dedic\xF3 al cultivo de flores durante a\xF1os."
         },
         {
           id: "B",
-          texto: "le teme a la mujer que lo observa."
+          texto: "recibi\xF3 de la vida lo mismo que \xE9l dio."
         },
         {
           id: "C",
-          texto: "est\xE1 enojado con su padre."
+          texto: "obtuvo m\xE1s de lo que hab\xEDa esperado."
         },
         {
           id: "D",
-          texto: "pretende asustar a los otros ni\xF1os."
+          texto: "fue premiado aunque no lo mereciera."
         }
       ],
-      clave: "A"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El verso cierra una idea que comienza antes: si el hablante extrajo \u201Cla miel o la hiel de las cosas\u201D, fue porque \xE9l mismo hab\xEDa puesto en ellas \u201Chiel o mieles sabrosas\u201D. Plantar rosales y cosechar rosas expresa lo mismo: la vida le devolvi\xF3 lo que \xE9l sembr\xF3. La opci\xF3n (C) es el distractor m\xE1s fuerte, porque cosechar rosas parece una recompensa generosa, pero el verso habla de correspondencia y no de recibir de m\xE1s. La (A) toma la imagen en sentido literal, y la (D) contradice los versos 6-7, donde lo recibido depende de lo dado: \u201Cfue porque en ellas puse hiel o mieles sabrosas\u201D. Por lo tanto, la respuesta correcta es la (B)."
     },
-    "lectura-11": {
-      id: "lectura-11",
+    "lectura-key1-29": {
+      id: "lectura-key1-29",
       parte: "lectura",
-      numero: 11,
-      grupo: "lectura-g1",
+      numero: 29,
+      grupo: "lectura-key1-g4",
       tipo: "opcion",
-      enunciado: "La mujer que observa al ni\xF1o siente tanta ternura por \xE9l que quiere",
+      enunciado: "En el texto, la palabra \u201Clozan\xEDas\u201D (verso 9) se refiere a",
       opciones: [
         {
           id: "A",
-          texto: "conocerlo."
+          texto: "alegr\xEDa."
         },
         {
           id: "B",
-          texto: "abrazarlo."
+          texto: "ilusi\xF3n."
         },
         {
           id: "C",
-          texto: "besarlo."
+          texto: "cosecha."
         },
         {
           id: "D",
-          texto: "protegerlo."
+          texto: "juventud."
         }
       ],
-      clave: "B"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. La \u201Clozan\xEDa\u201D es el verdor de las plantas y, en las personas, el vigor; aqu\xED, a las lozan\xEDas del hablante \u201Cva a seguir el invierno\u201D, la vejez, y el verso 10 las asocia con \u201Cmayo\u201D, la juventud. La opci\xF3n (B), ilusi\xF3n, es el distractor m\xE1s fuerte, porque el invierno puede leerse como desenga\xF1o, pero aqu\xED designa una etapa de la vida. La (C), cosecha, toma la imagen del verso 8, y la (A), alegr\xEDa, nombra un estado de \xE1nimo, no la etapa de vigor que el verso 10 asocia con \u201Cmayo\u201D. Por lo tanto, la respuesta correcta es la (D), juventud."
     },
-    "lectura-12": {
-      id: "lectura-12",
+    "lectura-key1-30": {
+      id: "lectura-key1-30",
       parte: "lectura",
-      numero: 12,
-      grupo: "lectura-g2",
+      numero: 30,
+      grupo: "lectura-key1-g4",
       tipo: "opcion",
-      enunciado: 'La expresi\xF3n "fauna malacol\xF3gica" (l\xEDnea 3) se refiere a',
+      enunciado: "El tema principal del texto es",
       opciones: [
         {
           id: "A",
-          texto: "los animales que habitan en el bosque."
+          texto: "el miedo del hablante a la llegada de la vejez."
         },
         {
           id: "B",
-          texto: "los moluscos tanto de tierra como de agua."
+          texto: "el reclamo a la Vida por las penas sufridas."
         },
         {
           id: "C",
-          texto: "los moluscos terrestres afectados por el fuego."
+          texto: "la aceptaci\xF3n serena del hablante ante su vida."
         },
         {
           id: "D",
-          texto: "las especies adaptadas a ambientes secos."
+          texto: "la nostalgia por un amor perdido en la juventud."
         }
       ],
-      clave: "B"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente del tema. Cerca de su \u201Cocaso\u201D, el hablante bendice a la Vida, reconoce que nunca tuvo \u201Cpena inmerecida\u201D, acepta que la vejez llegue y cierra con \u201C\xA1Vida, estamos en paz!\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el poema menciona el invierno, pero lo acepta sin temor: \u201C\xA1mas t\xFA no me dijiste que mayo fuese eterno!\u201D. La (B) contradice el texto, ya que el hablante dice que la Vida no le debe nada. La (D) no se sostiene, pues el verso 14 afirma \u201CAm\xE9, fui amado\u201D sin hablar de p\xE9rdida. Por eso, la respuesta correcta es la (C): el hablante acepta con serenidad lo que ha vivido."
     },
-    "lectura-13": {
-      id: "lectura-13",
+    "lectura-key1-31": {
+      id: "lectura-key1-31",
       parte: "lectura",
-      numero: 13,
-      grupo: "lectura-g2",
-      tipo: "opcion",
-      enunciado: 'La palabra "periferia" (l\xEDnea 6) significa',
-      opciones: [
-        {
-          id: "A",
-          texto: "l\xEDmite natural."
-        },
-        {
-          id: "B",
-          texto: "zona m\xE1s externa."
-        },
-        {
-          id: "C",
-          texto: "\xE1rea apartada."
-        },
-        {
-          id: "D",
-          texto: "parte m\xE1s vulnerable."
-        }
-      ],
-      clave: "B"
-    },
-    "lectura-14": {
-      id: "lectura-14",
-      parte: "lectura",
-      numero: 14,
-      grupo: "lectura-g2",
-      tipo: "opcion",
-      enunciado: 'La expresi\xF3n "estaciones de control" (l\xEDnea 20) se refiere a',
-      opciones: [
-        {
-          id: "A",
-          texto: "lugares donde los cient\xEDficos estudiaron la recuperaci\xF3n forestal."
-        },
-        {
-          id: "B",
-          texto: "\xE1reas del bosque donde las autoridades lograron controlar el incendio."
-        },
-        {
-          id: "C",
-          texto: "puestos de observaci\xF3n del comportamiento de los moluscos terrestres."
-        },
-        {
-          id: "D",
-          texto: "zonas boscosas donde se encuentran la flora y la fauna en su h\xE1bitat."
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-15": {
-      id: "lectura-15",
-      parte: "lectura",
-      numero: 15,
-      grupo: "lectura-g2",
-      tipo: "opcion",
-      enunciado: 'En la lectura, la palabra "riqueza" (l\xEDnea 27) significa',
-      opciones: [
-        {
-          id: "A",
-          texto: "abundancia."
-        },
-        {
-          id: "B",
-          texto: "diversidad."
-        },
-        {
-          id: "C",
-          texto: "cantidad."
-        },
-        {
-          id: "D",
-          texto: "opulencia."
-        }
-      ],
-      clave: "B"
-    },
-    "lectura-16": {
-      id: "lectura-16",
-      parte: "lectura",
-      numero: 16,
-      grupo: "lectura-g2",
-      tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, \xBFqu\xE9 les sucede a los moluscos en las zonas quemadas despu\xE9s de un incendio forestal?",
-      opciones: [
-        {
-          id: "A",
-          texto: "Desaparecen porque cambia la composici\xF3n del h\xE1bitat."
-        },
-        {
-          id: "B",
-          texto: "Modifican su composici\xF3n y recolonizan las zonas quemadas."
-        },
-        {
-          id: "C",
-          texto: "Al alterarse el h\xE1bitat, solo sobreviven los de ambiente seco."
-        },
-        {
-          id: "D",
-          texto: "Se reproducen contribuyendo as\xED a la recuperaci\xF3n forestal."
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-17": {
-      id: "lectura-17",
-      parte: "lectura",
-      numero: 17,
-      grupo: "lectura-g2",
-      tipo: "opcion",
-      enunciado: "De la lectura se INFIERE que cuanto",
-      opciones: [
-        {
-          id: "A",
-          texto: "mayor sea el da\xF1o causado por un incendio forestal, menos moluscos terrestres habr\xE1 en el bosque."
-        },
-        {
-          id: "B",
-          texto: "menos moluscos terrestres haya en el bosque, mayor ser\xE1 el incremento de especies de animales propias de ambientes secos."
-        },
-        {
-          id: "C",
-          texto: "m\xE1s diversidad de moluscos terrestres haya en el bosque, m\xE1s saludable ser\xE1 la vida de los animales que viven en \xE9l."
-        },
-        {
-          id: "D",
-          texto: "m\xE1s cantidad de moluscos terrestres haya en el bosque, m\xE1s alimento habr\xE1 para los animales que viven en \xE9l."
-        }
-      ],
-      clave: "B"
-    },
-    "lectura-18": {
-      id: "lectura-18",
-      parte: "lectura",
-      numero: 18,
-      grupo: "lectura-g2",
+      numero: 31,
+      grupo: "lectura-key1-g4",
       tipo: "opcion",
       enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
       opciones: [
         {
           id: "A",
-          texto: 'L\xEDneas 10-14 ("El fuego forestal... comunidad animal")'
+          texto: "Versos 4-5 (\u201Cporque veo... propio destino\u201D)"
         },
         {
           id: "B",
-          texto: 'L\xEDneas 15-19 ("Seg\xFAn el equipo... vegetal")'
+          texto: "Versos 6-7 (\u201Cque si extraje... mieles sabrosas\u201D)"
         },
         {
           id: "C",
-          texto: 'L\xEDneas 23-26 ("En las zonas quemadas... m\xE1s secos")'
+          texto: "Verso 9 (\u201CCierto... invierno\u201D)"
         },
         {
           id: "D",
-          texto: 'L\xEDneas 26-28 ("Los bi\xF3logos... de moluscos")'
+          texto: "Versos 14-15 (\u201CAm\xE9... en paz!\u201D)"
         }
       ],
-      clave: "C"
+      clave: "D",
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque muestra que el hablante se hace responsable de su vida, pero no expresa todav\xEDa su aceptaci\xF3n serena. La (B) explica que lo recibido correspondi\xF3 a lo dado, una idea que prepara la conclusi\xF3n sin formularla. La (C) solo anuncia la llegada de la vejez, y por s\xED sola podr\xEDa sugerir pesar en lugar de serenidad. La mejor opci\xF3n es la (D), porque re\xFAne el balance de una vida plena y la declaraci\xF3n final: \u201C\xA1Vida, nada me debes! \xA1Vida, estamos en paz!\u201D."
     },
-    "lectura-19": {
-      id: "lectura-19",
+    "lectura-key1-32": {
+      id: "lectura-key1-32",
       parte: "lectura",
-      numero: 19,
-      grupo: "lectura-g3",
+      numero: 32,
+      grupo: "lectura-key1-g4",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, la contaminaci\xF3n ac\xFAstica es un problema que",
+      enunciado: "\xBFDe qu\xE9 est\xE1 compuesto el texto?",
       opciones: [
         {
           id: "A",
-          texto: "afecta principalmente a los habitantes de las grandes ciudades."
+          texto: "Cuatro estrofas de versos alejandrinos"
         },
         {
           id: "B",
-          texto: "se debe a la densidad poblacional de las grandes ciudades."
+          texto: "Tres estrofas de versos endecas\xEDlabos"
         },
         {
           id: "C",
-          texto: "afecta por igual a las personas de todas las edades."
+          texto: "Cuatro estrofas de versos octos\xEDlabos"
         },
         {
           id: "D",
-          texto: "se agrava por el crecimiento desmedido de las ciudades."
+          texto: "Cinco estrofas de versos alejandrinos"
         }
       ],
-      clave: "D"
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de la composici\xF3n del poema. Una estrofa es un grupo de versos separado de los dem\xE1s por un espacio en blanco; el poema tiene cuatro: la primera de ocho versos, la segunda de dos, la tercera de tres y la \xFAltima de dos. Para medir los versos se cuentan sus s\xEDlabas m\xE9tricas, uniendo en una sola las vocales que se tocan entre palabras (sinalefa). As\xED, \u201CMuy cerca de mi ocaso, yo te bendigo, Vida\u201D tiene catorce s\xEDlabas, y lo mismo ocurre en el resto del poema, por lo que sus versos son alejandrinos, divididos en dos mitades de siete; cuando un hemistiquio termina en palabra aguda, como \u201Cfinal\u201D en el verso 4, \u201Csol\u201D y \u201Cfaz\u201D en el 14 o \u201Cpaz\u201D en el 15, se suma una s\xEDlaba a esa mitad. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque acierta con el tipo de verso, pero cuenta cinco estrofas. La (B) propone versos de once s\xEDlabas y la (C), de ocho, ambos m\xE1s cortos que los del poema; adem\xE1s, la (B) cuenta solo tres estrofas. Por lo tanto, la respuesta correcta es la (A)."
     },
-    "lectura-20": {
-      id: "lectura-20",
+    "lectura-key1-33": {
+      id: "lectura-key1-33",
       parte: "lectura",
-      numero: 20,
-      grupo: "lectura-g3",
+      numero: 33,
+      grupo: "lectura-key1-g5",
       tipo: "opcion",
-      enunciado: 'En la lectura, la palabra "nocivos" (l\xEDnea 12) significa',
+      enunciado: "En la lectura A, la palabra \u201Cdilatados\u201D (l\xEDnea 1) se puede sustituir por",
       opciones: [
         {
           id: "A",
-          texto: "desconocidos."
+          texto: "aplazados."
+        },
+        {
+          id: "B",
+          texto: "extensos."
+        },
+        {
+          id: "C",
+          texto: "costosos."
+        },
+        {
+          id: "D",
+          texto: "dif\xEDciles."
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El autor dice que \u201CCursos dilatados\u201D no se podr\xEDan hacer, pero que s\xED podr\xEDan esparcirse \u201Clas ideas g\xE9rmenes\u201D: opone una ense\xF1anza larga y completa a unas pocas ideas que crezcan despu\xE9s. \u201CDilatado\u201D significa extendido. La opci\xF3n (A), aplazados, es el distractor m\xE1s fuerte, porque \u201Cdilatar\u201D tambi\xE9n quiere decir retrasar, pero el autor no dice que los cursos se pospongan: contrapone los cursos largos a la siembra de \u201Clas ideas g\xE9rmenes\u201D. Las opciones (C), costosos, y (D), dif\xEDciles, no se relacionan con la oposici\xF3n entre lo largo y lo breve. Por lo tanto, la respuesta correcta es la (B), extensos."
+    },
+    "lectura-key1-34": {
+      id: "lectura-key1-34",
+      parte: "lectura",
+      numero: 34,
+      grupo: "lectura-key1-g5",
+      tipo: "opcion",
+      enunciado: "En la lectura A, la palabra \u201CD\xF3mines\u201D (l\xEDnea 15) se refiere a",
+      opciones: [
+        {
+          id: "A",
+          texto: "maestros pedantes."
+        },
+        {
+          id: "B",
+          texto: "sacerdotes rurales."
+        },
+        {
+          id: "C",
+          texto: "conversadores instruidos."
+        },
+        {
+          id: "D",
+          texto: "inspectores escolares."
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. La oraci\xF3n \u201CD\xF3mines no enviar\xEDamos, sino gente instruida\u201D repite la estructura de la anterior: \u201CNo enviar\xEDamos pedagogos por los campos, sino conversadores\u201D. \u201CD\xF3mine\u201D es el antiguo maestro de gram\xE1tica latina y, en sentido despectivo, quien adopta sin m\xE9rito el tono de maestro. La opci\xF3n (B), sacerdotes rurales, es el distractor m\xE1s fuerte, porque la palabra suena a lat\xEDn eclesi\xE1stico, pero aqu\xED equivale a \u201Cpedagogos\u201D y se opone a \u201Cgente instruida\u201D. La (C) designa a quienes el autor s\xED quiere enviar, y la (D) nombra un cargo ausente del texto. As\xED, la respuesta correcta es la (A), maestros pedantes."
+    },
+    "lectura-key1-35": {
+      id: "lectura-key1-35",
+      parte: "lectura",
+      numero: 35,
+      grupo: "lectura-key1-g5",
+      tipo: "opcion",
+      enunciado: "De la lectura A se puede INFERIR que los maestros que propone el autor deb\xEDan",
+      opciones: [
+        {
+          id: "A",
+          texto: "impartir cursos largos de gram\xE1tica y literatura."
+        },
+        {
+          id: "B",
+          texto: "ense\xF1ar primero a leer y escribir a los campesinos."
+        },
+        {
+          id: "C",
+          texto: "animar a los campesinos a aprender lo \xFAtil."
+        },
+        {
+          id: "D",
+          texto: "corregir primero las malas pasiones de los campesinos."
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El autor propone que el maestro ense\xF1e \u201Ccosas pr\xE1cticas y provechosas\u201D y que la ciencia comience \u201Cpor halagar y servir su inter\xE9s\u201D; adem\xE1s, debe observar errores de cultivo y riquezas no aprovechadas. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque el texto menciona \u201Csus malas pasiones\u201D, pero dice que no hay que obrar contra ellas, \u201Csino con ellas\u201D. La (A) contradice la afirmaci\xF3n inicial de que los cursos dilatados no se podr\xEDan hacer. La (B) no tiene apoyo: el autor no habla de alfabetizar primero, y lo que critica es la \u201Cense\xF1anza elemental literaria\u201D. Por eso, la respuesta correcta es la (C): el maestro deb\xEDa empezar por lo que sirve a \u201Csu inter\xE9s\u201D, es decir, por lo \xFAtil para los campesinos."
+    },
+    "lectura-key1-36": {
+      id: "lectura-key1-36",
+      parte: "lectura",
+      numero: 36,
+      grupo: "lectura-key1-g5",
+      tipo: "opcion",
+      enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
+      opciones: [
+        {
+          id: "A",
+          texto: "L\xEDneas 1-3 (\u201CCursos dilatados... ideas g\xE9rmenes\u201D)"
+        },
+        {
+          id: "B",
+          texto: "L\xEDneas 7-10 (\u201Cporque como el maestro... su inter\xE9s\u201D)"
+        },
+        {
+          id: "C",
+          texto: "L\xEDneas 22-24 (\u201CEn suma... maestros misioneros\u201D)"
+        },
+        {
+          id: "D",
+          texto: "L\xEDneas 35-37 (\u201CSe pierde... vac\xEDos\u201D)"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La opci\xF3n (A) habla de esparcir \u201Clas ideas g\xE9rmenes\u201D, pero no las vincula con los intereses de los campesinos. La (C) es el distractor m\xE1s fuerte, porque resume la propuesta como \u201Cuna campa\xF1a de ternura y de ciencia\u201D, aunque no explica c\xF3mo deb\xEDa ense\xF1arse. La (D) critica la ense\xF1anza literaria sin decir qu\xE9 hacer en su lugar. La mejor opci\xF3n es la (B), porque es la \xFAnica opci\xF3n que liga la ense\xF1anza a los intereses de los campesinos: el maestro ense\xF1ar\xEDa \u201Ccosas pr\xE1cticas y provechosas\u201D mediante una ciencia que comienza \u201Cpor halagar y servir su inter\xE9s\u201D."
+    },
+    "lectura-key1-37": {
+      id: "lectura-key1-37",
+      parte: "lectura",
+      numero: 37,
+      grupo: "lectura-key1-g5",
+      tipo: "opcion",
+      enunciado: "\xBFCu\xE1l de las siguientes opciones resume MEJOR la lectura A?",
+      opciones: [
+        {
+          id: "A",
+          texto: "Una defensa de la ense\xF1anza cient\xEDfica a trav\xE9s de los libros"
+        },
+        {
+          id: "B",
+          texto: "Una cr\xEDtica a los campesinos por su ignorancia y sus pasiones"
+        },
+        {
+          id: "C",
+          texto: "Un plan para abrir escuelas normales en las ciudades"
+        },
+        {
+          id: "D",
+          texto: "Una propuesta de educaci\xF3n pr\xE1ctica y cercana para el campo"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de resumen. La lectura A propone escuelas ambulantes, con maestros que conversen con los campesinos, respondan sus dudas y les ense\xF1en ciencia \xFAtil para sus cultivos. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el autor defiende la ense\xF1anza cient\xEDfica, pero pide sustituir el \u201Cconocimiento indirecto y est\xE9ril de los libros\u201D por el de la naturaleza. La (B) contradice el texto, ya que el autor propone una \u201Ccampa\xF1a de ternura\u201D y no un reproche. La (C) a\xF1ade un dato que el texto no da, el lugar de las escuelas normales, y reduce la propuesta a un detalle: lo que se reparte \u201Cpor valles, montes y rincones\u201D son los maestros que esas escuelas formar\xEDan. Por lo tanto, la respuesta correcta es la (D), porque re\xFAne la utilidad de la ense\xF1anza y su cercan\xEDa con el campesino."
+    },
+    "lectura-key1-38": {
+      id: "lectura-key1-38",
+      parte: "lectura",
+      numero: 38,
+      grupo: "lectura-key1-g5",
+      tipo: "opcion",
+      enunciado: "\xBFCu\xE1l de las siguientes opciones NO aparece en la lectura B?",
+      opciones: [
+        {
+          id: "A",
+          texto: "El predominio de la utilidad en la sociedad actual"
+        },
+        {
+          id: "B",
+          texto: "Una exhortaci\xF3n a conservar la libertad interior"
+        },
+        {
+          id: "C",
+          texto: "Una cr\xEDtica a la vida dominada por lo material"
+        },
+        {
+          id: "D",
+          texto: "Una propuesta para llevar maestros al campo"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles de la lectura B. La opci\xF3n (A) aparece: el sentido de la utilidad domina \u201Ccon la energ\xEDa que tiene en lo presente\u201D. La (B) tambi\xE9n aparece: \u201CAun dentro de la esclavitud material hay la posibilidad de salvar la libertad interior\u201D. La (C) es el distractor m\xE1s fuerte, porque la cr\xEDtica no se formula con esas palabras; sin embargo, el autor critica el \u201Cautomatismo de una actividad, en definitiva, material\u201D. En consecuencia, la respuesta correcta es la (D): la propuesta de crear \u201Cmaestros misioneros\u201D pertenece solo a la lectura A."
+    },
+    "lectura-key1-39": {
+      id: "lectura-key1-39",
+      parte: "lectura",
+      numero: 39,
+      grupo: "lectura-key1-g5",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la lectura B, la meditaci\xF3n desinteresada permanece ignorada para muchas personas debido a",
+      opciones: [
+        {
+          id: "A",
+          texto: "la formaci\xF3n recibida o los h\xE1bitos adquiridos."
+        },
+        {
+          id: "B",
+          texto: "la falta de tiempo libre por el trabajo."
+        },
+        {
+          id: "C",
+          texto: "el desinter\xE9s de quienes cultivan los ideales."
+        },
+        {
+          id: "D",
+          texto: "la pobreza material en que viven."
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y efecto. El autor dice que la meditaci\xF3n desinteresada permanece ignorada para millones de personas \u201Ca quienes la influencia de la educaci\xF3n o la costumbre reduce al automatismo\u201D: la causa es la formaci\xF3n que reciben o los h\xE1bitos que adquieren. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el texto menciona \u201Cla absorci\xF3n del trabajo\u201D; sin embargo, lo hace solo para advertir que no debe usarse para \u201Cjustificar\u201D la esclavitud del esp\xEDritu, y no habla de falta de tiempo libre. La (C) confunde a quienes cultivan los ideales con la causa de que otros los ignoren, y la (D) no tiene apoyo, ya que el texto no menciona la pobreza. Por lo tanto, la respuesta correcta es la (A)."
+    },
+    "lectura-key1-40": {
+      id: "lectura-key1-40",
+      parte: "lectura",
+      numero: 40,
+      grupo: "lectura-key1-g5",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la lectura B, se puede INFERIR que el autor considera que el trabajo",
+      opciones: [
+        {
+          id: "A",
+          texto: "es la principal fuente de la libertad interior."
+        },
+        {
+          id: "B",
+          texto: "debe abandonarse para dedicarse a la contemplaci\xF3n."
+        },
+        {
+          id: "C",
+          texto: "ha de ocupar una parte limitada del esp\xEDritu."
+        },
+        {
+          id: "D",
+          texto: "tiene valor cuando produce bienes materiales."
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El autor pide: \u201CNo entregu\xE9is nunca a la utilidad o a la pasi\xF3n sino una parte de vosotros\u201D, y advierte que no debe justificarse \u201Cpor la absorci\xF3n del trabajo\u201D la esclavitud del esp\xEDritu. Es decir, acepta el trabajo, pero rechaza que ocupe a la persona entera. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el autor valora la contemplaci\xF3n, pero no pide abandonar el trabajo: incluso dentro de la esclavitud material es posible salvar la libertad interior. La (A) invierte la idea, ya que esa libertad est\xE1 en la raz\xF3n y el sentimiento. La (D) es la actitud que el autor critica: \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. Por eso, la respuesta correcta es la (C)."
+    },
+    "lectura-key1-41": {
+      id: "lectura-key1-41",
+      parte: "lectura",
+      numero: 41,
+      grupo: "lectura-key1-g5",
+      tipo: "opcion",
+      enunciado: "En la lectura B, la palabra \u201Cfunestos\u201D (l\xEDnea 43) se puede sustituir por",
+      opciones: [
+        {
+          id: "A",
+          texto: "previos."
         },
         {
           id: "B",
@@ -1222,1364 +1839,827 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "peligrosos."
+          texto: "lejanos."
         },
         {
           id: "D",
-          texto: "potenciales."
+          texto: "indiferentes."
         }
       ],
-      clave: "A"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El autor afirma que los resultados del esp\xEDritu estrecho y la cultura unilateral son \u201Cparticularmente funestos a la difusi\xF3n\u201D de las preocupaciones ideales, es decir, que perjudican su difusi\xF3n hasta convertirlas en una regi\xF3n remota para muchos. La opci\xF3n (C), lejanos, es el distractor m\xE1s fuerte, porque la oraci\xF3n termina hablando de \u201Cuna remota y quiz\xE1 no sospechada regi\xF3n\u201D, pero esa lejan\xEDa es la consecuencia del da\xF1o. La (A), previos, indica tiempo, y la (D), indiferentes, niega todo efecto, cuando el autor describe un da\xF1o. Por lo tanto, la respuesta correcta es la (B), da\xF1inos."
     },
-    "lectura-21": {
-      id: "lectura-21",
-      parte: "lectura",
-      numero: 21,
-      grupo: "lectura-g3",
-      tipo: "opcion",
-      enunciado: 'En la lectura, la frase "actividades l\xFAdicas" (l\xEDnea 37) se refiere a',
-      opciones: [
-        {
-          id: "A",
-          texto: "ceremonias religiosas."
-        },
-        {
-          id: "B",
-          texto: "juegos y espect\xE1culos."
-        },
-        {
-          id: "C",
-          texto: "actos oficiales o acad\xE9micos."
-        },
-        {
-          id: "D",
-          texto: "competencias deportivas."
-        }
-      ],
-      clave: "B"
-    },
-    "lectura-22": {
-      id: "lectura-22",
-      parte: "lectura",
-      numero: 22,
-      grupo: "lectura-g3",
-      tipo: "opcion",
-      enunciado: "Seleccione la opci\xF3n que resume MEJOR el prop\xF3sito de la lectura.",
-      opciones: [
-        {
-          id: "A",
-          texto: "Definir el concepto de contaminaci\xF3n ac\xFAstica"
-        },
-        {
-          id: "B",
-          texto: "Identificar algunos efectos nocivos"
-        },
-        {
-          id: "C",
-          texto: "Describir la situaci\xF3n actual en varias ciudades"
-        },
-        {
-          id: "D",
-          texto: "Buscar soluciones viables al problema"
-        }
-      ],
-      clave: "A"
-    },
-    "lectura-23": {
-      id: "lectura-23",
-      parte: "lectura",
-      numero: 23,
-      grupo: "lectura-g3",
-      tipo: "opcion",
-      enunciado: "Del diagrama que acompa\xF1a la lectura se desprende que",
-      opciones: [
-        {
-          id: "A",
-          texto: "las actividades industriales causan una d\xE9cima parte de la contaminaci\xF3n ac\xFAstica."
-        },
-        {
-          id: "B",
-          texto: "se desconocen las causas del $40\\%$ de la contaminaci\xF3n ac\xFAstica."
-        },
-        {
-          id: "C",
-          texto: "el porcentaje mayor de la contaminaci\xF3n ac\xFAstica se debe a los veh\xEDculos de motor."
-        },
-        {
-          id: "D",
-          texto: "la actividad humana provoca el $6\\%$ de la contaminaci\xF3n ac\xFAstica."
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-24": {
-      id: "lectura-24",
-      parte: "lectura",
-      numero: 24,
-      grupo: "lectura-g3",
-      tipo: "opcion",
-      enunciado: "Seg\xFAn el diagrama, \xBFqu\xE9 porcentaje de contaminaci\xF3n ac\xFAstica se debe, directa o indirectamente, a los veh\xEDculos de motor?",
-      opciones: [
-        {
-          id: "A",
-          texto: "$44\\%$"
-        },
-        {
-          id: "B",
-          texto: "$56\\%$"
-        },
-        {
-          id: "C",
-          texto: "$70\\%$"
-        },
-        {
-          id: "D",
-          texto: "$75\\%$"
-        }
-      ],
-      clave: "D"
-    },
-    "lectura-25": {
-      id: "lectura-25",
-      parte: "lectura",
-      numero: 25,
-      grupo: "lectura-g3",
-      tipo: "opcion",
-      enunciado: "En la lectura predominan los discursos",
-      opciones: [
-        {
-          id: "A",
-          texto: "expositivo y argumentativo."
-        },
-        {
-          id: "B",
-          texto: "descriptivo y narrativo."
-        },
-        {
-          id: "C",
-          texto: "argumentativo y descriptivo."
-        },
-        {
-          id: "D",
-          texto: "narrativo y expositivo."
-        }
-      ],
-      clave: "A"
-    },
-    "lectura-26": {
-      id: "lectura-26",
-      parte: "lectura",
-      numero: 26,
-      grupo: "lectura-g4",
-      tipo: "opcion",
-      enunciado: 'En el texto, la expresi\xF3n "Cuando mi pensamiento va hacia ti, se perfuma;" (verso 1) es un ejemplo de',
-      opciones: [
-        {
-          id: "A",
-          texto: "s\xEDmil."
-        },
-        {
-          id: "B",
-          texto: "hip\xE9rbole."
-        },
-        {
-          id: "C",
-          texto: "personificaci\xF3n."
-        },
-        {
-          id: "D",
-          texto: "met\xE1fora."
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-27": {
-      id: "lectura-27",
-      parte: "lectura",
-      numero: 27,
-      grupo: "lectura-g4",
-      tipo: "opcion",
-      enunciado: 'En el texto, la expresi\xF3n "se torna" (verso 2) significa',
-      opciones: [
-        {
-          id: "A",
-          texto: "se siente."
-        },
-        {
-          id: "B",
-          texto: "se da la vuelta."
-        },
-        {
-          id: "C",
-          texto: "se gira."
-        },
-        {
-          id: "D",
-          texto: "se vuelve."
-        }
-      ],
-      clave: "D"
-    },
-    "lectura-28": {
-      id: "lectura-28",
-      parte: "lectura",
-      numero: 28,
-      grupo: "lectura-g4",
-      tipo: "opcion",
-      enunciado: 'Seg\xFAn el texto, la expresi\xF3n "tu mirar es tan dulce, que se torna profundo" (verso 2) se conoce como',
-      opciones: [
-        {
-          id: "A",
-          texto: "sinestesia."
-        },
-        {
-          id: "B",
-          texto: "personificaci\xF3n."
-        },
-        {
-          id: "C",
-          texto: "s\xEDmil."
-        },
-        {
-          id: "D",
-          texto: "hip\xE9rbole."
-        }
-      ],
-      clave: "A"
-    },
-    "lectura-29": {
-      id: "lectura-29",
-      parte: "lectura",
-      numero: 29,
-      grupo: "lectura-g4",
-      tipo: "opcion",
-      enunciado: 'En el texto, la expresi\xF3n "compendias" (verso 4) significa',
-      opciones: [
-        {
-          id: "A",
-          texto: "comprendes."
-        },
-        {
-          id: "B",
-          texto: "guardas."
-        },
-        {
-          id: "C",
-          texto: "resumes."
-        },
-        {
-          id: "D",
-          texto: "encierras."
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-30": {
-      id: "lectura-30",
-      parte: "lectura",
-      numero: 30,
-      grupo: "lectura-g4",
-      tipo: "opcion",
-      enunciado: "El tema principal del texto es",
-      opciones: [
-        {
-          id: "A",
-          texto: "la tristeza ante la llegada del oto\xF1o."
-        },
-        {
-          id: "B",
-          texto: "lo ef\xEDmero del amor y de la vida."
-        },
-        {
-          id: "C",
-          texto: "la belleza eterna de la primavera."
-        },
-        {
-          id: "D",
-          texto: "el amor fuente de tristeza y alegr\xEDa."
-        }
-      ],
-      clave: "B"
-    },
-    "lectura-31": {
-      id: "lectura-31",
-      parte: "lectura",
-      numero: 31,
-      grupo: "lectura-g4",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
-      opciones: [
-        {
-          id: "A",
-          texto: 'Versos 1-2 ("Cuando mi pensamiento... se torna profundo")'
-        },
-        {
-          id: "B",
-          texto: 'Versos 3-4 ("Bajo tus pies... del mundo")'
-        },
-        {
-          id: "C",
-          texto: 'Versos 5-8 ("El amor pasajero... sobre la arena")'
-        },
-        {
-          id: "D",
-          texto: 'Versos 9-12 ("Las hojas amarillas... tus rosas")'
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-32": {
-      id: "lectura-32",
-      parte: "lectura",
-      numero: 32,
-      grupo: "lectura-g4",
-      tipo: "opcion",
-      enunciado: "\xBFDe qu\xE9 est\xE1 compuesto el texto?",
-      opciones: [
-        {
-          id: "A",
-          texto: "Versos y estrofas"
-        },
-        {
-          id: "B",
-          texto: "L\xEDneas y versos"
-        },
-        {
-          id: "C",
-          texto: "P\xE1rrafos y l\xEDneas"
-        },
-        {
-          id: "D",
-          texto: "Estrofas y p\xE1rrafos"
-        }
-      ],
-      clave: "A"
-    },
-    "lectura-33": {
-      id: "lectura-33",
-      parte: "lectura",
-      numero: 33,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: 'En la lectura A, la palabra "fundamento" (l\xEDnea 7) significa',
-      opciones: [
-        {
-          id: "A",
-          texto: "base."
-        },
-        {
-          id: "B",
-          texto: "apoyo."
-        },
-        {
-          id: "C",
-          texto: "teor\xEDa."
-        },
-        {
-          id: "D",
-          texto: "explicaci\xF3n."
-        }
-      ],
-      clave: "A"
-    },
-    "lectura-34": {
-      id: "lectura-34",
-      parte: "lectura",
-      numero: 34,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: 'En la lectura A, la palabra "sostiene" (l\xEDnea 18) se refiere a',
-      opciones: [
-        {
-          id: "A",
-          texto: "apoyar."
-        },
-        {
-          id: "B",
-          texto: "tolerar."
-        },
-        {
-          id: "C",
-          texto: "probar."
-        },
-        {
-          id: "D",
-          texto: "defender."
-        }
-      ],
-      clave: "D"
-    },
-    "lectura-35": {
-      id: "lectura-35",
-      parte: "lectura",
-      numero: 35,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: "De la lectura A se INFIERE que las matem\xE1ticas",
-      opciones: [
-        {
-          id: "A",
-          texto: "est\xE1n relacionadas con la creaci\xF3n musical."
-        },
-        {
-          id: "B",
-          texto: "est\xE1n presentes en las ciencias y en las artes."
-        },
-        {
-          id: "C",
-          texto: "se manifiestan especialmente en la arquitectura."
-        },
-        {
-          id: "D",
-          texto: "permiten el estudio exacto de la naturaleza."
-        }
-      ],
-      clave: "B"
-    },
-    "lectura-36": {
-      id: "lectura-36",
-      parte: "lectura",
-      numero: 36,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
-      opciones: [
-        {
-          id: "A",
-          texto: 'L\xEDneas 4-6 ("Siglos despu\xE9s... matem\xE1ticos")'
-        },
-        {
-          id: "B",
-          texto: 'L\xEDneas 23-26 ("Seg\xFAn \xE9l... funciones")'
-        },
-        {
-          id: "C",
-          texto: 'L\xEDneas 33-38 ("Cita... probabilidades")'
-        },
-        {
-          id: "D",
-          texto: 'L\xEDneas 39-41 ("En definitiva... belleza suprema")'
-        }
-      ],
-      clave: "D"
-    },
-    "lectura-37": {
-      id: "lectura-37",
-      parte: "lectura",
-      numero: 37,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de las siguientes opciones resume MEJOR la lectura A?",
-      opciones: [
-        {
-          id: "A",
-          texto: "La idea griega de belleza"
-        },
-        {
-          id: "B",
-          texto: "Las matem\xE1ticas en el Renacimiento"
-        },
-        {
-          id: "C",
-          texto: "La relaci\xF3n entre las matem\xE1ticas y las artes"
-        },
-        {
-          id: "D",
-          texto: "El sentido del universo"
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-38": {
-      id: "lectura-38",
-      parte: "lectura",
-      numero: 38,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de las opciones NO aparece en la lectura B?",
-      opciones: [
-        {
-          id: "A",
-          texto: "Se puede apreciar la belleza tanto en situaciones tristes como alegres."
-        },
-        {
-          id: "B",
-          texto: "Es imposible medir la percepci\xF3n de la belleza porque es subjetiva."
-        },
-        {
-          id: "C",
-          texto: "Para los matem\xE1ticos las f\xF3rmulas y ecuaciones presentan distinta belleza."
-        },
-        {
-          id: "D",
-          texto: "Contemplar un objeto bello activa el campo A1 de la corteza orbitofrontal media."
-        }
-      ],
-      clave: "B"
-    },
-    "lectura-39": {
-      id: "lectura-39",
-      parte: "lectura",
-      numero: 39,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura B, el placer que experimentamos al contemplar la belleza es",
-      opciones: [
-        {
-          id: "A",
-          texto: "f\xEDsico."
-        },
-        {
-          id: "B",
-          texto: "est\xE9tico."
-        },
-        {
-          id: "C",
-          texto: "psicol\xF3gico."
-        },
-        {
-          id: "D",
-          texto: "visual."
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-40": {
-      id: "lectura-40",
-      parte: "lectura",
-      numero: 40,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura B, se puede INFERIR que la percepci\xF3n de la belleza es",
-      opciones: [
-        {
-          id: "A",
-          texto: "social."
-        },
-        {
-          id: "B",
-          texto: "cient\xEDfica."
-        },
-        {
-          id: "C",
-          texto: "subjetiva."
-        },
-        {
-          id: "D",
-          texto: "objetiva."
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-41": {
-      id: "lectura-41",
-      parte: "lectura",
-      numero: 41,
-      grupo: "lectura-g5",
-      tipo: "opcion",
-      enunciado: 'En la lectura B, la palabra "dotamos" (l\xEDnea 43) significa',
-      opciones: [
-        {
-          id: "A",
-          texto: "destacar."
-        },
-        {
-          id: "B",
-          texto: "interpretar."
-        },
-        {
-          id: "C",
-          texto: "atribuir."
-        },
-        {
-          id: "D",
-          texto: "privar."
-        }
-      ],
-      clave: "C"
-    },
-    "lectura-42": {
-      id: "lectura-42",
+    "lectura-key1-42": {
+      id: "lectura-key1-42",
       parte: "lectura",
       numero: 42,
-      grupo: "lectura-g5",
+      grupo: "lectura-key1-g5",
       tipo: "opcion",
-      enunciado: 'En la lectura B, \xBFcu\xE1l de las siguientes opciones NO tiene el mismo significado que el de la palabra "ligada" (l\xEDnea 51)?',
+      enunciado: "En la lectura B, \xBFcu\xE1l de las siguientes opciones NO tiene el mismo significado que el de la palabra \u201Coprobiosa\u201D (l\xEDnea 59)?",
       opciones: [
         {
           id: "A",
-          texto: "Unida"
+          texto: "vergonzosa."
         },
         {
           id: "B",
-          texto: "Vinculada"
+          texto: "deshonrosa."
         },
         {
           id: "C",
-          texto: "Relegada"
+          texto: "humillante."
         },
         {
           id: "D",
-          texto: "Asociada"
+          texto: "dolorosa."
         }
       ],
-      clave: "C"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sin\xF3nimos. El autor llama a la servidumbre del esp\xEDritu \u201Cla m\xE1s triste y oprobiosa de todas las condenaciones morales\u201D; \u201Coprobio\u201D significa deshonra o verg\xFCenza p\xFAblica. Las opciones (A), vergonzosa, (B), deshonrosa, y (C), humillante, tienen el mismo significado que \u201Coprobiosa\u201D. La (C) es el distractor m\xE1s fuerte, porque \u201Chumillante\u201D parece m\xE1s personal, pero tambi\xE9n expresa el rebajamiento y la deshonra que implica el oprobio. La opci\xF3n (D), dolorosa, alude al sufrimiento, que el texto expresa con \u201Ctriste\u201D, y no a la deshonra. Por eso, la respuesta correcta es la (D)."
     },
-    "lectura-43": {
-      id: "lectura-43",
+    "lectura-key1-43": {
+      id: "lectura-key1-43",
       parte: "lectura",
       numero: 43,
-      grupo: "lectura-g5",
+      grupo: "lectura-key1-g5",
       tipo: "opcion",
-      enunciado: "De las lecturas A y B se INFIERE que la",
+      enunciado: "A diferencia de la lectura B, la lectura A",
       opciones: [
         {
           id: "A",
-          texto: "arquitectura combina el arte y las matem\xE1ticas."
+          texto: "propone medidas concretas para reformar la ense\xF1anza."
         },
         {
           id: "B",
-          texto: "belleza es un concepto aplicable a las matem\xE1ticas."
+          texto: "rechaza la ense\xF1anza de la ciencia en el campo."
         },
         {
           id: "C",
-          texto: "resonancia magn\xE9tica sirve para medir la emoci\xF3n ante la belleza."
+          texto: "prefiere los libros a la naturaleza para ense\xF1ar."
         },
         {
           id: "D",
-          texto: "relaci\xF3n entre una obra de arte y una ecuaci\xF3n matem\xE1tica es imposible."
+          texto: "defiende la contemplaci\xF3n desinteresada frente al trabajo."
         }
       ],
-      clave: "B"
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de comparaci\xF3n entre textos. El autor de la lectura A plantea acciones precisas: \u201Ccrear para ella un cuerpo, que no existe, de maestros misioneros\u201D y \u201Cabrir escuelas normales de maestros pr\xE1cticos\u201D. El de la lectura B, en cambio, se dirige a los j\xF3venes con una exhortaci\xF3n: \u201CYo os ruego que os defend\xE1is\u201D. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque se acerca a la postura de la lectura B, que presenta la contemplaci\xF3n como una tregua de \u201Clos diarios afanes por la utilidad\u201D; en cualquier caso, no es la postura de A. La (B) contradice la lectura A, que pide ense\xF1anza cient\xEDfica, y la (C) invierte su propuesta, ya que el autor pide sustituir los libros por \u201Cel conocimiento directo y fecundo de la naturaleza\u201D. Por lo tanto, la respuesta correcta es la (A)."
     },
-    "lectura-44": {
-      id: "lectura-44",
+    "lectura-key1-44": {
+      id: "lectura-key1-44",
       parte: "lectura",
       numero: 44,
-      grupo: "lectura-g5",
+      grupo: "lectura-key1-g5",
       tipo: "opcion",
-      enunciado: "En las lecturas A y B, se expresa que las matem\xE1ticas",
+      enunciado: "En las lecturas A y B, se expresa que la educaci\xF3n",
       opciones: [
         {
           id: "A",
-          texto: "est\xE1n entre las ciencias y las artes."
+          texto: "ha de basarse en el contacto con la naturaleza."
         },
         {
           id: "B",
-          texto: "se caracterizan por su precisi\xF3n y exactitud."
+          texto: "puede encerrar a las personas en una actividad material."
         },
         {
           id: "C",
-          texto: "determinan la belleza del mundo f\xEDsico."
+          texto: "influye en la manera en que viven las personas."
         },
         {
           id: "D",
-          texto: "son la base de la arquitectura moderna."
+          texto: "determina el valor econ\xF3mico de un pueblo."
         }
       ],
-      clave: "A"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de comparaci\xF3n entre textos. El autor de la lectura A afirma que con la ense\xF1anza literaria \u201Cse crean pueblos de aspiradores perniciosos y vac\xEDos\u201D, y el de la lectura B, que \u201Cla influencia de la educaci\xF3n o la costumbre\u201D reduce a millones de personas \u201Cal automatismo\u201D: en ambas, la educaci\xF3n contribuye a moldear la vida de la gente. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque la lectura B habla del \u201Cautomatismo de una actividad, en definitiva, material\u201D; pero la lectura A no lo plantea. La (A) solo corresponde a la lectura A, que pide \u201Cel conocimiento directo y fecundo de la naturaleza\u201D, y la (D) no aparece: ninguno mide la educaci\xF3n por su valor econ\xF3mico, y la lectura B critica \u201Cel sentido de la utilidad material\u201D. Por eso, la respuesta correcta es la (C)."
     },
-    "lectura-45": {
-      id: "lectura-45",
+    "lectura-key1-45": {
+      id: "lectura-key1-45",
       parte: "lectura",
       numero: 45,
-      grupo: "lectura-g5",
+      grupo: "lectura-key1-g5",
       tipo: "opcion",
       enunciado: "En las lecturas A y B, se recoge la opini\xF3n de",
       opciones: [
         {
           id: "A",
-          texto: "cient\xEDficos."
+          texto: "dos autores que defienden la vida del campo."
         },
         {
           id: "B",
-          texto: "psic\xF3logos."
+          texto: "dos autores que critican una tendencia de su \xE9poca."
         },
         {
           id: "C",
-          texto: "matem\xE1ticos."
+          texto: "dos autores que proponen dejar el trabajo manual."
         },
         {
           id: "D",
-          texto: "fil\xF3sofos."
+          texto: "dos autores que rechazan la ense\xF1anza de lo \xFAtil."
         }
       ],
-      clave: "C"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de comparaci\xF3n entre textos. Los dos autores critican algo de su tiempo: el de la lectura A, que \u201CSe pierde el tiempo en la ense\xF1anza elemental literaria\u201D y el \u201Cconocimiento indirecto y est\xE9ril de los libros\u201D; el de la lectura B, \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque se acerca a la lectura B, pero esta solo pide no entregar a la utilidad m\xE1s que \u201Cuna parte de vosotros\u201D, y la lectura A la valora. La (A) confunde el escenario de A con una defensa de la vida campesina, y la (C) no aparece en ninguna: el autor de B acepta el trabajo siempre que no absorba todo el esp\xEDritu. Por lo tanto, la respuesta correcta es la (B)."
     },
-    "redaccion-1": {
-      id: "redaccion-1",
+    "redaccion-key1-1": {
+      id: "redaccion-key1-1",
       parte: "redaccion",
       numero: 1,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
-      enunciado: "Los enunciados del 1 al 7 del Segmento I tratan sobre el Teatro Guayama. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
+      enunciado: "Los enunciados del 1 al 6 del Segmento I describen un paisaje rural. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "... una de las edificaciones m\xE1s destacadas de este pueblo... (1)"
+          texto: "Desperez\xF3se la inmensa vega... (1)"
         },
         {
           id: "B",
-          texto: "Es una antigua estructura... (2)"
+          texto: "Los \xFAltimos ruise\xF1ores,... (2)"
         },
         {
           id: "C",
-          texto: "Est\xE1 situado frente a la plaza p\xFAblica... (3)"
+          texto: "... sal\xEDan las bandadas de gorriones... (3)"
         },
         {
           id: "D",
-          texto: "Fue construido en el 1938,... (5)"
+          texto: "... el borboteo de las acequias,... (6)"
         }
       ],
-      clave: "B"
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *Desperez\xF3se la inmensa vega* anuncia lo que todo el tramo desarrolla: el campo despierta con el amanecer. Lo dem\xE1s son se\xF1ales de ese despertar: los ruise\xF1ores que callan, los gorriones que salen de las barracas y los ruidos nocturnos que se apagan. La opci\xF3n (B) es la m\xE1s tentadora porque *Los \xFAltimos ruise\xF1ores* marca el fin de la noche, pero solo se refiere a esos p\xE1jaros. Las opciones (C) y (D) son detalles: los gorriones y el agua de las acequias."
     },
-    "redaccion-2": {
-      id: "redaccion-2",
+    "redaccion-key1-2": {
+      id: "redaccion-key1-2",
       parte: "redaccion",
       numero: 2,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
-      enunciado: "Los enunciados del 1 al 7 del Segmento I tratan sobre el Teatro Guayama. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 1 al 6 del Segmento I describen un paisaje rural. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... situado frente a la plaza p\xFAblica... (3)"
+          texto: "... cansados de animar con sus trinos... (2)"
         },
         {
           id: "B",
-          texto: "... una de las calles del casco urbano del pueblo. (3)"
+          texto: "... por lo tibio de su ambiente... (2)"
         },
         {
           id: "C",
-          texto: "... remodelado en el a\xF1o 1993... (6)"
+          texto: "... del alba... (2)"
         },
         {
           id: "D",
-          texto: "... y a\xFAn conserva su fachada original. (7)"
+          texto: "... con el roce de sus blusas de plumas. (4)"
         }
       ],
-      clave: "B"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *del alba* repite lo que el enunciado 1 ya dej\xF3 claro con *del amanecer*: la luz que hiere a los ruise\xF1ores es la de esa hora; sin el fragmento, la oraci\xF3n queda *como si les hiriese la luz con sus reflejos de acero*, completa. La opci\xF3n (B) es la m\xE1s tentadora porque parece un inciso, pero *por lo tibio de su ambiente* explica por qu\xE9 la noche de oto\xF1o parec\xEDa de primavera. Las opciones (A) y (D) son necesarias: por qu\xE9 callan los ruise\xF1ores y c\xF3mo alborotaban los gorriones las copas de los \xE1rboles."
     },
-    "redaccion-3": {
-      id: "redaccion-3",
+    "redaccion-key1-3": {
+      id: "redaccion-key1-3",
       parte: "redaccion",
       numero: 3,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 1 al 7 del Segmento I sin negar lo que en ellos se expresa?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 1 al 6 del Segmento I sin negar lo que en ellos se expresa?",
       opciones: [
         {
           id: "A",
-          texto: "... Ciudad de los Brujos,... (1)"
+          texto: "... aquella noche de oto\xF1o,... (2)"
         },
         {
           id: "B",
-          texto: "... sobresale entre las abundantes construcciones... (2)"
+          texto: "... como un tropel de pilluelos perseguidos,... (3)"
         },
         {
           id: "C",
-          texto: "... rompe con el patr\xF3n arquitect\xF3nico tradicional... (2)"
+          texto: "De las techumbres de paja de las barracas... (3)"
         },
         {
           id: "D",
-          texto: "... parece haberse detenido el tiempo. (4)"
+          texto: "... los ladridos de los mastines vigilantes. (6)"
         }
       ],
-      clave: "D"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (B) porque *como un tropel de pilluelos perseguidos* es un s\xEDmil: compara las bandadas de gorriones con ni\xF1os traviesos que huyen en desorden, y as\xED enriquece la escena. La opci\xF3n (C) es la m\xE1s tentadora porque es larga y descriptiva, pero *De las techumbres de paja de las barracas* solo dice de d\xF3nde salen los p\xE1jaros. Las opciones (A) y (D) tambi\xE9n son literales: nombran la estaci\xF3n y un sonido de la noche."
     },
-    "redaccion-4": {
-      id: "redaccion-4",
+    "redaccion-key1-4": {
+      id: "redaccion-key1-4",
       parte: "redaccion",
       numero: 4,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 7 del Segmento I?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 6 del Segmento I?",
       opciones: [
         {
           id: "A",
-          texto: "Historia del Teatro Guayama"
+          texto: "Los p\xE1jaros del alba"
         },
         {
           id: "B",
-          texto: "La zona hist\xF3rica de Guayama"
+          texto: "El final de la noche"
         },
         {
           id: "C",
-          texto: "El Teatro Guayama, edificaci\xF3n singular"
+          texto: "Los rumores nocturnos"
         },
         {
           id: "D",
-          texto: "Edificaciones del casco urbano de Guayama"
+          texto: "La luz del Mediterr\xE1neo"
         }
       ],
-      clave: "C"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *El final de la noche* cubre los tres p\xE1rrafos: el resplandor del amanecer sobre la vega, el \xFAltimo canto de los ruise\xF1ores y los rumores nocturnos que se apagan. La opci\xF3n (C) es la m\xE1s tentadora porque nombra lo que dice el tercer p\xE1rrafo, pero deja fuera la luz y los p\xE1jaros. Las opciones (A) y (D) cubren solo una parte: los p\xE1jaros del segundo p\xE1rrafo y la luz que asoma por el mar en el primero."
     },
-    "redaccion-5": {
-      id: "redaccion-5",
+    "redaccion-key1-5": {
+      id: "redaccion-key1-5",
       parte: "redaccion",
       numero: 5,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
-      enunciado: "Los enunciados del 8 al 15 del Segmento I describen el Teatro Guayama. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
+      enunciado: "Los enunciados del 7 al 12 del Segmento I describen la actividad de la ma\xF1ana. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "La estructura externa del teatro es digna de admirarse. (8)"
+          texto: "Despertaba la huerta,... (7)"
         },
         {
           id: "B",
-          texto: "La edificaci\xF3n posee dos niveles de gran elegancia. (9)"
+          texto: "Rodaba el canto del gallo de barraca en barraca. (8)"
         },
         {
           id: "C",
-          texto: "... invita a examinar el resto de la estructura con detalle. (12)"
+          texto: "... devolv\xEDan con ruidoso badajeo... (9)"
         },
         {
           id: "D",
-          texto: "... porque conserva su atractiva construcci\xF3n en madera,... (14)"
+          texto: "... mugidos de vacas,... (11)"
         }
       ],
-      clave: "A"
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *Despertaba la huerta* anuncia lo que desarrollan los enunciados siguientes: el canto de los gallos, las campanas de los pueblos y el ruido de los corrales son las se\xF1ales de ese despertar. La opci\xF3n (C) es la m\xE1s tentadora porque *devolv\xEDan con ruidoso badajeo* tambi\xE9n habla del ruido de la ma\xF1ana, pero se refiere solo a las campanas. Las opciones (B) y (D) son detalles: el canto del gallo y uno de los sonidos de los corrales."
     },
-    "redaccion-6": {
-      id: "redaccion-6",
+    "redaccion-key1-6": {
+      id: "redaccion-key1-6",
       parte: "redaccion",
       numero: 6,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 9 al 15 del Segmento I expresa INDIRECTAMENTE MEJOR la descripci\xF3n de la estructura del teatro?",
+      enunciado: "Los enunciados del 7 al 12 del Segmento I describen la actividad de la ma\xF1ana. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... dos niveles de gran elegancia. (9)"
+          texto: "... de misa primera... (9)"
         },
         {
           id: "B",
-          texto: "... destaca el dise\xF1o utilizado en su decoraci\xF3n. (11)"
+          texto: "... por la distancia. (9)"
         },
         {
           id: "C",
-          texto: "... su boleter\xEDa llama la atenci\xF3n... (14)"
+          texto: "... relinchos de caballos,... (11)"
         },
         {
           id: "D",
-          texto: "... los secretos que guarda en el interior... (15)"
+          texto: "... cargada de acre perfume de vegetaci\xF3n,... (12)"
         }
       ],
-      clave: "B"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (B) porque *por la distancia* repite lo que el mismo enunciado ya dijo con *\xE1 lo lejos*: las torres de Valencia est\xE1n lejos, y por eso se ven *esfumadas*; sin el fragmento, la oraci\xF3n queda *en las torres de Valencia, esfumadas*, y el lector ya sabe a qu\xE9 se debe. La opci\xF3n (A) es la m\xE1s tentadora porque parece un dato menor, pero *de misa primera* dice qu\xE9 toque devolv\xEDan las campanas. Las opciones (C) y (D) son necesarias: uno de los animales que despiertan y el olor del alba."
     },
-    "redaccion-7": {
-      id: "redaccion-7",
+    "redaccion-key1-7": {
+      id: "redaccion-key1-7",
       parte: "redaccion",
       numero: 7,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
-      enunciado: "Los enunciados del 8 al 15 del Segmento I describen la estructura del Teatro Guayama. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 7 al 15 del Segmento I sin negar lo que en ellos se expresa?",
       opciones: [
         {
           id: "A",
-          texto: "... de gran elegancia. (9)"
+          texto: "Los campanarios de los pueblecitos... (9)"
         },
         {
           id: "B",
-          texto: "... visitante isle\xF1o o extranjero,... (10)"
+          texto: "... balidos de corderos, ronquidos de cerdos;... (11)"
         },
         {
           id: "C",
-          texto: "... sobre todo,... (11)"
+          texto: "... la fresca caricia del alba... (12)"
         },
         {
           id: "D",
-          texto: "... en el estilo Art Deco. (14)"
+          texto: "... las ondulantes l\xEDneas de ca\xF1as,... (15)"
         }
       ],
-      clave: "C"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (C) porque *la fresca caricia del alba* es una personificaci\xF3n: presenta el amanecer como alguien que acaricia a las bestias, y as\xED enriquece la escena. La opci\xF3n (D) es la m\xE1s tentadora porque *ondulantes* parece un adjetivo po\xE9tico, pero describe de forma literal c\xF3mo se ven las ca\xF1as. Las opciones (A) y (B) tambi\xE9n son literales: nombran los campanarios de los pueblos y dos sonidos de los corrales."
     },
-    "redaccion-8": {
-      id: "redaccion-8",
+    "redaccion-key1-8": {
+      id: "redaccion-key1-8",
       parte: "redaccion",
       numero: 8,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 8 al 15 del Segmento I sin negar lo que en ellos se expresa?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 7 al 12 del Segmento I expresa INDIRECTAMENTE MEJOR el bullicio de los corrales?",
       opciones: [
         {
           id: "A",
-          texto: "... es digna de admirarse. (8)"
+          texto: "... que sonaba \xE1 lo lejos,... (9)"
         },
         {
           id: "B",
-          texto: "... la solidez de sus formas;... (10)"
+          texto: "... sal\xEDa un discordante concierto animal:... (10)"
         },
         {
           id: "C",
-          texto: "... hacen gala de un armonioso contraste... (12)"
+          texto: "... un despertar ruidoso de bestias... (12)"
         },
         {
           id: "D",
-          texto: "... de la amplitud del ventanal grande. (13)"
+          texto: "... deseaban correr por los campos. (12)"
         }
       ],
-      clave: "C"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *sal\xEDa un discordante concierto animal* expresa el bullicio de los corrales sin nombrarlo: llama *concierto* a la mezcla de voces de los animales y lo califica de *discordante*. La opci\xF3n (C) es la m\xE1s tentadora, pero *un despertar ruidoso de bestias* dice el ruido de forma directa. La opci\xF3n (A) habla del toque de misa que suena lejos, y la (D), de las ganas de los animales de salir al campo: ninguna expresa el bullicio."
     },
-    "redaccion-9": {
-      id: "redaccion-9",
+    "redaccion-key1-9": {
+      id: "redaccion-key1-9",
       parte: "redaccion",
       numero: 9,
-      grupo: "redaccion-g1",
+      grupo: "redaccion-key1-g1",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 15 del Segmento I?",
       opciones: [
         {
           id: "A",
-          texto: "Elegancia de formas"
+          texto: "La luz sobre los campos"
         },
         {
           id: "B",
-          texto: "Recreo para la vista"
+          texto: "Los ruidos de los corrales"
         },
         {
           id: "C",
-          texto: "Admirable arquitectura"
+          texto: "La llegada del d\xEDa al campo"
         },
         {
           id: "D",
-          texto: "Invitaci\xF3n al disfrute"
+          texto: "Las faenas de los labradores"
         }
       ],
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *La llegada del d\xEDa al campo* cubre todo el texto: el fin de la noche, el despertar ruidoso de la huerta y la luz que descubre los campos. La opci\xF3n (A) es la m\xE1s tentadora, pero *La luz sobre los campos* recoge solo la luz del primer y del \xFAltimo p\xE1rrafo, y deja fuera los p\xE1jaros, los rumores y los corrales. La (B) se limita a los enunciados 10 a 12, y la (D) habla de trabajos que el texto no describe."
     },
-    "redaccion-10": {
-      id: "redaccion-10",
+    "redaccion-key1-10": {
+      id: "redaccion-key1-10",
       parte: "redaccion",
       numero: 10,
-      grupo: "redaccion-g2",
+      grupo: "redaccion-key1-g2",
       tipo: "opcion",
-      enunciado: "Los enunciados del 1 al 11 del Segmento II tratan sobre el caf\xE9 que se sirve en el quiosco de don Flori\xE1n. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
+      enunciado: "Los enunciados del 8 al 12 del Segmento II tratan sobre un rinc\xF3n de la quinta. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "... me distraigo escuchando los pedidos de los clientes... (2)"
+          texto: "... lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal. (8)"
         },
         {
           id: "B",
-          texto: "... son adecuados para enga\xF1ar al calor... (5)"
+          texto: "... varas secas, varas verticales,... (9)"
         },
         {
           id: "C",
-          texto: "... sirven una gran variedad de mezclas de caf\xE9. (7)"
+          texto: "Las hojas secas, detenidas en su ca\xEDda,... (10)"
         },
         {
           id: "D",
-          texto: "... atienden los pedidos especiales. (9)"
+          texto: "... gozamos horas enteras el orgullo de no sentir miedo. (12)"
         }
       ],
-      clave: "C"
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal* presenta el lugar del que tratan los enunciados siguientes: cu\xE1nto tardaron en recorrerlo, c\xF3mo eran las hojas y el polvo, y el escondite donde se sentaban. La opci\xF3n (D) es la m\xE1s tentadora porque cierra el tramo con una idea importante, el orgullo de no sentir miedo, pero se refiere solo al rato en el escondite. Las opciones (B) y (C) son detalles del ca\xF1averal: c\xF3mo eran las varas y las hojas."
     },
-    "redaccion-11": {
-      id: "redaccion-11",
+    "redaccion-key1-11": {
+      id: "redaccion-key1-11",
       parte: "redaccion",
       numero: 11,
-      grupo: "redaccion-g2",
+      grupo: "redaccion-key1-g2",
       tipo: "opcion",
-      enunciado: "Los enunciados del 1 al 11 del Segmento II tratan sobre el caf\xE9 que se sirve en el quiosco de don Flori\xE1n. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 8 al 12 del Segmento II tratan sobre un rinc\xF3n de la quinta. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... que se pueden ordenar de diferentes sabores... (4)"
+          texto: "... dos semanas enteras... (9)"
         },
         {
           id: "B",
-          texto: "Preparan cualquier combinaci\xF3n que el cliente exija. (8)"
+          texto: "... al menor contacto. (10)"
         },
         {
           id: "C",
-          texto: "... o de alg\xFAn otro de los m\xFAltiples consentidores del paladar. (10)"
+          texto: "... bien juntos y mudos... (12)"
         },
         {
           id: "D",
-          texto: "... para menear la bebida y a\xF1adirle sabor. (11)"
+          texto: "... en la semioscuridad,... (12)"
         }
       ],
-      clave: "B"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *en la semioscuridad* repite lo que ya dijo *la sombr\xEDa guarida* del mismo enunciado; si se omite, la oraci\xF3n queda completa y se sabe igual que el rinc\xF3n era oscuro. La opci\xF3n (C) es la m\xE1s tentadora porque est\xE1 junto a la clave y parece un detalle menor, pero *bien juntos y mudos* dice c\xF3mo estaban los ni\xF1os en el escondite, algo que no aparece en otra parte. Las opciones (A) y (B) aportan informaci\xF3n necesaria: cu\xE1nto tiempo les llev\xF3 recorrer el ca\xF1averal y cu\xE1ndo se levantaba el polvo."
     },
-    "redaccion-12": {
-      id: "redaccion-12",
+    "redaccion-key1-12": {
+      id: "redaccion-key1-12",
       parte: "redaccion",
       numero: 12,
-      grupo: "redaccion-g2",
+      grupo: "redaccion-key1-g2",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 1 al 11 del Segmento II sin negar lo que en ellos se expresa?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 1 al 12 del Segmento II sin negar lo que en ellos se expresa?",
       opciones: [
         {
           id: "A",
-          texto: "... humeante capuchino con canela,... (1)"
+          texto: "... a los catorce metros sobre el fondo de piedra,... (3)"
         },
         {
           id: "B",
-          texto: "... para enga\xF1ar al calor en las c\xE1lidas noches veraniegas. (5)"
+          texto: "... entre los culantrillos y doradillas de sus paredes. (3)"
         },
         {
           id: "C",
-          texto: 'Los intr\xE9pidos aventureros solicitan "el \xE9xtasis",... (6)'
+          texto: "... sin que mam\xE1 se enterase. (6)"
         },
         {
           id: "D",
-          texto: "... bautizan su caf\xE9 con un chorrito de vainilla,... (10)"
+          texto: "... aquel diluviano enredo de varas verdes,... (9)"
         }
       ],
-      clave: "B"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (D) porque *aquel diluviano enredo de varas verdes* es una hip\xE9rbole: exagera la mara\xF1a del ca\xF1averal hasta lo desmesurado, como cosa del diluvio, y as\xED enriquece la escena. La opci\xF3n (B) es la m\xE1s tentadora porque nombra plantas de nombre llamativo, pero dice de forma literal qu\xE9 cubr\xEDa las paredes del pozo. Las opciones (A) y (C) tambi\xE9n son literales: la profundidad del pozo y que la madre no se enteraba."
     },
-    "redaccion-13": {
-      id: "redaccion-13",
+    "redaccion-key1-13": {
+      id: "redaccion-key1-13",
       parte: "redaccion",
       numero: 13,
-      grupo: "redaccion-g2",
+      grupo: "redaccion-key1-g2",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 3 al 10 del Segmento II describe INDIRECTAMENTE MEJOR el gusto por las combinaciones a base de caf\xE9?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 2 al 7 del Segmento II expresa INDIRECTAMENTE MEJOR el tama\xF1o de la carga que acarrearon los ni\xF1os?",
       opciones: [
         {
           id: "A",
-          texto: "Algunos nombres suenan raros... (3)"
+          texto: "... por v\xEDa de avanzada... (5)"
         },
         {
           id: "B",
-          texto: "... de diferentes sabores... (4)"
+          texto: "... logramos con infinitos esfuerzos... (5)"
         },
         {
           id: "C",
-          texto: "... mezcla de harinas arom\xE1ticas;... (6)"
+          texto: "... llevar hasta su borde una gran piedra. (5)"
         },
         {
           id: "D",
-          texto: "... m\xFAltiples consentidores del paladar. (10)"
+          texto: "... nos fu\xE9 permitida esta maniobra... (6)"
         }
       ],
-      clave: "D"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *logramos con infinitos esfuerzos* da a entender, por el trabajo que cost\xF3 moverla, que la piedra era enorme: es el efecto que revela la causa. La opci\xF3n (C) es la m\xE1s tentadora porque trata del mismo objeto, pero lo dice de forma directa: *una gran piedra*. Las opciones (A) y (D) hablan de la misma maniobra, pero no de la carga: una dice con qu\xE9 fin se hizo y la otra que nadie la impidi\xF3."
     },
-    "redaccion-14": {
-      id: "redaccion-14",
+    "redaccion-key1-14": {
+      id: "redaccion-key1-14",
       parte: "redaccion",
       numero: 14,
-      grupo: "redaccion-g2",
+      grupo: "redaccion-key1-g2",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 11 del Segmento II?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 12 del Segmento II?",
       opciones: [
         {
           id: "A",
-          texto: "El aroma del caf\xE9"
+          texto: "El viejo pozo de la quinta"
         },
         {
           id: "B",
-          texto: "Batidos de caf\xE9 fr\xEDo"
+          texto: "Un escondite entre las ca\xF1as"
         },
         {
           id: "C",
-          texto: "Los sabores del caf\xE9"
+          texto: "Los secretos del ca\xF1averal"
         },
         {
           id: "D",
-          texto: "Los caf\xE9s de don Flori\xE1n"
+          texto: "Peque\xF1os exploradores en la quinta"
         }
       ],
-      clave: "D"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (D) porque *Peque\xF1os exploradores en la quinta* recoge las dos partes del segmento: la exploraci\xF3n del pozo (enunciados 1 al 7) y la del ca\xF1averal (8 al 12). La opci\xF3n (C) es la m\xE1s tentadora, pero *Los secretos del ca\xF1averal* solo cubre la segunda parte. La (A) se limita a los enunciados 2 al 7, y la (B), al \xFAltimo."
     },
-    "redaccion-15": {
-      id: "redaccion-15",
+    "redaccion-key1-15": {
+      id: "redaccion-key1-15",
       parte: "redaccion",
       numero: 15,
-      grupo: "redaccion-g3",
+      grupo: "redaccion-key1-g3",
       tipo: "opcion",
-      enunciado: "Los enunciados del 1 al 12 del Segmento III describen las defensas del sistema inmunol\xF3gico ante los virus. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
+      enunciado: "Los enunciados del 1 al 8 del Segmento III describen el tratamiento de una ra\xEDz. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "... poseemos posibilidades de defensa generales y espec\xEDficas. (4)"
+          texto: "... trabajaba el venenoso tub\xE9rculo de la *yucub\xEDa* para obtener su alimenticia harina. (1)"
         },
         {
           id: "B",
-          texto: "Los agentes que logran introducirse son transportados hacia el exterior... (7)"
+          texto: "... reduc\xEDanla \xE1 una grosera harina,... (2)"
         },
         {
           id: "C",
-          texto: "Los \xE1cidos g\xE1stricos, la piel y una capa de c\xE9lulas especiales que recubren el intestino combaten... (10)"
+          texto: "... echaban esta harinosa masa en un saquito hecho de empleita de palmera,... (5)"
         },
         {
           id: "D",
-          texto: "Se trata de una complicada malla, cuyo funcionamiento no se ha conocido... (12)"
+          texto: "... esprim\xEDan el saquito,... (7)"
         }
       ],
-      clave: "A"
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *trabajaba el venenoso tub\xE9rculo de la yucub\xEDa para obtener su alimenticia harina* anuncia el proceso que el resto del tramo detalla paso a paso: raspar, rallar, recoger y exprimir la yuca. La opci\xF3n (B) es la m\xE1s tentadora porque tambi\xE9n habla de la harina, pero *reduc\xEDanla \xE1 una grosera harina* es solo uno de esos pasos. Las opciones (C) y (D) son otros pasos del mismo proceso."
     },
-    "redaccion-16": {
-      id: "redaccion-16",
+    "redaccion-key1-16": {
+      id: "redaccion-key1-16",
       parte: "redaccion",
       numero: 16,
-      grupo: "redaccion-g3",
+      grupo: "redaccion-key1-g3",
       tipo: "opcion",
-      enunciado: "Los enunciados del 3 al 7 del Segmento III tratan de las defensas desarrolladas por el cuerpo ante los virus. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 1 al 5 del Segmento III describen los primeros pasos del proceso. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "En realidad,... (3)"
+          texto: "... ayudado de las mujeres,... (1)"
         },
         {
           id: "B",
-          texto: "... para muchos virus. (5)"
+          texto: "... sembrada de piedrecitas sil\xEDceas,... (3)"
         },
         {
           id: "C",
-          texto: "En nuestra nariz,... (6)"
+          texto: "... de palma de yagua,... (3)"
         },
         {
           id: "D",
-          texto: "... de los \xF3rganos respiratorios. (7)"
+          texto: "... los borique\xF1os... (4)"
         }
       ],
-      clave: "C"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *los borique\xF1os* repite el sujeto que ya present\xF3 el enunciado 1, *El borique\xF1o*, y que siguen los verbos de los enunciados 2 y 3; sin \xE9l, la oraci\xF3n conserva su sentido. La opci\xF3n (A) es la m\xE1s tentadora porque parece un inciso, pero *ayudado de las mujeres* dice qui\xE9nes participaban en el trabajo. Las opciones (B) y (C) son necesarias: describen c\xF3mo era el rallador y de qu\xE9 estaba hecho."
     },
-    "redaccion-17": {
-      id: "redaccion-17",
+    "redaccion-key1-17": {
+      id: "redaccion-key1-17",
       parte: "redaccion",
       numero: 17,
-      grupo: "redaccion-g3",
+      grupo: "redaccion-key1-g3",
       tipo: "opcion",
-      enunciado: "Los enunciados del 7 al 21 del Segmento III tratan de la protecci\xF3n del cuerpo humano ante los virus. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 5 al 11 del Segmento III describen la preparaci\xF3n de la harina. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... que logran introducirse... (7)"
+          texto: "... el cual colgaban de un \xE1rbol,... (6)"
         },
         {
           id: "B",
-          texto: "... de un virus del mismo tipo. (14)"
+          texto: "... mediante un palo enganchado en el otro extremo de la manga,... (7)"
         },
         {
           id: "C",
-          texto: "Circulan en la sangre... (16)"
+          texto: "Retirado el mort\xEDfero zumo,... (9)"
         },
         {
           id: "D",
-          texto: "Los fagocitos... (19)"
+          texto: "... del grueso de dos dedos,... (11)"
         }
       ],
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *Retirado el mort\xEDfero zumo* repite lo que el enunciado 8 acaba de decir: el saquito se exprim\xEDa *para extraer de la yuca el jugo venenoso*; sin el fragmento, la oraci\xF3n empieza en *tomaban el farin\xE1ceo producto* y no pierde nada. La opci\xF3n (B) es la m\xE1s tentadora porque parece un detalle t\xE9cnico, pero dice c\xF3mo se exprim\xEDa el saquito. Las opciones (A) y (D) son necesarias: d\xF3nde se colgaba el saco y qu\xE9 grosor ten\xEDan los panes."
     },
-    "redaccion-18": {
-      id: "redaccion-18",
+    "redaccion-key1-18": {
+      id: "redaccion-key1-18",
       parte: "redaccion",
       numero: 18,
-      grupo: "redaccion-g3",
+      grupo: "redaccion-key1-g3",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 1 al 17 del Segmento III sin negar lo que en ellos se expresa?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 9 al 17 del Segmento III sin negar lo que en ellos se expresa?",
       opciones: [
         {
           id: "A",
-          texto: "... m\xFAltiples estrategias para penetrar en el cuerpo humano. (1)"
+          texto: "... hecho de ca\xF1itas muy finas de carrizo;... (9)"
         },
         {
           id: "B",
-          texto: "... los peque\xF1os cilios nasales interceptan los virus... (6)"
+          texto: "... que pon\xEDan al fuego sobre piedras,... (12)"
         },
         {
           id: "C",
-          texto: "Si esta primera l\xEDnea defensiva fracasa, el sistema inmunol\xF3gico entra en acci\xF3n. (11)"
+          texto: "... dando vueltas \xE1 las tortas con una tablilla,... (13)"
         },
         {
           id: "D",
-          texto: "... y se mantienen en contacto para coordinar m\xFAltiples efectos rec\xEDprocos. (17)"
+          texto: "... en la noche de los tiempos prehist\xF3ricos. (17)"
         }
       ],
-      clave: "C"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (D) porque *en la noche de los tiempos prehist\xF3ricos* es una met\xE1fora: presenta el pasado remoto como una noche en la que no se ve nada, y as\xED enriquece la idea de que el origen del pan es muy antiguo. La opci\xF3n (A) es la m\xE1s tentadora porque describe con detalle el cedazo, pero lo hace de forma literal. Las opciones (B) y (C) tambi\xE9n son literales: c\xF3mo se pon\xEDa el plato al fuego y c\xF3mo se volteaban las tortas."
     },
-    "redaccion-19": {
-      id: "redaccion-19",
+    "redaccion-key1-19": {
+      id: "redaccion-key1-19",
       parte: "redaccion",
       numero: 19,
-      grupo: "redaccion-g3",
+      grupo: "redaccion-key1-g3",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 4 al 12 del Segmento III expresa INDIRECTAMENTE MEJOR la defensa del sistema inmunol\xF3gico ante los virus?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 10 al 17 del Segmento III expresa INDIRECTAMENTE MEJOR lo complejo de aquel oficio?",
       opciones: [
         {
           id: "A",
-          texto: "... los peque\xF1os cilios nasales interceptan... (6)"
+          texto: "... la que extend\xEDan en panes redondos,... (11)"
         },
         {
           id: "B",
-          texto: "En un ataque masivo de agentes pat\xF3genos se incrementa... (8)"
+          texto: "... hac\xEDan un casabe selecto,... (14)"
         },
         {
           id: "C",
-          texto: "Los \xE1cidos g\xE1stricos, la piel y una capa de c\xE9lulas especiales que recubren... (10)"
+          texto: "Era toda una industria de panader\xEDa,... (16)"
         },
         {
           id: "D",
-          texto: "Se trata de una complicada malla,... (12)"
+          texto: "... tanto \xF3 m\xE1s complicada que la de nuestros d\xEDas... (16)"
         }
       ],
-      clave: "A"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *Era toda una industria de panader\xEDa* da a entender lo complejo del oficio sin decirlo: llamar *industria* al trabajo de los indios supone muchos pasos, herramientas y personas. La opci\xF3n (D) es la m\xE1s tentadora, pero *tanto \xF3 m\xE1s complicada que la de nuestros d\xEDas* dice esa complejidad de forma directa. Las opciones (A) y (B) no tratan el rasgo: una describe la forma de los panes y la otra, el pan m\xE1s fino que hac\xEDan."
     },
-    "redaccion-20": {
-      id: "redaccion-20",
+    "redaccion-key1-20": {
+      id: "redaccion-key1-20",
       parte: "redaccion",
       numero: 20,
-      grupo: "redaccion-g3",
+      grupo: "redaccion-key1-g3",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 22 del Segmento III?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 17 del Segmento III?",
       opciones: [
         {
           id: "A",
-          texto: "Las defensas inmunol\xF3gicas del cuerpo humano"
+          texto: "La yuca rallada y exprimida"
         },
         {
           id: "B",
-          texto: "Las estrategias de los virus en el cuerpo humano"
+          texto: "La elaboraci\xF3n del casabe"
         },
         {
           id: "C",
-          texto: "Barreras del cuerpo ante los contagios"
+          texto: "El rallado de la yuca"
         },
         {
           id: "D",
-          texto: "Los ataques y las defensas del cuerpo"
+          texto: "La agricultura de los borique\xF1os"
         }
       ],
-      clave: "B"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *La elaboraci\xF3n del casabe* cubre todo el texto: c\xF3mo se le quitaba el veneno a la yuca, c\xF3mo se cern\xEDa la harina, c\xF3mo se coc\xEDa el pan y qu\xE9 variedades y derivados se obten\xEDan. La opci\xF3n (A) es la m\xE1s tentadora, pero *La yuca rallada y exprimida* cubre solo la primera mitad, hasta que se exprime el jugo venenoso (enunciados 1 a 8), y deja fuera la harina, el pan y sus variedades. La (C) se queda en el primer paso, rallar la ra\xEDz (enunciados 2 a 4), y la (D) es demasiado amplia: el texto no habla del cultivo."
     },
-    "redaccion-21": {
-      id: "redaccion-21",
+    "redaccion-key1-21": {
+      id: "redaccion-key1-21",
       parte: "redaccion",
       numero: 21,
-      grupo: "redaccion-g4",
+      grupo: "redaccion-key1-g4",
       tipo: "opcion",
-      enunciado: "Los enunciados del 2 al 6 del Segmento IV tratan de la relaci\xF3n entre cultura y naturaleza. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 13 al 16 del Segmento IV tratan de la aparici\xF3n del genio. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "Hab\xEDa un dualismo entre naturaleza y cultura. (2)"
+          texto: "... \xF3 atraviesan por una renovaci\xF3n fundamental,... (13)"
         },
         {
           id: "B",
-          texto: "De un lado estaba el cuerpo,... (3)"
+          texto: "... como artista \xF3 profeta,... (14)"
         },
         {
           id: "C",
-          texto: "... como ha sido habitual durante la modernidad. (5)"
+          texto: "... como inventor \xF3 fil\xF3sofo,... (14)"
         },
         {
           id: "D",
-          texto: "Son inconcebibles la una sin la otra. (6)"
+          texto: "... superior \xE1 todos los obst\xE1culos,... (16)"
         }
       ],
-      clave: "D"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *superior \xE1 todos los obst\xE1culos* repite lo que la oraci\xF3n ya dijo con *rectil\xEDneo \xE9 incontrastable*: que el genio sigue derecho y nada lo detiene. Sin el fragmento queda *vuela y vuela, hasta alcanzar la genialidad*, completa. La opci\xF3n (A) es la m\xE1s tentadora porque parece un a\xF1adido, pero dice la segunda situaci\xF3n en que aparece el genio: cuando algo cambia a fondo. Las opciones (B) y (C) son necesarias: nombran dos de los papeles del genio."
     },
-    "redaccion-22": {
-      id: "redaccion-22",
+    "redaccion-key1-22": {
+      id: "redaccion-key1-22",
       parte: "redaccion",
       numero: 22,
-      grupo: "redaccion-g4",
+      grupo: "redaccion-key1-g4",
       tipo: "opcion",
-      enunciado: "Los enunciados del 9 al 16 del Segmento IV tratan de la relaci\xF3n entre cultura y naturaleza. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 11 al 18 del Segmento IV tratan sobre el hombre de excepci\xF3n. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... homog\xE9nea,... (9)"
+          texto: "... ni una enfermedad;... (11)"
         },
         {
           id: "B",
-          texto: "... compartimos... (10)"
+          texto: "... personificando nuevas orientaciones de los pueblos \xF3 de las ideas. (13)"
         },
         {
           id: "C",
-          texto: "... las transformaciones,... (12)"
+          texto: "... las emprende como conquistador \xF3 estadista. (14)"
         },
         {
           id: "D",
-          texto: "... emociones... (16)"
+          texto: "No podr\xEDa serlo. Nunca. (18)"
         }
       ],
-      clave: "C"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *No podr\xEDa serlo. Nunca.* repite lo que el enunciado 17 acaba de afirmar: *pero no ser\xEDa un genio*; sin esas palabras, el texto no pierde ninguna idea, solo \xE9nfasis. La opci\xF3n (B) es la m\xE1s tentadora porque parece un inciso, pero *personificando nuevas orientaciones de los pueblos \xF3 de las ideas* dice qu\xE9 representa el genio cuando aparece. Las opciones (A) y (C) son necesarias: una niega que el genio sea una enfermedad y la otra completa la lista de sus papeles."
     },
-    "redaccion-23": {
-      id: "redaccion-23",
+    "redaccion-key1-23": {
+      id: "redaccion-key1-23",
       parte: "redaccion",
       numero: 23,
-      grupo: "redaccion-g4",
+      grupo: "redaccion-key1-g4",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 6 al 10 del Segmento IV expresa INDIRECTAMENTE MEJOR la relaci\xF3n de cultura con naturaleza?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 6 al 10 del Segmento IV expresa INDIRECTAMENTE MEJOR la condici\xF3n del \xE9xito de un ingenio?",
       opciones: [
         {
           id: "A",
-          texto: "Son inconcebibles la una sin la otra. (6)"
+          texto: "Nacen muchos ingenios excelentes en cada siglo. (6)"
         },
         {
           id: "B",
-          texto: "Naturaleza y cultura no son ontol\xF3gicamente \xE1mbitos opuestos... (7)"
+          texto: "Uno, entre cien,... (7)"
         },
         {
           id: "C",
-          texto: "Igual que el concepto de cultura, la noci\xF3n de naturaleza es ajena a su concepci\xF3n esencialista,... (9)"
+          texto: "... es como si la buena semilla cayera en terreno f\xE9rtil... (8)"
         },
         {
           id: "D",
-          texto: "... supuestamente marcan de forma sistem\xE1tica las \xE1reas culturales... (9)"
+          texto: "... coincidir con la oportunidad que necesita de \xE9l. (9)"
         }
       ],
-      clave: "C"
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *es como si la buena semilla cayera en terreno f\xE9rtil* expresa la condici\xF3n del \xE9xito sin nombrarla: la presenta como una semilla que cae en buena tierra y a buen tiempo. La opci\xF3n (D) es la m\xE1s tentadora, pero *coincidir con la oportunidad que necesita de \xE9l* dice esa condici\xF3n de forma directa. Las opciones (A) y (B) no tratan esa condici\xF3n: dicen cu\xE1ntos ingenios nacen y qu\xE9 proporci\xF3n llega a la cumbre."
     },
-    "redaccion-24": {
-      id: "redaccion-24",
+    "redaccion-key1-24": {
+      id: "redaccion-key1-24",
       parte: "redaccion",
       numero: 24,
-      grupo: "redaccion-g4",
+      grupo: "redaccion-key1-g4",
       tipo: "opcion",
-      enunciado: "Los enunciados del 6 al 15 del Segmento IV describen la relaci\xF3n de la cultura con la naturaleza. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
+      enunciado: "Los enunciados del 11 al 18 del Segmento IV tratan sobre el hombre de excepci\xF3n. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "Naturaleza y cultura no son ontol\xF3gicamente \xE1mbitos opuestos sino un todo,... (7)"
+          texto: "... ni es, tampoco, un capricho... (11)"
         },
         {
           id: "B",
-          texto: "La naturaleza nos aporta unos recursos que los individuos y grupos compartimos... (10)"
+          texto: "Es una convergencia de aptitudes personales y de circunstancias infinitas. (12)"
         },
         {
           id: "C",
-          texto: "El ser humano no puede ser definido s\xF3lo por sus aptitudes... (13)"
+          texto: "Sus obras le sobreviven y permiten reconocer su huella \xE1 trav\xE9s del tiempo. (15)"
         },
         {
           id: "D",
-          texto: "El ser humano expresa el modo en que la naturaleza se transforma en cultura,... (15)"
+          texto: "Es rectil\xEDneo \xE9 incontrastable... (16)"
         }
       ],
-      clave: "A"
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *Es una convergencia de aptitudes personales y de circunstancias infinitas* define al genio, y el resto del tramo lo desarrolla: cu\xE1ndo aparece, qu\xE9 papeles cumple, qu\xE9 deja y qu\xE9 le pasa si llega a deshoras. La opci\xF3n (C) es la m\xE1s tentadora porque es larga y valora al genio, pero solo trata de la permanencia de su obra. La (A) solo niega una de las ideas falsas sobre el genio, y la (D) describe su firmeza."
     },
-    "redaccion-25": {
-      id: "redaccion-25",
+    "redaccion-key1-25": {
+      id: "redaccion-key1-25",
       parte: "redaccion",
       numero: 25,
-      grupo: "redaccion-g4",
+      grupo: "redaccion-key1-g4",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 16 del Segmento IV?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 18 del Segmento IV?",
       opciones: [
         {
           id: "A",
-          texto: "Dualismo entre naturaleza y cultura"
+          texto: "La gloria p\xF3stuma del genio"
         },
         {
           id: "B",
-          texto: "Naturaleza y cultura: t\xE9rminos aislados"
+          texto: "El azar del genio"
         },
         {
           id: "C",
-          texto: "Diversidad en la naturaleza y cultura"
+          texto: "El triunfo de pocos ingenios"
         },
         {
           id: "D",
-          texto: "Naturaleza y cultura: nuestra herencia"
+          texto: "El genio y su momento propicio"
         }
       ],
-      clave: "D"
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (D) porque *El genio y su momento propicio* recoge la idea que recorre los tres p\xE1rrafos: el genio necesita un medio y una oportunidad favorables, y sin ellos no llega a serlo. La opci\xF3n (C) es la m\xE1s tentadora, pero *El triunfo de pocos ingenios* resume solo el segundo p\xE1rrafo. La (A) se limita a la permanencia de la obra (enunciado 15), y la (B) contradice el texto, que dice que el genio no es un azar."
     },
     "matematicas-1": {
       id: "matematicas-1",
@@ -3964,7 +4044,19 @@ var simulacroPaa_default = {
 
 // src/data/sprintsCatalog.ts
 var ids = (parte, numeros) => numeros.map((n) => `${parte}-${n}`);
+var idsKey = (parte, numeros) => numeros.map((n) => `${parte}-key1-${n}`);
 var rango = (desde, hasta) => Array.from({ length: hasta - desde + 1 }, (_, i) => desde + i);
+var sprintsPorBloque = (parte, letra, bloques, temas) => bloques.map((b, i) => ({
+  id: `sprint-${letra.toLowerCase()}${i + 1}`,
+  code: `${letra}-${String(i + 1).padStart(2, "0")}`,
+  title: b.title,
+  parte,
+  mode: "sprint_reading",
+  durationMinutes: 15,
+  description: b.description,
+  topics: b.topics ?? temas,
+  questionIds: idsKey(parte, b.numeros)
+}));
 var SPRINTS_CATALOG = [
   {
     id: "sprint-m1",
@@ -4010,50 +4102,60 @@ var SPRINTS_CATALOG = [
     topics: ["\xC1ngulos", "\xC1reas", "Vol\xFAmenes"],
     questionIds: ids("matematicas", [...rango(34, 45), 53, 54, 55])
   },
-  {
-    id: "sprint-r1",
-    code: "R-01",
-    title: "Redacci\xF3n: segmentos I y II",
-    parte: "redaccion",
-    mode: "sprint_reading",
-    durationMinutes: 15,
-    description: "Idea principal, enunciados que sobran, estilo y orden de un texto descriptivo.",
-    topics: ["Cohesi\xF3n", "Estilo", "Orden de ideas"],
-    questionIds: ids("redaccion", rango(1, 14))
-  },
-  {
-    id: "sprint-r2",
-    code: "R-02",
-    title: "Redacci\xF3n: segmentos III y IV",
-    parte: "redaccion",
-    mode: "sprint_reading",
-    durationMinutes: 15,
-    description: "Conectores, concordancia, puntuaci\xF3n y precisi\xF3n del vocabulario.",
-    topics: ["Conectores", "Normativa", "Vocabulario"],
-    questionIds: ids("redaccion", rango(15, 25))
-  },
-  {
-    id: "sprint-l1",
-    code: "L-01",
-    title: "Lectura: textos informativos",
-    parte: "lectura",
-    mode: "sprint_reading",
-    durationMinutes: 15,
-    description: "Dos textos de ciencia y sociedad: idea principal, vocabulario en contexto e inferencias.",
-    topics: ["Idea principal", "Vocabulario", "Inferencia"],
-    questionIds: ids("lectura", rango(12, 25))
-  },
-  {
-    id: "sprint-l2",
-    code: "L-02",
-    title: "Lectura: lecturas comparadas",
-    parte: "lectura",
-    mode: "sprint_reading",
-    durationMinutes: 15,
-    description: "Dos lecturas sobre matem\xE1ticas y arte, y la relaci\xF3n entre ellas.",
-    topics: ["Comparaci\xF3n", "Prop\xF3sito del autor", "Argumentaci\xF3n"],
-    questionIds: ids("lectura", rango(33, 45))
-  }
+  ...sprintsPorBloque("redaccion", "R", [
+    {
+      title: "Segmento I \xB7 La barraca",
+      description: "Un amanecer en la huerta de Valencia, de Vicente Blasco Ib\xE1\xF1ez (1898).",
+      numeros: rango(1, 9)
+    },
+    {
+      title: "Segmento II \xB7 Nuestro primer cigarro",
+      description: "Dos ni\xF1os exploran un pozo y un ca\xF1averal, en un cuento de Horacio Quiroga (1917).",
+      numeros: rango(10, 14)
+    },
+    {
+      title: "Segmento III \xB7 El casabe",
+      description: "C\xF3mo los ta\xEDnos convert\xEDan la yuca venenosa en pan, seg\xFAn Cayetano Coll y Toste (1907).",
+      numeros: rango(15, 20)
+    },
+    {
+      title: "Segmento IV \xB7 El clima del genio",
+      description: "El genio y el momento que lo hace posible, en un ensayo de Jos\xE9 Ingenieros (1913).",
+      numeros: rango(21, 25)
+    }
+  ], ["Idea general", "Enunciados que sobran", "Estilo e integraci\xF3n"]),
+  ...sprintsPorBloque("lectura", "L", [
+    {
+      title: "Lectura 1 \xB7 Los inv\xE1lidos",
+      description: "Narrativa: el caballo Diamante sale de la mina, en un cuento de Baldomero Lillo.",
+      numeros: rango(1, 11),
+      topics: ["Vocabulario", "Ideas del texto", "Inferencias"]
+    },
+    {
+      title: "Lectura 2 \xB7 Volcanes vistos desde el espacio",
+      description: "Expositivo: la NASA y el Smithsonian leen en los \xE1rboles si un volc\xE1n despierta.",
+      numeros: rango(12, 18),
+      topics: ["Vocabulario", "Ideas del texto", "Evidencia"]
+    },
+    {
+      title: "Lectura 3 \xB7 La ameba de fuego",
+      description: "Expositivo con gr\xE1fica: un organismo complejo que soporta un calor r\xE9cord.",
+      numeros: rango(19, 25),
+      topics: ["Ideas del texto", "Gr\xE1fica", "Prop\xF3sito"]
+    },
+    {
+      title: "Lectura 4 \xB7 En paz",
+      description: "Poema de Amado Nervo en el que el hablante le habla a la Vida.",
+      numeros: rango(26, 32),
+      topics: ["Lenguaje figurado", "Vocabulario", "Interpretaci\xF3n"]
+    },
+    {
+      title: "Lectura 5 \xB7 Mart\xED y Rod\xF3",
+      description: "Lecturas comparadas sobre la educaci\xF3n y el esp\xEDritu, y la relaci\xF3n entre ellas.",
+      numeros: rango(33, 45),
+      topics: ["Comparaci\xF3n", "Prop\xF3sito del autor", "Inferencias"]
+    }
+  ], ["Vocabulario", "Ideas del texto", "Inferencias"])
 ];
 
 // src/legal/version.ts
@@ -4061,6 +4163,53 @@ var VERSION_LEGAL = "2026-12-12";
 var MESES_DE_CONSERVACION = 4;
 var INICIO_DEL_CONSENTIMIENTO = "2026-12-12T00:00:00Z";
 var EDADES_DECLARADAS = ["mayor", "menor-con-permiso"];
+
+// src/utils/youtube.ts
+var HOSTS_YOUTUBE = /* @__PURE__ */ new Set([
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com",
+  "music.youtube.com",
+  "youtu.be",
+  "www.youtu.be",
+  "youtube-nocookie.com",
+  "www.youtube-nocookie.com"
+]);
+var ID_YOUTUBE_RE = /^[A-Za-z0-9_-]{11}$/;
+function extraerIdYoutube(rawUrl) {
+  const limpio = rawUrl.trim();
+  if (!limpio) return null;
+  let parsed;
+  try {
+    parsed = new URL(limpio);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    return null;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (!HOSTS_YOUTUBE.has(host)) {
+    return null;
+  }
+  let candidate = null;
+  const segments = parsed.pathname.split("/").filter(Boolean);
+  if (host === "youtu.be" || host === "www.youtu.be") {
+    candidate = segments[0] ?? null;
+  } else if (parsed.pathname === "/watch") {
+    candidate = parsed.searchParams.get("v");
+  } else if (segments.length >= 2 && (segments[0] === "shorts" || segments[0] === "embed" || segments[0] === "live")) {
+    candidate = segments[1] ?? null;
+  }
+  if (!candidate || !ID_YOUTUBE_RE.test(candidate)) {
+    return null;
+  }
+  return candidate;
+}
+function normalizarUrlYoutube(rawUrl) {
+  const id = extraerIdYoutube(rawUrl);
+  return id ? `https://www.youtube.com/watch?v=${id}` : null;
+}
 
 // server/database.ts
 var UPLOADS_DIR = getUploadsDir();
@@ -4119,6 +4268,7 @@ async function initializeSchemaAndSeed() {
         attachment_mime TEXT,
         attachment_size INTEGER,
         attachment_url TEXT,
+        youtube_url TEXT,
         created_at TEXT NOT NULL,
         FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE
       )`
@@ -4240,6 +4390,19 @@ async function initializeSchemaAndSeed() {
     }
     await dbRun(
       `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v4_terms_age', ?)`,
+      [(/* @__PURE__ */ new Date()).toISOString()]
+    );
+  }
+  const migYoutube = await dbGet(
+    `SELECT version FROM schema_migrations WHERE version = 'v5_material_youtube'`
+  );
+  if (!migYoutube) {
+    try {
+      await dbRun(`ALTER TABLE study_materials ADD COLUMN youtube_url TEXT`);
+    } catch {
+    }
+    await dbRun(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES ('v5_material_youtube', ?)`,
       [(/* @__PURE__ */ new Date()).toISOString()]
     );
   }
@@ -5049,6 +5212,7 @@ async function getAllStudyMaterials() {
        attachment_mime as attachmentMime,
        attachment_size as attachmentSize,
        attachment_url as attachmentUrl,
+       youtube_url as youtubeUrl,
        created_at as createdAt
      FROM study_materials
      ORDER BY datetime(created_at) DESC`
@@ -5127,13 +5291,14 @@ async function createStudyMaterial(payload) {
   const id = `mat-${crypto2.randomUUID().slice(0, 8)}`;
   const createdAt = (/* @__PURE__ */ new Date()).toISOString();
   const att = await saveBase64AttachmentIfPresent(payload);
+  const youtubeUrl = payload.youtubeUrl ? normalizarUrlYoutube(payload.youtubeUrl) : null;
   await dbRun(
     `INSERT INTO study_materials (
        id, title, section, category, summary, content,
        reading_time_minutes, author_id, author_name,
-       attachment_name, attachment_mime, attachment_size, attachment_url,
+       attachment_name, attachment_mime, attachment_size, attachment_url, youtube_url,
        created_at
-     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       id,
       payload.title.trim(),
@@ -5148,6 +5313,7 @@ async function createStudyMaterial(payload) {
       att.attachmentMime,
       att.attachmentSize,
       att.attachmentUrl,
+      youtubeUrl,
       createdAt
     ]
   );
@@ -5178,6 +5344,10 @@ async function updateStudyMaterial(id, payload) {
       await removeStoredAttachmentByUrl(existing.attachmentUrl);
     }
   }
+  let youtubeUrl = existing?.youtubeUrl ?? null;
+  if (payload.youtubeUrl !== void 0) {
+    youtubeUrl = payload.youtubeUrl ? normalizarUrlYoutube(payload.youtubeUrl) : null;
+  }
   await dbRun(
     `UPDATE study_materials
      SET title = ?,
@@ -5189,7 +5359,8 @@ async function updateStudyMaterial(id, payload) {
          attachment_name = ?,
          attachment_mime = ?,
          attachment_size = ?,
-         attachment_url = ?
+         attachment_url = ?,
+         youtube_url = ?
      WHERE id = ?`,
     [
       payload.title.trim(),
@@ -5202,6 +5373,7 @@ async function updateStudyMaterial(id, payload) {
       att.attachmentMime,
       att.attachmentSize,
       att.attachmentUrl,
+      youtubeUrl,
       id
     ]
   );
@@ -6027,6 +6199,16 @@ function applyApiSecurityHeaders(res, pathname, prodEnforced) {
     res.setHeader("X-Frame-Options", "DENY");
   }
 }
+function parseOptionalYoutubeUrl(raw) {
+  if (raw === void 0) return { provided: false, value: void 0 };
+  if (raw === null) return { provided: true, value: null };
+  if (typeof raw !== "string") return { provided: true, error: true };
+  const trimmed = raw.trim();
+  if (!trimmed) return { provided: true, value: null };
+  const normalized = normalizarUrlYoutube(trimmed);
+  if (!normalized) return { provided: true, error: true };
+  return { provided: true, value: normalized };
+}
 var MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
 var MAX_ATTACHMENT_BASE64_CHARS = 43e5;
 function isAttachmentTooLarge(body) {
@@ -6518,6 +6700,14 @@ async function handleApiRequest(req, res) {
         });
         return true;
       }
+      const yt = parseOptionalYoutubeUrl(body.youtubeUrl);
+      if (yt.error) {
+        sendJson(res, 400, {
+          error: "El enlace debe ser un video v\xE1lido de YouTube (youtube.com o youtu.be).",
+          code: "INVALID_YOUTUBE_URL"
+        });
+        return true;
+      }
       const created = await createStudyMaterial({
         title: body.title || "",
         section: body.section === "reading" ? "reading" : "math",
@@ -6530,7 +6720,8 @@ async function handleApiRequest(req, res) {
         attachmentName: body.attachmentName,
         attachmentMime: body.attachmentMime,
         attachmentSize: body.attachmentSize,
-        attachmentDataBase64: body.attachmentDataBase64
+        attachmentDataBase64: body.attachmentDataBase64,
+        youtubeUrl: yt.value ?? null
       });
       const materials = await getAllStudyMaterials();
       sendJson(res, 201, {
@@ -6565,6 +6756,14 @@ async function handleApiRequest(req, res) {
         });
         return true;
       }
+      const yt = parseOptionalYoutubeUrl(body.youtubeUrl);
+      if (yt.error) {
+        sendJson(res, 400, {
+          error: "El enlace debe ser un video v\xE1lido de YouTube (youtube.com o youtu.be).",
+          code: "INVALID_YOUTUBE_URL"
+        });
+        return true;
+      }
       const updated = await updateStudyMaterial(id, {
         title: body.title || "",
         section: body.section === "reading" ? "reading" : "math",
@@ -6577,7 +6776,8 @@ async function handleApiRequest(req, res) {
         attachmentSize: body.attachmentSize,
         attachmentDataBase64: body.attachmentDataBase64,
         attachmentUrl: body.attachmentUrl,
-        removeAttachment: body.removeAttachment
+        removeAttachment: body.removeAttachment,
+        youtubeUrl: yt.provided ? yt.value : void 0
       });
       const materials = await getAllStudyMaterials();
       sendJson(res, 200, {
