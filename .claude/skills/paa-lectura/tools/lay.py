@@ -13,7 +13,7 @@ def main(d):
         if r['tipo'] == 'poema':
             for v in L[r['id']]:
                 if v and F.text_length(v, 10) > COL_W: print(f"AVISO: verso más ancho que la columna: {v[:40]}…")
-    json.dump(L, open(P.lines_path(), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    with open(P.lines_path(), 'w', encoding='utf-8', newline='\n') as fh: json.dump(L, fh, ensure_ascii=False, indent=1)
     off = P.offsets(L)
     A = []
     def texto(r):
@@ -41,7 +41,7 @@ def main(d):
         if P.items:
             for x in P.items_de(g):
                 A += ['', f"{x['n']}. {x['stem']}"] + [f'   {Lt}) {o}' for Lt, o in zip('ABCD', x['opts'])]
-    open(P.path('alumno.txt'), 'w', encoding='utf-8').write('\n'.join(A) + '\n')
+    with open(P.path('alumno.txt'), 'w', encoding='utf-8', newline='\n') as fh: fh.write('\n'.join(A) + '\n')
     print(f"lay: {len(P.lect)} lecturas, " + ', '.join(f"{k}={sum(1 for l in v if l.strip())}" for k, v in L.items()) + ' líneas -> lines.json, alumno.txt')
 
 if __name__ == '__main__':

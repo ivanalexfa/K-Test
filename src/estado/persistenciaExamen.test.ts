@@ -77,7 +77,7 @@ describe('persistenciaExamen', () => {
     const payload: PayloadIntento = {
       userId: 'stu-1',
       mode: 'sprint_math',
-      modeTitle: 'Sprint M-01: Números y operaciones',
+      modeTitle: 'Sprint M-01: Aritmética',
       readingCorrect: 0,
       readingTotal: 0,
       mathCorrect: 5,
@@ -87,7 +87,7 @@ describe('persistenciaExamen', () => {
       percentage: 36,
       scaledScore: 414,
       durationSeconds: 320,
-      answers: { 'matematicas-1': 'D' },
+      answers: { 'matematicas-key2-1': 'D' },
     };
 
     const primero = encolarIntentoPendiente('stu-1', payload);

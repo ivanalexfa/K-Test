@@ -20,7 +20,7 @@ test.describe('Pulsación con peso', () => {
   test('al pulsar una fila de sprint se hunde antes de soltar y al soltar vuelve a 1', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/inicio');
-    const fila = page.getByRole('button', { name: /Números y operaciones/ }).first();
+    const fila = page.getByRole('button', { name: /Aritmética/ }).first();
     await expect(fila).toBeVisible();
     const caja = (await fila.boundingBox())!;
     await page.mouse.move(caja.x + 40, caja.y + caja.height / 2);
@@ -50,7 +50,7 @@ test.describe('Pulsación con peso', () => {
   test('con «reducir movimiento» no hay escala: solo cambia el tono', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/inicio');
-    const fila = page.getByRole('button', { name: /Números y operaciones/ }).first();
+    const fila = page.getByRole('button', { name: /Aritmética/ }).first();
     const caja = (await fila.boundingBox())!;
     await page.mouse.move(caja.x + 40, caja.y + caja.height / 2);
     await page.mouse.down();
@@ -63,7 +63,7 @@ test.describe('Pulsación con peso', () => {
   test('en el examen el indicador de la opción elegida es uno solo y se mueve al elegir otra', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/inicio');
-    await page.getByRole('button', { name: /Números y operaciones/ }).first().click();
+    await page.getByRole('button', { name: /Aritmética/ }).first().click();
     await expect(page).toHaveURL(/\/examen\//);
     await empezarParte(page);
 

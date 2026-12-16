@@ -1,0 +1,22 @@
+{
+  "_nota": "Texto alternativo de las figuras de matematicas-prueba-1.md (ADR examen/0007). El .md solo trae «Figura del ejercicio N» y items.json guarda los datos de la figura, no una descripción: estas se escribieron mirando cada PNG. La clave 16 es la figura compartida de los ejercicios 16 y 17. Van en texto plano, sin LaTeX, porque son el texto alternativo que leen los lectores de pantalla.",
+  "referencia": "Triángulo ABC con el vértice C arriba y la base AB horizontal. La altura CD, punteada, baja desde C y forma un ángulo recto con AB en el punto D.",
+  "formulario": "Fórmulas ilustradas: círculo de radio r (A = πr², C = 2πr); rectángulo de largo l y ancho a (A = la); triángulo de base b y altura h (A = ½bh); prisma rectangular (V = lah); cilindro circular recto (V = πr²h); triángulo rectángulo de catetos a, b e hipotenusa c (c² = a² + b²); triángulo de 30°, 60° y 90° con lados x, √3x y 2x; triángulo de 45°, 45° y 90° con lados s, s y √2s.",
+  "1": "Recta numérica horizontal con marcas en los enteros de −3 a 3. El punto A, sólido, está a la mitad entre las marcas 2 y 3.",
+  "5": "Multiplicación escrita en columna: arriba el número de dos dígitos pp; debajo, «× p»; bajo la raya, el resultado de tres dígitos q 9 p.",
+  "15": "Diagrama de puntos con una cruz por cada bola, sobre una recta con cuatro colores: azul, 4 cruces; verde, 6; rojo, 3; amarillo, 7.",
+  "16": "Gráfica de barras titulada «Cantidad de estudiantes según los libros que leyeron durante las vacaciones». Eje horizontal: cantidad de libros leídos, de 1 a 6. Eje vertical: cantidad de estudiantes, de 0 a 6. Altura de cada barra: 1 libro, 5 estudiantes; 2 libros, 2; 3 libros, 4; 4 libros, 1; 5 libros, 0 (sin barra); 6 libros, 3.",
+  "20": "Diagrama de tallo y hoja. Tallo 0: sin hojas. Tallo 1: 1, 2, 2, 4, 5, 8. Tallo 2: 0, 1, 2, 3, 5, 6, 8, 9. Tallo 3: 1, 5, 8. Tallo 4: sin hojas.",
+  "22": "Plano cartesiano con cuadrícula, ejes x e y de −5 a 5. El punto P está en (−2, 3).",
+  "26": "Recta numérica con marcas en los enteros de −4 a 4. Hay un círculo abierto (sin rellenar) en −1 y, desde él, una flecha gruesa que va hacia la izquierda.",
+  "34": "Triángulo rectángulo con el ángulo recto abajo. Un cateto mide 16, el lado de arriba (la hipotenusa) está rotulado x y el ángulo de la derecha mide 45°.",
+  "35": "Círculo con las cuerdas MN, a la izquierda, y PQ, a la derecha, cada una con una marca de congruencia. El arco MN está rotulado 7x − 60 y el arco PQ, 4x.",
+  "37": "Tres rectas verticales paralelas cortadas por dos transversales que suben hacia la derecha. En la transversal de arriba: el ángulo 6x + 12y, en la recta de la izquierda, y el ángulo 78°, en la recta de la derecha, en la misma posición. En la transversal de abajo: el ángulo 110°, en la recta del centro, y el ángulo 20x + 10y, en la recta de la derecha, en la misma posición.",
+  "39": "Círculo con su centro marcado y un radio trazado desde el centro, rotulado 2.",
+  "40": "Dos conos circulares con la base arriba. El mayor tiene 6 cm de diámetro y 6 cm de altura; el pequeño, 2 cm de diámetro y 3 cm de altura.",
+  "41": "Círculo inscrito en un cuadrado, dividido en cuatro cuartos por un diámetro horizontal y uno vertical que se cruzan en el centro. El radio de la izquierda está rotulado 4. Están sombreados el cuarto de círculo de arriba a la derecha y la esquina del cuadrado de abajo a la izquierda que queda fuera del círculo.",
+  "45": "Triángulo con un lado horizontal prolongado hacia la izquierda. En el vértice de abajo a la izquierda se forma el ángulo exterior x. Los ángulos interiores de los otros dos vértices están rotulados q (arriba) y p (abajo a la derecha).",
+  "53": "Triángulo PQR con P abajo. Los lados QR y PR llevan marcas de congruencia y el ángulo en P es x. Los lados PQ y QR se prolongan más allá de Q, y el ángulo entre las prolongaciones, opuesto por el vértice al ángulo interior en Q, mide 50°.",
+  "54": "Cuadrado con el triángulo sombreado ABC: A es el vértice de abajo a la izquierda, B es el centro del cuadrado y C es el punto medio del lado de arriba. Una diagonal punteada sigue de B hasta el vértice de arriba a la derecha, con marcas que muestran que AB es igual a esa mitad; otras marcas muestran que C parte el lado de arriba en dos partes iguales.",
+  "55": "Prisma rectangular con los vértices A y D en la arista de abajo, al frente, que mide 5 cm; C está atrás a la derecha, con CD = 8 cm, y B está arriba de C, de modo que BC es la altura del prisma."
+}

@@ -12,9 +12,8 @@ import type {
 } from '../types/exam';
 
 /**
- * Banco del simulacro. Lectura y Redacción: las pruebas de Key con su retroalimentación
- * (`scripts/importar-simulacro-key.mjs`, ADR examen/0006). Matemáticas: la Prueba de práctica de la
- * PAA (`scripts/importar-simulacro.mjs`, ADR examen/0003).
+ * Banco del simulacro: las pruebas de Key en sus tres partes, con su retroalimentación
+ * (`scripts/importar-simulacro-key.mjs`, ADR examen/0006 y 0007).
  */
 export const simulacro = datos as unknown as SimulacroPaa;
 
@@ -100,7 +99,8 @@ export function respuestaAbiertaValida(texto: string): boolean {
  */
 export function preguntasDeIntento(intento: TestAttemptRecord): PreguntaPaa[] | null {
   // Un intento de una versión anterior tiene respuestas con ids que el banco ya no tiene: las de la
-  // Prueba de práctica en Lectura y Redacción (lectura-12) o las del banco de ejemplo (ADR examen/0006).
+  // Prueba de práctica (lectura-12, matematicas-3), las de la primera versión de Key (lectura-key1-12)
+  // o las del banco de ejemplo (ADR examen/0006 y 0007).
   const ids = Object.keys(intento.answers ?? {});
   if (ids.some((id) => !simulacro.preguntas[id])) return null;
   if (intento.mode === 'simulacro') return preguntasDelExamen('simulacro', null);

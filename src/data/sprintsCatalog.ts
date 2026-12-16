@@ -1,15 +1,13 @@
 import type { ParteId, SprintConfig } from '../types/exam';
 
 /**
- * Sprints de 15 minutos. Matemáticas: por tema, con los ejercicios de la Prueba de práctica (ADR
- * examen/0003). Lectura y Redacción: uno por lectura y uno por segmento de las pruebas de Key, con
- * todas sus preguntas (ADR examen/0006).
- * Los de Matemáticas llevan una cantidad de preguntas proporcional a los 15 minutos (la PAA da cerca
- * de un minuto por pregunta); las lecturas y los segmentos nunca se parten.
+ * Sprints de 15 minutos con las pruebas de Key (ADR examen/0006 y 0007): uno por lectura, uno por
+ * segmento y uno por área de Matemáticas, 13 en total. Las lecturas y los segmentos nunca se parten.
+ * Matemáticas sigue la columna Área de la clave: la selección múltiple del área y sus preguntas
+ * abiertas (46 al 55).
  */
-const ids = (parte: ParteId, numeros: number[]) => numeros.map((n) => `${parte}-${n}`);
-/** Lectura y Redacción son las pruebas de Key (ADR examen/0006): sus preguntas llevan la versión en el id. */
-const idsKey = (parte: ParteId, numeros: number[]) => numeros.map((n) => `${parte}-key1-${n}`);
+/** Las preguntas de Key llevan la versión en el id (lectura-key2-12): ADR examen/0007. */
+const idsKey = (parte: ParteId, numeros: number[]) => numeros.map((n) => `${parte}-key2-${n}`);
 const rango = (desde: number, hasta: number) => Array.from({ length: hasta - desde + 1 }, (_, i) => desde + i);
 
 interface Bloque {
@@ -34,50 +32,44 @@ const sprintsPorBloque = (parte: ParteId, letra: 'L' | 'R', bloques: Bloque[], t
   }));
 
 export const SPRINTS_CATALOG: SprintConfig[] = [
-  {
-    id: 'sprint-m1',
-    code: 'M-01',
-    title: 'Números y operaciones',
-    parte: 'matematicas',
-    mode: 'sprint_math',
-    durationMinutes: 15,
-    description: 'Recta numérica, proporciones, primos y factores, porcentajes, radicales y exponentes.',
-    topics: ['Aritmética', 'Porcentajes', 'Exponentes y radicales'],
-    questionIds: ids('matematicas', [...rango(1, 11), 14, 46, 47]),
-  },
-  {
-    id: 'sprint-m2',
-    code: 'M-02',
-    title: 'Datos, estadística y probabilidad',
-    parte: 'matematicas',
-    mode: 'sprint_math',
-    durationMinutes: 15,
-    description: 'Probabilidad, conteo, gráficas, moda, mediana, desviación estándar y tallo y hoja.',
-    topics: ['Probabilidad', 'Estadística', 'Gráficas'],
-    questionIds: ids('matematicas', [12, 13, ...rango(15, 20), 48, 49]),
-  },
-  {
-    id: 'sprint-m3',
-    code: 'M-03',
-    title: 'Álgebra y funciones',
-    parte: 'matematicas',
-    mode: 'sprint_math',
-    durationMinutes: 15,
-    description: 'Ecuaciones, lenguaje algebraico, dominio y evaluación de funciones, pendiente y variación.',
-    topics: ['Ecuaciones', 'Funciones', 'Modelos'],
-    questionIds: ids('matematicas', [...rango(21, 33), 50, 51, 52]),
-  },
-  {
-    id: 'sprint-m4',
-    code: 'M-04',
-    title: 'Geometría y medición',
-    parte: 'matematicas',
-    mode: 'sprint_math',
-    durationMinutes: 15,
-    description: 'Triángulos, ángulos, círculos, áreas y volúmenes de cuerpos geométricos.',
-    topics: ['Ángulos', 'Áreas', 'Volúmenes'],
-    questionIds: ids('matematicas', [...rango(34, 45), 53, 54, 55]),
-  },
+  ...[
+    {
+      title: 'Aritmética',
+      description: 'Operaciones con números reales, razón, proporción y porcentaje, divisibilidad y factores primos, y radicales.',
+      topics: ['Números reales', 'Razón y porcentaje', 'Teoría de números'],
+      numeros: [...rango(1, 11), 46, 47],
+    },
+    {
+      title: 'Análisis de datos y probabilidad',
+      description: 'Probabilidad y conteo, media, mediana y moda, dispersión, población y muestra, y gráficas.',
+      topics: ['Probabilidad', 'Tendencia central', 'Gráficas'],
+      numeros: [...rango(12, 20), 48, 49],
+    },
+    {
+      title: 'Álgebra',
+      description: 'Expresiones, ecuaciones e inecuaciones, sistemas, funciones, patrones, variación, rectas y coordenadas.',
+      topics: ['Ecuaciones', 'Funciones', 'Sistemas'],
+      numeros: [...rango(21, 33), 50, 51, 52],
+    },
+    {
+      title: 'Geometría',
+      description: 'Pitágoras, rectas y ángulos, círculos y polígonos, áreas y volúmenes de sólidos.',
+      topics: ['Ángulos', 'Círculos y polígonos', 'Volúmenes'],
+      numeros: [...rango(34, 45), 53, 54, 55],
+    },
+  ].map(
+    (b, i): SprintConfig => ({
+      id: `sprint-m${i + 1}`,
+      code: `M-0${i + 1}`,
+      title: b.title,
+      parte: 'matematicas',
+      mode: 'sprint_math',
+      durationMinutes: 15,
+      description: b.description,
+      topics: b.topics,
+      questionIds: idsKey('matematicas', b.numeros),
+    }),
+  ),
   ...sprintsPorBloque('redaccion', 'R', [
     {
       title: 'Segmento I · La barraca',
@@ -90,8 +82,8 @@ export const SPRINTS_CATALOG: SprintConfig[] = [
       numeros: rango(10, 14),
     },
     {
-      title: 'Segmento III · El casabe',
-      description: 'Cómo los taínos convertían la yuca venenosa en pan, según Cayetano Coll y Toste (1907).',
+      title: 'Segmento III · Historia de la cuchara y el tenedor',
+      description: 'Cómo se funde el metal de los cubiertos en un taller de platería, en La Edad de Oro de José Martí (1889).',
       numeros: rango(15, 20),
     },
     {

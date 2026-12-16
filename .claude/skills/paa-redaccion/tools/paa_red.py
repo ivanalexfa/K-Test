@@ -3,8 +3,34 @@
 items.json: [{n, seg, op (Gen|Eli|Adi|Part|Int), stem, opts:[fragmento | {t, e}] o titles:[...], key}]
 feedback.json: lista de textos paralela a items.json (opcional)."""
 import sys, os, json, re
-d = sys.argv[1]; E = json.load(open(os.path.join(d, 'examen.json'))); I = json.load(open(os.path.join(d, 'items.json')))
-FB = json.load(open(os.path.join(d, 'feedback.json'))) if os.path.exists(os.path.join(d, 'feedback.json')) else None
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+_WIN_EQUIV = {
+    'LiberationSerif-Regular.ttf': 'times.ttf', 'LiberationSerif-Italic.ttf': 'timesi.ttf',
+    'LiberationSerif-Bold.ttf': 'timesbd.ttf', 'LiberationSerif-BoldItalic.ttf': 'timesbi.ttf',
+    'LiberationSans-Regular.ttf': 'arial.ttf', 'LiberationSans-Bold.ttf': 'arialbd.ttf',
+    'LiberationSans-Italic.ttf': 'ariali.ttf', 'LiberationSans-BoldItalic.ttf': 'arialbi.ttf',
+}
+def font_path(name):
+    # Orden: PAA_FONT_DIR, Liberation (Linux), C:/Windows/Fonts y fuentes de usuario; luego equivalente métrico de Windows.
+    dirs = []
+    if os.environ.get('PAA_FONT_DIR'): dirs.append(os.environ['PAA_FONT_DIR'])
+    dirs += ['/usr/share/fonts/truetype/liberation/', 'C:/Windows/Fonts']
+    if os.environ.get('LOCALAPPDATA'): dirs.append(os.path.join(os.environ['LOCALAPPDATA'], 'Microsoft', 'Windows', 'Fonts'))
+    for n in (name, _WIN_EQUIV.get(name)):
+        if not n: continue
+        for dd in dirs:
+            f = os.path.join(dd, n)
+            if os.path.isfile(f): return f.replace('\\', '/')
+    print(f'ERROR: no se encontró la fuente {name}. Defina PAA_FONT_DIR con una carpeta que la contenga, instale Liberation '
+          f'en /usr/share/fonts/truetype/liberation/, o en Windows use {_WIN_EQUIV.get(name)} en C:/Windows/Fonts.'); sys.exit(2)
+def jl(*a):
+    with open(os.path.join(d, *a), encoding='utf-8') as fh: return json.load(fh)
+d = sys.argv[1]; E = jl('examen.json'); I = jl('items.json')
+FB = jl('feedback.json') if os.path.exists(os.path.join(d, 'feedback.json')) else None
 S = {s['id']: s for s in E['segmentos']}
 for s in S.values(): s['en'] = [e.lstrip('¶') for e in s['enunciados']]
 fails = []; warns = []
@@ -28,6 +54,7 @@ for it in I:
     a, b = seg['items']
     if not a <= n <= b: fails.append(f'{n}: fuera del rango del segmento')
     m = re.search(r'del (\d+) al (\d+)', it['stem'])
+    if m and not 1 <= int(m[1]) < int(m[2]) <= len(seg['en']): fails.append(f'{n}: tramo {m[1]}-{m[2]} fuera del segmento (tiene {len(seg["en"])} enunciados)')
     if 'opts' in it:
         R = [render(seg, o) for o in it['opts']]
         nums = [e for _, e in R]
@@ -63,6 +90,38 @@ from collections import Counter
 C_ = Counter(i['key'] for i in I)
 for L_ in 'ABCD':
     if len(I) == 25 and not 4 <= C_.get(L_, 0) <= 9: warns.append(f'letra {L_} sale {C_.get(L_, 0)} veces (rango 4-9)')
+# ---------- reglas de clave (plan de entrega): sin vecinos iguales, sin rachas, 10.2.3
+ks = [i['key'] for i in I]
+for k in range(1, len(ks)):
+    if ks[k] == ks[k-1]: fails.append(f'clave repetida en ítems vecinos {k} y {k+1} ({ks[k]})')
+gen = Counter(i['key'] for i in I if i['op'] == 'Gen')
+if gen and max(gen.values()) > 2: fails.append(f'10.2.3: una letra es clave en más de 2 generalizaciones {dict(gen)}')
+# ---------- ficha de proceso (10.1) y exigencias mínimas
+CODES = {'Eli': {'E-sec', 'E-con', 'E-pre', 'E-pri', 'E-res', 'E-ext', 'E-enu', 'E-fig'}, 'Adi': {'A-int', 'A-lex', 'A-nom', 'A-lit', 'A-ret'},
+         'Gen': {'G-det', 'G-casi', 'G-otro'}, 'Int': {'I-par', 'I-amp', 'I-foc', 'I-obj', 'I-exc'}, 'Part': {'P-dir', 'P-aje', 'P-otr'}}
+alex = 0; intfoc = 0; gcasi = 0
+for it in I:
+    p = it.get('proceso'); n = it['n']
+    if not p: fails.append(f'{n}: falta la ficha de proceso'); continue
+    for c in ('objeto', 'paso', 'error_dominante', 'distractores'):
+        if not p.get(c): fails.append(f'{n}: ficha sin «{c}»')
+    dis = p.get('distractores', {})
+    if sorted(dis) != sorted(L for L in 'ABCD' if L != it['key']): fails.append(f'{n}: la ficha no codifica los tres distractores')
+    cs = set(dis.values())
+    bad = cs - CODES[it['op']]
+    if bad: fails.append(f'{n}: códigos ajenos a {it["op"]}: {bad}')
+    if 'A-dob' in cs: fails.append(f'{n}: A-dob (segunda figura viva)')
+    if it['op'] == 'Eli' and not cs & {'E-sec', 'E-con'}: fails.append(f'{n}: elisión sin E-sec ni E-con (10.1)')
+    if it['op'] == 'Adi' and not cs & {'A-lex', 'A-int'}: fails.append(f'{n}: adición sin A-lex ni A-int (10.1)')
+    if it['op'] == 'Part' and 'P-dir' not in cs: fails.append(f'{n}: particularización sin P-dir (10.1)')
+    alex += list(dis.values()).count('A-lex'); gcasi += 'G-casi' in cs
+    intfoc += it['op'] == 'Int' and {'I-par', 'I-foc'} <= cs
+if len(I) == 25:
+    if alex < 2: fails.append(f'10.1: {alex} A-lex en la prueba (mínimo 2)')
+    if intfoc < 2: fails.append(f'10.1: I-par e I-foc juntos en {intfoc} integraciones (mínimo 2)')
+    if gcasi < 1: fails.append('10.1: ninguna generalización con G-casi')
+    econ = sum('E-con' in i.get('proceso', {}).get('distractores', {}).values() for i in I)
+    print(f'Proceso: A-lex {alex} · Int con I-par+I-foc {intfoc} · Gen con G-casi {gcasi} · Eli con E-con {econ} · Gen por letra {dict(gen)}')
 print('Clave:', ''.join(i['key'] for i in I), dict(sorted(Counter(i['key'] for i in I).items())))
 print('Operaciones:', dict(Counter(i['op'] for i in I)))
 for it, opts, w in out: print(f"{it['n']:>2} {it['op']:<4} {it['key']} stem={len(it['stem'].split())} opts={w}")
@@ -73,7 +132,7 @@ if fails: sys.exit(1)
 def md_it(s): return re.sub(r'_([^_]+)_', r'*\1*', s)
 def plain(s): return s.replace('_', '')
 nombre = E['nombre']
-alumno = []; md = [f"# {E['titulo']}", '', '> **Cómo mostrar este archivo en la web:** el bloque "Cuadernillo" es lo que ve el estudiante; "Clave" y "Retroalimentación" se muestran solo después de que responda. Los números entre paréntesis del texto son parte del formato (numeran los enunciados). Las letras cursivas del texto son del autor.', '',
+alumno = []; md = [f"# {E['titulo']}", '', *( [f"Versión {E['version']} · {E['fecha']}", ''] if E.get('version') else [] ), '> **Cómo mostrar este archivo en la web:** el bloque "Cuadernillo" es lo que ve el estudiante; "Clave" y "Retroalimentación" se muestran solo después de que responda. Los números entre paréntesis del texto son parte del formato (numeran los enunciados). Las letras cursivas del texto son del autor.', '',
       f"**Parte 2 · {E['tiempo_min']} minutos · {len(I)} ejercicios**", '',
       '**NOTA:** Los textos para esta prueba se tomaron de material impreso que presenta planteamientos para el análisis o evaluación. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.', '',
       '**INSTRUCCIONES:** Seleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.', '', '## Cuadernillo', '']
@@ -85,6 +144,8 @@ for s in E['segmentos']:
         if e.startswith('¶'): paras.append([])
         paras[-1].append(f"({i+1}) {e.lstrip('¶')}")
     md += [f"### Segmento {s['id']}", '', f"*{head}*", ''] + [' ' + md_it(' '.join(p)) + '\n' for p in paras]
+    if s.get('enlace'):  # cita en el cuadernillo (decisión de Soham, 15/12/2026)
+        md += [f"<small>Fuente: {s['autor']}, *{s['obra']}*. {s['enlace']}</small>", '']
     alumno += [head, s['id']] + [plain(' '.join(p)) for p in paras] + ['']
     for it, opts, w in out:
         if it['seg'] != s['id']: continue
@@ -100,18 +161,18 @@ if FB:
             if fr and fr in f and f'*{fr}' not in f: f = f.replace(fr, f'*{fr}*', 1)
         md += [f"**{it['n']}. Respuesta correcta: ({it['key']})**", '', f, '']
 md += ['## Fuentes de los textos', '', 'Textos reales copiados palabra por palabra de la edición indicada (se conserva su ortografía); solo se recortó por párrafos y se numeraron los enunciados.', '']
-md += [f"- Segmento {s['id']}: {s['autor']}, {s['obra']}. {s['edicion']}." for s in E['segmentos']]
-open(os.path.join(d, nombre + '.md'), 'w').write('\n'.join(md) + '\n')
-open(os.path.join(d, 'alumno.txt'), 'w').write('\n'.join(alumno) + '\n')
+md += [f"- Segmento {s['id']}: {s['autor']}, {s['obra']}. {s['edicion']}." + (f" {s['enlace']}" if s.get('enlace') else '') for s in E['segmentos']]
+with open(os.path.join(d, nombre + '.md'), 'w', encoding='utf-8', newline='\n') as fh: fh.write('\n'.join(md) + '\n')
+with open(os.path.join(d, 'alumno.txt'), 'w', encoding='utf-8', newline='\n') as fh: fh.write('\n'.join(alumno) + '\n')
 # ---------- PDF (carta, 2 columnas), solo con --pdf
 if '--pdf' not in sys.argv: print('OK md'); sys.exit(0)
 import pymupdf as fitz
-F = '/usr/share/fonts/truetype/liberation/'
-css = f"""@font-face {{font-family: S; src: url({F}LiberationSerif-Regular.ttf);}}
-@font-face {{font-family: S; font-style: italic; src: url({F}LiberationSerif-Italic.ttf);}}
-@font-face {{font-family: S; font-weight: bold; src: url({F}LiberationSerif-Bold.ttf);}}
-@font-face {{font-family: A; src: url({F}LiberationSans-Regular.ttf);}}
-@font-face {{font-family: A; font-weight: bold; src: url({F}LiberationSans-Bold.ttf);}}
+FP = {k: font_path('Liberation' + k + '.ttf') for k in ('Serif-Regular', 'Serif-Italic', 'Serif-Bold', 'Sans-Regular', 'Sans-Bold')}
+css = f"""@font-face {{font-family: S; src: url({FP['Serif-Regular']});}}
+@font-face {{font-family: S; font-style: italic; src: url({FP['Serif-Italic']});}}
+@font-face {{font-family: S; font-weight: bold; src: url({FP['Serif-Bold']});}}
+@font-face {{font-family: A; src: url({FP['Sans-Regular']});}}
+@font-face {{font-family: A; font-weight: bold; src: url({FP['Sans-Bold']});}}
 * {{font-family: S; font-size: 10pt; line-height: 1.2;}}
 p {{margin: 0 0 4pt 0; text-align: justify;}} .t {{text-indent: 12pt; margin:0;}}
 .h {{font-family: A; font-size: 9pt; margin: 6pt 0 6pt 0; text-align:left;}}

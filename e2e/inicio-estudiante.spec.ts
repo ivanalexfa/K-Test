@@ -37,7 +37,7 @@ test.describe('Inicio del estudiante', () => {
   test('un sprint empieza con un solo clic', async ({ page }) => {
     await page.goto('/inicio');
     await page
-      .getByRole('button', { name: /Números y operaciones/ })
+      .getByRole('button', { name: /Aritmética/ })
       .click();
     await expect(page).toHaveURL(/\/examen\/sprint-m1$/);
     await expect(page.getByRole('button', { name: 'Empezar sprint' })).toBeVisible();

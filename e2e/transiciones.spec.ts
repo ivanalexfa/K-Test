@@ -58,7 +58,7 @@ test.describe('Transiciones entre pantallas', () => {
       await expect(page.locator('#contenido')).toBeFocused();
     }
 
-    await page.getByRole('button', { name: /Números y operaciones/ }).first().click();
+    await page.getByRole('button', { name: /Aritmética/ }).first().click();
     await expect(page).toHaveURL(/\/examen\//);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('[data-pantalla="examen"]')).toHaveCount(1);
@@ -319,7 +319,7 @@ test.describe('Transiciones entre pantallas', () => {
       await page.goto('/inicio/pruebas');
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await esperarPantallaLista(page);
-      await page.getByRole('button', { name: /Números y operaciones/ }).first().click();
+      await page.getByRole('button', { name: /Aritmética/ }).first().click();
       await expect(page).toHaveURL(/\/examen\//);
       await expect(page.locator('[data-pantalla="estudiante"]')).toHaveCount(0, { timeout: 3000 });
       await esperarPantallaLista(page, 'examen');

@@ -76,7 +76,12 @@ export interface PartePaa {
   ejercicios: number;
   instrucciones: string;
   referencia?: string;
+  /** Hoja de fórmulas ilustradas y su texto alternativo. */
   figuraReferencia?: string;
+  descripcionFiguraReferencia?: string;
+  /** Triángulo ABC con la altura CD de la hoja de referencia (ADR examen/0007). */
+  figuraTriangulo?: string;
+  descripcionFiguraTriangulo?: string;
   grupos: GrupoPaa[];
 }
 

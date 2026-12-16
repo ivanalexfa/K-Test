@@ -2,8 +2,9 @@
 
 Skill propia de Key Institute, hecha por Soham con Claude (no es de terceros).
 
-- **Original:** carpeta «Proyecto PAA (Claude)/skills/paa-lectura» del equipo de Key (Curso PAA - General).
-- **Copiada:** 2026-12-14, completa y tal cual.
-- **Para actualizarla:** se edita en la carpeta original, se pasa la versión anterior a `versiones-anteriores/` y se vuelve a copiar aquí.
-
-Los textos de `fuentes/`, `ejemplos/` y `referencia/` son de sus autores y se copian literalmente para uso interno de Key. La Parte 2 oficial de `paa-redaccion/referencia/` es material del College Board (ver ADR examen/0003).
+- **Original:** carpeta «Proyecto PAA (Claude)/Lectura/skill» del equipo de Key (Curso PAA - General / Pruebas de Aprendo libre).
+- **Copiada:** 2026-12-16, la versión vigente tras la reorganización por materia del 16/12/2026 (índice en el README de «Proyecto PAA (Claude)»). Se copian SKILL.md, tools/, referencia/; nada de `_desfasado/`, PDF ni `__pycache__`.
+- **Versión:** la vigente al 16/12/2026; las anteriores no se copian (el historial de git las guarda).
+- **Rutas:** las que aparecen dentro de SKILL.md y de los scripts se cuentan desde la raíz de «Proyecto PAA (Claude)» (por ejemplo `Lectura/investigacion/...`). Algunos scripts que leen `investigacion/`, `simulacros/` o `Comun/` no funcionan dentro de este repo, porque esas carpetas no se copian.
+- **Para actualizarla:** se edita en la carpeta original (el SKILL anterior va a `_desfasado/`) y aquí se reemplaza el contenido por el de `Lectura/skill/`, dejando solo este ORIGEN.md y borrando lo que ya no esté en la vigente.
+Los textos de `fuentes/`, `ejemplos/` y `referencia/` son de sus autores y se copian literalmente para uso interno de Key.

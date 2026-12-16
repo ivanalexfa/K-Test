@@ -149,7 +149,7 @@ const RespuestaAbierta: React.FC<{
 };
 
 /**
- * Una pregunta de la Prueba de práctica (ADR examen/0003). Con lectura o segmento, el texto y la
+ * Una pregunta del simulacro (ADR examen/0003 y 0007). Con lectura o segmento, el texto y la
  * pregunta van lado a lado en un marco (en celular, «Texto · Pregunta» en dos celdas). En
  * Matemáticas, una columna. Cada panel se desplaza por dentro: la pantalla no hace scroll.
  */

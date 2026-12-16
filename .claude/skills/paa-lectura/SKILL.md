@@ -7,13 +7,15 @@ description: Genera pruebas o lecturas de Lectura con el formato y la dificultad
 
 Genera ítems de comprensión lectora idénticos en formato, voz y dificultad a la PAA (Prueba de Aptitud Académica) del College Board, para KEY INSTITUTE (El Salvador). Cada entrega lleva textos reales verificados, ítems, clave, retroalimentación estilo Guía, PDF para el estudiante y un md completo para publicar en la web.
 
+**Versión 7 (15/12/2026).** Incorpora el análisis de proceso (`Lectura/investigacion/lectura-proceso.md` v4 y su anexo): orden de los tipos de pregunta ítem por ítem (sección 1.1), ficha de proceso por ítem, «cómo se construye la clave», códigos de distractor con estado y juez calibrado solo con la oficial (sección 11). La profundidad es la misma que la de Redacción y Matemáticas: un ítem con la forma correcta cuyo distractor fuerte está contradicho por una línea no mide lo que mide el oficial. **Lectura no se calibra a su medida:** todo umbral sale de la prueba oficial corrida en el mismo ensayo, y nunca es más laxo que ella.
+
 Orden de autoridad cuando algo choque: 1) Guía de estudio PAA, 2) Prueba de práctica PAA, 3) pruebas de Aprendo Libre (solo para variedad de plantillas), 4) este skill.
 
-**Herramientas** (carpeta del proyecto): `/mnt/project-files/paa-lectura-skill/tools/`. Lee primero su `README.md`.
+**Herramientas:** `Lectura/skill/tools/` dentro de la carpeta del proyecto (`Proyecto PAA (Claude)`). Lee primero su `README.md`.
 - Cada prueba es una carpeta con `examen.json` (lecturas, fichas, intro, nota, gráfica), `items.json`, `feedback.json` y `fuentes/`.
 - `bash tools/run_all.sh <carpeta>` maqueta (`lay.py`), verifica ítems (`check_items.py`) y retroalimentación (`check_fb.py`), y genera el PDF (`build_pdf.py`) y el md web (`build_md.py`, con assert de textos contra fuentes).
 - Ejemplos completos en `tools/ejemplos/`: `prueba-completa-1` (45 ítems, 96/95) y `prueba-skill` (bloque 2).
-- Cada carpeta lleva un `decisiones.md` con lo ya resuelto, que leen los auditores.
+- Cada carpeta lleva un `decisiones.md` con lo ya resuelto ("Ya corregido en ronda N…", "NO REABRIR"), que leen los auditores.
 - No escribas scripts nuevos si estos sirven; si falta una regla, añádela a las herramientas.
 
 ## 1. Plano (blueprint) de una prueba de 45 ítems
@@ -27,14 +29,14 @@ Orden de autoridad cuando algo choque: 1) Guía de estudio PAA, 2) Prueba de pr�
 | 5 | 33-45 | Lectura doble A/B no literaria | 230-340 cada una | 4 | 3 | 6 (1 par) | 0 | 0 |
 
 - Totales: Voc 15, Ideas 10, Análisis 14, Cuant 2, Lit 4 (±1 por categoría).
-- Cuatro pares afirmación-evidencia: 6-7, 17-18, 30-31, 35-36.
+- Cuatro pares afirmación-evidencia en el oficial: 6-7, 17-18, 30-31, 35-36. **Decisión de Soham (16/12/2026): seis pares**, como hace Aprendo Libre con 6 a 8: se añaden 40-41 (el 41 deja de ser vocabulario) y 43-44 (el 44 deja de ser comparación). Se declaran en `examen.json` («plano_desvios»), y `check_proceso.py` solo los acepta si el ítem anterior es de análisis.
 - El poema sigue este orden: figura, vocabulario, figura ("se conoce como"), vocabulario, tema, evidencia, composición.
 - Reglas del poema (prueba Storni, 78-82 → 85-86):
   - La intro del poema no describe nada que se evalúe (figura, a quién habla, forma): "La lectura es un fragmento de un poema." basta.
   - No evalúes palabras cuya grafía de la edición contradiga la norma vigente (p. ej., adjetivo "sólo" con tilde) ni palabras que se repiten en el texto con otro sentido.
   - No uses una expresión cuya clave salga por asociación léxica (alas de luto → duelo).
   - La línea de fuente del alumno no dice cuántas estrofas tiene el fragmento (build lo omite en poemas); en el md maestro la estructura va como nota NO MOSTRAR.
-  - Definiciones de figuras: las mismas en todo el bloque, según el DLE (metáfora = identifica sin nexo; apóstrofe = dirigir la palabra en segunda persona a seres presentes, ausentes, abstractos o inanimados).
+  - Definiciones de figuras: las mismas en todo el bloque, según el DLE (metáfora = identifica sin nexo; apóstrofe, solo cuando es distractor = dirigir la palabra en segunda persona a seres presentes, ausentes, abstractos o inanimados).
   - La retro de composición no mide sílabas salvo que el ítem lo evalúe; si lo hace, nombra sinalefa, sinéresis y ley del acento final.
 - Los textos cubren al menos 3 campos: ciencias naturales, estudios sociales, historia, humanidades y tecnología.
 - Si piden menos (una lectura suelta), respeta el bloque correspondiente:
@@ -44,6 +46,21 @@ Orden de autoridad cuando algo choque: 1) Guía de estudio PAA, 2) Prueba de pr�
 - Bloque 2 suelto (7 ítems): 3 de vocabulario (uno sobre la palabra de la nota al pie), 2 de ideas (dato y tema) y 2 de análisis (inferencia y evidencia).
 - Si el recorte queda por debajo del rango de palabras, añade el párrafo vecino (si es autónomo) o elige otro texto.
 - Las palabras se cuentan solo en el texto: sin la intro, las notas al pie ni la gráfica.
+
+### 1.1 Orden de los tipos de pregunta, ítem por ítem (prueba oficial de práctica)
+
+| Bloque | Ítems | Orden |
+|---|---|---|
+| 1 Narrativo | 1-11 | Voc, Voc, Voc · Ideas · Anál, Anál, Evid (6-7 par) · Lit · Anál · Ideas, Ideas |
+| 2 Ciencias | 12-18 | Voc, Voc, Voc, Voc · Ideas · Anál, Evid (17-18 par) |
+| 3 Con gráfica | 19-25 | Ideas · Voc, Voc · Ideas · Cuant, Cuant · Anál (tipo de discurso) |
+| 4 Poema | 26-32 | Lit, Voc, Lit, Voc, Ideas, Evid (del tema), Lit (composición) |
+| 5 Doble A/B | 33-45 | Voc, Voc · Anál, Evid (35-36 par) · Ideas, Ideas, Ideas · Anál · Voc, Voc · Anál, Anál, Anál (comparación). Con seis pares: … Anál, Evid (40-41 par) · Voc · Anál, Evid (43-44 par) · Anál |
+
+- Tres de los cinco bloques abren con vocabulario (1, 2 y 5).
+- En el bloque con gráfica, la cuantitativa va casi al final; la comparación entre lecturas cierra el bloque doble.
+- Los ítems siguen el orden del texto: el vocabulario de las primeras líneas va primero.
+- Tolerancia: un ítem puede moverse una posición si el texto lo exige (la misma que en Redacción). El script compara el orden con esta tabla.
 
 **Orden de trabajo:**
 1. Elegir el texto y obtenerlo (sección 2).
@@ -81,7 +98,7 @@ Orden de autoridad cuando algo choque: 1) Guía de estudio PAA, 2) Prueba de pr�
    - Solo después de verificar el texto se entrega a los subagentes.
 6. Ficha por texto: autor, título, obra y año, URL final (sin redirecciones), fragmento ("párrafos x-y" o "poema completo") e intro.
 7. Pie de cada texto: `Fuente: Autor, “Título”, Obra. Fragmento (párrafos x-y), sin modificaciones, verificable en: URL`.
-8. No repitas textos ni ítems de pruebas anteriores. El registro de textos usados está en la memoria del proyecto (`/channel_private/paa-lectura.md`, línea "Textos usados"). Consúltalo antes de elegir y añade los nuevos al terminar.
+8. No repitas textos ni ítems de pruebas anteriores. El registro de textos usados está en `Comun/fuentes/textos-usados.md` de la carpeta del proyecto. Consúltalo antes de elegir y añade los nuevos al terminar.
 9. **Elige contenido específico, no de libro escolar.** Si el tema se enseña en la escuela (fotosíntesis, mareas rojas), los ítems se responden sin leer. Busca textos con casos, datos y relaciones propias que el estudiante no puede saber de antemano (la ameba de fuego y sus temperaturas sí funcionó). Prefiere el centro del rango de palabras, no el mínimo.
    - Evidencia: el bloque del fitoplancton (200 palabras, tema escolar) se estancó en 83-87 durante 4 rondas, porque 4-6 de sus 7 ítems se adivinaban sin texto.
 10. Antes de aceptar un texto, comprueba que da para los ítems que debe sostener:
@@ -99,7 +116,7 @@ Orden de autoridad cuando algo choque: 1) Guía de estudio PAA, 2) Prueba de pr�
 
 ## 3. Maquetación (réplica de la prueba de práctica)
 
-- Tamaño carta (612 × 792 pt), dos columnas separadas por una línea fina. Columna de 232.5 pt.
+- Tamaño carta (612 × 792 pt), dos columnas separadas por una línea fina. La columna oficial mide 230 pt; las herramientas maquetan a 232.5 pt (`COL_W` en `tools/paa_common.py`). Si cambias uno de los dos valores, vuelve a comparar los cortes de línea con la prueba completa 1.
 - Fuente serif 10/12: Minion Pro, o Liberation Serif como sustituta. Corte de línea greedy sin guionar, alineación a la izquierda y sangría de 18 pt al inicio de cada párrafo, salvo el primero.
 - **Numera las líneas después de maquetar.** Marca "(5)", "(10)"… en itálica de 8 pt, en el margen. Las referencias de los ítems se calculan sobre esas líneas.
 - El texto fluye de la columna izquierda a la derecha y a la página siguiente. Los ítems empiezan donde termina el texto. Ningún ítem se parte entre columnas. Cada lectura empieza en una página nueva.
@@ -137,7 +154,7 @@ Las MAYÚSCULAS solo van en MEJOR, INFERIR/INFIERE, NO y APROPIADAMENTE. Usa com
   - De la lectura se puede INFERIR que … / De la lectura A se INFIERE que
   - De la lectura se INFIERE que cuanto
   - En la lectura, la expresión “X” (línea n) se refiere a que
-  - Evidencia: ¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?
+  - Evidencia: ¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior? / ¿Cuál opción evidencia MEJOR la respuesta del ejercicio anterior? (P31)
   - ¿Qué enunciado expresa MEJOR la relación que existe entre ambas lecturas?
   - En las lecturas A y B, se expresa que … / se recoge la opinión de
   - Una idea que comparten ambas lecturas, A y B, es
@@ -153,7 +170,7 @@ Las MAYÚSCULAS solo van en MEJOR, INFERIR/INFIERE, NO y APROPIADAMENTE. Usa com
 
 ## 5. Opciones: forma y longitud
 
-- Si el enunciado termina en "significa", "se refiere a", "que"…, las opciones van en minúscula y con punto. Con "se refiere a" y sustantivos contables, pon el artículo ("un pigmento."), porque cada opción debe leerse como continuación gramatical del enunciado. Si el enunciado es una pregunta o se trata de títulos, van en mayúscula y sin punto.
+- Si el enunciado termina en "significa", "se refiere a", "que"…, las opciones van en minúscula y con punto. Con "se refiere a" y sustantivos contables, pon el artículo ("un pigmento."), porque cada opción debe leerse como continuación gramatical del enunciado. Si el enunciado es una pregunta o se trata de títulos, van en mayúscula. Sin punto si son frases sin verbo o títulos (P37: «La idea griega de belleza»); con punto si son oraciones completas (P38: «Es imposible medir la percepción de la belleza porque es subjetiva.»). Las cuatro opciones de un ítem llevan la misma puntuación. Se sigue la gramática correcta: si el material oficial puntúa mal, eso no es regla.
 - Longitud por tipo:
   - vocabulario de una palabra, figuras y discursos: 1 palabra (2-3 si son pares);
   - tema o resumen: frase nominal de 2-8 palabras;
@@ -164,7 +181,7 @@ Las MAYÚSCULAS solo van en MEJOR, INFERIR/INFIERE, NO y APROPIADAMENTE. Usa com
 - Las opciones son gramaticalmente paralelas, ninguna pareja comparte las primeras palabras y todas tienen el mismo grado de matiz.
 - **Ningún absoluto en ninguna opción** (solo, todo, siempre, nunca, ningún, por completo), porque delata a los distractores.
 - Las opciones numéricas van en orden ascendente.
-- Letras de la clave: el CB no las equilibra. Evita rachas de más de 4 iguales y que falte una letra. Coloca cada clave en la letra que toca después de redactar, y vuelve a leer el orden final antes de escribir la retroalimentación.
+- Letras de la clave: el CB no las equilibra. **Decisión de Soham (16/12/2026): copiar el reparto del oficial, A 9, B 14, C 16, D 6** (Aprendo Libre también carga B y C: 69 %). Rachas de hasta 3 iguales; que no falte ninguna letra. Para llegar al reparto, intercambia opciones solo en ítems que no sean de evidencia ni su inferencia, porque los pares se citan por letra. Coloca cada clave en la letra que toca después de redactar, y vuelve a leer el orden final antes de escribir la retroalimentación.
 
 ## 6. Diseño de cada tipo de ítem
 
@@ -200,7 +217,9 @@ Las MAYÚSCULAS solo van en MEJOR, INFERIR/INFIERE, NO y APROPIADAMENTE. Usa com
   - Los distractores son resultados de errores típicos (barra equivocada, ±1).
 - **Tipo de discurso:** narración, descripción, exposición, argumentación (o pares). El distractor fuerte es el discurso vecino.
 - **Figuras:**
-  - Usa solo el repertorio de la Guía: metáfora, símil, personificación, onomatopeya, metonimia, paradoja, ironía, hipérbole e imágenes sensoriales (y sinestesia, que aparece como clave oficial). **Nunca antítesis ni apóstrofe.**
+  - **La clave** sale solo del repertorio de la Guía: metáfora, símil, personificación, onomatopeya, metonimia, paradoja, ironía, hipérbole e imágenes sensoriales (y sinestesia, que aparece como clave oficial). El estudiante nunca necesita conocer una figura de fuera de la lista para acertar.
+  - **El apóstrofe** puede ser distractor, nunca clave (decisión de Soham, 15/12/2026). Cuando sea distractor, comprueba que el verso citado no se dirija a nadie en segunda persona; si lo hace, el ítem tendría dos claves.
+  - **Nunca antítesis**, ni como clave ni como distractor.
   - La figura es inequívoca y los distractores son figuras vecinas.
   - Sigue la taxonomía escolar del CB: "pensamiento se perfuma" es personificación.
 - **Composición del poema:** número de estrofas y versos (forma oficial). Si se pide tipo de verso, mide con sinalefa, sinéresis y ley del acento final, y verifica cada conteo.
@@ -213,11 +232,11 @@ Las MAYÚSCULAS solo van en MEJOR, INFERIR/INFIERE, NO y APROPIADAMENTE. Usa com
 
 Un párrafo por ítem, en tercera persona impersonal, sin segunda persona y sin trucos de examen ("la más larga").
 
-1. **Oración 1, la clasificación:**
+1. **Oración 1, la clasificación** (siempre, con fórmula fija: decisión del proyecto, aunque la Guía no siempre lo hace):
    - "Este ejercicio es de [componente], específicamente de [subtipo]." Los subtipos son los de la Guía:
      - vocabulario: sinonimia en contexto, palabra de la nota al pie, expresión;
-     - ideas: tema, resumen, propósito, datos y detalles, sentido literal, causa y efecto explícita;
-     - análisis: inferencia, evidencia, comparación y contraste, relación entre lo general y lo específico, tipos de discurso, estructura;
+     - ideas: tema, resumen, propósito, datos y detalles, sentido literal; también la causa y efecto cuando el texto la dice en una oración (así la clasifica el CB en G7);
+     - análisis: inferencia, evidencia, comparación y contraste, relación entre lo general y lo específico, causa y efecto cuando hay que unir datos separados, tipos de discurso, estructura;
      - cuantitativa: lectura de la gráfica, operación con los datos;
      - literario: figuras, género, voz, composición del poema, tema del poema.
    - Usa siempre los cinco nombres de la Guía (pág. 10, verificados en su texto): vocabulario en contexto; ideas explícitas e implícitas; análisis, interpretación e inferencias; análisis de información cuantitativa o de gráficos; análisis literario. No uses "ideas principales y secundarias", "lenguaje literario" ni "razonamiento cuantitativo": la Prueba completa 1 los usó en 17 retroalimentaciones, ningún auditor lo notó y lo detectó el verificador.
@@ -247,14 +266,15 @@ El skill ahorra errores, pero no reemplaza las rondas. Con la primera versión d
    - Ítems: longitudes, paralelismo, mayúsculas y puntos, absolutos, primeras palabras repetidas, referencias de línea y citas de evidencia contra el texto maquetado, reparto de claves, clave más larga.
    - Retroalimentación: rango de palabras, fórmula inicial, todos los distractores descartados, distractor fuerte, clave al final y coincidente, citas literales, segunda persona.
    - FALLAS 0 en ambos antes de seguir. Vuelve a correrlos después de cada cambio.
+   - Capa v2 frente al oficial (`python tools/capa_v2.py <carpeta>`): clave más larga, coincidencia léxica, absolutos, datos que hay que reunir, independencia, orden y palabras, medidos igual sobre `referencia/lec_oficial.json`. Fallos: 0.
 2. **Resolución sin clave** por un modelo fuerte y uno débil. Si alguno se aparta de la clave o duda entre dos opciones, revisa el ítem.
 3. **Prueba sin texto:** un modelo intenta responder con solo los ítems. Un distractor que se descarta sin leer se reemplaza con contenido del texto.
 4. **Revisión de pistas cruzadas:** compara cada clave con todos los enunciados y las demás claves. Ninguna contiene ni parafrasea otra, y la intro no revela respuestas.
 5. **Panel de dos auditores** (Opus) con una rúbrica fija:
    - Texto 20, Enunciados 15, Claves 25, Distractores 20, Retroalimentación 20.
    - Se acepta con **95 o más en ambos**.
-   - Lleva un archivo `rubrica.md` de decisiones tomadas ("Ya corregido en ronda N…") que los auditores leen, para que no reabran puntos resueltos.
-6. **Registra cada error nuevo** como regla en el doc de análisis (sección "Registro de errores") y en la memoria del proyecto.
+   - Los auditores leen el `decisiones.md` de la carpeta, para que no reabran puntos resueltos.
+6. **Registra cada error nuevo** como regla en `Lectura/investigacion/lectura-analisis.md` (sección "Registro de errores").
 
 Lo que más falló al generar (vigílalo desde el primer borrador):
 - ítems adivinables sin texto;
@@ -273,7 +293,10 @@ Lo que más falló al generar (vigílalo desde el primer borrador):
 
 ## 9. Entregables
 
-En una subcarpeta nueva de `/mnt/project-files/`:
+**Citas en el cuadernillo (decisión de Soham, 15/12/2026).** Cada texto va citado en el cuadernillo con autor, título y enlace verificado (que responde). Para la verificación (resolvedores y atacante sin texto), el `alumno.txt` que reciben los agentes se genera **sin** la línea de fuente, para que el nombre del autor no sea una pista (`lectura-proceso.md` 9.2).
+
+
+En una subcarpeta nueva `Lectura/simulacros/NN-nombre/` de la carpeta del proyecto (y añade sus textos a `Comun/fuentes/textos-usados.md`):
 1. `…_estudiante.pdf`: cuadernillo maquetado según la sección 3.
 2. `….md` completo para publicar en la web (`tools/build_md.py`):
    - instrucciones para quien publique: no tocar textos, cortes de línea fijos, cómo mostrar los números, ¶, ¹, estrofas y gráfica, y ocultar la clave mientras se responde;
@@ -295,7 +318,7 @@ Cada regla de este skill sale de una medición sobre el material oficial o de un
 - En total, 274 ítems clasificados uno por uno.
 
 **Datos que respaldan cada regla.**
-- *Plano:* la prueba de práctica tiene Voc 15, Ideas 10, Análisis 14, Cuant 2 y Lit 4, en 5 lecturas de 509, 206, 292, 94 (poema) y 329 + 280 palabras (conteo por script). El College Board declara que esta prueba tiene el mismo nivel que la real.
+- *Plano:* la prueba de práctica tiene Voc 15, Ideas 10, Análisis 14, Cuant 2 y Lit 4, en 5 lecturas de 509, 206, 292, 103 (poema) y 329 + 280 palabras (conteo por script). El College Board declara que esta prueba tiene el mismo nivel que la real.
 - *Maquetación:* medida en el PDF oficial.
   - Carta, dos columnas, Minion Pro 10/12, columna de 230 pt.
   - Líneas de 50.2 caracteres de media (182 líneas medidas) y de 8.4 palabras.
@@ -306,7 +329,7 @@ Cada regla de este skill sale de una medición sobre el material oficial o de un
   - En la oficial, la clave es la única más larga en el 33 % de los ítems. Por eso el límite de un tercio.
 - *Letras de la clave:* la oficial tiene C 16, B 14, A 9 y D 6, con rachas de hasta 4 (CCCC en 39-42). Por eso no se equilibran las letras.
 - *Retroalimentación:* 19 explicaciones oficiales.
-  - Media de 137 palabras (rango 74-231); la clasificación inicial aparece en 19 de 19.
+  - Media de 137 palabras (rango 74-231). 17 de 19 nombran la categoría al inicio; las dos de análisis literario empiezan «Este ejercicio es para identificar/reconocer…» sin nombrarla, y algunas varían la frase («El ejercicio es de…»). La fórmula fija de la sección 7 es decisión del proyecto (Soham, 15/12/2026), no copia del oficial.
   - La fórmula literal de evidencia aparece en 3 de 3.
   - La clave va al final en 15 de 19 y se descartan los distractores en 18 de 19.
 - *Taxonomía del CB:* las 6 diferencias entre mi clave razonada y la oficial (39 de 45 coincidían) enseñan cómo razona el CB.
@@ -317,7 +340,6 @@ Cada regla de este skill sale de una medición sobre el material oficial o de un
   - Llama personificación a "pensamiento se perfuma" (26).
 - *Legibilidad (INFLESZ):* los literarios oficiales dan 57-68 y los no literarios, 37-50.
 - *Errores del propio material oficial*, que no se copian:
-  - el ítem 12 de la Guía cita una tabla que no existe;
   - la Guía define la metonimia como sinécdoque;
   - el ítem 1 de la Guía descarta los distractores sin razón.
 
@@ -337,3 +359,84 @@ Cada regla de este skill sale de una medición sobre el material oficial o de un
 - Unas 30 rondas de auditoría en total, con unos 60 informes de auditores Opus, más los resolvedores Sonnet y Haiku, las pruebas sin texto y los lectores de Aprendo Libre.
 - **Tokens: unos 8 millones (estimado, no medido).** Cada auditoría Opus de la prueba completa consumió unos 105 000 tokens (dato medido en las rondas 20-21). Las 42 auditorías de esa prueba suman unos 4.4 millones, a lo que se agregan el entrenamiento, la investigación y la sesión principal. La plataforma no da un total exacto.
 - Generar una prueba nueva con este skill debería costar mucho menos, porque las reglas ya están escritas. Meta: llegar a 95 en bastantes menos rondas que las 21 de la prueba completa 1.
+
+
+---
+
+## 11. Proceso (versión 7): ficha, clave, distractores y juez calibrado con la oficial
+
+Fuente: `Lectura/investigacion/lectura-proceso.md` (v4), secciones 4-6 y 10, y su anexo ítem por ítem. Los códigos y sus ejemplos oficiales están en la sección 5 de ese documento.
+
+### 11.1 Ficha de proceso por ítem (`items.json`, campo `proceso`)
+
+```json
+"proceso": {
+  "subtipo": "inferencia (general y específico)",
+  "pasos": ["reunir las menciones a ciencias (l. 11-16) y artes (l. 1-9, 14-17)", "subir al nivel general: presentes en ambas"],
+  "datos": {"numero": 2, "lineas": ["11-16", "14-17"]},
+  "nivel": "situación",
+  "clave": {"parafrasea": true, "nivel_del_enunciado": true, "limitador": "ninguno", "contra_lo_esperable": false, "palabras_exclusivas_con_el_enunciado": []},
+  "distractores": {
+    "A": {"codigo": "N-esp", "estado": "sostenido", "atrae_porque": "Mozart sí maneja conceptos matemáticos", "falla_porque": "es un ejemplo, no la idea de la lectura"},
+    "C": {"codigo": "N-esp", "estado": "sostenido", "atrae_porque": "...", "falla_porque": "..."},
+    "D": {"codigo": "N-ext", "estado": "no sostenido", "atrae_porque": "...", "falla_porque": "..."}
+  },
+  "fuerte": "A",
+  "par": {"evidencia": 36, "E-par": {"C": "A", "B": "C"}},
+  "atajo_previsto": "ninguno"
+}
+```
+
+**Estado** de cada distractor: *sostenido* (el texto lo dice o lo apoya en parte, pero no responde a lo que se pregunta: otro alcance, otro nivel, otra lectura), *no sostenido* (el texto no lo dice) o *contradicho* (una línea o la nota lo niega). En vocabulario, una acepción real de la palabra, un casi sinónimo o un sentido contagiado por una palabra vecina es *sostenido*; solo es *contradicho* si una línea o la nota lo excluye.
+
+### 11.2 Cómo se construye la clave (del anexo y de la sección 6 del análisis)
+
+1. **Parafrasea, no copia:** ninguna clave reproduce una secuencia de 4 o más palabras del texto (salvo vocabulario y evidencia).
+2. **Está al nivel que pide el enunciado:** situación (lo que pasa) o macroestructura (tema, propósito, resumen). Una clave de «tema» no es un detalle; una de inferencia no es una línea.
+3. **Lleva los limitadores que el texto respalda** (*solo*, *principalmente*, *en parte*, P16 y P19 oficiales). Los absolutos no aparecen solo en los distractores (atajo A4).
+4. **A veces va contra lo esperable** (P39 *psicológico* frente a *estético*, P22 *definir*): al menos un ítem de ideas o análisis con un distractor X-mun («esperable en el mundo, no dicho por el texto»).
+5. **No comparte en exclusiva palabras con el enunciado:** si una palabra del enunciado está en la clave, también está en al menos un distractor.
+6. **No copia la nota al pie** (P12 y P21 de PC1 v1 no exigían lectura).
+
+### 11.3 El distractor fuerte
+
+- **Sostenido por el texto pero fuera de alcance o de nivel**, no contradicho por una línea: el ejemplo en lugar de la generalización (N-esp), la verdad de una sola lectura (N-una), la inferencia plausible no autorizada (N-ela), la idea secundaria (X-sec), lo esperable (X-mun), el tramo que prueba un distractor del ítem anterior (E-par), la otra acepción (V-otra, V-frec), el resultado parcial (Q-par), la figura vecina (L-vec).
+- Un distractor contradicho por una línea se descarta sin terminar el proceso: puede completar las cuatro opciones, pero no es el fuerte.
+- **Vocabulario (regla 1, más estricta que el oficial):** en cada ítem, al menos un distractor ligado a la palabra (V-frec, V-otra, V-casi o V-vec) con estado *sostenido*. El oficial la cumple en 9 (+3 dudosos) de 15. V-frec entre los distractores en al menos 3 ítems por prueba.
+- **Evidencia:** en cada par, al menos un E-par *claro* (el tramo contiene el dato que respalda un distractor del ítem anterior). El oficial: 3 de 4 pares.
+- **Cuantitativa:** al menos un ítem que obligue a relacionar dos datos, con Q-par.
+
+### 11.4 Juez calibrado solo con la oficial
+
+El juez se corre primero sobre la prueba oficial de práctica (codificada en el anexo); la oficial pasa por definición. Lo implementa `tools/check_proceso.py` (también en `run_all.sh`); el estado de cada distractor lo revisa con el texto un agente que no escribió los ítems. Nuestra prueba pasa si llega a su nivel en cada medida. Ningún umbral es más laxo que el oficial.
+
+| Medida (por script sobre las fichas) | Oficial | Umbral para la nuestra |
+|---|---|---|
+| Ítems cuyo distractor fuerte está *sostenido* (sin contar ítems NO) | 38 (+4 dudosos) de 43 | ≥ 38 |
+| Ítems sin ningún distractor sostenido (sin contar ítems NO) | 1-2 | ≤ 2 |
+| Vocabulario con un distractor ligado *sostenido* | 9 (+3) de 15 | todos (regla 1) |
+| Pares de evidencia con E-par claro | 3 de 4 | 4 de 4 |
+| Claves que copian la nota al pie | 0 | 0 |
+| Ítems con X-mun | 1 (P39) | ≥ 1 |
+| Claves con limitador respaldado | P16, P19 | ≥ 2 |
+| Orden de tipos (11 → sección 1.1) | — | igual, ±1 posición |
+
+**Con resolvedores (`lectura-proceso.md` 10.4, mismas corridas para la oficial y la nuestra):**
+1. Haiku y Sonnet con texto, sin clave, con justificación y seguridad. Cada fallo se clasifica con el texto: *legítimo* (la opción elegida tiene menos respaldo que la clave y es un error previsto en la ficha), *defendible* (la clave depende de una convención: definición, taxonomía escolar, riqueza frente a cantidad; oficial P12, P17, P18, P26) o *discutible* (tanto respaldo como la clave: se corrige el ítem; oficial P14).
+2. **Métrica:** ítems con al menos un fallo legítimo, frente a la oficial corrida en las mismas corridas: dentro de ±2. Oficial de referencia (ensayo del 15/12): 4 ítems legítimos (P9, P24, P35, P36: H 2, S1 3, S2 1, 6 fallos).
+3. **Atacante sin texto:** ≤ 38 de 45 con el mismo modelo que corrió la oficial (oficial 36). Todo acierto con pista de cultura general o de identificación del autor se revisa.
+4. **Atacantes de forma:** A4 (absolutos y gramática) acierta como mucho 1 de los ítems que decide; A3 (la más larga) solo cuenta si decide al menos 8 ítems; A5 (acepción más común) cae en al menos 2.
+5. Opus revisa solo los ítems marcados: fallos unánimes, aciertos sin texto con pista inválida, o un resolvedor que defiende otra opción con el texto.
+
+### 11.5 Retroalimentación con proceso
+
+Abre con la fórmula fija (sección 7), explica por qué la clave es correcta con cita, y nombra el error de **cada** distractor con las palabras de su código: «es otra acepción de la palabra, pero aquí...» (V-otra), «es un ejemplo, no la idea general» (N-esp), «es cierto solo para la lectura A» (N-una), «es lo que se esperaría, pero el texto dice...» (X-mun), «el texto lo niega en la línea...» (contradicho).
+
+### 11.6 Lo que dejó la PC1 v2 (16/12/2026)
+
+- El juez de estados y los scripts se cumplen, y el atacante sin texto queda en 38/45. Aun así, con texto Haiku y Sonnet aciertan 45/45, frente a 6 ítems con fallo legítimo en la oficial.
+- Copiar el mecanismo de un ítem oficial (P9, P24, P35-P36) no basta: los modelos nombran la trampa y la evitan.
+- Antes de dar una prueba por calibrada:
+  - corre la oficial en el mismo ensayo;
+  - si la nuestra queda por debajo de la ventana, dilo en `decisiones.md` y no iteres más de una ronda.
+- La validación que falta es con alumnos (10.4.5).

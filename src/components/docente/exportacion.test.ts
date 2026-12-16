@@ -161,7 +161,7 @@ describe('Generación de Excel nativo (.xlsx)', () => {
         userEmail: 'diego@gmail.com',
         userCohort: '',
         mode: 'sprint_math',
-        modeTitle: 'M-01 · Números y operaciones',
+        modeTitle: 'M-01 · Aritmética',
         readingCorrect: 0,
         readingTotal: 0,
         mathCorrect: 12,
@@ -171,7 +171,7 @@ describe('Generación de Excel nativo (.xlsx)', () => {
         percentage: 86,
         scaledScore: 714,
         durationSeconds: 480,
-        answers: { 'matematicas-1': 'D' },
+        answers: { 'matematicas-key2-1': 'D' },
         completedAt: '2026-12-11T15:00:00Z',
       },
     ];

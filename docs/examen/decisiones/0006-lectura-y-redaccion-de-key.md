@@ -1,6 +1,6 @@
 # 0006 · Lectura y Redacción con las pruebas de Key, retroalimentación por pregunta y sprints por lectura
 
-- **Estado:** Aceptada
+- **Estado:** Aceptada. La ADR 0007 la cambia: pruebas v4, ids `key2`, Segmento III de Martí y Matemáticas de Key.
 - **Fecha:** 2026-12-14
 - **Módulo:** examen
 - **Autores:** Soham, con Claude Code

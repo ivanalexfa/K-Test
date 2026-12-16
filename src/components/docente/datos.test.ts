@@ -23,11 +23,11 @@ describe('desglosarPorTema', () => {
         scaledScore: 430,
         durationSeconds: 300,
         answers: {
-          'matematicas-1': 'D', // M-01 correcta
-          'matematicas-2': 'A', // M-01 incorrecta (clave es B)
-          'matematicas-46': '6', // M-01 abierta correcta
-          'lectura-key1-1': 'B', // L-01 correcta
-          'redaccion-key1-1': 'B', // R-01 incorrecta (clave es A)
+          'matematicas-key2-1': 'C', // M-01 correcta
+          'matematicas-key2-2': 'A', // M-01 incorrecta (clave es B)
+          'matematicas-key2-46': '24', // M-01 abierta correcta
+          'lectura-key2-1': 'B', // L-01 correcta
+          'redaccion-key2-1': 'B', // R-01 incorrecta (clave es A)
         },
         completedAt: '2026-11-18T10:00:00Z',
       },
@@ -39,7 +39,7 @@ describe('desglosarPorTema', () => {
     const r1 = desglose.find((d) => d.clave === 'sprint-r1');
 
     expect(m1).toMatchObject({
-      tema: 'Números y operaciones',
+      tema: 'Aritmética',
       area: 'Matemáticas',
       respondidas: 3,
       correctas: 2,

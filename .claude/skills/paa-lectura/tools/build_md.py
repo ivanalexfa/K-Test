@@ -164,7 +164,7 @@ Cada ítem vale 1 punto y no hay penalización por respuesta incorrecta. Al fina
             words += m.group(2).replace('¶', '').replace('¹', '').split()
         assert words == P.texto_palabras(r), f"el texto de {r['id']} en el md no coincide palabra por palabra con {r['archivo']}"
     out = P.path(P.nombre + '.md')
-    open(out, 'w', encoding='utf-8').write(md)
+    with open(out, 'w', encoding='utf-8', newline='\n') as fh: fh.write(md)
     print(f'md: {len(md.split())} palabras -> {os.path.basename(out)}; textos == fuentes (assert OK, {len(blocks)} lecturas)')
 
 if __name__ == '__main__':

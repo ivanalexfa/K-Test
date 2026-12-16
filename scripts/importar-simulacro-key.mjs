@@ -1,26 +1,31 @@
 /**
- * Cambia la Lectura y la Redacción del simulacro por las pruebas de Key Institute (ADR examen/0006).
+ * Pone en el simulacro las pruebas de Key Institute en sus tres partes (ADR examen/0006 y 0007).
  *
  *   node scripts/importar-simulacro-key.mjs
  *     [docs/examen/simulacro-key/lectura-prueba-completa-1.md]
  *     [docs/examen/simulacro-key/redaccion-prueba-2.md]
+ *     [docs/examen/simulacro-key/matematicas-prueba-1.md]
  *
- * Lee los .md que generan las skills `paa-lectura` y `paa-redaccion` y reescribe, en
- * src/data/simulacroPaa.json, solo las partes de Lectura y Redacción con sus preguntas, claves y
- * retroalimentación. Matemáticas no se toca. Correr después de `importar-simulacro.mjs` si se
- * vuelve a importar la Prueba de práctica.
+ * Lee los .md que generan las skills `paa-lectura`, `paa-redaccion` y `paa-matematicas` y reescribe
+ * src/data/simulacroPaa.json con las preguntas, claves y retroalimentación de las tres partes. Desde
+ * el ADR examen/0007, Matemáticas también es de Key: ya no hace falta `importar-simulacro.mjs`.
  *
  * Los textos se copian tal cual. Los números de línea de Lectura pasan a marcadores «(5)» al inicio
  * de su línea, como en la transcripción del folleto; los versos del poema conservan su corte.
- * Las preguntas llevan el prefijo `key1` (lectura-key1-12) para que los intentos guardados con la
- * Prueba de práctica no se confundan con estas (banco.ts los marca como versión anterior).
+ * Las preguntas llevan la versión en el id (lectura-key2-12) para que los intentos guardados con una
+ * versión anterior no se confundan con estos (banco.ts los marca como versión anterior).
+ * Las figuras de Matemáticas se convierten aparte a .webp en public/simulacro/figuras/
+ * (matematicas-key2-<n>.webp); su texto alternativo está en matematicas-prueba-1-figuras.json.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const [rutaLectura = 'docs/examen/simulacro-key/lectura-prueba-completa-1.md', rutaRedaccion = 'docs/examen/simulacro-key/redaccion-prueba-2.md'] =
-  process.argv.slice(2);
+const [
+  rutaLectura = 'docs/examen/simulacro-key/lectura-prueba-completa-1.md',
+  rutaRedaccion = 'docs/examen/simulacro-key/redaccion-prueba-2.md',
+  rutaMatematicas = 'docs/examen/simulacro-key/matematicas-prueba-1.md',
+] = process.argv.slice(2);
 const RUTA_BANCO = 'src/data/simulacroPaa.json';
-const VERSION = 'key1';
+const VERSION = 'key2';
 const LETRAS = ['A', 'B', 'C', 'D'];
 
 const leer = (ruta) => readFileSync(ruta, 'utf8').replace(/\r\n/g, '\n');
@@ -259,7 +264,7 @@ function importarRedaccion(md) {
     const antes = s.lineas.slice(0, inicioPreguntas);
     const encabezado = sinCursiva(antes.find((l) => /^\*Utilice/.test(l)) ?? '');
     const cuerpo = antes
-      .filter((l) => l.trim() && !/^\*Utilice/.test(l))
+      .filter((l) => l.trim() && !/^\*Utilice/.test(l) && !/^<small>/.test(l.trim()))
       .map((l) => l.trim())
       .join('\n\n');
     const grupo = {
@@ -295,15 +300,198 @@ function importarRedaccion(md) {
   return { grupos, preguntas, instrucciones: textoInstrucciones };
 }
 
+/* ───────────────────────── Matemáticas ───────────────────────── */
+
+/** «1/12» → también «.083» (la hoja de respuestas acepta el decimal truncado a tres cifras). */
+function aceptadasDe(clave) {
+  const valores = clave.split(/\s+o\s+/).map((v) => v.trim());
+  const salida = [...valores];
+  for (const v of valores) {
+    const f = v.match(/^(\d+)\/(\d+)$/);
+    if (!f) continue;
+    const n = Number(f[1]) / Number(f[2]);
+    const truncado = Math.floor(n * 1000) / 1000;
+    if (n < 1 && truncado !== n) salida.push(truncado.toFixed(3).replace(/^0/, ''));
+  }
+  return salida;
+}
+
+/**
+ * La skill escribe cada distractor como «- (A) $\\dfrac{1}{2}$: 1/2: explicación»: el valor en LaTeX
+ * y otra vez en texto plano. Se quita la copia en texto plano (corta y sin palabras).
+ */
+function sinValorRepetido(texto) {
+  return texto.replace(/^(- \([A-D]\) [^:\n]+): ([^:\n]{1,24}): /gm, (todo, inicio, copia) =>
+    /[A-Za-zÁÉÍÓÚáéíóúñ]{3,}/.test(copia) ? todo : `${inicio}: `,
+  );
+}
+
+function importarMatematicas(md, alt) {
+  const cuadernillo = md.slice(md.indexOf('## 1. Cuadernillo'), md.indexOf('## 2. Clave'));
+  const clave = md.slice(md.indexOf('## 2. Clave'), md.indexOf('## 3. Retroalimentación'));
+  const finRetro = md.indexOf('## 4.');
+  const retro = md.slice(md.indexOf('## 3. Retroalimentación'), finRetro === -1 ? undefined : finRetro);
+
+  const claves = {};
+  for (const m of clave.matchAll(/^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|/gm)) claves[Number(m[1])] = m[2];
+  const retros = {};
+  for (const s of secciones(retro, /^### Ejercicio (\d+) \(clave (.+)\)$/)) {
+    const n = Number(s.m[1]);
+    if (claves[n] !== s.m[2]) falla(`Matemáticas ${n}: la clave de la retroalimentación (${s.m[2]}) no coincide con la tabla (${claves[n]}).`);
+    retros[n] = sinValorRepetido(s.lineas.join('\n').replace(/\n-{3,}\s*$/, '').replace(/\n{3,}/g, '\n\n').trim());
+  }
+
+  // Encabezado: instrucciones, hoja de referencia y notas (hasta la primera raya «---»).
+  const lineas = cuadernillo.split('\n');
+  const primeraRaya = lineas.findIndex((l) => l.trim() === '---');
+  const cabeza = lineas.slice(0, primeraRaya);
+  const iInstr = cabeza.findIndex((l) => l.trim() === '**INSTRUCCIONES**');
+  const parrafos = cabeza
+    .slice(iInstr + 1)
+    .join('\n')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const instrucciones = `**INSTRUCCIONES**\n\n${parrafos[0]}`;
+  const referencia = parrafos
+    .slice(1)
+    .filter((p) => !p.startsWith('!['))
+    .map((p) => {
+      const simbolos = p.match(/^\*\*Definición de símbolos:\*\*\s*(.*)$/s);
+      if (simbolos) return `**Definición de símbolos:**\n\n${simbolos[1].split(/\s+·\s+/).map((s) => `* ${s.trim()}`).join('\n')}`;
+      // «(1) … (2) …» en una línea → lista numerada, como en el folleto.
+      const partes = p.match(/^(.*entonces)\s+\(1\)\s+(.*?)\s+\(2\)\s+(.*)$/s);
+      if (partes) return `${partes[1]}:\n\n1. ${partes[2]}\n2. ${partes[3]}`;
+      return p.replace(/\s+\n/g, '\n');
+    })
+    .join('\n\n');
+
+  // Cuerpo: figuras «![…](img/fig_NN.png)» encima de su pregunta, el anuncio de la figura compartida,
+  // preguntas «**N.**» con opciones «A) …» y, antes del 46, las instrucciones de respuesta abierta.
+  const cuerpo = lineas.slice(primeraRaya + 1);
+  const preguntas = {};
+  const items = [];
+  let actual = null;
+  let figuraPendiente = null;
+  let anuncio = null;
+  let bloqueAbiertas = null;
+  for (const l of cuerpo) {
+    const t = l.trim();
+    if (bloqueAbiertas !== null) {
+      if (t === '---' && bloqueAbiertas.some((x) => x.trim())) {
+        bloqueAbiertas = bloqueAbiertas.join('\n').trim();
+        continue;
+      }
+      if (typeof bloqueAbiertas !== 'string') {
+        bloqueAbiertas.push(l);
+        continue;
+      }
+    }
+    if (t === '---') {
+      if (items.length && bloqueAbiertas === null) bloqueAbiertas = [];
+      continue;
+    }
+    if (/^\*\*DETÉNGASE\*\*/.test(t)) break;
+    const fig = t.match(/^!\[[^\]]*\]\(img\/fig_(\d+)\.png\)$/);
+    if (fig) {
+      figuraPendiente = Number(fig[1]);
+      continue;
+    }
+    const an = t.match(/^\*\*(Utilice la siguiente .*)\*\*$/);
+    if (an) {
+      anuncio = an[1];
+      continue;
+    }
+    const p = t.match(/^\*\*(\d+)\.\*\*\s+(.*)$/);
+    if (p) {
+      actual = { numero: Number(p[1]), enunciado: p[2].trim(), opciones: [], figura: figuraPendiente, anuncio };
+      figuraPendiente = null;
+      anuncio = null;
+      items.push(actual);
+      continue;
+    }
+    const o = t.match(/^([A-D])\)\s+(.*?)\s*$/);
+    if (o && actual) actual.opciones.push({ id: o[1], texto: o[2] });
+  }
+  if (typeof bloqueAbiertas !== 'string') falla('Matemáticas: no se encontraron las instrucciones de las preguntas abiertas (antes del 46).');
+  const instruccionesAbiertas = bloqueAbiertas.replace(/^\*\*NOTA:\*\*\s*(.*)$/m, '**NOTA**\n\n$1');
+
+  const descripcion = (clave) => {
+    if (!alt[clave]) falla(`Matemáticas: falta el texto alternativo de la figura ${clave} en el .json de figuras.`);
+    return alt[clave];
+  };
+  const g = (n, extra = {}) => ({ id: `matematicas-${VERSION}-g${n}`, notas: [], textos: [], preguntas: [], ...extra });
+  const grupos = [
+    g(1, { encabezado: 'Ejercicios de selección múltiple (1 al 45)' }),
+    g(2),
+    g(3),
+    g(4, { encabezado: 'Ejercicios de suplir la respuesta (46 al 55)', instrucciones: instruccionesAbiertas }),
+  ];
+  // El anuncio dice qué ejercicios comparten la figura («… los ejercicios 16 y 17.»).
+  let compartidos = [];
+  for (const it of items) {
+    const pid = `matematicas-${VERSION}-${it.numero}`;
+    const abierta = it.numero >= 46;
+    if (it.anuncio) {
+      compartidos = [...it.anuncio.matchAll(/\d+/g)].map((m) => Number(m[0]));
+      const g2 = grupos[1];
+      g2.encabezado = it.anuncio;
+      g2.figura = `/simulacro/figuras/${g2.id}.webp`;
+      g2.descripcionFigura = descripcion(String(it.figura));
+      it.figura = null;
+    }
+    const grupo = abierta
+      ? grupos[3]
+      : compartidos.includes(it.numero)
+        ? grupos[1]
+        : compartidos.length
+          ? grupos[2]
+          : grupos[0];
+
+    if (!abierta && it.opciones.length !== 4) falla(`Matemáticas ${it.numero}: tiene ${it.opciones.length} opciones.`);
+    if (abierta && it.opciones.length) falla(`Matemáticas ${it.numero}: la pregunta abierta trae opciones.`);
+    if (!claves[it.numero]) falla(`Matemáticas ${it.numero}: no tiene clave.`);
+    if (!abierta && !/^[A-D]$/.test(claves[it.numero])) falla(`Matemáticas ${it.numero}: la clave «${claves[it.numero]}» no es una letra.`);
+    if (!retros[it.numero]) falla(`Matemáticas ${it.numero}: no tiene retroalimentación.`);
+    const aceptadas = abierta ? aceptadasDe(claves[it.numero]) : undefined;
+    preguntas[pid] = {
+      id: pid,
+      parte: 'matematicas',
+      numero: it.numero,
+      grupo: grupo.id,
+      tipo: abierta ? 'abierta' : 'opcion',
+      enunciado: it.enunciado,
+      opciones: it.opciones,
+      ...(it.figura ? { figura: `/simulacro/figuras/matematicas-${VERSION}-${it.numero}.webp`, descripcionFigura: descripcion(String(it.figura)) } : {}),
+      clave: abierta ? aceptadas[0] : claves[it.numero],
+      ...(abierta ? { aceptadas } : {}),
+      retroalimentacion: retros[it.numero],
+    };
+    grupo.preguntas.push(pid);
+  }
+  return {
+    grupos,
+    preguntas,
+    instrucciones,
+    referencia,
+    figuraReferencia: `/simulacro/figuras/formulario-${VERSION}.webp`,
+    descripcionFiguraReferencia: alt.formulario,
+    figuraTriangulo: `/simulacro/figuras/referencia-${VERSION}.webp`,
+    descripcionFiguraTriangulo: alt.referencia,
+  };
+}
+
 /* ───────────────────────── Banco ───────────────────────── */
 
 const banco = JSON.parse(leer(RUTA_BANCO));
 const lectura = importarLectura(leer(rutaLectura));
 const redaccion = importarRedaccion(leer(rutaRedaccion));
+const matematicas = importarMatematicas(leer(rutaMatematicas), JSON.parse(leer(rutaMatematicas.replace(/\.md$/, '-figuras.json'))));
 
 for (const [parteId, datos, esperadas] of [
   ['lectura', lectura, 45],
   ['redaccion', redaccion, 25],
+  ['matematicas', matematicas, 55],
 ]) {
   const total = Object.keys(datos.preguntas).length;
   if (total !== esperadas) falla(`${parteId}: se esperaban ${esperadas} preguntas y salieron ${total}.`);
@@ -311,10 +499,8 @@ for (const [parteId, datos, esperadas] of [
   if (numeros.some((n, i) => n !== i + 1)) falla(`${parteId}: la numeración no es continua del 1 al ${esperadas}.`);
 }
 
-// Quita las preguntas anteriores de Lectura y Redacción y pone las nuevas.
-for (const [id, p] of Object.entries(banco.preguntas)) {
-  if (p.parte === 'lectura' || p.parte === 'redaccion') delete banco.preguntas[id];
-}
+// Cambia todas las preguntas por las de Key.
+const mat = banco.partes.find((p) => p.id === 'matematicas');
 const lec = banco.partes.find((p) => p.id === 'lectura');
 lec.grupos = lectura.grupos;
 lec.ejercicios = 45;
@@ -322,10 +508,18 @@ const red = banco.partes.find((p) => p.id === 'redaccion');
 red.grupos = redaccion.grupos;
 red.ejercicios = 25;
 red.instrucciones = redaccion.instrucciones;
-banco.preguntas = { ...lectura.preguntas, ...redaccion.preguntas, ...banco.preguntas };
+mat.grupos = matematicas.grupos;
+mat.ejercicios = 55;
+mat.instrucciones = matematicas.instrucciones;
+mat.referencia = matematicas.referencia;
+mat.figuraReferencia = matematicas.figuraReferencia;
+mat.descripcionFiguraReferencia = matematicas.descripcionFiguraReferencia;
+mat.figuraTriangulo = matematicas.figuraTriangulo;
+mat.descripcionFiguraTriangulo = matematicas.descripcionFiguraTriangulo;
+banco.preguntas = { ...lectura.preguntas, ...redaccion.preguntas, ...matematicas.preguntas };
 banco.titulo = 'Simulacro de la PAA';
 banco.fuente =
-  'Lectura y Redacción: pruebas de Key Institute con textos reales (skills paa-lectura y paa-redaccion) · Matemáticas: Prueba de práctica de la PAA, College Board Puerto Rico y América Latina';
+  'Pruebas de Key Institute: Lectura y Redacción con textos reales (skills paa-lectura y paa-redaccion) y Matemáticas con ejercicios gemelos de la prueba oficial (skill paa-matematicas)';
 
 // La Prueba de práctica ya no tiene figuras en Lectura: la nueva gráfica se dibuja en SVG.
 mkdirSync('public/simulacro/figuras', { recursive: true });
@@ -333,5 +527,5 @@ for (const [id, g] of Object.entries(lectura.figuras)) writeFileSync(`public/sim
 
 writeFileSync(RUTA_BANCO, `${JSON.stringify(banco, null, 2)}\n`);
 console.log(
-  `✓ Lectura: ${lectura.grupos.length} lecturas, ${Object.keys(lectura.preguntas).length} preguntas · Redacción: ${redaccion.grupos.length} segmentos, ${Object.keys(redaccion.preguntas).length} preguntas · ${Object.keys(lectura.figuras).length} gráfica(s)`,
+  `✓ Lectura: ${lectura.grupos.length} lecturas, ${Object.keys(lectura.preguntas).length} preguntas · Redacción: ${redaccion.grupos.length} segmentos, ${Object.keys(redaccion.preguntas).length} preguntas · Matemáticas: ${Object.keys(matematicas.preguntas).length} preguntas · ${Object.keys(lectura.figuras).length} gráfica(s)`,
 );

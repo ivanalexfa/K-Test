@@ -37,15 +37,34 @@ describe('banco del simulacro', () => {
     }
   });
 
-  it('Lectura y Redacción son las pruebas de Key y cada pregunta trae su retroalimentación', () => {
-    for (const parte of ['lectura', 'redaccion'] as const) {
+  it('las tres partes son las pruebas de Key y cada pregunta trae su retroalimentación', () => {
+    for (const parte of ['lectura', 'redaccion', 'matematicas'] as const) {
       for (const q of preguntasDeParte(parte)) {
-        expect(q.id, q.id).toMatch(new RegExp(`^${parte}-key1-\\d+$`));
+        expect(q.id, q.id).toMatch(new RegExp(`^${parte}-key2-\\d+$`));
         expect(q.retroalimentacion?.length ?? 0, q.id).toBeGreaterThan(100);
-        expect(q.retroalimentacion, q.id).toContain(`(${q.clave})`);
+        if (q.tipo === 'opcion') expect(q.retroalimentacion, q.id).toMatch(new RegExp(`(\\(${q.clave}\\)|la ${q.clave}\\.)`));
       }
     }
-    expect(preguntasDeParte('matematicas').every((q) => !q.retroalimentacion)).toBe(true);
+  });
+
+  it('Matemáticas tiene 45 de selección múltiple y 10 abiertas, con la figura compartida del 16 y 17', () => {
+    const mat = preguntasDeParte('matematicas');
+    expect(mat).toHaveLength(55);
+    expect(mat.filter((q) => q.tipo === 'abierta').map((q) => q.numero)).toEqual([46, 47, 48, 49, 50, 51, 52, 53, 54, 55]);
+    expect(parteDe('matematicas').grupos.map((g) => g.preguntas.length)).toEqual([15, 2, 28, 10]);
+    expect(parteDe('matematicas').grupos[1].figura).toBe('/simulacro/figuras/matematicas-key2-g2.webp');
+    for (const q of mat) if (q.figura) expect(q.descripcionFigura?.length ?? 0, q.id).toBeGreaterThan(30);
+  });
+
+  it('hay un sprint por área de Matemáticas, con sus preguntas abiertas', () => {
+    const sprints = SPRINTS_CATALOG.filter((s) => s.parte === 'matematicas');
+    expect(sprints.map((s) => `${s.code} ${s.title} ${s.questionIds.length}`)).toEqual([
+      'M-01 Aritmética 13',
+      'M-02 Análisis de datos y probabilidad 11',
+      'M-03 Álgebra 16',
+      'M-04 Geometría 15',
+    ]);
+    expect(sprints.flatMap((s) => s.questionIds).sort()).toEqual(preguntasDeParte('matematicas').map((q) => q.id).sort());
   });
 
   it('hay un sprint por lectura y por segmento, con todas sus preguntas', () => {
@@ -60,11 +79,13 @@ describe('banco del simulacro', () => {
   it('los intentos con preguntas de la versión anterior no tienen solucionario', () => {
     const base = { mode: 'simulacro', modeTitle: 'Simulacro PAA' } as TestAttemptRecord;
     expect(preguntasDeIntento({ ...base, answers: { 'lectura-1': 'B', 'matematicas-1': 'D' } })).toBeNull();
-    expect(preguntasDeIntento({ ...base, answers: { 'lectura-key1-1': 'B' } })).toHaveLength(125);
+    expect(preguntasDeIntento({ ...base, answers: { 'lectura-key1-1': 'B' } })).toBeNull();
+    expect(preguntasDeIntento({ ...base, answers: { 'lectura-key2-1': 'B', 'matematicas-key2-1': 'C' } })).toHaveLength(125);
     const sprint = { mode: 'sprint_reading', modeTitle: 'Sprint R-01: Redacción: segmentos I y II' } as TestAttemptRecord;
     expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-1': 'B' } })).toBeNull();
-    expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-key1-14': 'B' } })).toBeNull();
-    expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-key1-2': 'C' } })).toHaveLength(9);
+    expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-key1-2': 'C' } })).toBeNull();
+    expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-key2-14': 'B' } })).toBeNull();
+    expect(preguntasDeIntento({ ...sprint, answers: { 'redaccion-key2-2': 'C' } })).toHaveLength(9);
   });
 
   it('los trece sprints duran 15 minutos y usan preguntas que existen', () => {
@@ -76,13 +97,17 @@ describe('banco del simulacro', () => {
   });
 
   it('acepta respuestas abiertas equivalentes', () => {
-    const q48 = simulacro.preguntas['matematicas-48'];
-    expect(esCorrecta(q48, '1/9')).toBe(true);
-    expect(esCorrecta(q48, '.111')).toBe(true);
-    expect(esCorrecta(q48, '0.11')).toBe(false);
-    const q50 = simulacro.preguntas['matematicas-50'];
-    expect(esCorrecta(q50, '1,55')).toBe(true);
-    expect(esCorrecta(simulacro.preguntas['matematicas-47'], '4')).toBe(true);
+    const q48 = simulacro.preguntas['matematicas-key2-48'];
+    expect(esCorrecta(q48, '1/12')).toBe(true);
+    expect(esCorrecta(q48, '.083')).toBe(true);
+    expect(esCorrecta(q48, '3/36')).toBe(true);
+    expect(esCorrecta(q48, '.08')).toBe(false);
+    const q50 = simulacro.preguntas['matematicas-key2-50'];
+    expect(esCorrecta(q50, '0,9')).toBe(true);
+    expect(esCorrecta(q50, '.9')).toBe(true);
+    expect(esCorrecta(q50, '9/10')).toBe(true);
+    for (const k of ['2', '5', '8']) expect(esCorrecta(simulacro.preguntas['matematicas-key2-47'], k)).toBe(true);
+    expect(esCorrecta(simulacro.preguntas['matematicas-key2-47'], '4')).toBe(false);
 
     expect(respuestaAbiertaValida('1/9')).toBe(true);
     expect(respuestaAbiertaValida('.111')).toBe(true);

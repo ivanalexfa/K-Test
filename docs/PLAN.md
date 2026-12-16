@@ -117,8 +117,8 @@ Plan para cerrar los issues abiertos de Soham, aprobado el 10 de diciembre. Cada
 | L2 | Legal: borrar la cuenta desde el perfil, descargar los datos y borrado a los 4 meses (#38) | `feat/legal-datos` → `feat/legal` | — | 5 | En PR (ADR general/0013) |
 | L3 | Legal: aviso de puntaje estimado y revisión de licencias (#39) | `feat/legal-avisos` → `feat/legal` | — | 3 | En PR (ADR general/0014) |
 | 6 | [#25](https://github.com/ivanalexfa/K-Test/issues/25) Formato de pregunta con feedback | `feat/formato-feedback` | — | 3 | Hecho en `feat/simulacro-key-lectura-redaccion`: «Explicación» en el solucionario (ADR examen/0006) |
-| 7 | [#46](https://github.com/ivanalexfa/K-Test/issues/46) 9 sprints con feedback | `feat/sprints-propios` | #25 | 12 | Lectura (5) y Redacción (4) hechos en `feat/simulacro-key-lectura-redaccion`, uno por lectura y segmento; falta Matemáticas |
-| 8 | [#48](https://github.com/ivanalexfa/K-Test/issues/48) Simulacro propio con feedback | `feat/simulacro-propio` | #25 y #46 | 20+ | Lectura y Redacción de Key en `feat/simulacro-key-lectura-redaccion` (ADR examen/0006); falta Matemáticas (skill `paa-matematicas`) |
+| 7 | [#46](https://github.com/ivanalexfa/K-Test/issues/46) 9 sprints con feedback | `feat/sprints-propios` | #25 | 12 | Se cierra con 13 sprints en `feat/simulacro-key-v4`: uno por lectura (5), por segmento (4) y por área de Matemáticas (4), todos con retroalimentación (ADR examen/0007) |
+| 8 | [#48](https://github.com/ivanalexfa/K-Test/issues/48) Simulacro propio con feedback | `feat/simulacro-propio` | #25 y #46 | 20+ | Las tres partes de Key en su v4, con Matemáticas de la skill `paa-matematicas`, en `feat/simulacro-key-v4` (ADR examen/0007). Falta decidir qué se hace con los documentos y las figuras de la Prueba de práctica, que siguen en el repo |
 | 9 | [#39](https://github.com/ivanalexfa/K-Test/issues/39) Aviso de puntaje y licencias | `docs/aviso-y-licencias` | después de #48 | 3 | Pendiente |
 | 10 | [#37](https://github.com/ivanalexfa/K-Test/issues/37) Términos y privacidad (con Iván) | `feat/legal-terminos` | reunión con Key del lunes 14 de diciembre | 6 | Pendiente |
 

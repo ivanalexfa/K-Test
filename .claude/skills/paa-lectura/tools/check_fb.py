@@ -23,6 +23,7 @@ def main(d, legacy=False):
     for x, f in zip(it, fb):
         n, cat, key = x['n'], x['cat'], x['key']
         w = len(f.split()); lo, hi = RNG[cat]
+        if cat == 'AII' and re.search(r'específicamente de (los )?tipos? de discurso', f): lo, hi = 130, 200  # SKILL 7.7: tipología
         if not lo <= w <= hi: bad(f'{n}: {w} palabras fuera de {lo}-{hi}')
         if cat == 'Evid':
             if not f.startswith(EVID): bad(f'{n}: no abre con la fórmula de evidencia')

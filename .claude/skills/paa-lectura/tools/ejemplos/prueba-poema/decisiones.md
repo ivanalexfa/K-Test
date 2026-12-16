@@ -14,3 +14,5 @@ Ronda 2 (auditores 86/85; Haiku con texto 7/7):
 - Retros: definiciones de figuras unificadas (metáfora = sin nexo; apóstrofe según DLE); retro 5 descarta C sin invalidar la clave y cierra con el texto de la opción; retro 6 B argumentada.
 - md maestro: la línea de estrofas del poema va como nota de maquetación NO MOSTRAR.
 - NO REABRIR: la cita de 6D ("Sostenedme en... mar…") se mantiene; que la evidencia sugiera el tema es inherente al par tema-evidencia oficial.
+
+Excepción (15/12/2026): el ítem 3 tiene el apóstrofe como clave. Desde esta fecha el skill solo admite el apóstrofe como distractor, nunca como clave (decisión de Soham). Este bloque se conserva como ejemplo tal como quedó en la ronda 2. Si se publica o se reutiliza, hay que rehacer el ítem 3 con una figura de la lista de la Guía.

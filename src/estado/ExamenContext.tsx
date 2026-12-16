@@ -246,7 +246,7 @@ export const ExamenProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const lecturaEscala = lectura.length ? escalaArea(readingCorrect, lectura.length) : 0;
       const mateEscala = mate.length ? escalaArea(mathCorrect, mate.length) : 0;
       const scaledScore = modo === 'simulacro' ? lecturaEscala + mateEscala : lecturaEscala || mateEscala;
-      const modeTitle = sprint ? `Sprint ${sprint.code}: ${sprint.title}` : 'Simulacro PAA (Prueba de práctica)';
+      const modeTitle = sprint ? `Sprint ${sprint.code}: ${sprint.title}` : 'Simulacro PAA';
       const durationSeconds = Math.max(10, Math.round((Date.now() - inicioRef.current) / 1000));
       const payload: PayloadIntento = {
         userId: usuario.id,
