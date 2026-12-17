@@ -13,7 +13,7 @@ Chequeos (el oficial es el techo; el umbral es su valor):
  2. Dispersión: datos que hay que reunir (1, 2, global o 3+), comparada como distribución.
  3. Independencia: la clave de un ítem aparece (3 palabras de contenido seguidas) en el enunciado de otro.
  4. Orden de dificultad: datos por posición dentro de cada lectura (Spearman) y promedio por mitad.
- 5. Carga de tiempo: palabras de las lecturas + enunciados + opciones, para 50 minutos.
+ 5. Carga de tiempo: palabras de las lecturas + enunciados + opciones y tiempo modelado; umbral = oficial (sin 1,1).
 """
 import sys, os, re, json
 from collections import Counter
@@ -113,6 +113,9 @@ def medir(textos, items):
     # 5. tiempo
     R['pal_text'] = sum(len(toks(re.sub(r'^\s*\d+\s', '', t, flags=re.M))) for t in textos.values())
     R['pal_items'] = sum(len(toks(it['stem'])) + sum(len(toks(o)) for o in it['opts']) for it in items)
+    # modelo de tiempo simétrico (análisis complementario, 16/12/2026): lecturas a 150 ppm (0,4 s/palabra),
+    # enunciados y opciones a 200 ppm (0,3 s/palabra), decisión 5 / 8 / 11 s según datos (1 / 2 / 3+ o global)
+    R['t_total'] = round(0.4 * R['pal_text'] + 0.3 * R['pal_items'] + sum({1: 5, 2: 8, 3: 11}.get(it['datos'] or 1, 5) for it in items))
     return R
 
 def tabla(O, N):
@@ -124,9 +127,10 @@ def tabla(O, N):
     n1o, n1n = O['datos'].get(1, 0), N['datos'].get(1, 0)
     f('2. Dispersión', 'datos que hay que reunir (1 / 2 / global o 3+)', O['datos'], N['datos'], n1n <= n1o)
     f('3. Independencia', 'clave de un ítem en el enunciado de otro', f"{len(O['indep'])} {O['indep'] or ''}", f"{len(N['indep'])} {N['indep'] or ''}", len(N['indep']) <= len(O['indep']))
-    f('4. Orden', 'datos por posición dentro de la lectura: Spearman medio; media 1.ª / 2.ª mitad', f"{O['rho']}; {O['mitades']}", f"{N['rho']}; {N['mitades']}", N['rho'] >= O['rho'] - 0.2)
-    f('5. Tiempo', 'palabras de las lecturas', O['pal_text'], N['pal_text'], N['pal_text'] <= 1.1 * O['pal_text'])
-    f('5. Tiempo', 'palabras de enunciados y opciones', O['pal_items'], N['pal_items'], N['pal_items'] <= 1.1 * O['pal_items'])
+    f('4. Orden', 'datos por posición dentro de la lectura: Spearman medio; media 1.ª / 2.ª mitad', f"{O['rho']}; {O['mitades']}", f"{N['rho']}; {N['mitades']}", N['rho'] >= O['rho'])
+    f('5. Tiempo', 'palabras de las lecturas', O['pal_text'], N['pal_text'], N['pal_text'] <= O['pal_text'])
+    f('5. Tiempo', 'palabras de enunciados y opciones', O['pal_items'], N['pal_items'], N['pal_items'] <= O['pal_items'])
+    f('5. Tiempo', 'tiempo modelado (s): lecturas 0,4 s/pal + ítems 0,3 s/pal + decisión 5/8/11 s', O['t_total'], N['t_total'], N['t_total'] <= O['t_total'])
     return '\n'.join(L)
 
 if __name__ == '__main__':

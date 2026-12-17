@@ -722,7 +722,7 @@ async function runTests() {
           answers: {
             'matematicas-key2-1': 'C',
             'matematicas-key2-2': 'A',
-            'matematicas-key2-46': '24',
+            'matematicas-key2-46': '5',
           },
         },
       });

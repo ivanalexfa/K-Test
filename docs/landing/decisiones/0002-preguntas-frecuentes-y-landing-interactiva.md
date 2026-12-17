@@ -23,7 +23,7 @@ El issue #28 pide resolver las dudas que los aspirantes le hacen a Key antes de 
   4. Preguntas y duración.
   5. Calculadora: no se permite.
   6. Si restan por respuesta mala: no.
-  7. ¿Cuántos puntos necesito? Una sola pregunta con tres celdas: aprobar 1100, beca 1300 y máximo 1600. Los números cuentan hacia arriba al abrir.
+  7. ¿Cuántos puntos necesito? Una sola pregunta con tres celdas: ser admitido 1000, aplicar a beca 1100 y máximo 1600. Los números cuentan hacia arriba al abrir. *Actualizado el 17/12/2026: Key bajó los puntajes (antes eran aprobar 1100 y beca 1300). Dentro de K-Test los niveles y la meta no cambian (ADR `examen/0004`): por ahora se mantiene la meta alta.*
   8. Si el puntaje de K-Test es oficial: no, es estimado.
   9. Cómo prepararse con K-Test.
 - **Tabla de la prueba:** lectura 45 preguntas en 50 min, redacción 25 en 30 min, matemáticas 55 en 60 min, sección sorpresa 25 en 30 min e inglés 50 en 40 min. En total son 200 preguntas en 3 h 30 min, unas 3 h 50 min con los dos recesos de 10 minutos. Fuentes:

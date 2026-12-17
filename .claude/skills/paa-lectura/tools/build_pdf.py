@@ -110,6 +110,7 @@ def main(d):
             fuente(r)
             if k < len(g)-1: fl.y += 10
         items_block(g)
+    fl.y += 16; fl.need(40); foot(DESCARGO_TEXTOS, 7.5); fl.y += 2; foot(DESCARGO_MARCA, 7.5)
     out = P.path(P.nombre+'_estudiante.pdf')
     doc.save(out); print(len(doc), 'páginas ->', os.path.basename(out))
 

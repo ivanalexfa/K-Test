@@ -117,7 +117,7 @@ Cada ítem vale 1 punto y no hay penalización por respuesta incorrecta. Al fina
     if hay_graf: extra.append('la gráfica (con datos del mismo artículo)')
     uno = len(grupos) == 1
     partes = ['la frase introductoria' if uno else 'las frases introductorias'] + [e.replace('las notas al pie', 'la nota al pie') if uno else e for e in extra]
-    md += "\nNo se cambió ninguna palabra " + ('del texto' if uno else 'de los textos') + ". Solo se recortó por párrafos y se añadieron " + (', '.join(partes[:-1]) + ' y ' + partes[-1] if len(partes) > 1 else partes[0]) + ".\n\n---\n\n## 2. Cuadernillo del estudiante\n\n"
+    md += "\nNo se cambió ninguna palabra " + ('del texto' if uno else 'de los textos') + ". Solo se recortó por párrafos y se añadieron " + (', '.join(partes[:-1]) + ' y ' + partes[-1] if len(partes) > 1 else partes[0]) + ".\n\n---\n\n## 2. Cuadernillo del estudiante\n\n" + f"<small>{DESCARGO_TEXTOS} {DESCARGO_MARCA}</small>\n\n"
     bloques = {}
     for gi, g in enumerate(grupos, 1):
         a, b = P.rango(g)

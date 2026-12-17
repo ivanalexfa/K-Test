@@ -1,6 +1,6 @@
 # Cómo cargar o corregir el simulacro
 
-Desde el ADR examen/0007, las tres partes del simulacro son pruebas de Key, que crean las skills `paa-lectura`, `paa-redaccion` y `paa-matematicas`. Las versiones vigentes (v4) están en `docs/examen/simulacro-key/`:
+Desde el ADR examen/0007, las tres partes del simulacro son pruebas de Key, que crean las skills `paa-lectura`, `paa-redaccion` y `paa-matematicas`. Las versiones vigentes (v5, 17/12/2026) están en `docs/examen/simulacro-key/`:
 
 - `lectura-prueba-completa-1.md`
 - `redaccion-prueba-2.md`

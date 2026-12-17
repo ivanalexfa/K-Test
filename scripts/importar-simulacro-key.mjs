@@ -313,7 +313,7 @@ function aceptadasDe(clave) {
     const truncado = Math.floor(n * 1000) / 1000;
     if (n < 1 && truncado !== n) salida.push(truncado.toFixed(3).replace(/^0/, ''));
   }
-  return salida;
+  return [...new Set(salida)];
 }
 
 /**
@@ -470,7 +470,8 @@ function importarMatematicas(md, alt) {
     grupo.preguntas.push(pid);
   }
   return {
-    grupos,
+    // Sin figura compartida (v5) los grupos 2 y 3 quedan vacíos: no se guardan.
+    grupos: grupos.filter((gr) => gr.preguntas.length),
     preguntas,
     instrucciones,
     referencia,

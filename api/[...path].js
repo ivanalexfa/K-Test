@@ -530,13 +530,13 @@ var simulacroPaa_default = {
       area: "reading",
       minutos: 30,
       ejercicios: 25,
-      instrucciones: "**NOTA**\n\nLos textos para esta prueba se tomaron de material impreso que presenta planteamientos para el an\xE1lisis o evaluaci\xF3n. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.\n\n**INSTRUCCIONES**\n\nSeleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.",
+      instrucciones: "**NOTA**\n\nLas ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos. PAA es una marca del College Board, que no est\xE1 afiliado a KEY INSTITUTE ni respalda este material.\n\n**INSTRUCCIONES**\n\nSeleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.",
       grupos: [
         {
           id: "redaccion-key2-g1",
           encabezado: "Utilice el siguiente texto (Segmento I) para contestar los ejercicios del 1 al 9.",
-          cuerpo: "(1) Desperez\xF3se la inmensa vega bajo el resplandor azulado del amanecer, ancha faja de luz que asomaba por la parte del Mediterr\xE1neo.\n\n(2) Los \xFAltimos ruise\xF1ores, cansados de animar con sus trinos aquella noche de oto\xF1o, que por lo tibio de su ambiente parec\xEDa de primavera, lanzaban el gorjeo final como si les hiriese la luz del alba con sus reflejos de acero. (3) De las techumbres de paja de las barracas sal\xEDan las bandadas de gorriones como un tropel de pilluelos perseguidos, (4) y las copas de los \xE1rboles empezaban \xE1 estremecerse bajo los primeros jugueteos de estos granujas del espacio, que todo lo alborotaban con el roce de sus blusas de plumas.\n\n(5) Apag\xE1banse lentamente los rumores que hab\xEDan poblado la noche: (6) el borboteo de las acequias, el murmullo de los ca\xF1averales, los ladridos de los mastines vigilantes.\n\n(7) Despertaba la huerta, y sus bostezos eran cada vez m\xE1s ruidosos. (8) Rodaba el canto del gallo de barraca en barraca. (9) Los campanarios de los pueblecitos devolv\xEDan con ruidoso badajeo el toque de misa primera que sonaba \xE1 lo lejos, en las torres de Valencia, esfumadas por la distancia. (10) De los corrales sal\xEDa un discordante concierto animal: (11) relinchos de caballos, mugidos de vacas, cloquear de gallinas, balidos de corderos, ronquidos de cerdos; (12) un despertar ruidoso de bestias que, al sentir la fresca caricia del alba cargada de acre perfume de vegetaci\xF3n, deseaban correr por los campos.\n\n(13) El espacio se empapaba de luz; (14) disolv\xEDanse las sombras, como tragadas por los abiertos surcos y las masas de follaje. (15) En la indecisa neblina del amanecer iban fijando sus contornos h\xFAmedos y brillantes las filas de moreras y frutales, las ondulantes l\xEDneas de ca\xF1as, los grandes cuadros de hortalizas, semejantes \xE1 enormes pa\xF1uelos verdes, y la tierra roja cuidadosamente labrada.",
-          fuente: "Fuente: Vicente Blasco Ib\xE1\xF1ez, La barraca (1898), cap. I, p\xE1rrafos 1-5. Valencia, Prometeo; Project Gutenberg #14944. https://www.gutenberg.org/ebooks/14944",
+          cuerpo: "(1) Desperez\xF3se la inmensa vega bajo el resplandor azulado del amanecer, ancha faja de luz que asomaba por la parte del Mediterr\xE1neo.\n\n(2) Los \xFAltimos ruise\xF1ores, cansados de animar con sus trinos aquella noche de oto\xF1o, que por lo tibio de su ambiente parec\xEDa de primavera, lanzaban el gorjeo final como si les hiriese la luz del alba con sus reflejos de acero. (3) De las techumbres de paja de las barracas sal\xEDan las bandadas de gorriones como un tropel de pilluelos perseguidos, (4) y las copas de los \xE1rboles empezaban \xE1 estremecerse bajo los primeros jugueteos de estos granujas del espacio, que todo lo alborotaban con el roce de sus blusas de plumas.\n\n(5) Apag\xE1banse lentamente los rumores que hab\xEDan poblado la noche: (6) el borboteo de las acequias, el murmullo de los ca\xF1averales, los ladridos de los mastines vigilantes.\n\n(7) Despertaba la huerta, y sus bostezos eran cada vez m\xE1s ruidosos. (8) Rodaba el canto del gallo de barraca en barraca. (9) Los campanarios de los pueblecitos devolv\xEDan con ruidoso badajeo el toque de misa primera que sonaba \xE1 lo lejos, en las torres de Valencia, esfumadas por la distancia. (10) De los corrales sal\xEDa un discordante concierto animal: (11) relinchos de caballos, mugidos de vacas, cloquear de gallinas, balidos de corderos, ronquidos de cerdos; (12) un despertar ruidoso de bestias que, al sentir la fresca caricia del alba cargada de acre perfume de vegetaci\xF3n, deseaban correr por los campos.",
+          fuente: "Fuente: Vicente Blasco Ib\xE1\xF1ez, La barraca (1898), cap. I, p\xE1rrafos 1-4. Valencia, Prometeo; Project Gutenberg #14944. https://www.gutenberg.org/ebooks/14944",
           notas: [],
           textos: [],
           preguntas: [
@@ -607,7 +607,7 @@ var simulacroPaa_default = {
       minutos: 60,
       ejercicios: 55,
       instrucciones: "**INSTRUCCIONES**\n\nResuelva cada problema de esta secci\xF3n. Use cualquier espacio disponible de la p\xE1gina para hacer c\xE1lculos y anotaciones. Indique luego la \xFAnica respuesta correcta en el espacio correspondiente de la hoja de respuestas. La siguiente informaci\xF3n es para su conveniencia al resolver algunos de los problemas.",
-      referencia: "**C\xEDrculo:** En un c\xEDrculo de radio *r*, el \xE1rea es igual a \u03C0*r*\xB2. La circunferencia es igual a 2\u03C0*r*. El n\xFAmero de grados en la curva total de la circunferencia es igual a 360.\n\n**Tri\xE1ngulo:** La suma de las medidas en grados de los \xE1ngulos de un tri\xE1ngulo es 180.\n\n**Definici\xF3n de s\xEDmbolos:**\n\n* \u2264 es menor que o igual a\n* < es menor que\n* \u2265 es mayor que o igual a\n* > es mayor que\n* m\u2220 medida del \xE1ngulo\n* \u2225 es paralelo a\n* \u2260 no es igual\n* \u22A5 es perpendicular a\n* 15\xB0 significa 15 grados\n\nSi el \u2220*CDA* es un \xE1ngulo recto, entonces:\n\n1. (*AC*)\xB2 = (*AD*)\xB2 + (*DC*)\xB2\n2. el \xE1rea del \u2206*ABC* = (*AB* \xD7 *CD*)/2\n\n**NOTAS**\n\n1. Las figuras que acompa\xF1an a los ejercicios de esta prueba proveen informaci\xF3n \xFAtil para resolverlos. Est\xE1n dibujadas tan exactamente como ha sido posible, EXCEPTO cuando se dice en un problema espec\xEDfico que la figura no ha sido dibujada a escala. Todas las figuras son planas a menos que se indique lo contrario.\n2. Todos los n\xFAmeros que se usan son n\xFAmeros reales.\n3. El dominio de cualquier funci\xF3n *f*, que aparezca en esta prueba, es el conjunto de todos los n\xFAmeros reales *x* para los cuales *f* (*x*) es un n\xFAmero real.",
+      referencia: "**C\xEDrculo:** En un c\xEDrculo de radio *r*, el \xE1rea es igual a \u03C0*r*\xB2. La circunferencia es igual a 2\u03C0*r*. El n\xFAmero de grados en la curva total de la circunferencia es igual a 360.\n\n**Tri\xE1ngulo:** La suma de las medidas en grados de los \xE1ngulos de un tri\xE1ngulo es 180.\n\n**Definici\xF3n de s\xEDmbolos:**\n\n* \u2264 es menor que o igual a\n* < es menor que\n* \u2265 es mayor que o igual a\n* > es mayor que\n* m\u2220 medida del \xE1ngulo\n* \u2225 es paralelo a\n* \u2260 no es igual\n* \u22A5 es perpendicular a\n* 15\xB0 significa 15 grados\n\nSi el \u2220*CDA* es un \xE1ngulo recto, entonces:\n\n1. (*AC*)\xB2 = (*AD*)\xB2 + (*DC*)\xB2\n2. el \xE1rea del \u2206*ABC* = (*AB* \xD7 *CD*)/2\n\n**NOTAS**\n\n1. Las figuras que acompa\xF1an a los ejercicios de esta prueba proveen informaci\xF3n \xFAtil para resolverlos. Est\xE1n dibujadas tan exactamente como ha sido posible, EXCEPTO cuando se dice en un problema espec\xEDfico que la figura no ha sido dibujada a escala. Todas las figuras son planas a menos que se indique lo contrario.\n2. Todos los n\xFAmeros que se usan son n\xFAmeros reales.\n3. El dominio de cualquier funci\xF3n *f*, que aparezca en esta prueba, es el conjunto de todos los n\xFAmeros reales *x* para los cuales *f* (*x*) es un n\xFAmero real.\n\n<small>PAA es una marca del College Board, que no est\xE1 afiliado a KEY INSTITUTE ni respalda este material.</small>",
       figuraReferencia: "/simulacro/figuras/formulario-key2.webp",
       grupos: [
         {
@@ -629,27 +629,9 @@ var simulacroPaa_default = {
             "matematicas-key2-12",
             "matematicas-key2-13",
             "matematicas-key2-14",
-            "matematicas-key2-15"
-          ],
-          encabezado: "Ejercicios de selecci\xF3n m\xFAltiple (1 al 45)"
-        },
-        {
-          id: "matematicas-key2-g2",
-          notas: [],
-          textos: [],
-          preguntas: [
+            "matematicas-key2-15",
             "matematicas-key2-16",
-            "matematicas-key2-17"
-          ],
-          encabezado: "Utilice la siguiente gr\xE1fica para contestar los ejercicios 16 y 17.",
-          figura: "/simulacro/figuras/matematicas-key2-g2.webp",
-          descripcionFigura: "Gr\xE1fica de barras titulada \xABCantidad de estudiantes seg\xFAn los libros que leyeron durante las vacaciones\xBB. Eje horizontal: cantidad de libros le\xEDdos, de 1 a 6. Eje vertical: cantidad de estudiantes, de 0 a 6. Altura de cada barra: 1 libro, 5 estudiantes; 2 libros, 2; 3 libros, 4; 4 libros, 1; 5 libros, 0 (sin barra); 6 libros, 3."
-        },
-        {
-          id: "matematicas-key2-g3",
-          notas: [],
-          textos: [],
-          preguntas: [
+            "matematicas-key2-17",
             "matematicas-key2-18",
             "matematicas-key2-19",
             "matematicas-key2-20",
@@ -678,7 +660,20 @@ var simulacroPaa_default = {
             "matematicas-key2-43",
             "matematicas-key2-44",
             "matematicas-key2-45"
-          ]
+          ],
+          encabezado: "Ejercicios de selecci\xF3n m\xFAltiple (1 al 45)"
+        },
+        {
+          id: "matematicas-key2-g2",
+          notas: [],
+          textos: [],
+          preguntas: []
+        },
+        {
+          id: "matematicas-key2-g3",
+          notas: [],
+          textos: [],
+          preguntas: []
         },
         {
           id: "matematicas-key2-g4",
@@ -800,19 +795,19 @@ var simulacroPaa_default = {
       opciones: [
         {
           id: "A",
-          texto: "Un caballo cegado por el sol busca una salida entre obst\xE1culos."
+          texto: "Un caballo cegado busca una salida entre obst\xE1culos."
         },
         {
           id: "B",
-          texto: "Unos buitres esperan que un caballo agonizante muera en la llanura."
+          texto: "Unos buitres esperan que un caballo agonizante muera."
         },
         {
           id: "C",
-          texto: "Un caballo maltrecho es sacado de la mina y abandonado."
+          texto: "Un caballo maltrecho es abandonado fuera de la mina."
         },
         {
           id: "D",
-          texto: "Un caballo enfermo es llevado a un lugar tranquilo para descansar."
+          texto: "Un caballo enfermo es llevado a descansar."
         }
       ],
       clave: "C",
@@ -824,11 +819,11 @@ var simulacroPaa_default = {
       numero: 5,
       grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, se puede INFERIR que la luz del sol cegaba al caballo porque",
+      enunciado: "Se puede INFERIR que la luz del sol cegaba al caballo porque",
       opciones: [
         {
           id: "A",
-          texto: "una enfermedad le hab\xEDa da\xF1ado la vista hac\xEDa tiempo."
+          texto: "una enfermedad antigua le hab\xEDa da\xF1ado la vista."
         },
         {
           id: "B",
@@ -852,7 +847,7 @@ var simulacroPaa_default = {
       numero: 6,
       grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "De la lectura se puede INFERIR que, ya en la superficie, el caballo",
+      enunciado: "Se puede INFERIR que, ya en la superficie, el caballo",
       opciones: [
         {
           id: "A",
@@ -884,19 +879,19 @@ var simulacroPaa_default = {
       opciones: [
         {
           id: "A",
-          texto: "L\xEDneas 12-14 (\u201CPero aquel resplandor... cada vez m\xE1s\u201D)"
+          texto: "L\xEDneas 12-14 (\u201CPero aquel... m\xE1s\u201D)"
         },
         {
           id: "B",
-          texto: "L\xEDneas 16-18 (\u201CPareci\xF3 sorprendido... de inquietud\u201D)"
+          texto: "L\xEDneas 16-18 (\u201CPareci\xF3... inquietud\u201D)"
         },
         {
           id: "C",
-          texto: "L\xEDneas 22-24 (\u201CAl andar... de arrastre\u201D)"
+          texto: "L\xEDneas 22-24 (\u201CAl andar... arrastre\u201D)"
         },
         {
           id: "D",
-          texto: "L\xEDneas 33-36 (\u201CSu estad\xEDa... del ronzal\u201D)"
+          texto: "L\xEDneas 33-36 (\u201CSu estad\xEDa... ronzal\u201D)"
         }
       ],
       clave: "C",
@@ -936,7 +931,7 @@ var simulacroPaa_default = {
       numero: 9,
       grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "En la lectura, la expresi\xF3n \u201Caquel andrajo de carne palpitante\u201D (l\xEDneas 43-44) se refiere a que el caballo",
+      enunciado: "La expresi\xF3n \u201Caquel andrajo de carne palpitante\u201D (l\xEDneas 43-44) significa que el caballo",
       opciones: [
         {
           id: "A",
@@ -964,7 +959,7 @@ var simulacroPaa_default = {
       numero: 10,
       grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, el conductor le dio una palmada al caballo en el anca para que",
+      enunciado: "La palmada en el anca buscaba que el caballo",
       opciones: [
         {
           id: "A",
@@ -992,7 +987,7 @@ var simulacroPaa_default = {
       numero: 11,
       grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, en la \xE9poca del a\xF1o en que el caballo llega a la hondonada, esta",
+      enunciado: "Seg\xFAn la lectura, cuando el caballo llega a la hondonada, esta",
       opciones: [
         {
           id: "A",
@@ -1000,15 +995,15 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "ten\xEDa arbustos y yerba en abundancia."
+          texto: "ten\xEDa arbustos y yerba abundantes."
         },
         {
           id: "C",
-          texto: "reten\xEDa un poco de humedad en el fondo."
+          texto: "reten\xEDa algo de humedad en el fondo."
         },
         {
           id: "D",
-          texto: "atra\xEDa a los animales sedientos de la regi\xF3n."
+          texto: "atra\xEDa a los animales sedientos."
         }
       ],
       clave: "C",
@@ -1136,19 +1131,19 @@ var simulacroPaa_default = {
       opciones: [
         {
           id: "A",
-          texto: "La expulsi\xF3n de rocas y la ca\xEDda de polvo"
+          texto: "Expulsi\xF3n de rocas y ca\xEDda de polvo"
         },
         {
           id: "B",
-          texto: "Los derrumbes de terreno y la ca\xEDda de ceniza"
+          texto: "Derrumbes de terreno y ca\xEDda de ceniza"
         },
         {
           id: "C",
-          texto: "Las oleadas de gases calientes y los tsunamis"
+          texto: "Oleadas de gases calientes y tsunamis"
         },
         {
           id: "D",
-          texto: "Los deslizamientos de tierra y los gases t\xF3xicos"
+          texto: "Deslizamientos de tierra y gases t\xF3xicos"
         }
       ],
       clave: "B",
@@ -1160,7 +1155,7 @@ var simulacroPaa_default = {
       numero: 17,
       grupo: "lectura-key2-g2",
       tipo: "opcion",
-      enunciado: "De la lectura se puede INFERIR que detectar desde el espacio el cambio en los \xE1rboles",
+      enunciado: "Se puede INFERIR que detectar desde el espacio el cambio en los \xE1rboles",
       opciones: [
         {
           id: "A",
@@ -1196,19 +1191,19 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "L\xEDneas 7-10 (\u201CA medida... verdes y frondosos\u201D)"
+          texto: "L\xEDneas 7-10 (\u201CA medida... frondosos\u201D)"
         },
         {
           id: "C",
-          texto: "L\xEDneas 18-21 (\u201CLos pobladores... calientes y t\xF3xicos\u201D)"
+          texto: "L\xEDneas 18-19 (\u201CLos pobladores... peligros\u201D)"
         },
         {
           id: "D",
-          texto: "L\xEDneas 24-27 (\u201CNo hay forma... seguridad p\xFAblica\u201D)"
+          texto: "L\xEDneas 24-27 (\u201CNo hay forma... p\xFAblica\u201D)"
         }
       ],
       clave: "D",
-      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que detectar los cambios dar\xEDa a la gente tiempo para resguardarse, y lo prueba un solo pasaje: \u201CNo hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras se\xF1ales de actividad volc\xE1nica sean cruciales para la seguridad p\xFAblica\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque sostiene la idea de fijar una fecha con \u201Cindicar el momento\u201D, pero no dice para qu\xE9 sirve detectarlo. La (B) sostiene la idea de medir el magma, pero solo explica la causa del cambio. La (C) sostiene la idea de proteger a los cercanos, pero solo enumera peligros. La mejor opci\xF3n es la (D)."
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que detectar los cambios dar\xEDa a la gente tiempo para resguardarse, y lo prueba un solo pasaje: \u201CNo hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras se\xF1ales de actividad volc\xE1nica sean cruciales para la seguridad p\xFAblica\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque sostiene la idea de fijar una fecha con \u201Cindicar el momento\u201D, pero no dice para qu\xE9 sirve detectarlo. La (B) sostiene la idea de medir el magma, pero solo explica la causa del cambio. La (C) sostiene la idea de proteger a los cercanos, pero solo dice que ellos enfrentan peligros. La mejor opci\xF3n es la (D)."
     },
     "lectura-key2-19": {
       id: "lectura-key2-19",
@@ -1216,7 +1211,7 @@ var simulacroPaa_default = {
       numero: 19,
       grupo: "lectura-key2-g3",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, el calor extremo amenaza a las c\xE9lulas de los organismos complejos porque",
+      enunciado: "Seg\xFAn la lectura, el calor extremo amenaza a las c\xE9lulas complejas porque",
       opciones: [
         {
           id: "A",
@@ -1260,11 +1255,11 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "oficial."
+          texto: "te\xF3rico."
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El texto habla del \u201Cl\xEDmite previo para los eucariotas, establecido en 60 grados\u201D: el que reg\xEDa antes del hallazgo de 63 grados, o sea, el anterior. La opci\xF3n (A), provisional, es el distractor m\xE1s fuerte, porque ese l\xEDmite fue superado y parece temporal, pero \u201Cprevio\u201D dice cu\xE1ndo reg\xEDa, no cu\xE1nto duraba. La (B), reciente, se contagia de la novedad del descubrimiento, pero lo reciente es el l\xEDmite de 63 grados. La (D), oficial, se apoya en \u201Cestablecido\u201D, pero indica qui\xE9n reconoce el l\xEDmite, no cu\xE1ndo reg\xEDa. Por eso, la respuesta correcta es la (C), anterior."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El texto habla del \u201Cl\xEDmite previo para los eucariotas, establecido en 60 grados\u201D: el que reg\xEDa antes del hallazgo de 63 grados, o sea, el anterior. La opci\xF3n (A), provisional, es el distractor m\xE1s fuerte, porque ese l\xEDmite fue superado y parece temporal, pero \u201Cprevio\u201D dice cu\xE1ndo reg\xEDa, no cu\xE1nto duraba. La (B), reciente, se contagia de la novedad del descubrimiento, pero lo reciente es el l\xEDmite de 63 grados. La (D), te\xF3rico, se apoya en \u201Cestablecido\u201D, pero \u201Cprevio\u201D indica cu\xE1ndo reg\xEDa. Por eso, la respuesta correcta es la (C), anterior."
     },
     "lectura-key2-21": {
       id: "lectura-key2-21",
@@ -1304,11 +1299,11 @@ var simulacroPaa_default = {
       opciones: [
         {
           id: "A",
-          texto: "Explicar por qu\xE9 el calor da\xF1a las c\xE9lulas complejas."
+          texto: "Explicar c\xF3mo el calor da\xF1a las c\xE9lulas complejas."
         },
         {
           id: "B",
-          texto: "Presentar un ser vivo complejo que soporta temperaturas inusuales."
+          texto: "Presentar un organismo complejo que soporta temperaturas inusuales."
         },
         {
           id: "C",
@@ -1316,7 +1311,7 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "Mostrar para qu\xE9 sirve estudiar a los organismos extrem\xF3filos."
+          texto: "Mostrar para qu\xE9 sirve estudiar a los extrem\xF3filos."
         }
       ],
       clave: "B",
@@ -1356,7 +1351,7 @@ var simulacroPaa_default = {
       numero: 24,
       grupo: "lectura-key2-g3",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura y la gr\xE1fica, \xBFhasta cu\xE1ntos grados por encima del l\xEDmite previo para los eucariotas puede vivir la ameba de fuego?",
+      enunciado: "Seg\xFAn la lectura y la gr\xE1fica, \xBFhasta cu\xE1ntos grados por encima del l\xEDmite de los dem\xE1s eucariotas puede vivir la ameba de fuego?",
       opciones: [
         {
           id: "A",
@@ -1376,7 +1371,7 @@ var simulacroPaa_default = {
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis de informaci\xF3n cuantitativa o de gr\xE1ficos, espec\xEDficamente de operaci\xF3n con los datos. El l\xEDmite previo para los eucariotas estaba \u201Cestablecido en 60 grados Celsius\u201D. La ameba deja de reproducirse por encima de 63 grados, \u201Cpero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados\u201D: vive hasta 64. La diferencia es 64 \u2212 60 = 4. La opci\xF3n (B), 3 \xB0C, es el distractor m\xE1s fuerte, porque el r\xE9cord que destaca el texto es el de reproducci\xF3n, a 63 grados, pero vivir incluye seguir activa. La (D), 19 \xB0C, resta el umbral para considerar term\xF3filo a un organismo, 45 \xB0C. La (A), 1 \xB0C, es la distancia entre las dos barras de la ameba. Por lo tanto, la respuesta correcta es la (C)."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis de informaci\xF3n cuantitativa o de gr\xE1ficos, espec\xEDficamente de operaci\xF3n con los datos. El l\xEDmite conocido para los dem\xE1s eucariotas estaba \u201Cestablecido en 60 grados Celsius\u201D. La ameba deja de reproducirse por encima de 63 grados, \u201Cpero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados\u201D: vive hasta 64. La diferencia es 64 \u2212 60 = 4. La opci\xF3n (B), 3 \xB0C, es el distractor m\xE1s fuerte, porque el r\xE9cord que destaca el texto es el de reproducci\xF3n, a 63 grados, pero vivir incluye seguir activa. La (D), 19 \xB0C, resta el umbral para considerar term\xF3filo a un organismo, 45 \xB0C. La (A), 1 \xB0C, es la distancia entre las dos barras de la ameba. Por lo tanto, la respuesta correcta es la (C)."
     },
     "lectura-key2-25": {
       id: "lectura-key2-25",
@@ -1556,19 +1551,19 @@ var simulacroPaa_default = {
       opciones: [
         {
           id: "A",
-          texto: "Versos 4-5 (\u201Cporque veo... propio destino\u201D)"
+          texto: "Versos 4-5 (\u201Cporque veo... destino\u201D)"
         },
         {
           id: "B",
-          texto: "Versos 6-8 (\u201Cque si extraje... siempre rosas\u201D)"
+          texto: "Versos 6-8 (\u201Cque si extraje... rosas\u201D)"
         },
         {
           id: "C",
-          texto: "Versos 9-10 (\u201CCierto... mayo fuese eterno\u201D)"
+          texto: "Versos 9-10 (\u201CCierto... eterno\u201D)"
         },
         {
           id: "D",
-          texto: "Versos 14-15 (\u201CAm\xE9... estamos en paz\u201D)"
+          texto: "Versos 14-15 (\u201CAm\xE9... paz\u201D)"
         }
       ],
       clave: "D",
@@ -1580,23 +1575,23 @@ var simulacroPaa_default = {
       numero: 32,
       grupo: "lectura-key2-g4",
       tipo: "opcion",
-      enunciado: "\xBFDe qu\xE9 est\xE1 compuesto el texto?",
+      enunciado: "\xBFCu\xE1ntas estrofas tiene el texto y cu\xE1ntos versos tiene la primera?",
       opciones: [
         {
           id: "A",
-          texto: "Cuatro estrofas; la primera, de ocho versos"
+          texto: "Cuatro y ocho"
         },
         {
           id: "B",
-          texto: "Tres estrofas; la primera, de ocho versos"
+          texto: "Tres y ocho"
         },
         {
           id: "C",
-          texto: "Cuatro estrofas; la primera, de cuatro versos"
+          texto: "Cuatro y cuatro"
         },
         {
           id: "D",
-          texto: "Cinco estrofas; la primera, de ocho versos"
+          texto: "Cinco y ocho"
         }
       ],
       clave: "A",
@@ -1664,7 +1659,7 @@ var simulacroPaa_default = {
       numero: 35,
       grupo: "lectura-key2-g5",
       tipo: "opcion",
-      enunciado: "De la lectura A se INFIERE que la ense\xF1anza que necesita el campo debe",
+      enunciado: "De la lectura A se INFIERE que la ense\xF1anza en el campo debe",
       opciones: [
         {
           id: "A",
@@ -1696,19 +1691,19 @@ var simulacroPaa_default = {
       opciones: [
         {
           id: "A",
-          texto: "L\xEDneas 1-4 (\u201CCursos dilatados... el \xEDmpetu\u201D)"
+          texto: "L\xEDneas 1-4 (\u201CCursos... \xEDmpetu\u201D)"
         },
         {
           id: "B",
-          texto: "L\xEDneas 14-17 (\u201CNo enviar\xEDamos... les presentasen\u201D)"
+          texto: "L\xEDneas 14-17 (\u201CNo enviar\xEDamos... presentasen\u201D)"
         },
         {
           id: "C",
-          texto: "L\xEDneas 18-21 (\u201Cy observando... de la demostraci\xF3n\u201D)"
+          texto: "L\xEDneas 18-21 (\u201Cy observando... demostraci\xF3n\u201D)"
         },
         {
           id: "D",
-          texto: "L\xEDneas 27-29 (\u201CY en campos... de la naturaleza\u201D)"
+          texto: "L\xEDneas 27-29 (\u201CY en campos... naturaleza\u201D)"
         }
       ],
       clave: "D",
@@ -1728,19 +1723,19 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "Las escuelas normales deben preparar maestros pr\xE1cticos para los campos."
+          texto: "Las escuelas normales deben formar maestros para el campo."
         },
         {
           id: "C",
-          texto: "Maestros itinerantes podr\xEDan llevar a los campesinos una instrucci\xF3n pr\xE1ctica."
+          texto: "Maestros itinerantes llevar\xEDan a los campesinos una instrucci\xF3n pr\xE1ctica."
         },
         {
           id: "D",
-          texto: "Los campesinos cometen errores de cultivo por falta de instrucci\xF3n."
+          texto: "Los campesinos yerran al cultivar por falta de instrucci\xF3n."
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de resumen. El autor propone enviar a los campos, en lugar de \u201Cpedagogos\u201D, a \u201Cgente instruida\u201D que ense\xF1e \u201Ccosas pr\xE1cticas y provechosas\u201D: una ense\xF1anza itinerante y \xFAtil para el campesino. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque las escuelas normales s\xED aparecen, pero solo como el sitio donde se formar\xEDan los maestros que luego se regar\xEDan \u201Cpor valles, montes y rincones\u201D: es un detalle de organizaci\xF3n. La (A) toma la cr\xEDtica a \u201Cla ense\xF1anza elemental literaria\u201D, parte del argumento y no su propuesta. La (D) parte de los \u201Cerrores de cultivo\u201D, que son una ocasi\xF3n de ense\xF1ar, no el tema de la lectura. Entonces, la respuesta correcta es la (C)."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de resumen. El autor propone enviar a los campos, en lugar de \u201Cpedagogos\u201D, a \u201Cgente instruida\u201D que ense\xF1e \u201Ccosas pr\xE1cticas y provechosas\u201D: una ense\xF1anza itinerante y \xFAtil para el campesino. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque las escuelas normales s\xED aparecen, pero solo como el sitio donde se formar\xEDan los maestros que luego se regar\xEDan \u201Cpor valles, montes y rincones\u201D: es un detalle de organizaci\xF3n. La (A) toma la cr\xEDtica a \u201Cla ense\xF1anza elemental literaria\u201D, parte del argumento y no su propuesta. La (D) parte de los \u201Cerrores de cultivo\u201D que comete el campesino, que son una ocasi\xF3n de ense\xF1ar, no el tema de la lectura. Entonces, la respuesta correcta es la (C)."
     },
     "lectura-key2-38": {
       id: "lectura-key2-38",
@@ -1760,7 +1755,7 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "Una libertad interior posible aun bajo el peso del trabajo"
+          texto: "El dominio de la utilidad material en la sociedad actual"
         },
         {
           id: "D",
@@ -1768,7 +1763,7 @@ var simulacroPaa_default = {
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles de la lectura B. La lectura presenta a la educaci\xF3n como causa del problema: \u201Cla influencia de la educaci\xF3n o la costumbre reduce al automatismo de una actividad, en definitiva, material\u201D. Nada la propone como camino hacia la contemplaci\xF3n. La opci\xF3n (C) es el distractor m\xE1s fuerte, porque el trabajo se nombra poco, pero s\xED aparece: \u201CAun dentro de la esclavitud material hay la posibilidad de salvar la libertad interior\u201D. La (B) aparece en \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D, y la (D), en \u201Cuna remota y quiz\xE1 no sospechada regi\xF3n, para una inmensa parte de los otros\u201D. Como las tres figuran en el texto, la respuesta correcta es la (A)."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles de la lectura B. La lectura presenta a la educaci\xF3n como causa del problema: \u201Cla influencia de la educaci\xF3n o la costumbre reduce al automatismo de una actividad, en definitiva, material\u201D. Nada la propone como camino hacia la contemplaci\xF3n. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el texto no dice \u201Creducir la cultura\u201D, pero lo expresa con otras palabras: \u201Cla cultura unilateral\u201D y \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. La (C) aparece en \u201Cel sentido de la utilidad material y el bienestar domina en el car\xE1cter de las sociedades humanas\u201D, y la (D), en \u201Cuna remota y quiz\xE1 no sospechada regi\xF3n, para una inmensa parte de los otros\u201D. Como las tres figuran en el texto, la respuesta correcta es la (A)."
     },
     "lectura-key2-39": {
       id: "lectura-key2-39",
@@ -1776,15 +1771,15 @@ var simulacroPaa_default = {
       numero: 39,
       grupo: "lectura-key2-g5",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura B, la meditaci\xF3n desinteresada permanece ignorada para muchas personas debido a",
+      enunciado: "Seg\xFAn la lectura B, muchas personas ignoran la meditaci\xF3n desinteresada debido a",
       opciones: [
         {
           id: "A",
-          texto: "la falta de tiempo libre que deja el trabajo."
+          texto: "el poco tiempo que deja el trabajo."
         },
         {
           id: "B",
-          texto: "la escasa instrucci\xF3n que han tenido."
+          texto: "la escasa instrucci\xF3n que tienen."
         },
         {
           id: "C",
@@ -1792,7 +1787,7 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "las pasiones que dominan su voluntad."
+          texto: "las pasiones que los dominan."
         }
       ],
       clave: "C",
@@ -1804,19 +1799,19 @@ var simulacroPaa_default = {
       numero: 40,
       grupo: "lectura-key2-g5",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura B, se puede INFERIR que el autor considera que el trabajo",
+      enunciado: "Se puede INFERIR que, para el autor de la lectura B, el trabajo",
       opciones: [
         {
           id: "A",
-          texto: "ha de abandonarse en favor de la contemplaci\xF3n."
+          texto: "ha de abandonarse por la contemplaci\xF3n."
         },
         {
           id: "B",
-          texto: "es la mayor amenaza para la libertad interior."
+          texto: "impide la libertad interior."
         },
         {
           id: "C",
-          texto: "debe ocupar en parte el esp\xEDritu, sin absorberlo."
+          texto: "debe ocupar el esp\xEDritu sin absorberlo."
         },
         {
           id: "D",
@@ -1824,7 +1819,7 @@ var simulacroPaa_default = {
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de inferencia. El autor pide: \u201CNo entregu\xE9is nunca a la utilidad o a la pasi\xF3n sino una parte de vosotros\u201D, y advierte que no debe justificarse \u201Cpor la absorci\xF3n del trabajo\u201D la esclavitud del esp\xEDritu; de ah\xED se infiere que acepta el trabajo, pero no que absorba el esp\xEDritu. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el autor valora la contemplaci\xF3n, aunque su \u201Ctregua\u201D es pasajera y no pide dejar el trabajo. La (B) va m\xE1s all\xE1: el texto liga el trabajo con la esclavitud material, pero afirma que dentro de ella \u201Chay la posibilidad de salvar la libertad interior\u201D. La (D) es la actitud que el autor critica: \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. Por lo tanto, la respuesta correcta es la (C)."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de inferencia. El autor pide: \u201CNo entregu\xE9is nunca a la utilidad o a la pasi\xF3n sino una parte de vosotros\u201D, y advierte que no debe justificarse \u201Cpor la absorci\xF3n del trabajo\u201D la esclavitud del esp\xEDritu; de ah\xED se infiere que acepta el trabajo, pero no que absorba el esp\xEDritu. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el autor valora la contemplaci\xF3n, aunque su \u201Ctregua\u201D es pasajera y no pide dejar el trabajo. La (B) va m\xE1s all\xE1, porque dice que la impide: el texto liga el trabajo con la esclavitud material, pero afirma que dentro de ella \u201Chay la posibilidad de salvar la libertad interior\u201D. La (D) es la actitud que el autor critica: \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. Por lo tanto, la respuesta correcta es la (C)."
     },
     "lectura-key2-41": {
       id: "lectura-key2-41",
@@ -1840,7 +1835,7 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "L\xEDneas 49-53 (\u201CTodo g\xE9nero... las cosas\u201D)"
+          texto: "L\xEDneas 49-53 (\u201CTodo g\xE9nero... cosas\u201D)"
         },
         {
           id: "C",
@@ -1848,7 +1843,7 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "L\xEDneas 63-64 (\u201CNo entregu\xE9is... de vosotros\u201D)"
+          texto: "L\xEDneas 63-64 (\u201CNo entregu\xE9is... vosotros\u201D)"
         }
       ],
       clave: "D",
@@ -1920,7 +1915,7 @@ var simulacroPaa_default = {
       opciones: [
         {
           id: "A",
-          texto: "L\xEDneas 7-10 (\u201Cporque como... su inter\xE9s\u201D)"
+          texto: "L\xEDneas 7-10 (\u201Cporque como... inter\xE9s\u201D)"
         },
         {
           id: "B",
@@ -1928,11 +1923,11 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "L\xEDneas 49-53 (\u201CTodo g\xE9nero... las cosas\u201D)"
+          texto: "L\xEDneas 49-53 (\u201CTodo g\xE9nero... cosas\u201D)"
         },
         {
           id: "D",
-          texto: "L\xEDneas 60-62 (\u201CYo os ruego... e interesado\u201D)"
+          texto: "L\xEDneas 60-62 (\u201CYo os ruego... interesado\u201D)"
         }
       ],
       clave: "A",
@@ -1944,23 +1939,23 @@ var simulacroPaa_default = {
       numero: 45,
       grupo: "lectura-key2-g5",
       tipo: "opcion",
-      enunciado: "En las lecturas A y B, se recoge la opini\xF3n de",
+      enunciado: "Los autores de las lecturas A y B",
       opciones: [
         {
           id: "A",
-          texto: "dos autores que valoran la ense\xF1anza de lo \xFAtil."
+          texto: "valoran la ense\xF1anza de lo \xFAtil."
         },
         {
           id: "B",
-          texto: "dos autores que objetan una manera de formar personas."
+          texto: "objetan una manera de formar personas."
         },
         {
           id: "C",
-          texto: "dos autores que advierten contra la utilidad material."
+          texto: "advierten contra la utilidad material."
         },
         {
           id: "D",
-          texto: "dos autores que desconf\xEDan de la ense\xF1anza cient\xEDfica."
+          texto: "desconf\xEDan de la ense\xF1anza cient\xEDfica."
         }
       ],
       clave: "B",
@@ -2016,11 +2011,11 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "... con el roce de sus blusas de plumas. (4)"
+          texto: "... lentamente... (5)"
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *del alba* repite lo que el enunciado 1 ya dej\xF3 claro con *del amanecer*: la luz que hiere a los ruise\xF1ores es la de esa hora; sin el fragmento, la oraci\xF3n queda *como si les hiriese la luz con sus reflejos de acero*, completa. La opci\xF3n (B) es la m\xE1s tentadora porque parece un inciso, pero *por lo tibio de su ambiente* explica por qu\xE9 la noche de oto\xF1o parec\xEDa de primavera. Las opciones (A) y (D) son necesarias: por qu\xE9 callan los ruise\xF1ores y c\xF3mo alborotaban los gorriones las copas de los \xE1rboles."
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *del alba* repite lo que el enunciado 1 ya dej\xF3 claro con *del amanecer*: la luz que hiere a los ruise\xF1ores es la de esa hora; sin el fragmento, la oraci\xF3n queda *como si les hiriese la luz con sus reflejos de acero*, completa. La opci\xF3n (B) es la m\xE1s tentadora porque parece un inciso, pero *por lo tibio de su ambiente* explica por qu\xE9 la noche de oto\xF1o parec\xEDa de primavera. Las opciones (A) y (D) son necesarias: una dice por qu\xE9 callan los ruise\xF1ores y la otra dice c\xF3mo se apagaban los rumores de la noche."
     },
     "redaccion-key2-3": {
       id: "redaccion-key2-3",
@@ -2112,7 +2107,7 @@ var simulacroPaa_default = {
       numero: 6,
       grupo: "redaccion-key2-g1",
       tipo: "opcion",
-      enunciado: "Los enunciados del 7 al 15 del Segmento I describen el despertar de la huerta. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 7 al 12 del Segmento I tratan sobre la ma\xF1ana en el campo. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
@@ -2140,7 +2135,7 @@ var simulacroPaa_default = {
       numero: 7,
       grupo: "redaccion-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 7 al 15 del Segmento I sin negar lo que en ellos se expresa?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 7 al 12 del Segmento I sin negar lo que en ellos se expresa?",
       opciones: [
         {
           id: "A",
@@ -2148,19 +2143,19 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "... disolv\xEDanse las sombras,... (14)"
+          texto: "... en las torres de Valencia, esfumadas... (9)"
         },
         {
           id: "C",
-          texto: "... las ondulantes l\xEDneas de ca\xF1as,... (15)"
+          texto: "... relinchos de caballos, mugidos de vacas,... (11)"
         },
         {
           id: "D",
-          texto: "... semejantes \xE1 enormes pa\xF1uelos verdes,... (15)"
+          texto: "... la fresca caricia del alba... (12)"
         }
       ],
       clave: "D",
-      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (D) porque *semejantes \xE1 enormes pa\xF1uelos verdes* es un s\xEDmil vivo: compara los cuadros de hortalizas con pa\xF1uelos tendidos sobre la tierra y as\xED enriquece la imagen del campo. La opci\xF3n (B) es la m\xE1s tentadora porque *disolv\xEDanse las sombras* parece una met\xE1fora, pero el diccionario ya registra *disolver* como \xABdeshacer, destruir\xBB: es una figura gastada. La opci\xF3n (A) tambi\xE9n usa un verbo de movimiento ya habitual para el sonido, y la (C) describe de forma literal la forma de las ca\xF1as."
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (D) porque *la fresca caricia del alba* es una personificaci\xF3n viva: el amanecer acaricia a los animales como lo har\xEDa una mano, y as\xED enriquece la imagen del despertar del campo. La opci\xF3n (B) es la m\xE1s tentadora porque *esfumadas* parece una imagen, pero el diccionario ya registra *esfumarse* como \xABdisiparse, desvanecerse\xBB: es una figura gastada. La opci\xF3n (A) tambi\xE9n usa un verbo de movimiento ya habitual para el sonido, y la (C) nombra de forma literal las voces de los animales."
     },
     "redaccion-key2-8": {
       id: "redaccion-key2-8",
@@ -2172,23 +2167,23 @@ var simulacroPaa_default = {
       opciones: [
         {
           id: "A",
-          texto: "... sal\xEDa un discordante concierto animal:... (10)"
+          texto: "... el toque de misa primera... (9)"
         },
         {
           id: "B",
-          texto: "... balidos de corderos, ronquidos de cerdos;... (11)"
+          texto: "... sal\xEDa un discordante concierto animal:... (10)"
         },
         {
           id: "C",
-          texto: "... un despertar ruidoso de bestias... (12)"
+          texto: "... balidos de corderos, ronquidos de cerdos;... (11)"
         },
         {
           id: "D",
-          texto: "... deseaban correr por los campos. (12)"
+          texto: "... un despertar ruidoso de bestias... (12)"
         }
       ],
-      clave: "A",
-      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *sal\xEDa un discordante concierto animal* expresa lo que se o\xEDa en los corrales sin nombrarlo: llama *concierto* a la mezcla de voces de los animales y lo califica de *discordante*. La opci\xF3n (C) es la m\xE1s tentadora, pero *un despertar ruidoso de bestias* dice el ruido de forma directa. La opci\xF3n (B) tambi\xE9n es directa: nombra los balidos y los ronquidos. La (D) habla de las ganas de los animales de salir al campo, no de lo que se o\xEDa."
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *sal\xEDa un discordante concierto animal* expresa lo que se o\xEDa en los corrales sin nombrarlo: llama *concierto* a la mezcla de voces de los animales y lo califica de *discordante*. La opci\xF3n (D) es la m\xE1s tentadora, pero *un despertar ruidoso de bestias* dice el ruido de forma directa. La opci\xF3n (C) tambi\xE9n es directa: nombra los balidos y los ronquidos. La (A) habla de las campanas de los pueblos, no de lo que se o\xEDa en los corrales."
     },
     "redaccion-key2-9": {
       id: "redaccion-key2-9",
@@ -2196,7 +2191,7 @@ var simulacroPaa_default = {
       numero: 9,
       grupo: "redaccion-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 15 del Segmento I?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 12 del Segmento I?",
       opciones: [
         {
           id: "A",
@@ -2216,7 +2211,7 @@ var simulacroPaa_default = {
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *La llegada del d\xEDa al campo* cubre todo el texto: el fin de la noche, el despertar ruidoso de la huerta y la luz que descubre los campos. La opci\xF3n (A) es la m\xE1s tentadora, pero *La luz sobre los campos* recoge solo la luz del primer y del \xFAltimo p\xE1rrafo. La (B) se limita a los enunciados 10 a 12. La (D) pone el foco en el escenario, la noche de oto\xF1o que se acaba, y no en lo que el texto cuenta: la llegada del d\xEDa."
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *La llegada del d\xEDa al campo* cubre todo el texto: el fin de la noche con la primera luz y el despertar ruidoso de la huerta. La opci\xF3n (A) es la m\xE1s tentadora, pero *La luz sobre los campos* recoge solo el amanecer del primer enunciado. La (B) se limita a los enunciados 10 a 12. La (D) pone el foco en el escenario, la noche de oto\xF1o que se acaba, y no en lo que el texto cuenta: la llegada del d\xEDa."
     },
     "redaccion-key2-10": {
       id: "redaccion-key2-10",
@@ -2236,15 +2231,15 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "... lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal. (8)"
+          texto: "Era \xE9ste un viejo pozo inconcluso,... (3)"
         },
         {
           id: "D",
-          texto: "... gozamos horas enteras el orgullo de no sentir miedo. (12)"
+          texto: "... lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal. (8)"
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *Pas\xE1bamos el d\xEDa entero huroneando por la quinta* anuncia lo que el resto del segmento desarrolla: las dos exploraciones de los ni\xF1os, la del pozo y la del ca\xF1averal. La opci\xF3n (C) es la m\xE1s tentadora porque tambi\xE9n presenta un tema, pero solo el de la segunda parte, el ca\xF1averal. La opci\xF3n (B) hace lo mismo con la primera parte, el pozo, y la (D) es un detalle: lo que sent\xEDan en el escondite."
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *Pas\xE1bamos el d\xEDa entero huroneando por la quinta* anuncia lo que el resto del segmento desarrolla: las dos exploraciones de los ni\xF1os, la del pozo y la del ca\xF1averal. La opci\xF3n (D) es la m\xE1s tentadora porque tambi\xE9n presenta un tema, pero solo el de la segunda parte, el ca\xF1averal. La opci\xF3n (B) hace lo mismo con la primera parte, el pozo, y la (C) es un detalle: c\xF3mo era ese pozo."
     },
     "redaccion-key2-11": {
       id: "redaccion-key2-11",
@@ -2308,27 +2303,27 @@ var simulacroPaa_default = {
       numero: 13,
       grupo: "redaccion-key2-g2",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 2 al 7 del Segmento II expresa INDIRECTAMENTE MEJOR el tama\xF1o de la carga que acarrearon los ni\xF1os?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 2 al 8 del Segmento II expresa INDIRECTAMENTE MEJOR el tama\xF1o de la carga que acarrearon los ni\xF1os?",
       opciones: [
         {
           id: "A",
-          texto: "... por v\xEDa de avanzada... (5)"
-        },
-        {
-          id: "B",
           texto: "... logramos con infinitos esfuerzos... (5)"
         },
         {
-          id: "C",
+          id: "B",
           texto: "... llevar hasta su borde una gran piedra. (5)"
         },
         {
+          id: "C",
+          texto: "... hasta que una gran lluvia,... (7)"
+        },
+        {
           id: "D",
-          texto: "... nos fu\xE9 permitida esta maniobra... (6)"
+          texto: "... fu\xE9 el ca\xF1averal. (8)"
         }
       ],
-      clave: "B",
-      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *logramos con infinitos esfuerzos* da a entender, por el trabajo que cost\xF3 moverla, que la piedra era enorme: es el efecto que revela la causa. La opci\xF3n (C) es la m\xE1s tentadora porque trata del mismo objeto, pero lo dice de forma directa: *una gran piedra*. Las opciones (A) y (D) hablan de la misma maniobra, pero no de la carga: una dice con qu\xE9 fin se hizo y la otra que nadie la impidi\xF3."
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *logramos con infinitos esfuerzos* da a entender, por el trabajo que cost\xF3 moverla, que la piedra era enorme: es el efecto que revela la causa. La opci\xF3n (B) es la m\xE1s tentadora porque trata del mismo objeto, pero lo dice de forma directa: *una gran piedra*. Las opciones (C) y (D) no hablan de la carga: una dice qu\xE9 esperaban para soltar la piedra y la otra, qu\xE9 atra\xEDa sobre todo a los ni\xF1os."
     },
     "redaccion-key2-14": {
       id: "redaccion-key2-14",
@@ -2392,11 +2387,11 @@ var simulacroPaa_default = {
       numero: 16,
       grupo: "redaccion-key2-g3",
       tipo: "opcion",
-      enunciado: "Los enunciados del 5 al 9 del Segmento III tratan de lo que pasa en los hornos. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 3 al 9 del Segmento III tratan del trabajo con el metal. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... que dan humo... (6)"
+          texto: "Es hermoso ver eso,... (3)"
         },
         {
           id: "B",
@@ -2408,11 +2403,11 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "... antes que se acabe de enfriar. (7)"
+          texto: "... con la pala larga... (9)"
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *de los tres metales* repite lo que el mismo enunciado 7 acaba de decir: en la caldera hierven *el n\xEDquel, el cobre y el zinc*. Sin el fragmento queda *enfr\xEDan la mezcla*, y se sabe de qu\xE9. La opci\xF3n (B) es la m\xE1s tentadora porque parece un detalle de paso, pero *y se van desmoronando* dice qu\xE9 les pasa a las piedras en el horno. Las opciones (A) y (D) tambi\xE9n dan informaci\xF3n nueva: que las piedras echan humo y en qu\xE9 momento se cortan las barras."
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *de los tres metales* repite lo que el mismo enunciado 7 acaba de decir: en la caldera hierven *el n\xEDquel, el cobre y el zinc*. Sin el fragmento queda *enfr\xEDan la mezcla*, y se sabe de qu\xE9. La opci\xF3n (B) es la m\xE1s tentadora porque parece un detalle de paso, pero *y se van desmoronando* dice qu\xE9 les pasa a las piedras en el horno. Las opciones (A) y (D) tambi\xE9n dan informaci\xF3n nueva: lo que siente el narrador al mirar el taller y con qu\xE9 sacan los hombres el metal hirviente."
     },
     "redaccion-key2-17": {
       id: "redaccion-key2-17",
@@ -2420,7 +2415,7 @@ var simulacroPaa_default = {
       numero: 17,
       grupo: "redaccion-key2-g3",
       tipo: "opcion",
-      enunciado: "Los enunciados del 8 al 13 del Segmento III tratan de lo que ocurre en el taller. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 8 al 16 del Segmento III tratan de lo que ocurre en el taller. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
@@ -2532,11 +2527,11 @@ var simulacroPaa_default = {
       numero: 21,
       grupo: "redaccion-key2-g4",
       tipo: "opcion",
-      enunciado: "Los enunciados del 13 al 17 del Segmento IV tratan sobre el destino del genio. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 11 al 17 del Segmento IV tratan sobre el destino del genio. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... \xF3 atraviesan por una renovaci\xF3n fundamental,... (13)"
+          texto: "... ni una enfermedad;... (11)"
         },
         {
           id: "B",
@@ -2552,7 +2547,7 @@ var simulacroPaa_default = {
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *superior \xE1 todos los obst\xE1culos* repite lo que el mismo enunciado 16 ya dijo con *rectil\xEDneo \xE9 incontrastable*: que nada detiene al genio. Sin el fragmento queda *vuela y vuela, hasta alcanzar la genialidad*, completa. La opci\xF3n (D) es la m\xE1s tentadora porque parece un a\xF1adido, pero es una condici\xF3n: sin ella, el texto afirmar\xEDa que el ingenio llega al talento sin m\xE1s. La (A) dice la segunda situaci\xF3n en que aparece el genio, y la (B), uno de sus papeles."
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *superior \xE1 todos los obst\xE1culos* repite lo que el mismo enunciado 16 ya dijo con *rectil\xEDneo \xE9 incontrastable*: que nada detiene al genio. Sin el fragmento queda *vuela y vuela, hasta alcanzar la genialidad*, completa. La opci\xF3n (D) es la m\xE1s tentadora porque parece un a\xF1adido, pero es una condici\xF3n: sin ella, el texto afirmar\xEDa que el ingenio llega al talento sin m\xE1s. La (A) descarta otra idea falsa sobre el genio, y la (B) nombra uno de sus papeles."
     },
     "redaccion-key2-22": {
       id: "redaccion-key2-22",
@@ -2588,11 +2583,11 @@ var simulacroPaa_default = {
       numero: 23,
       grupo: "redaccion-key2-g4",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 6 al 10 del Segmento IV expresa INDIRECTAMENTE MEJOR la condici\xF3n del \xE9xito de un ingenio?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 6 al 12 del Segmento IV expresa INDIRECTAMENTE MEJOR la condici\xF3n del \xE9xito de un ingenio?",
       opciones: [
         {
           id: "A",
-          texto: "Uno, entre cien,... (7)"
+          texto: "Nacen muchos ingenios excelentes en cada siglo. (6)"
         },
         {
           id: "B",
@@ -2608,7 +2603,7 @@ var simulacroPaa_default = {
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *es como si la buena semilla cayera en terreno f\xE9rtil* expresa la condici\xF3n del \xE9xito sin nombrarla, por medio de una analog\xEDa: el ingenio triunfa como la semilla que cae en buena tierra y a buen tiempo. La opci\xF3n (C) es la m\xE1s tentadora, pero *coincidir con la oportunidad que necesita de \xE9l* dice esa condici\xF3n de forma directa. Las opciones (A) y (D) no la tratan: una dice qu\xE9 proporci\xF3n llega a la cumbre y la otra, qu\xE9 hace el genio cuando aparece."
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *es como si la buena semilla cayera en terreno f\xE9rtil* expresa la condici\xF3n del \xE9xito sin nombrarla, por medio de una analog\xEDa: el ingenio triunfa como la semilla que cae en buena tierra y a buen tiempo. La opci\xF3n (C) es la m\xE1s tentadora, pero *coincidir con la oportunidad que necesita de \xE9l* dice esa condici\xF3n de forma directa. Las opciones (A) y (D) no la tratan: una dice cu\xE1ntos ingenios nacen en cada siglo y la otra, qu\xE9 hace el genio cuando aparece."
     },
     "redaccion-key2-24": {
       id: "redaccion-key2-24",
@@ -2632,11 +2627,11 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "Sus obras le sobreviven y permiten reconocer su huella \xE1 trav\xE9s del tiempo. (15)"
+          texto: "Llegando \xE1 deshoras vivir\xEDa inquieto, fluctuante, desorientado;... (17)"
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *Es una convergencia de aptitudes personales y de circunstancias infinitas* define al genio, y el resto del tramo lo desarrolla: cu\xE1ndo aparece, qu\xE9 papeles cumple, qu\xE9 deja y qu\xE9 le pasa si llega a deshoras. La opci\xF3n (A) es la m\xE1s tentadora porque tambi\xE9n habla del genio en general, pero solo descarta dos ideas falsas sobre \xE9l. La (B) descarta otra idea falsa, y la (D) trata solo de la permanencia de su obra."
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *Es una convergencia de aptitudes personales y de circunstancias infinitas* define al genio, y el resto del tramo lo desarrolla: cu\xE1ndo aparece, qu\xE9 papeles cumple, qu\xE9 deja y qu\xE9 le pasa si llega a deshoras. La opci\xF3n (A) es la m\xE1s tentadora porque tambi\xE9n habla del genio en general, pero solo descarta dos ideas falsas sobre \xE9l. La (B) descarta otra idea falsa, y la (D) trata solo de lo que le pasar\xEDa si llegara a deshoras."
     },
     "redaccion-key2-25": {
       id: "redaccion-key2-25",
@@ -2672,29 +2667,27 @@ var simulacroPaa_default = {
       numero: 1,
       grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la figura anterior, \xBFcu\xE1l es el n\xFAmero que est\xE1 representado por el punto $A$ ?",
+      enunciado: "En un sal\xF3n, por cada 5 ni\xF1as hay 8 ni\xF1os. Si hay 9 ni\xF1os m\xE1s que ni\xF1as, \xBFcu\xE1ntas ni\xF1as hay?",
       opciones: [
         {
           id: "A",
-          texto: "$\\dfrac{1}{2}$"
+          texto: "39"
         },
         {
           id: "B",
-          texto: "2.3"
+          texto: "24"
         },
         {
           id: "C",
-          texto: "$\\dfrac{5}{2}$"
+          texto: "15"
         },
         {
           id: "D",
-          texto: "$3 - \\dfrac{1}{4}$"
+          texto: "3"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-key2-1.webp",
-      descripcionFigura: "Recta num\xE9rica horizontal con marcas en los enteros de \u22123 a 3. El punto A, s\xF3lido, est\xE1 a la mitad entre las marcas 2 y 3.",
       clave: "C",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** reconocer representaciones diferentes de un mismo n\xFAmero \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** El punto A est\xE1 justo a la mitad entre las marcas 2 y 3.\nPunto medio: (2 + 3) \xF7 2 = 5 \xF7 2 = 2.5.\nComo 2.5 = 2 + 1/2 = 4/2 + 1/2, se escribe 5/2.\nLas dem\xE1s opciones son otros n\xFAmeros: 1/2 = 0.5, 2.3 y 3 \u2212 1/4 = 2.75.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Escribir cada opci\xF3n como decimal (0.5; 2.3; 2.5; 2.75) y ubicarla en la recta: solo 2.5 cae exactamente a la mitad entre 2 y 3, donde est\xE1 A.\n\n**Otro camino.** Dividir mentalmente el segmento de 2 a 3 en dos partes iguales: cada una mide 1/2, as\xED que A = 2 + 1/2 = 5/2.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $\\dfrac{1}{2}$: ley\xF3 bien que A est\xE1 a \xABmedio paso\xBB de la marca 2, pero se qued\xF3 con la fracci\xF3n sobrante y olvid\xF3 sumarle las 2 unidades enteras.\n- (B) 2.3: pens\xF3 que \xABentre 2 y 3\xBB se escribe 2.3, pegando los dos enteros como si fueran la parte entera y la decimal.\n- (D) $3 - \\dfrac{1}{4}$: rest\xF3 un cuarto a 3 en lugar de medio; esa expresi\xF3n vale 2.75, que queda m\xE1s cerca del 3 que A."
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Por cada 5 ni\xF1as hay 8 ni\xF1os: las ni\xF1as son 5 partes iguales y los ni\xF1os son 8 partes iguales.\nPaso 2. La diferencia entre ni\xF1os y ni\xF1as es 8 \u2013 5 = 3 partes, y el enunciado dice que esa diferencia es de 9 ni\xF1os. Entonces una parte vale 9 \xF7 3 = 3.\nPaso 3. Las ni\xF1as son 5 partes: 5 \xD7 3 = 15.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con grupos: cada grupo de 5 ni\xF1as y 8 ni\xF1os tiene 3 ni\xF1os m\xE1s que ni\xF1as. Para tener 9 ni\xF1os m\xE1s hacen falta 3 grupos, es decir, 3 \xD7 5 = 15 ni\xF1as y 3 \xD7 8 = 24 ni\xF1os.\n\n**Otro camino.** Probar la clave: con 15 ni\xF1as, los ni\xF1os ser\xEDan 15 \xD7 8 \xF7 5 = 24, y 24 \u2013 15 = 9, como dice el enunciado.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 39: sum\xF3 las ni\xF1as y los ni\xF1os (15 + 24) y respondi\xF3 el total del sal\xF3n en vez de las ni\xF1as.\n- (B) 24: hall\xF3 bien el valor de una parte, pero multiplic\xF3 por las 8 partes de los ni\xF1os; respondi\xF3 cu\xE1ntos ni\xF1os hay y no cu\xE1ntas ni\xF1as.\n- (D) 3: se detuvo en el valor de una parte (9 \xF7 3) sin multiplicarlo por las 5 partes de las ni\xF1as."
     },
     "matematicas-key2-2": {
       id: "matematicas-key2-2",
@@ -2702,27 +2695,27 @@ var simulacroPaa_default = {
       numero: 2,
       grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Tres socios abrieron un negocio. Ana aport\xF3 \\$4,000, Beto \\$5,000 y Carla \\$3,000. Al final del a\xF1o repartieron una ganancia de \\$24,000 en proporci\xF3n a lo aportado. \xBFCu\xE1nto recibi\xF3 Ana?",
+      enunciado: "Rosa, Mauricio y Carmen son socios de una panader\xEDa y se reparten las ganancias del mes en raz\xF3n 3 : 4 : 5, respectivamente. Si Carmen recibi\xF3 \\$350, \xBFcu\xE1nto gan\xF3 la panader\xEDa en total?",
       opciones: [
         {
           id: "A",
-          texto: "\\$10,000"
+          texto: "\\$1,050"
         },
         {
           id: "B",
-          texto: "\\$8,000"
+          texto: "\\$840"
         },
         {
           id: "C",
-          texto: "\\$6,000"
+          texto: "\\$490"
         },
         {
           id: "D",
-          texto: "\\$2,000"
+          texto: "\\$70"
         }
       ],
       clave: "B",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Primero se suma lo aportado: 4,000 + 5,000 + 3,000 = 12,000 d\xF3lares.\nAna puso 4,000 de esos 12,000, es decir 4/12 = 1/3 del total.\nSu parte de la ganancia es 4/12 de 24,000.\n24,000 \xF7 12 = 2,000 es lo que corresponde a cada parte de 1,000 d\xF3lares aportados.\n2,000 \xD7 4 = 8,000.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Razonar con el modelo de partes: la ganancia se reparte en 12 partes iguales de 2,000; Ana recibe 4 partes y 4 \xD7 2,000 = 8,000.\n\n**Otro camino.** Comprobar que las tres partes suman la ganancia: Ana 8,000, Beto 10,000 y Carla 6,000 dan 24,000.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) \\$10,000: calcul\xF3 la parte de Beto (5 de 12 partes) en vez de la de Ana; respondi\xF3 otra cantidad del problema.\n- (C) \\$6,000: calcul\xF3 la parte de Carla (3 de 12 partes), otra persona distinta de la que pide el enunciado.\n- (D) \\$2,000: dividi\xF3 la ganancia entre 12, pero se detuvo ah\xED y no multiplic\xF3 por las 4 partes que aport\xF3 Ana."
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Las partes de los tres socios est\xE1n en raz\xF3n 3 : 4 : 5, as\xED que la ganancia se reparte en 3 + 4 + 5 = 12 partes iguales.\nCarmen recibe 5 de esas partes y le tocaron 350 d\xF3lares, de modo que cada parte vale 350 \xF7 5 = 70 d\xF3lares.\nLa ganancia total es de 12 partes: 70 \xD7 12 = 840 d\xF3lares.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con fracciones: Carmen recibe 5/12 de la ganancia. Si 5/12 de la ganancia son 350 d\xF3lares, la ganancia es 350 \xD7 12/5 = 840.\n\n**Otro camino.** Comprobar la clave: con una ganancia de 840 d\xF3lares cada parte vale 840 \xF7 12 = 70, y Carmen recibe 5 \xD7 70 = 350, como dice el enunciado.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) \\$1,050: tom\xF3 los 350 d\xF3lares como las 4 partes de Mauricio en vez de las 5 de Carmen (350 \xF7 4 y luego por 12); respondi\xF3 con la persona equivocada.\n- (C) \\$490: al sumar las partes dej\xF3 fuera la de Carmen (3 + 4 = 7) y multiplic\xF3 70 \xD7 7.\n- (D) \\$70: calcul\xF3 lo que vale una sola parte, 350 \xF7 5, y se detuvo ah\xED sin multiplicar por las 12 partes."
     },
     "matematicas-key2-3": {
       id: "matematicas-key2-3",
@@ -2730,689 +2723,7 @@ var simulacroPaa_default = {
       numero: 3,
       grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En una f\xE1brica de dulces, una m\xE1quina pega una etiqueta roja a cada cuarto frasco que pasa por la cinta transportadora. Otra m\xE1quina pega una etiqueta azul a cada quinto frasco de la misma cinta. \xBFQu\xE9 n\xFAmero de frasco ser\xE1 el segundo que reciba las dos etiquetas?",
-      opciones: [
-        {
-          id: "A",
-          texto: "9"
-        },
-        {
-          id: "B",
-          texto: "20"
-        },
-        {
-          id: "C",
-          texto: "40"
-        },
-        {
-          id: "D",
-          texto: "60"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Las dos m\xE1quinas coinciden en los frascos que son m\xFAltiplos de 4 y de 5 a la vez.\nComo 4 y 5 no tienen factores comunes, el primer frasco con ambas etiquetas es 4 \xD7 5 = 20.\nEl siguiente m\xFAltiplo com\xFAn se obtiene sumando otros 20: 20 \xD7 2 = 40.\nEl segundo frasco con las dos etiquetas es el 40.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Hacer una lista: m\xFAltiplos de 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40; m\xFAltiplos de 5: 5, 10, 15, 20, 25, 30, 35, 40. Coinciden en 20 y en 40; el segundo es 40.\n\n**Otro camino.** Reconocer un patr\xF3n: las coincidencias se repiten cada 20 frascos, as\xED que son 20, 40, 60\u2026\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 9: sum\xF3 4 + 5 en lugar de buscar el primer n\xFAmero que sea m\xFAltiplo de ambos; confundi\xF3 la operaci\xF3n.\n- (B) 20: encontr\xF3 el primer frasco que recibe las dos etiquetas, pero la pregunta pide el segundo y se detuvo antes.\n- (D) 60: cont\xF3 un m\xFAltiplo de m\xE1s; lleg\xF3 al tercer frasco con las dos etiquetas en vez del segundo."
-    },
-    "matematicas-key2-4": {
-      id: "matematicas-key2-4",
-      parte: "matematicas",
-      numero: 4,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "Si $p$ es un n\xFAmero primo, $p > 3$, \xBFcu\xE1ntos factores positivos tiene $9p$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "6"
-        },
-        {
-          id: "B",
-          texto: "7"
-        },
-        {
-          id: "C",
-          texto: "8"
-        },
-        {
-          id: "D",
-          texto: "9"
-        }
-      ],
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Se puede probar con un primo mayor que 3, por ejemplo p = 5: 9p = 45.\nLos factores positivos de 45 son 1, 3, 5, 9, 15 y 45: son 6.\nTambi\xE9n se puede factorizar: 9p = 3 \xD7 3 \xD7 p. Los factores son 1, 3, 9, p, 3p y 9p, que otra vez son 6.\nCon cualquier primo p > 3 el conteo es el mismo.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar con otro primo, p = 7: 9p = 63 y sus factores son 1, 3, 7, 9, 21 y 63. Vuelve a dar 6.\n\n**Otro camino.** Contar con los exponentes: 9p = 3\xB2 \xD7 p\xB9 y el n\xFAmero de factores es (2 + 1)(1 + 1) = 3 \xD7 2 = 6.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 7: list\xF3 bien los seis factores pero cont\xF3 uno de m\xE1s, por ejemplo agregando un factor que no existe.\n- (C) 8: trat\xF3 3 \xD7 3 como si fueran dos primos distintos y multiplic\xF3 2 \xD7 2 \xD7 2, sin darse cuenta de que el 3 se repite.\n- (D) 9: tom\xF3 los tres factores de 9 (1, 3 y 9) y los multiplic\xF3 por 3 sin combinarlos de verdad con p, qued\xE1ndose a medio camino."
-    },
-    "matematicas-key2-5": {
-      id: "matematicas-key2-5",
-      parte: "matematicas",
-      numero: 5,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "En la multiplicaci\xF3n anterior $p$ y $q$ representan d\xEDgitos diferentes a 0. \xBFCu\xE1l es el valor de $q$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "2"
-        },
-        {
-          id: "B",
-          texto: "3"
-        },
-        {
-          id: "C",
-          texto: "6"
-        },
-        {
-          id: "D",
-          texto: "9"
-        }
-      ],
-      figura: "/simulacro/figuras/matematicas-key2-5.webp",
-      descripcionFigura: "Multiplicaci\xF3n escrita en columna: arriba el n\xFAmero de dos d\xEDgitos pp; debajo, \xAB\xD7 p\xBB; bajo la raya, el resultado de tres d\xEDgitos q 9 p.",
-      clave: "B",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** aplicar los conceptos de contar, agrupar, notaci\xF3n cient\xEDfica y valor posicional \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** En pp \xD7 p = q9p, el producto termina en p. Eso solo pasa si p es 1, 5 o 6 (p \xD7 p termina en p).\nSi p = 1: 11 \xD7 1 = 11, que no tiene tres cifras. No sirve.\nSi p = 5: 55 \xD7 5 = 275, y el producto deber\xEDa terminar en 5 pero tiene 7 en el centro y no 9. No sirve.\nSi p = 6: 66 \xD7 6 = 396, que tiene la forma q9p con q = 3 y p = 6. Sirve.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Probar las opciones de q: con q = 3 hay que encontrar p tal que pp \xD7 p = 39p; 66 \xD7 6 = 396 lo cumple. Con q = 2 o q = 6 o q = 9 ning\xFAn pp \xD7 p da 29p, 69p ni 99p.\n\n**Otro camino.** Trabajar hacia atr\xE1s desde el 9 central: el producto est\xE1 entre 300 y 400, as\xED que pp \xD7 p \u2248 396; p es 6 porque 66 \xD7 6 = 396.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: prob\xF3 p = 5, vio 275 y tom\xF3 el 2 inicial sin comprobar que el producto no tiene la forma q9p; se qued\xF3 con un intento parcial.\n- (C) 6: respondi\xF3 el valor de p (d\xEDgito de las unidades) en lugar del valor de q que pide la pregunta.\n- (D) 9: copi\xF3 el d\xEDgito que ya est\xE1 escrito en el producto sin resolver la multiplicaci\xF3n."
-    },
-    "matematicas-key2-6": {
-      id: "matematicas-key2-6",
-      parte: "matematicas",
-      numero: 6,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "Si $360 = 2^3 \\times 3^2 \\times 5$, \xBFcu\xE1l de los siguientes es un m\xFAltiplo de 360 ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "$2^2 \\times 3^3 \\times 5^2$"
-        },
-        {
-          id: "B",
-          texto: "$2^4 \\times 3 \\times 5^2$"
-        },
-        {
-          id: "C",
-          texto: "$2^4 \\times 3^2 \\times 5$"
-        },
-        {
-          id: "D",
-          texto: "$2 \\times 3 \\times 5$"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Un n\xFAmero es m\xFAltiplo de 360 = 2\xB3 \xD7 3\xB2 \xD7 5 solo si contiene cada primo con exponente igual o mayor.\nSe necesita: 2 al menos a la 3, 3 al menos a la 2 y 5 al menos a la 1.\nOpci\xF3n A: 2\xB2 tiene exponente 2 < 3. No sirve.\nOpci\xF3n B: 3 tiene exponente 1 < 2. No sirve.\nOpci\xF3n C: 2\u2074 (4 \u2265 3), 3\xB2 (2 \u2265 2), 5 (1 \u2265 1). Sirve: es 2 \xD7 360 = 720.\nOpci\xF3n D: es 30, un divisor de 360 y no un m\xFAltiplo.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Calcular el cociente: 2\u2074 \xD7 3\xB2 \xD7 5 = 720 y 720 \xF7 360 = 2, exacto. Con las otras: 2\xB2 \xD7 3\xB3 \xD7 5\xB2 = 2,700 y 2,700 \xF7 360 = 7.5; 2\u2074 \xD7 3 \xD7 5\xB2 = 1,200 y 1,200 \xF7 360 no es entero.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $2^2 \\times 3^3 \\times 5^2$: revis\xF3 3 y 5 pero dej\xF3 el 2 con exponente 2, menor que el 3 que se pide.\n- (B) $2^4 \\times 3 \\times 5^2$: puso el 2 y el 5 con exponentes grandes, pero el 3 queda con exponente 1, menor que el 2 requerido.\n- (D) $2 \\times 3 \\times 5$: confundi\xF3 m\xFAltiplo con divisor; escogi\xF3 el producto de los primos distintos, que es mucho menor que 360."
-    },
-    "matematicas-key2-7": {
-      id: "matematicas-key2-7",
-      parte: "matematicas",
-      numero: 7,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "Una bicicleta tiene un 40% de descuento sobre su precio original. Adem\xE1s, quien paga en efectivo recibe un 50% de descuento adicional sobre el precio ya rebajado. \xBFCu\xE1l es el porcentaje de descuento real, sobre el precio original, que recibe quien paga en efectivo?",
-      opciones: [
-        {
-          id: "A",
-          texto: "20"
-        },
-        {
-          id: "B",
-          texto: "30"
-        },
-        {
-          id: "C",
-          texto: "60"
-        },
-        {
-          id: "D",
-          texto: "70"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Se toma el precio original como 100.\nCon el 40% de descuento queda 100 \u2212 40 = 60.\nEl descuento adicional es 50% del precio rebajado: 60 \xF7 2 = 30.\nEl precio final es 60 \u2212 30 = 30.\nEl descuento real sobre el precio original es 100 \u2212 30 = 70, es decir 70%.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Multiplicar lo que se paga: 60% del precio, luego la mitad: 0.60 \xD7 0.50 = 0.30. Se paga 30% y se ahorra 70%.\n\n**Otro camino.** Probar con un precio concreto, por ejemplo 200: rebaja de 80 deja 120; la mitad deja 60; ahorr\xF3 140 de 200 = 70%.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 20: multiplic\xF3 los porcentajes 40 \xD7 50 \xF7 100 como si el descuento fuera el producto de ambos.\n- (B) 30: calcul\xF3 bien el precio final pero lo dio como si fuera el descuento, sin restarlo de 100.\n- (C) 60: se detuvo despu\xE9s del primer paso (precio tras el 40%) y no aplic\xF3 el descuento adicional."
-    },
-    "matematicas-key2-8": {
-      id: "matematicas-key2-8",
-      parte: "matematicas",
-      numero: 8,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "Marta compr\xF3 7 litros de pintura y us\xF3 $\\dfrac{5}{6}$ de esa cantidad. \xBFCu\xE1ntos litros de pintura le sobraron?",
-      opciones: [
-        {
-          id: "A",
-          texto: "$\\dfrac{1}{6}$"
-        },
-        {
-          id: "B",
-          texto: "$1\\dfrac{1}{6}$"
-        },
-        {
-          id: "C",
-          texto: "$5\\dfrac{5}{6}$"
-        },
-        {
-          id: "D",
-          texto: "$6\\dfrac{1}{6}$"
-        }
-      ],
-      clave: "B",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Marta us\xF3 5/6 de la pintura, as\xED que le sobra 1 \u2212 5/6 = 1/6 de los 7 litros.\n1/6 de 7 = 7 \xF7 6 = 7/6.\nComo 7/6 = 6/6 + 1/6, queda 1 + 1/6 litros.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Calcular cu\xE1nto us\xF3 y restar: 5/6 de 7 = 35/6 = 5 5/6 litros; 7 \u2212 5 5/6 = 1 1/6.\n\n**Otro camino.** Dibujar una barra de 7 litros dividida en sextos: cada litro tiene 6 sextos, hay 42 sextos en total; us\xF3 35 y sobran 7 sextos = 1 1/6.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $\\dfrac{1}{6}$: hall\xF3 la fracci\xF3n que sobra, pero no la aplic\xF3 a los 7 litros y se detuvo en ese paso.\n- (C) $5\\dfrac{5}{6}$: calcul\xF3 5/6 de 7, que es lo que Marta us\xF3, y no lo que le sobr\xF3.\n- (D) $6\\dfrac{1}{6}$: rest\xF3 7 \u2212 5/6 como si la fracci\xF3n fueran litros, en lugar de tomar la fracci\xF3n de los 7 litros."
-    },
-    "matematicas-key2-9": {
-      id: "matematicas-key2-9",
-      parte: "matematicas",
-      numero: 9,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "El valor de \u20133 \u2013 2(4 + 1)(2 \u2013 5) es",
-      opciones: [
-        {
-          id: "A",
-          texto: "\u201333"
-        },
-        {
-          id: "B",
-          texto: "\u201313"
-        },
-        {
-          id: "C",
-          texto: "27"
-        },
-        {
-          id: "D",
-          texto: "75"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Primero los par\xE9ntesis: 4 + 1 = 5 y 2 \u2013 5 = \u20133.\nLa expresi\xF3n queda \u20133 \u2013 2(5)(\u20133).\nLa multiplicaci\xF3n va antes de la resta: 2 \xD7 5 = 10 y 10 \xD7 (\u20133) = \u201330.\nAhora \u20133 \u2013 (\u201330) = \u20133 + 30 = 27.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Ir paso a paso con los signos: el producto 2(5)(\u20133) es negativo, y restar un negativo equivale a sumar su valor: \u20133 + 30.\n\n**Otro camino.** Comprobar con una estimaci\xF3n: el t\xE9rmino que se resta es \u201330, as\xED que el resultado debe ser 30 menos 3, o sea positivo y cercano a 30.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) \u201333: trat\xF3 (2 \u2013 5) como 3 y rest\xF3 30 del \u20133, perdiendo el signo negativo que hace que se sume.\n- (B) \u201313: hizo \u20133 \u2013 2 \xD7 5 y se detuvo, sin multiplicar por el valor del \xFAltimo par\xE9ntesis.\n- (D) 75: rest\xF3 primero (\u20133 \u2013 2 = \u20135) y luego multiplic\xF3, cuando el producto debe resolverse antes de la resta."
-    },
-    "matematicas-key2-10": {
-      id: "matematicas-key2-10",
-      parte: "matematicas",
-      numero: 10,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l es la simplificaci\xF3n de la expresi\xF3n $\\sqrt{20} + \\sqrt{45} - \\sqrt{5}$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "$2\\sqrt{15}$"
-        },
-        {
-          id: "B",
-          texto: "$4\\sqrt{5}$"
-        },
-        {
-          id: "C",
-          texto: "$5\\sqrt{5}$"
-        },
-        {
-          id: "D",
-          texto: "$6\\sqrt{5}$"
-        }
-      ],
-      clave: "B",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica (con conexi\xF3n a \xC1lgebra) \xB7 **Tema:** Exponentes racionales y radicales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Se extrae del radical el cuadrado perfecto de cada t\xE9rmino.\n\u221A20 = \u221A(4 \xD7 5) = 2\u221A5.\n\u221A45 = \u221A(9 \xD7 5) = 3\u221A5.\nLa expresi\xF3n queda 2\u221A5 + 3\u221A5 \u2013 \u221A5.\nComo los tres tienen el mismo radical, se suman los coeficientes: 2 + 3 \u2013 1 = 4.\nResultado: 4\u221A5.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Estimar con valores: \u221A20 \u2248 4.5, \u221A45 \u2248 6.7 y \u221A5 \u2248 2.2; 4.5 + 6.7 \u2013 2.2 \u2248 9. Entre las opciones, 4\u221A5 \u2248 8.9 es la que se acerca; 2\u221A15 \u2248 7.7 y 5\u221A5 \u2248 11.2 no.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $2\\sqrt{15}$: junt\xF3 todo bajo un solo radical, \u221A(20 + 45 \u2013 5) = \u221A60, como si la ra\xEDz de una suma fuera la suma de ra\xEDces.\n- (C) $5\\sqrt{5}$: sum\xF3 2\u221A5 + 3\u221A5 y olvid\xF3 restar el \xFAltimo \u221A5.\n- (D) $6\\sqrt{5}$: tom\xF3 el \xFAltimo \u221A5 con signo positivo en lugar de restarlo."
-    },
-    "matematicas-key2-11": {
-      id: "matematicas-key2-11",
-      parte: "matematicas",
-      numero: 11,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "Al simplificar la expresi\xF3n $\\dfrac{3^2 + 2^0}{4^2 - 2}$ se obtiene",
-      opciones: [
-        {
-          id: "A",
-          texto: "$\\dfrac{1}{2}$"
-        },
-        {
-          id: "B",
-          texto: "$\\dfrac{4}{7}$"
-        },
-        {
-          id: "C",
-          texto: "$\\dfrac{9}{14}$"
-        },
-        {
-          id: "D",
-          texto: "$\\dfrac{5}{7}$"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** simplificar expresiones con exponentes enteros \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Se calcula cada potencia: 3\xB2 = 9, 2\u2070 = 1 (todo n\xFAmero distinto de cero elevado a 0 vale 1) y 4\xB2 = 16.\nNumerador: 9 + 1 = 10.\nDenominador: 16 \u2013 2 = 14.\nLa fracci\xF3n es 10/14.\nSe simplifica dividiendo entre 2: 5/7.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Simplificar al final con el m\xE1ximo com\xFAn divisor: 10 y 14 comparten solo el factor 2, as\xED que 10/14 = 5/7 y ya no se puede reducir m\xE1s.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $\\dfrac{1}{2}$: tom\xF3 3\xB2 como 3 \xD7 2 = 6, de modo que el numerador qued\xF3 6 + 1 = 7 y la fracci\xF3n 7/14.\n- (B) $\\dfrac{4}{7}$: calcul\xF3 3\xB2 como 6 y adem\xE1s tom\xF3 2\u2070 como 2, con lo que el numerador fue 8 y la fracci\xF3n 8/14.\n- (C) $\\dfrac{9}{14}$: pens\xF3 que 2\u2070 = 0 y el numerador qued\xF3 solo en 9."
-    },
-    "matematicas-key2-12": {
-      id: "matematicas-key2-12",
-      parte: "matematicas",
-      numero: 12,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "En una escuela, 40% de los estudiantes participa en el taller de m\xFAsica, 35% en el de teatro y 20% en ambos talleres. Si se selecciona al azar a uno de los estudiantes, \xBFcu\xE1l es la probabilidad de que NO participe en m\xFAsica ni en teatro?",
-      opciones: [
-        {
-          id: "A",
-          texto: "0.05"
-        },
-        {
-          id: "B",
-          texto: "0.25"
-        },
-        {
-          id: "C",
-          texto: "0.45"
-        },
-        {
-          id: "D",
-          texto: "0.55"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Probabilidad de un evento \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Los estudiantes que participan en m\xFAsica o en teatro (o en ambos) son la uni\xF3n de los dos grupos. Al sumar 40% + 35% se cuenta dos veces a quienes participan en ambos talleres, por eso se resta ese 20%:\n40% + 35% \u2013 20% = 55%.\nPaso 2. Los que NO participan en ninguno de los dos son el resto del total:\n100% \u2013 55% = 45%.\nPaso 3. Como probabilidad, 45% = 0.45.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con un diagrama de Venn de dos c\xEDrculos que se cruzan: en la intersecci\xF3n van 20%; solo m\xFAsica son 40% \u2013 20% = 20%; solo teatro son 35% \u2013 20% = 15%. Dentro de los c\xEDrculos hay 20% + 20% + 15% = 55%, y fuera quedan 100% \u2013 55% = 45%, es decir, 0.45.\n\n**Otro camino.** Imaginando 100 estudiantes: 20 participan en ambos talleres, 20 solo en m\xFAsica y 15 solo en teatro. Son 55 los que participan en alguno, as\xED que 45 no participan en ninguno y la probabilidad es 45/100 = 0.45.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 0.05: sum\xF3 los tres porcentajes (40% + 35% + 20% = 95%) como si el 20% fuera un grupo aparte, y le quit\xF3 ese total al 100%.\n- (B) 0.25: rest\xF3 de 100% solo el 40% y el 35% (75%) y olvid\xF3 que los que participan en ambos talleres est\xE1n contados dos veces; no quit\xF3 la intersecci\xF3n.\n- (D) 0.55: calcul\xF3 bien cu\xE1ntos participan en m\xFAsica, en teatro o en ambos (55%), pero esa es la probabilidad contraria; se detuvo antes de restarla de 100%."
-    },
-    "matematicas-key2-13": {
-      id: "matematicas-key2-13",
-      parte: "matematicas",
-      numero: 13,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "En una cooperativa de panader\xEDa, cuatro socios descubrieron que pod\xEDan formarse en fila para recibir su pago de 24 formas diferentes. \xBFDe cu\xE1ntas formas diferentes, en total, se podr\xEDan formar 5 socios, uno detr\xE1s del otro?",
-      opciones: [
-        {
-          id: "A",
-          texto: "20"
-        },
-        {
-          id: "B",
-          texto: "120"
-        },
-        {
-          id: "C",
-          texto: "125"
-        },
-        {
-          id: "D",
-          texto: "144"
-        }
-      ],
-      clave: "B",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** T\xE9cnicas de conteo: combinaciones y permutaciones \xB7 **Capacidad que se mide:** aplicar los conceptos de contar, agrupar, notaci\xF3n cient\xEDfica y valor posicional \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Dato: con 4 socios hay 24 formas de ponerse en fila.\nPaso 2. Al agregar un quinto socio, este puede quedar en cualquiera de las 5 posiciones de la fila, y en cada caso los otros 4 se ordenan de las 24 formas conocidas. Entonces las formas se multiplican por 5:\n5 \xD7 24 = 120.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con el patr\xF3n: con 3 socios son 6 formas y con 4 socios son 24 = 4 \xD7 6; cada vez que se agrega uno, se multiplica por el nuevo n\xFAmero de socios. Con 5 socios: 24 \xD7 5 = 120.\n\n**Otro camino.** Armando la fila lugar por lugar: el primer lugar lo puede ocupar cualquiera de los 5 socios, el segundo cualquiera de los 4 que quedan, y as\xED: 5 \xD7 4 \xD7 3 \xD7 2 \xD7 1 = 120.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 20: multiplic\xF3 los n\xFAmeros de socios (5 \xD7 4) y dej\xF3 de lado las 24 formas que ya conoc\xEDa.\n- (C) 125: multiplic\xF3 el 5 por s\xED mismo tres veces (5 \xD7 5 \xD7 5) en lugar de usar las 24 formas que ya conoc\xEDa.\n- (D) 144: cont\xF3 una posici\xF3n de m\xE1s y multiplic\xF3 24 por 6, como si hubiera 6 lugares donde poner al nuevo socio."
-    },
-    "matematicas-key2-14": {
-      id: "matematicas-key2-14",
-      parte: "matematicas",
-      numero: 14,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l es el promedio de los factores primos de 78 ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "2"
-        },
-        {
-          id: "B",
-          texto: "3"
-        },
-        {
-          id: "C",
-          texto: "6"
-        },
-        {
-          id: "D",
-          texto: "18"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se descompone 78 en factores primos:\n78 \xF7 2 = 39\n39 \xF7 3 = 13\nY 13 ya es primo, as\xED que 78 = 2 \xB7 3 \xB7 13.\nPaso 2. El promedio es la suma de los factores dividida entre cu\xE1ntos son:\n(2 + 3 + 13) \xF7 3 = 18 \xF7 3 = 6.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Probando que cada factor sea primo: 2, 3 y 13 solo se dividen entre 1 y entre s\xED mismos, y su producto 2 \xD7 3 \xD7 13 = 78 confirma que no falta ninguno. Luego se promedian como en el paso 2.\n\n**Otro camino.** Estimando: el promedio de tres n\xFAmeros queda entre el menor (2) y el mayor (13). Eso descarta 18; entre 2, 3 y 6 hay que calcular, porque 2 y 3 son factores y no promedios.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: tom\xF3 el menor de los factores primos en lugar de calcular el promedio.\n- (B) 3: tom\xF3 el factor que queda en medio de la lista (2, 3, 13), es decir, la mediana, sin sumar ni dividir.\n- (D) 18: sum\xF3 los factores (2 + 3 + 13 = 18) y se olvid\xF3 de dividir entre 3."
-    },
-    "matematicas-key2-15": {
-      id: "matematicas-key2-15",
-      parte: "matematicas",
-      numero: 15,
-      grupo: "matematicas-key2-g1",
-      tipo: "opcion",
-      enunciado: "La gr\xE1fica anterior representa la cantidad de bolas de cada color que hay en una bolsa. Si se saca una bola al azar, \xBFcu\xE1l es la probabilidad de que esta sea azul?",
-      opciones: [
-        {
-          id: "A",
-          texto: "0.2"
-        },
-        {
-          id: "B",
-          texto: "0.3"
-        },
-        {
-          id: "C",
-          texto: "0.4"
-        },
-        {
-          id: "D",
-          texto: "0.8"
-        }
-      ],
-      figura: "/simulacro/figuras/matematicas-key2-15.webp",
-      descripcionFigura: "Diagrama de puntos con una cruz por cada bola, sobre una recta con cuatro colores: azul, 4 cruces; verde, 6; rojo, 3; amarillo, 7.",
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Interpretaci\xF3n de tablas, gr\xE1ficas y figuras \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Cada marca \xD7 es una bola. Se cuentan las de cada color: azul 4, verde 6, rojo 3 y amarillo 7.\nPaso 2. El total de bolas en la bolsa es:\n4 + 6 + 3 + 7 = 20.\nPaso 3. La probabilidad es los casos favorables entre los casos posibles:\n4/20 = 1/5 = 0.2.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Con una tabla de conteo: azul 4, verde 6, rojo 3, amarillo 7. La fila de azul representa 4 de 20, y como 20 se divide en 5 grupos de 4, la fracci\xF3n es 1/5 = 0.2.\n\n**Otro camino.** Pensando en porcentaje: 4 de 20 bolas es 4 \xD7 5 = 20 de cada 100, es decir, 20% = 0.2.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 0.3: ley\xF3 la columna de al lado (verde, con 6 bolas) en vez de la azul y dividi\xF3 6/20.\n- (C) 0.4: tom\xF3 como total solo las bolas de las dos primeras columnas (4 + 6 = 10) y dividi\xF3 4/10, en lugar de contar todas las bolas.\n- (D) 0.8: calcul\xF3 la probabilidad de que la bola NO sea azul (16/20); respondi\xF3 por el evento contrario."
-    },
-    "matematicas-key2-16": {
-      id: "matematicas-key2-16",
-      parte: "matematicas",
-      numero: 16,
-      grupo: "matematicas-key2-g2",
-      tipo: "opcion",
-      enunciado: "En la gr\xE1fica anterior, \xBFcu\xE1l es la moda de la cantidad de libros le\xEDdos durante las vacaciones?",
-      opciones: [
-        {
-          id: "A",
-          texto: "0"
-        },
-        {
-          id: "B",
-          texto: "1"
-        },
-        {
-          id: "C",
-          texto: "4"
-        },
-        {
-          id: "D",
-          texto: "5"
-        }
-      ],
-      clave: "B",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. La moda es el dato que m\xE1s se repite. En la gr\xE1fica, la altura de cada barra dice cu\xE1ntos estudiantes leyeron esa cantidad de libros.\nPaso 2. La barra m\xE1s alta es la de 1 libro le\xEDdo, con 5 estudiantes; las dem\xE1s son 2, 4, 1, 0 y 3.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con una lista de los datos: 1 se repite 5 veces, 2 se repite 2 veces, 3 se repite 4 veces, 4 una vez, 5 ninguna y 6 tres veces. El dato con m\xE1s repeticiones es 1.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 0: eligi\xF3 un valor que no tiene barra (nadie ley\xF3 0 libros en la gr\xE1fica) pensando en la menor frecuencia; la moda es la mayor.\n- (C) 4: ley\xF3 la altura de la barra de 3 libros (4 estudiantes) y la tom\xF3 como el dato; confundi\xF3 la frecuencia con el valor.\n- (D) 5: dio la altura de la barra m\xE1s alta, que es cu\xE1ntos estudiantes son, en vez de la cantidad de libros a la que corresponde esa barra."
-    },
-    "matematicas-key2-17": {
-      id: "matematicas-key2-17",
-      parte: "matematicas",
-      numero: 17,
-      grupo: "matematicas-key2-g2",
-      tipo: "opcion",
-      enunciado: "En la gr\xE1fica anterior, \xBFcu\xE1l es la mediana de la cantidad de libros le\xEDdos durante las vacaciones?",
-      opciones: [
-        {
-          id: "A",
-          texto: "1"
-        },
-        {
-          id: "B",
-          texto: "2.5"
-        },
-        {
-          id: "C",
-          texto: "3"
-        },
-        {
-          id: "D",
-          texto: "3.5"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Se suman las alturas de las barras para saber cu\xE1ntos datos hay: 5 + 2 + 4 + 1 + 0 + 3 = 15 estudiantes.\nPaso 2. Con 15 datos ordenados, la mediana es el dato del medio, el 8.\xBA (7 quedan a cada lado).\nPaso 3. Se acumulan las frecuencias: con 1 libro hay 5 datos (del 1.\xBA al 5.\xBA); con 2 libros, 5 + 2 = 7 datos (6.\xBA y 7.\xBA); con 3 libros, 7 + 4 = 11 datos (del 8.\xBA al 11.\xBA). El 8.\xBA dato es 3.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Escribiendo la lista ordenada: 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 4, 6, 6, 6. Tiene 15 datos y el que est\xE1 en la posici\xF3n 8 es 3.\n\n**Otro camino.** Tachando de los dos extremos: se quita un dato de cada lado, de a uno, hasta que queda uno solo. Al quitar 7 datos de cada lado, el que sobra es el primer 3 de la lista, es decir, 3.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 1: tom\xF3 el dato de la barra m\xE1s alta (la moda) y no la mediana.\n- (B) 2.5: promedi\xF3 2 y 3 como si la mediana estuviera entre ellos, sin ver que los datos son 15 y el del medio es el 8.\xBA.\n- (D) 3.5: promedi\xF3 el menor y el mayor valor del eje (1 y 6), o sea el centro del eje, sin tomar en cuenta cu\xE1ntos estudiantes hay en cada barra."
-    },
-    "matematicas-key2-18": {
-      id: "matematicas-key2-18",
-      parte: "matematicas",
-      numero: 18,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Una empresa de transporte quiere saber la proporci\xF3n de las familias de cierto barrio que usan el autob\xFAs para ir al trabajo. Para ello, selecciona al azar 150 familias del barrio y les pregunta. \xBFCu\xE1l es la poblaci\xF3n del estudio?",
-      opciones: [
-        {
-          id: "A",
-          texto: "Las familias del pa\xEDs"
-        },
-        {
-          id: "B",
-          texto: "Las familias del barrio"
-        },
-        {
-          id: "C",
-          texto: "Las 150 familias seleccionadas"
-        },
-        {
-          id: "D",
-          texto: "Las familias del barrio que usan el autob\xFAs"
-        }
-      ],
-      clave: "B",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Poblaci\xF3n y muestra \xB7 **Capacidad que se mide:** identificar la poblaci\xF3n y la muestra en un problema estad\xEDstico \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. La poblaci\xF3n del estudio es el conjunto completo sobre el que se quiere saber algo. La empresa quiere la proporci\xF3n de las familias del barrio que usan el autob\xFAs, as\xED que la poblaci\xF3n son todas las familias del barrio.\nPaso 2. Las 150 familias que se escogen al azar son solo una muestra de esa poblaci\xF3n, y las familias que usan el autob\xFAs son la caracter\xEDstica que se mide, no el conjunto completo.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Probando cada opci\xF3n con la pregunta \xAB\xBFa qui\xE9nes se quiere generalizar el resultado?\xBB. El resultado vale para las familias del barrio completo, no para todo el pa\xEDs ni solo para las 150 que respondieron.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) Las familias del pa\xEDs: tom\xF3 un grupo m\xE1s grande de lo que estudia la empresa; el estudio es de un solo barrio.\n- (C) Las 150 familias seleccionadas: confundi\xF3 la poblaci\xF3n con la muestra; esas 150 familias solo sirven para estimar lo que pasa en todo el barrio.\n- (D) Las familias del barrio que usan el autob\xFAs: tom\xF3 como poblaci\xF3n a las familias que tienen la caracter\xEDstica que se mide; la proporci\xF3n se calcula sobre todas las familias del barrio, no solo sobre ellas."
-    },
-    "matematicas-key2-19": {
-      id: "matematicas-key2-19",
-      parte: "matematicas",
-      numero: 19,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "En un examen de Ciencias, la media aritm\xE9tica de los puntos fue 62 con una desviaci\xF3n est\xE1ndar de 4. Si la puntuaci\xF3n de una estudiante est\xE1 a 3 desviaciones est\xE1ndar sobre la media aritm\xE9tica, \xBFqu\xE9 puntuaci\xF3n obtuvo esta estudiante?",
-      opciones: [
-        {
-          id: "A",
-          texto: "74"
-        },
-        {
-          id: "B",
-          texto: "65"
-        },
-        {
-          id: "C",
-          texto: "62"
-        },
-        {
-          id: "D",
-          texto: "50"
-        }
-      ],
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de dispersi\xF3n \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Una desviaci\xF3n est\xE1ndar vale 4 puntos, as\xED que 3 desviaciones est\xE1ndar son:\n3 \xD7 4 = 12.\nPaso 2. Como la puntuaci\xF3n est\xE1 sobre la media, se suma ese valor a la media:\n62 + 12 = 74.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Con una recta num\xE9rica centrada en la media: 62, y cada salto de 4 puntos hacia la derecha es una desviaci\xF3n est\xE1ndar. Tres saltos: 66, 70, 74.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 65: sum\xF3 el 3 a la media (62 + 3) en vez de multiplicar 3 por la desviaci\xF3n est\xE1ndar, y se detuvo.\n- (C) 62: respondi\xF3 con la media aritm\xE9tica, que es un dato del enunciado, sin usar las desviaciones.\n- (D) 50: rest\xF3 las 3 desviaciones est\xE1ndar de la media (62 \u2013 12); la puntuaci\xF3n est\xE1 sobre la media, no debajo."
-    },
-    "matematicas-key2-20": {
-      id: "matematicas-key2-20",
-      parte: "matematicas",
-      numero: 20,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "En la figura anterior se muestra un diagrama de tallo y hoja de las puntuaciones de un examen de un m\xE1ximo de 40 puntos para optar por una beca. \xBFCu\xE1ntos estudiantes tienen la oportunidad de recibirla si se requiere obtener al menos un 60% del examen?",
-      opciones: [
-        {
-          id: "A",
-          texto: "3"
-        },
-        {
-          id: "B",
-          texto: "7"
-        },
-        {
-          id: "C",
-          texto: "8"
-        },
-        {
-          id: "D",
-          texto: "11"
-        }
-      ],
-      figura: "/simulacro/figuras/matematicas-key2-20.webp",
-      descripcionFigura: "Diagrama de tallo y hoja. Tallo 0: sin hojas. Tallo 1: 1, 2, 2, 4, 5, 8. Tallo 2: 0, 1, 2, 3, 5, 6, 8, 9. Tallo 3: 1, 5, 8. Tallo 4: sin hojas.",
-      clave: "B",
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Interpretaci\xF3n de tablas, gr\xE1ficas y figuras \xB7 **Capacidad que se mide:** leer e interpretar tablas y gr\xE1ficas de datos \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Se calcula la puntuaci\xF3n m\xEDnima: 60% de 40 es\n40 \xD7 6/10 = 24 puntos.\nPaso 2. Se buscan las hojas que corresponden a 24 o m\xE1s. En la fila del tallo 2 las puntuaciones son 20, 21, 22, 23, 25, 26, 28 y 29: las que llegan a 24 son 25, 26, 28 y 29, o sea 4. En la fila del tallo 3 hay 3 puntuaciones (31, 35 y 38) y todas pasan de 24.\nPaso 3. Total: 4 + 3 = 7 estudiantes.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Escribiendo la lista de las puntuaciones desde la mayor: 38, 35, 31, 29, 28, 26, 25 y la siguiente es 23, que ya no llega a 24. Son 7.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 3: cont\xF3 solo los estudiantes de la fila 3 (31, 35 y 38) y no revis\xF3 la fila 2, donde tambi\xE9n hay puntuaciones desde 24.\n- (C) 8: cont\xF3 los 8 estudiantes de la fila del tallo 2 completa, sin separar los que no llegan a 24, y no tom\xF3 en cuenta la fila 3.\n- (D) 11: sum\xF3 las dos filas completas (8 + 3) sin aplicar el corte de 24 puntos; cont\xF3 estudiantes que no llegan al 60%."
-    },
-    "matematicas-key2-21": {
-      id: "matematicas-key2-21",
-      parte: "matematicas",
-      numero: 21,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de las siguientes opciones es una soluci\xF3n de la ecuaci\xF3n $4x^2 + 12 = 156$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "6"
-        },
-        {
-          id: "B",
-          texto: "12"
-        },
-        {
-          id: "C",
-          texto: "18"
-        },
-        {
-          id: "D",
-          texto: "36"
-        }
-      ],
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones cuadr\xE1ticas, racionales y con radicales \xB7 **Capacidad que se mide:** resolver ecuaciones cuadr\xE1ticas, con radicales, y con valor absoluto \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Se despeja la parte con $x$. Primero se resta 12 en los dos lados: $4x^2 = 156 - 12 = 144$. Luego se divide entre 4: $x^2 = 144 \\div 4 = 36$. Ahora se busca un n\xFAmero cuyo cuadrado sea 36: $\\sqrt{36} = 6$. Por consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar las opciones: con $x = 6$ se tiene $4 \\cdot 36 + 12 = 144 + 12 = 156$, que es lo que pide la ecuaci\xF3n. Con $x = 12$ ya se obtiene $4 \\cdot 144 + 12$, que es much\xEDsimo mayor que 156.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 12: Obtuvo 144 y sac\xF3 la ra\xEDz cuadrada enseguida ($\\sqrt{144} = 12$), pero olvid\xF3 dividir entre 4 antes de sacar la ra\xEDz.\n- (C) 18: Lleg\xF3 a 36 y, en lugar de sacar la ra\xEDz cuadrada, lo dividi\xF3 entre 2 para \xABdeshacer\xBB el cuadrado ($36 \\div 2 = 18$).\n- (D) 36: Se detuvo en $x^2 = 36$ y tom\xF3 ese valor como si fuera $x$, sin sacar la ra\xEDz."
-    },
-    "matematicas-key2-22": {
-      id: "matematicas-key2-22",
-      parte: "matematicas",
-      numero: 22,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Luis comienza un recorrido en la parada $P$, cuya localizaci\xF3n se muestra en la figura anterior. Luego se mueve a la parada $Q$, que est\xE1 5 kil\xF3metros al sur. Para terminar, se mueve 4 kil\xF3metros al este. Si cada unidad del plano representa 1 kil\xF3metro, \xBFcu\xE1les son las coordenadas de Luis al finalizar el recorrido?",
-      opciones: [
-        {
-          id: "A",
-          texto: "(\u20132, \u20132)"
-        },
-        {
-          id: "B",
-          texto: "(\u20132, 2)"
-        },
-        {
-          id: "C",
-          texto: "(2, 2)"
-        },
-        {
-          id: "D",
-          texto: "(2, \u20132)"
-        }
-      ],
-      figura: "/simulacro/figuras/matematicas-key2-22.webp",
-      descripcionFigura: "Plano cartesiano con cuadr\xEDcula, ejes x e y de \u22125 a 5. El punto P est\xE1 en (\u22122, 3).",
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra (con conexi\xF3n a Geometr\xEDa) \xB7 **Tema:** Coordenadas cartesianas \xB7 **Capacidad que se mide:** identificar transformaciones geom\xE9tricas (traslaci\xF3n, ampliaci\xF3n, reducci\xF3n, reflexi\xF3n y rotaci\xF3n) \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Cada unidad del plano vale 1 kil\xF3metro. En la figura, la parada $P$ est\xE1 en $(\u20132, 3)$. Al ir 5 kil\xF3metros al sur, la coordenada $y$ baja y la $x$ no cambia: $y = 3 - 5 = \u20132$, as\xED que $Q = (\u20132, \u20132)$. Al ir 4 kil\xF3metros al este, la coordenada $x$ sube y la $y$ no cambia: $x = \u20132 + 4 = 2$. Luis termina en $(2, \u20132)$. Por consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Dibujar el recorrido sobre la cuadr\xEDcula: desde $P$ bajar 5 cuadritos hasta $y = \u20132$ y avanzar 4 cuadritos a la derecha hasta $x = 2$. El punto de llegada se lee directamente.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) (\u20132, \u20132): Baj\xF3 los 5 kil\xF3metros al sur y se detuvo en $Q$ $(\u20132, \u20132)$; olvid\xF3 el desplazamiento de 4 kil\xF3metros al este.\n- (B) (\u20132, 2): Invirti\xF3 el signo de las dos coordenadas del punto de llegada: se confundi\xF3 con el sentido de los dos movimientos.\n- (C) (2, 2): Calcul\xF3 bien la $x$ pero escribi\xF3 la $y$ con el signo contrario: bajar hasta debajo del eje $x$ da una coordenada negativa, no positiva."
-    },
-    "matematicas-key2-23": {
-      id: "matematicas-key2-23",
-      parte: "matematicas",
-      numero: 23,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "La frase \u201Ccuatro menos que el triple de un n\xFAmero $n$\u201D se traduce algebraicamente como",
-      opciones: [
-        {
-          id: "A",
-          texto: "$4 - n^3$"
-        },
-        {
-          id: "B",
-          texto: "$3n - 4$"
-        },
-        {
-          id: "C",
-          texto: "$n^3 - 4$"
-        },
-        {
-          id: "D",
-          texto: "$4 - 3n$"
-        }
-      ],
-      clave: "B",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Expresiones algebraicas: simplificaci\xF3n, evaluaci\xF3n, factorizaci\xF3n \xB7 **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** La frase se arma por partes. \xABEl triple de un n\xFAmero $n$\xBB es $3n$. \xABCuatro menos que\xBB eso significa que a ese resultado se le quitan 4: $3n - 4$. En \xABa menos que b\xBB el orden se invierte: se escribe $b - a$. Por consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Poner un valor: si $n = 5$, el triple es 15 y cuatro menos que 15 es 11. La opci\xF3n que da 11 con $n = 5$ es $3n - 4 = 15 - 4 = 11$; las otras dan $-121$, $121$ y $-11$ (con $4 - n^3$, $n^3 - 4$ y $4 - 3n$).\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $4 - n^3$: Entendi\xF3 \xABtriple\xBB como $n^3$ y adem\xE1s escribi\xF3 la resta al rev\xE9s, 4 menos el n\xFAmero.\n- (C) $n^3 - 4$: Entendi\xF3 \xABtriple\xBB como $n$ elevado a 3, aunque orden\xF3 bien la resta.\n- (D) $4 - 3n$: Escribi\xF3 bien el triple, $3n$, pero ley\xF3 \xABcuatro menos que\xBB como $4 - 3n$, es decir, rest\xF3 en el orden en que aparecen las palabras."
-    },
-    "matematicas-key2-24": {
-      id: "matematicas-key2-24",
-      parte: "matematicas",
-      numero: 24,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "El dominio de la funci\xF3n $f\\,(x) = 1 + \\sqrt{x - 4}$ es",
-      opciones: [
-        {
-          id: "A",
-          texto: "[\u20134, \u221E)"
-        },
-        {
-          id: "B",
-          texto: "[0, \u221E)"
-        },
-        {
-          id: "C",
-          texto: "[1, \u221E)"
-        },
-        {
-          id: "D",
-          texto: "[4, \u221E)"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Funciones: dominio, campo de valores, evaluaci\xF3n, gr\xE1ficas \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Una ra\xEDz cuadrada solo est\xE1 definida cuando lo que hay dentro no es negativo. Dentro est\xE1 $x - 4$, as\xED que debe cumplirse $x - 4 \\ge 0$, lo que da $x \\ge 4$. El 1 que se suma afuera no pone ninguna restricci\xF3n. El dominio es $[4, \\infty)$. Por consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar valores: con $x = 4$ queda $1 + \\sqrt{0} = 1$, que s\xED existe; con $x = 3$ queda $\\sqrt{-1}$, que no existe. Por eso 4 es el primer valor permitido y el dominio empieza ah\xED.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) [\u20134, \u221E): Resolvi\xF3 $x + 4 \\ge 0$ en lugar de $x - 4 \\ge 0$: pas\xF3 el 4 al otro lado con el signo equivocado.\n- (B) [0, \u221E): Pens\xF3 que toda ra\xEDz pide $x \\ge 0$ y no tom\xF3 en cuenta que dentro de la ra\xEDz est\xE1 $x - 4$.\n- (C) [1, \u221E): Dio los valores que toma la funci\xF3n ($f(x) \\ge 1$), que es el campo de valores, en lugar de las $x$ permitidas."
-    },
-    "matematicas-key2-25": {
-      id: "matematicas-key2-25",
-      parte: "matematicas",
-      numero: 25,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Si $f\\,(x) = 2x^2 + 3x - 5$, \xBFcu\xE1nto es $f\\,(4)$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "23"
-        },
-        {
-          id: "B",
-          texto: "30"
-        },
-        {
-          id: "C",
-          texto: "39"
-        },
-        {
-          id: "D",
-          texto: "49"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Funciones: dominio, campo de valores, evaluaci\xF3n, gr\xE1ficas \xB7 **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Se sustituye $x = 4$ en la funci\xF3n: $f(4) = 2 \\cdot 4^2 + 3 \\cdot 4 - 5$. Primero la potencia: $4^2 = 16$. Luego los productos: $2 \\cdot 16 = 32$ y $3 \\cdot 4 = 12$. Por \xFAltimo: $32 + 12 - 5 = 39$. Por consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Factorizar antes de sustituir: $2x^2 + 3x - 5 = (2x + 5)(x - 1)$. Entonces $f(4) = (2 \\cdot 4 + 5)(4 - 1) = 13 \\cdot 3 = 39$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 23: Calcul\xF3 $4^2$ como $4 \\cdot 2 = 8$ y obtuvo $2 \\cdot 8 + 12 - 5 = 23$.\n- (B) 30: En el t\xE9rmino $3x$ us\xF3 solo el 3, sin multiplicarlo por 4: $32 + 3 - 5 = 30$.\n- (D) 49: Sum\xF3 el 5 en lugar de restarlo: $32 + 12 + 5 = 49$."
-    },
-    "matematicas-key2-26": {
-      id: "matematicas-key2-26",
-      parte: "matematicas",
-      numero: 26,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "La figura anterior muestra la soluci\xF3n gr\xE1fica de",
-      opciones: [
-        {
-          id: "A",
-          texto: "$x - 1 < 0$"
-        },
-        {
-          id: "B",
-          texto: "$x - 1 > 0$"
-        },
-        {
-          id: "C",
-          texto: "$x + 1 > 0$"
-        },
-        {
-          id: "D",
-          texto: "$x + 1 < 0$"
-        }
-      ],
-      figura: "/simulacro/figuras/matematicas-key2-26.webp",
-      descripcionFigura: "Recta num\xE9rica con marcas en los enteros de \u22124 a 4. Hay un c\xEDrculo abierto (sin rellenar) en \u22121 y, desde \xE9l, una flecha gruesa que va hacia la izquierda.",
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Inecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** En la figura el c\xEDrculo est\xE1 vac\xEDo en $-1$ y la flecha va hacia la izquierda. Vac\xEDo significa que el $-1$ no se incluye, y hacia la izquierda significa \xABmenor que\xBB: $x < -1$. Para llevarlo a la forma de las opciones se suma 1 en los dos lados: $x + 1 < 0$. Por consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar puntos: un n\xFAmero del rayo, como $x = -3$, debe cumplir la desigualdad, y uno fuera, como $x = 0$, no. Con $x + 1 < 0$: $-2 < 0$ es cierto y $1 < 0$ es falso. Las otras opciones fallan con alguno de los dos puntos.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $x - 1 < 0$: Ley\xF3 el $-1$ como 1 y escribi\xF3 $x - 1 < 0$, que corresponde a $x < 1$.\n- (B) $x - 1 > 0$: Cambi\xF3 a la vez el signo del n\xFAmero y el sentido de la desigualdad: $x - 1 > 0$ corresponde a $x > 1$.\n- (C) $x + 1 > 0$: Escribi\xF3 bien el n\xFAmero, pero con el sentido al rev\xE9s: $x + 1 > 0$ corresponde a $x > -1$, una flecha hacia la derecha."
-    },
-    "matematicas-key2-27": {
-      id: "matematicas-key2-27",
-      parte: "matematicas",
-      numero: 27,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Andr\xE9s arma un rompecabezas de 100 piezas: el primer d\xEDa coloca 9 piezas y en cada uno de los d\xEDas siguientes coloca 4 piezas solamente. \xBFCu\xE1ntos d\xEDas necesita para completarlo?",
+      enunciado: "Una luz se enciende cada 4 segundos y otra cada 6. Si se encienden juntas al inicio, \xBFcu\xE1ntas veces m\xE1s se encienden juntas en los siguientes 96 segundos?",
       opciones: [
         {
           id: "A",
@@ -3420,119 +2731,7 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "23"
-        },
-        {
-          id: "C",
-          texto: "22"
-        },
-        {
-          id: "D",
-          texto: "21"
-        }
-      ],
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Patrones algebraicos \xB7 **Capacidad que se mide:** hallar el t\xE9rmino que falta en una sucesi\xF3n \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Despu\xE9s del primer d\xEDa faltan $100 - 9 = 91$ piezas. Cada d\xEDa siguiente se colocan 4: $91 \\div 4 = 22$ y sobran 3. En 22 d\xEDas se colocan 88 piezas y todav\xEDa faltan 3, as\xED que hace falta un d\xEDa m\xE1s: 23 d\xEDas. Con el primer d\xEDa: $1 + 23 = 24$. Por consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Con una desigualdad: $9 + 4(d - 1) \\ge 100$, de donde $4(d - 1) \\ge 91$ y $d - 1 \\ge 22.75$. Como $d$ debe ser entero, $d = 24$.\n\n**Otro camino.** Probar d\xEDas: al terminar el d\xEDa 23 lleva $9 + 4 \\cdot 22 = 97$ piezas, todav\xEDa no; al terminar el d\xEDa 24 lleva 101, ya complet\xF3.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 23: Cont\xF3 el primer d\xEDa y los 22 d\xEDas del cociente, pero ignor\xF3 el d\xEDa extra que se necesita para las 3 piezas que sobran.\n- (C) 22: Se qued\xF3 con el cociente 22 de la divisi\xF3n, sin contar el primer d\xEDa ni el d\xEDa del resto.\n- (D) 21: Al cociente 22 le rest\xF3 1 pensando que el primer d\xEDa ya estaba incluido, cuando el cociente solo cuenta los d\xEDas de 4 piezas."
-    },
-    "matematicas-key2-28": {
-      id: "matematicas-key2-28",
-      parte: "matematicas",
-      numero: 28,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Si $3x = \\dfrac{2}{5}y$, entonces $2y =$",
-      opciones: [
-        {
-          id: "A",
-          texto: "$\\dfrac{3}{5}x$"
-        },
-        {
-          id: "B",
-          texto: "$6x$"
-        },
-        {
-          id: "C",
-          texto: "$15x$"
-        },
-        {
-          id: "D",
-          texto: "$30x$"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones lineales en una variable \xB7 **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Se busca $2y$. En $3x = \\dfrac{2}{5}y$ se multiplican los dos lados por 5 para quitar el denominador: $5 \\cdot 3x = 2y$, es decir, $15x = 2y$. Por consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Dar un valor a $x$: con $x = 2$, $3x = 6 = \\dfrac{2}{5}y$, as\xED que $y = 15$ y $2y = 30$. Entre las opciones, solo $15x$ da 30 cuando $x = 2$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $\\dfrac{3}{5}x$: Dividi\xF3 entre 5 en lugar de multiplicar, y obtuvo $\\dfrac{3}{5}x$.\n- (B) $6x$: Multiplic\xF3 el 3 por el 2 del numerador, $3 \\cdot 2 = 6$, en vez de multiplicar por el denominador 5.\n- (D) $30x$: Multiplic\xF3 por 5 y despu\xE9s otra vez por 2, como si hubiera que multiplicar de nuevo para obtener $2y$: $3 \\cdot 5 \\cdot 2 = 30$."
-    },
-    "matematicas-key2-29": {
-      id: "matematicas-key2-29",
-      parte: "matematicas",
-      numero: 29,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Suponga que $m$ y $n$ var\xEDan inversamente, esto es, el producto entre $m$ y $n$ es constante. Adem\xE1s, cuando $n = 9$, entonces $m = 6$. \xBFCu\xE1l es el valor de $n$ cuando $m = 18$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "3"
-        },
-        {
-          id: "B",
-          texto: "12"
-        },
-        {
-          id: "C",
-          texto: "27"
-        },
-        {
-          id: "D",
-          texto: "54"
-        }
-      ],
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Variaci\xF3n \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Si $m$ y $n$ var\xEDan inversamente, su producto es constante. Con $n = 9$ y $m = 6$: $mn = 9 \\cdot 6 = 54$. Cuando $m = 18$: $18n = 54$, de donde $n = 54 \\div 18 = 3$. Por consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Razonar con el cambio: $m$ pas\xF3 de 6 a 18, es decir, se triplic\xF3. En una variaci\xF3n inversa, $n$ queda dividido entre 3: $9 \\div 3 = 3$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 12: Arm\xF3 una proporci\xF3n con los papeles de $m$ y $n$ cambiados ($6 \\cdot 18 \\div 9 = 12$) y no us\xF3 el producto constante.\n- (C) 27: Trat\xF3 la relaci\xF3n como directa: si $m$ se triplica, tambi\xE9n $n$ ($9 \\cdot 3 = 27$).\n- (D) 54: Se detuvo en el producto $9 \\cdot 6 = 54$, que es la constante, y no lo dividi\xF3 entre 18."
-    },
-    "matematicas-key2-30": {
-      id: "matematicas-key2-30",
-      parte: "matematicas",
-      numero: 30,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Una cooperativa recolect\xF3 24,000 libras de caf\xE9 en dos fincas. La finca II produjo 1,500 libras m\xE1s que la finca I. \xBFCu\xE1ntas libras recolect\xF3 la finca I?",
-      opciones: [
-        {
-          id: "A",
-          texto: "25,500"
-        },
-        {
-          id: "B",
-          texto: "22,500"
-        },
-        {
-          id: "C",
-          texto: "12,750"
-        },
-        {
-          id: "D",
-          texto: "11,250"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Sistemas de ecuaciones \xB7 **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representaci\xF3n gr\xE1fica de su conjunto soluci\xF3n \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Sea $x$ lo que recolect\xF3 la finca I; la finca II recolect\xF3 $x + 1{,}500$. Entre las dos: $x + (x + 1{,}500) = 24{,}000$, es decir, $2x = 24{,}000 - 1{,}500 = 22{,}500$. Entonces $x = 22{,}500 \\div 2 = 11{,}250$. Por consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar las opciones: si la finca I produjo 11,250, la II produjo $11{,}250 + 1{,}500 = 12{,}750$ y entre las dos $24{,}000$, que es el total.\n\n**Otro camino.** Quitar la diferencia: si se descuentan las 1,500 libras extra, quedan 22,500 que se reparten por igual, 11,250 para cada finca; la finca I tiene esa cantidad.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 25,500: Sum\xF3 las 1,500 libras al total en lugar de restarlas: $24{,}000 + 1{,}500 = 25{,}500$.\n- (B) 22,500: Rest\xF3 las 1,500 libras al total, pero no dividi\xF3 entre 2 para repartir lo que queda entre las dos fincas.\n- (C) 12,750: Hall\xF3 la producci\xF3n de la finca II (le sum\xF3 1,500 a la de la I) y contest\xF3 con ella, aunque se preguntaba por la finca I."
-    },
-    "matematicas-key2-31": {
-      id: "matematicas-key2-31",
-      parte: "matematicas",
-      numero: 31,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Si $f\\,(x) = \\dfrac{1}{2}x + 3$ y $x$ aumenta 8 unidades, \xBFcu\xE1ntas unidades aumenta $f\\,(x)$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "4"
-        },
-        {
-          id: "B",
-          texto: "7"
+          texto: "16"
         },
         {
           id: "C",
@@ -3540,171 +2739,55 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "11"
+          texto: "4"
         }
       ],
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Relaciones de cambio \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** La pendiente de $f(x) = \\dfrac{1}{2}x + 3$ es $\\dfrac{1}{2}$: por cada unidad que aumenta $x$, $f(x)$ aumenta $\\dfrac{1}{2}$. Si $x$ aumenta 8 unidades, $f(x)$ aumenta $\\dfrac{1}{2} \\cdot 8 = 4$. Por consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Comparar dos valores: $f(0) = 3$ y $f(8) = \\dfrac{1}{2} \\cdot 8 + 3 = 7$. El aumento es $7 - 3 = 4$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 7: Calcul\xF3 el valor de la funci\xF3n, $f(8) = 7$, en vez de cu\xE1nto aument\xF3.\n- (C) 8: Contest\xF3 con el aumento de $x$, que ya estaba en el enunciado, no el de $f(x)$.\n- (D) 11: Sum\xF3 el 3 al aumento de $x$ ($8 + 3 = 11$), como si el t\xE9rmino independiente tambi\xE9n cambiara."
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. La primera luz se enciende en los segundos 4, 8, 12, 16,\u2026 (m\xFAltiplos de 4) y la segunda en los segundos 6, 12, 18,\u2026 (m\xFAltiplos de 6).\nPaso 2. Se encienden juntas en los segundos que est\xE1n en las dos listas. El primero es el 12, y despu\xE9s siguen 24, 36,\u2026: los m\xFAltiplos de 12.\nPaso 3. En los siguientes 96 segundos hay 96 \xF7 12 = 8 m\xFAltiplos de 12 (12, 24, 36, 48, 60, 72, 84 y 96), as\xED que se encienden juntas 8 veces m\xE1s.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con un caso m\xE1s simple: en los primeros 24 segundos solo coinciden el 12 y el 24. Cada 24 segundos hay 2 coincidencias, y 96 segundos son 4 veces 24, as\xED que hay 4 \xD7 2 = 8.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 24: cont\xF3 cu\xE1ntas veces se enciende solo la primera luz (96 \xF7 4 = 24); no pidi\xF3 que la otra tambi\xE9n est\xE9 encendida.\n- (B) 16: cont\xF3 cu\xE1ntas veces se enciende solo la segunda luz (96 \xF7 6 = 16).\n- (D) 4: us\xF3 4 \xD7 6 = 24 como cada cu\xE1ntos segundos coinciden, pero coinciden antes, en el segundo 12, que es el menor m\xFAltiplo com\xFAn de 4 y 6."
     },
-    "matematicas-key2-32": {
-      id: "matematicas-key2-32",
+    "matematicas-key2-4": {
+      id: "matematicas-key2-4",
       parte: "matematicas",
-      numero: 32,
-      grupo: "matematicas-key2-g3",
+      numero: 4,
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l es el valor de $k$ de manera que la ecuaci\xF3n $2 + 3\\left(\\dfrac{x+5}{x-1}\\right) = k$ tenga la misma soluci\xF3n que $\\dfrac{x+5}{x-1} = 4$ ?",
+      enunciado: "\xBFCu\xE1ntos n\xFAmeros del 1 al 120 dejan residuo 2 entre 3 y residuo 3 entre 4 ?",
       opciones: [
         {
           id: "A",
-          texto: "4"
+          texto: "9"
         },
         {
           id: "B",
-          texto: "11"
+          texto: "10"
         },
         {
           id: "C",
+          texto: "11"
+        },
+        {
+          id: "D",
+          texto: "12"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. Si un n\xFAmero deja residuo 2 al dividirlo entre 3, le falta 1 para ser m\xFAltiplo de 3. Si deja residuo 3 al dividirlo entre 4, tambi\xE9n le falta 1 para ser m\xFAltiplo de 4. Entonces, al sumarle 1, queda m\xFAltiplo de 3 y de 4 a la vez.\nPaso 2. Los m\xFAltiplos de 3 y de 4 a la vez son los m\xFAltiplos de 12. Los n\xFAmeros buscados son 12 \u2013 1, 24 \u2013 1, 36 \u2013 1,\u2026: 11, 23, 35,\u2026.\nPaso 3. Hasta 120 hay 120 \xF7 12 = 10 m\xFAltiplos de 12, as\xED que hay 10 n\xFAmeros buscados (el \xFAltimo es 119).\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Tantear: los n\xFAmeros que dejan residuo 2 entre 3 son 2, 5, 8, 11, 14,\u2026; entre ellos, el primero que deja residuo 3 entre 4 es el 11, y despu\xE9s aparecen cada 12 unidades: 11, 23, 35, 47, 59, 71, 83, 95, 107 y 119. Son 10.\n\n**Otro camino.** Comprobar el \xFAltimo: 119 \xF7 3 = 39 y sobran 2; 119 \xF7 4 = 29 y sobran 3.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 9: rest\xF3 1 a la cantidad de m\xFAltiplos de 12 (10 \u2013 1), cuando el 1 que se resta es a cada n\xFAmero y no al conteo.\n- (C) 11: se detuvo en el primer n\xFAmero que cumple las dos condiciones, el 11, y no cont\xF3 los dem\xE1s.\n- (D) 12: tom\xF3 el 12, el menor m\xFAltiplo com\xFAn de 3 y 4, como si fuera la cantidad pedida."
+    },
+    "matematicas-key2-5": {
+      id: "matematicas-key2-5",
+      parte: "matematicas",
+      numero: 5,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Una libra de masa alcanza para hacer 4 pupusas grandes. Una pupusa peque\xF1a lleva la mitad de la masa de una grande. Con la masa que compr\xF3, Ana hizo 24 pupusas grandes y 16 peque\xF1as, sin que le sobrara nada. \xBFCu\xE1ntas libras de masa compr\xF3?",
+      opciones: [
+        {
+          id: "A",
           texto: "14"
         },
         {
-          id: "D",
-          texto: "20"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones cuadr\xE1ticas, racionales y con radicales \xB7 **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** No hace falta hallar $x$. La ecuaci\xF3n $\\dfrac{x+5}{x-1} = 4$ dice que la fracci\xF3n completa vale 4. Esa misma fracci\xF3n aparece en la otra ecuaci\xF3n, as\xED que se sustituye por 4: $k = 2 + 3 \\cdot 4$. Primero se multiplica, $3 \\cdot 4 = 12$, y luego se suma, $2 + 12 = 14$. Por consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Resolver con $x$: de $\\dfrac{x+5}{x-1} = 4$ sale $x + 5 = 4x - 4$, es decir $9 = 3x$ y $x = 3$. Al sustituir $x = 3$ en la otra ecuaci\xF3n, la fracci\xF3n vale $\\dfrac{8}{2} = 4$ y $k = 2 + 3 \\cdot 4 = 14$. Es m\xE1s largo, pero da lo mismo.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 4: Copi\xF3 el 4 que aparece en la segunda ecuaci\xF3n y lo tom\xF3 como el valor de $k$, sin sustituirlo en la expresi\xF3n $2 + 3(\\ldots)$.\n- (B) 11: Despej\xF3 $x = 3$ y lo puso en lugar de la fracci\xF3n ($2 + 3 \\cdot 3 = 11$), cuando lo que vale 3 es $x$ y la fracci\xF3n vale 4.\n- (D) 20: Sum\xF3 primero ($2 + 3 = 5$) y despu\xE9s multiplic\xF3 por 4, sin respetar que la multiplicaci\xF3n se hace antes que la suma."
-    },
-    "matematicas-key2-33": {
-      id: "matematicas-key2-33",
-      parte: "matematicas",
-      numero: 33,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Si para cierto valor de $a$ la soluci\xF3n de la ecuaci\xF3n $\\sqrt{x} + a\\sqrt{x + 7} = 7$ es $x = 9$, entonces para ese mismo valor de $a$, \xBFcu\xE1l es la soluci\xF3n de $a\\sqrt{x - 6} = 1$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "\u20135"
-        },
-        {
           id: "B",
-          texto: "3"
-        },
-        {
-          id: "C",
-          texto: "5"
-        },
-        {
-          id: "D",
-          texto: "7"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones cuadr\xE1ticas, racionales y con radicales \xB7 **Capacidad que se mide:** resolver ecuaciones cuadr\xE1ticas, con radicales, y con valor absoluto \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Primero hay que hallar $a$. Como $x = 9$ es soluci\xF3n de la primera ecuaci\xF3n: $\\sqrt{9} + a\\sqrt{9 + 7} = 7$, o sea $3 + 4a = 7$. Entonces $4a = 4$ y $a = 1$. Ahora la segunda ecuaci\xF3n es $\\sqrt{x - 6} = 1$. Se eleva al cuadrado: $x - 6 = 1$, as\xED que $x = 7$. Por consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Descartar con el dominio: para que exista $\\sqrt{x - 6}$ se necesita $x \\ge 6$. De las opciones, $-5$, $3$ y $5$ no lo cumplen, y solo queda 7. Se comprueba con $a = 1$: $\\sqrt{7 - 6} = 1$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) \u20135: Pas\xF3 el 6 con signo equivocado: de $x - 6 = 1$ escribi\xF3 $x = 1 - 6 = -5$.\n- (B) 3: Rest\xF3 el 6 al 9 de la primera ecuaci\xF3n ($9 - 6 = 3$), como si la soluci\xF3n de la segunda ecuaci\xF3n fuera la misma $x$; as\xED no us\xF3 $a$.\n- (C) 5: Pas\xF3 el 6 al otro lado al rev\xE9s: escribi\xF3 $x = 6 - 1 = 5$."
-    },
-    "matematicas-key2-34": {
-      id: "matematicas-key2-34",
-      parte: "matematicas",
-      numero: 34,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Halle la medida del lado $x$ del tri\xE1ngulo que se muestra en la figura anterior.",
-      opciones: [
-        {
-          id: "A",
-          texto: "$16\\sqrt{2}$"
-        },
-        {
-          id: "B",
-          texto: "$16\\sqrt{3}$"
-        },
-        {
-          id: "C",
-          texto: "$8\\sqrt{2}$"
-        },
-        {
-          id: "D",
-          texto: "$4\\sqrt{2}$"
-        }
-      ],
-      figura: "/simulacro/figuras/matematicas-key2-34.webp",
-      descripcionFigura: "Tri\xE1ngulo rect\xE1ngulo con el \xE1ngulo recto abajo. Un cateto mide 16, el lado de arriba (la hipotenusa) est\xE1 rotulado x y el \xE1ngulo de la derecha mide 45\xB0.",
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Teorema de Pit\xE1goras \xB7 **Capacidad que se mide:** aplicar el Teorema de Pit\xE1goras \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** El tri\xE1ngulo tiene un \xE1ngulo recto y un \xE1ngulo de 45\xB0, as\xED que el tercer \xE1ngulo tambi\xE9n mide 45\xB0 y es is\xF3sceles: los dos catetos miden 16.\nPaso 1. Se aplica el teorema de Pit\xE1goras: x\xB2 = 16\xB2 + 16\xB2.\nPaso 2. 16\xB2 = 256, as\xED que x\xB2 = 256 + 256 = 512.\nPaso 3. 512 = 256 \xB7 2, entonces x = \u221A512 = 16\u221A2.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** En un tri\xE1ngulo 45\xB0-45\xB0-90\xB0 la hipotenusa es \u221A2 veces el cateto (hoja de f\xF3rmulas: s, s, \u221A2 s). Con s = 16, x = 16\u221A2.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) $16\\sqrt{3}$: Us\xF3 la raz\xF3n del tri\xE1ngulo 30\xB0-60\xB0-90\xB0 (\u221A3) en lugar de la del 45\xB0-45\xB0-90\xB0.\n- (C) $8\\sqrt{2}$: Dividi\xF3 el cateto entre \u221A2 en vez de multiplicar: tom\xF3 la hipotenusa como si fuera menor que el cateto, cuando es el lado m\xE1s largo.\n- (D) $4\\sqrt{2}$: Sac\xF3 la ra\xEDz de 16 por separado (4) y la multiplic\xF3 por \u221A2, como si la ra\xEDz del producto se aplicara solo a uno de los factores."
-    },
-    "matematicas-key2-35": {
-      id: "matematicas-key2-35",
-      parte: "matematicas",
-      numero: 35,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "En la figura anterior, $\\overline{MN} \\cong \\overline{PQ}$. \xBFCu\xE1l es la medida, en grados, del arco $MN$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "160"
-        },
-        {
-          id: "B",
-          texto: "140"
-        },
-        {
-          id: "C",
-          texto: "80"
-        },
-        {
-          id: "D",
-          texto: "20"
-        }
-      ],
-      figura: "/simulacro/figuras/matematicas-key2-35.webp",
-      descripcionFigura: "C\xEDrculo con las cuerdas MN, a la izquierda, y PQ, a la derecha, cada una con una marca de congruencia. El arco MN est\xE1 rotulado 7x \u2212 60 y el arco PQ, 4x.",
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa (con conexi\xF3n a \xC1lgebra) \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Cuerdas congruentes subtienden arcos congruentes, as\xED que los arcos MN y PQ miden lo mismo.\nPaso 1. Se igualan las medidas de los arcos: 7x \u2212 60 = 4x.\nPaso 2. 7x \u2212 4x = 60, entonces 3x = 60 y x = 20.\nPaso 3. El arco MN mide 7 \xB7 20 \u2212 60 = 140 \u2212 60 = 80 (el arco PQ mide 4 \xB7 20 = 80).\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Probar las opciones: si el arco MN mide 80, entonces 4x = 80 y x = 20; con ese valor 7x \u2212 60 = 80, as\xED que los dos arcos coinciden. Con 140 o con 20 no coinciden.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 160: Sum\xF3 las medidas de los dos arcos (80 + 80) en vez de dar solo el arco MN.\n- (B) 140: Se detuvo en 7x = 140 y olvid\xF3 restar los 60.\n- (D) 20: Se detuvo en x = 20 y contest\xF3 el valor de x, no la medida del arco."
-    },
-    "matematicas-key2-36": {
-      id: "matematicas-key2-36",
-      parte: "matematicas",
-      numero: 36,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "Si dos \xE1ngulos son complementarios y sus medidas, en grados, son $x$ y $x$ \u2013 26, \xBFcu\xE1l es el valor de $x$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "116"
-        },
-        {
-          id: "B",
-          texto: "114"
-        },
-        {
-          id: "C",
-          texto: "103"
-        },
-        {
-          id: "D",
-          texto: "58"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa (con conexi\xF3n a \xC1lgebra) \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Dos \xE1ngulos complementarios suman 90\xB0.\nPaso 1. Se plantea x + (x \u2212 26) = 90.\nPaso 2. Se reducen t\xE9rminos: 2x \u2212 26 = 90, entonces 2x = 90 + 26 = 116.\nPaso 3. x = 116 \xF7 2 = 58.\nComprobaci\xF3n: el otro \xE1ngulo mide 58 \u2212 26 = 32 y 58 + 32 = 90.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar las opciones: con x = 58 el otro \xE1ngulo es 32 y suman 90. Con 103 el otro \xE1ngulo ser\xEDa 77 y la suma es 180, no 90.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 116: Se detuvo en 2x = 116 y no dividi\xF3 entre 2.\n- (B) 114: Rest\xF3 2 en vez de dividir entre 2 al despejar (116 \u2212 2).\n- (C) 103: Confundi\xF3 complementarios con suplementarios: us\xF3 180 en lugar de 90 y calcul\xF3 (180 + 26) \xF7 2."
-    },
-    "matematicas-key2-37": {
-      id: "matematicas-key2-37",
-      parte: "matematicas",
-      numero: 37,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "En la figura anterior, las tres rectas verticales son paralelas. \xBFCu\xE1l es el valor de $x$ ?",
-      opciones: [
-        {
-          id: "A",
-          texto: "3"
-        },
-        {
-          id: "B",
-          texto: "5"
+          texto: "10"
         },
         {
           id: "C",
@@ -3712,117 +2795,251 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "15"
+          texto: "6"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-key2-37.webp",
-      descripcionFigura: "Tres rectas verticales paralelas cortadas por dos transversales que suben hacia la derecha. En la transversal de arriba: el \xE1ngulo 6x + 12y, en la recta de la izquierda, y el \xE1ngulo 78\xB0, en la recta de la derecha, en la misma posici\xF3n. En la transversal de abajo: el \xE1ngulo 110\xB0, en la recta del centro, y el \xE1ngulo 20x + 10y, en la recta de la derecha, en la misma posici\xF3n.",
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa (con conexi\xF3n a \xC1lgebra) \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** La figura no da una ecuaci\xF3n por s\xED sola: hay que ver qu\xE9 \xE1ngulos son iguales. Por ser paralelas las rectas verticales, los \xE1ngulos correspondientes miden lo mismo.\nPaso 1. En la transversal de arriba: 6x + 12y = 78, o sea x + 2y = 13, entonces x = 13 \u2212 2y.\nPaso 2. En la de abajo: 20x + 10y = 110. Se sustituye: 20(13 \u2212 2y) + 10y = 110.\nPaso 3. 260 \u2212 40y + 10y = 110, entonces 30y = 150 y y = 5.\nPaso 4. x = 13 \u2212 2 \xB7 5 = 3.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar las opciones: con x = 3, la primera igualdad da 18 + 12y = 78 y y = 5; la segunda se confirma: 20 \xB7 3 + 10 \xB7 5 = 110. Con x = 5 saldr\xEDa y = 4 y 20 \xB7 5 + 10 \xB7 4 = 140, que no es 110.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 5: Hall\xF3 bien el sistema pero contest\xF3 y (5) en lugar de x.\n- (C) 8: Sum\xF3 las dos inc\xF3gnitas (3 + 5) en vez de dar solo x.\n- (D) 15: Multiplic\xF3 las dos inc\xF3gnitas (3 \xB7 5) en lugar de contestar x."
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Una pupusa peque\xF1a lleva la mitad de la masa de una grande, as\xED que dos peque\xF1as gastan lo mismo que una grande. Las 16 peque\xF1as equivalen a 16 \xF7 2 = 8 pupusas grandes.\nEn total, Ana us\xF3 masa para 24 + 8 = 32 pupusas grandes.\nComo cada libra alcanza para 4 grandes, compr\xF3 32 \xF7 4 = 8 libras.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Pasar a libras por separado: las 24 grandes usan 24 \xF7 4 = 6 libras. Una peque\xF1a usa 1/8 de libra, as\xED que las 16 peque\xF1as usan 16 \xF7 8 = 2 libras. En total, 6 + 2 = 8 libras.\n\n**Otro camino.** Probar la clave: con 8 libras se hacen 32 pupusas grandes; si 24 son grandes, quedan masa para 8 m\xE1s, y esas 8 grandes de masa dan justo 16 peque\xF1as.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 14: multiplic\xF3 las 16 peque\xF1as por 2 en vez de tomar su mitad (24 + 32 = 56) y dividi\xF3 56 \xF7 4.\n- (B) 10: sum\xF3 las grandes y las peque\xF1as como si todas gastaran lo mismo (24 + 16 = 40) y dividi\xF3 40 \xF7 4, sin usar que las peque\xF1as llevan la mitad de masa.\n- (D) 6: solo cont\xF3 la masa de las 24 grandes (24 \xF7 4) y se olvid\xF3 de la masa de las peque\xF1as."
     },
-    "matematicas-key2-38": {
-      id: "matematicas-key2-38",
+    "matematicas-key2-6": {
+      id: "matematicas-key2-6",
       parte: "matematicas",
-      numero: 38,
-      grupo: "matematicas-key2-g3",
+      numero: 6,
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Una bodega con forma de prisma rectangular mide 6 metros de largo por 5 metros de ancho por 4 metros de alto. \xBFCu\xE1l es el volumen de esta bodega, en metros c\xFAbicos?",
+      enunciado: "\xBFCu\xE1l es el menor entero positivo $n$ tal que $756 \\cdot n$ es el cuadrado de un n\xFAmero entero?",
       opciones: [
         {
           id: "A",
-          texto: "216"
+          texto: "189"
         },
         {
           id: "B",
-          texto: "148"
+          texto: "21"
         },
         {
           id: "C",
-          texto: "120"
+          texto: "7"
+        },
+        {
+          id: "D",
+          texto: "3"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se factoriza 756: 756 \xF7 4 = 189 y 189 = 27 \xD7 7, as\xED que 756 = 2\xB2 \xD7 3\xB3 \xD7 7.\nPaso 2. Un n\xFAmero es cuadrado perfecto cuando todos los exponentes de su factorizaci\xF3n prima son pares. En 756 el exponente del 2 es par, pero el del 3 (3) y el del 7 (1) son impares.\nPaso 3. Para volverlos pares basta multiplicar por un 3 y por un 7: n = 3 \xD7 7 = 21. Entonces 756 \xD7 21 = 2\xB2 \xD7 3\u2074 \xD7 7\xB2 = (2 \xD7 3\xB2 \xD7 7)\xB2 = 126\xB2, un cuadrado perfecto.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Probar las opciones m\xE1s chicas, ya con 756 = 2\xB2 \xD7 3\xB3 \xD7 7: 756 \xD7 3 = 2\xB2 \xD7 3\u2074 \xD7 7 todav\xEDa tiene el 7 con exponente impar, y 756 \xD7 7 = 2\xB2 \xD7 3\xB3 \xD7 7\xB2 todav\xEDa tiene el 3 con exponente impar. Solo 756 \xD7 21 tiene todos los exponentes pares, y no hay un m\xFAltiplo menor que cumpla.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 189: multiplic\xF3 por 3\xB3 \xD7 7 = 189, que tambi\xE9n deja todos los exponentes pares (756 \xD7 189 = 378\xB2), pero no es el menor: basta agregar un 3, no 3\xB3.\n- (C) 7: corrigi\xF3 solo el 7: 756 \xD7 7 = 2\xB2 \xD7 3\xB3 \xD7 7\xB2 todav\xEDa tiene el 3 con exponente impar (3).\n- (D) 3: corrigi\xF3 solo el 3: 756 \xD7 3 = 2\xB2 \xD7 3\u2074 \xD7 7 todav\xEDa tiene el 7 con exponente impar (1)."
+    },
+    "matematicas-key2-7": {
+      id: "matematicas-key2-7",
+      parte: "matematicas",
+      numero: 7,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Un celular cuesta \\$240. Daniela pag\xF3 una prima y el resto en 4 cuotas de \\$45. \xBFQu\xE9 por ciento del precio fue la prima?",
+      opciones: [
+        {
+          id: "A",
+          texto: "75"
+        },
+        {
+          id: "B",
+          texto: "45"
+        },
+        {
+          id: "C",
+          texto: "25"
+        },
+        {
+          id: "D",
+          texto: "20"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Las 4 cuotas de \\$45 suman 4 \xD7 45 = 180 d\xF3lares.\nPaso 2. La prima es lo que falta del precio: 240 \u2013 180 = 60 d\xF3lares.\nPaso 3. La prima es 60 de 240, es decir, 60/240 = 1/4 del precio, que es el 25%.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con fracciones: como 240 \xF7 4 = 60, cada cuarto del precio vale 60 d\xF3lares; la prima es de 60, un cuarto del precio, el 25%.\n\n**Otro camino.** Probar la clave: el 25% de 240 es 60; con la prima de 60 y 4 cuotas de 45 (180) se completan los 240 d\xF3lares.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 75: calcul\xF3 el porcentaje que se pag\xF3 en cuotas (180 de 240 = 75%), no el de la prima.\n- (B) 45: copi\xF3 el valor de una cuota (45) como si fuera el porcentaje de la prima.\n- (D) 20: tom\xF3 como base 300, que es la prima m\xE1s el precio (60 \xF7 300 = 20%), en lugar del precio de 240."
+    },
+    "matematicas-key2-8": {
+      id: "matematicas-key2-8",
+      parte: "matematicas",
+      numero: 8,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "El producto de $-\\dfrac{5}{9}$ y un n\xFAmero $x$ es $-\\dfrac{5}{6}$. \xBFCu\xE1l es el valor de $x$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "$\\dfrac{3}{2}$"
+        },
+        {
+          id: "B",
+          texto: "$\\dfrac{2}{3}$"
+        },
+        {
+          id: "C",
+          texto: "$-\\dfrac{2}{3}$"
+        },
+        {
+          id: "D",
+          texto: "$-\\dfrac{3}{2}$"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Si el producto de \u20135/9 y x es \u20135/6, entonces x = (\u20135/6) \xF7 (\u20135/9).\nPaso 2. Dividir entre una fracci\xF3n es multiplicar por su inversa: (\u20135/6) \xD7 (\u20139/5). El producto de dos n\xFAmeros negativos es positivo.\nPaso 3. Se multiplica y se simplifica el 5: (5 \xD7 9)/(6 \xD7 5) = 9/6 = 3/2.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Razonar con el signo y el tama\xF1o: un factor es negativo y el producto tambi\xE9n, as\xED que x es positivo. Adem\xE1s, 5/6 es mayor que 5/9, por lo que x debe ser mayor que 1. De las opciones positivas, solo 3/2 es mayor que 1.\n\n**Otro camino.** Comprobar la clave: (\u20135/9) \xD7 (3/2) = \u201315/18 = \u20135/6, como dice el enunciado.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) $\\dfrac{2}{3}$: dividi\xF3 al rev\xE9s: (\u20135/9) \xF7 (\u20135/6) en lugar de (\u20135/6) \xF7 (\u20135/9).\n- (C) $-\\dfrac{2}{3}$: dividi\xF3 al rev\xE9s y adem\xE1s dej\xF3 el signo negativo en el resultado.\n- (D) $-\\dfrac{3}{2}$: hizo bien la divisi\xF3n de los valores, pero olvid\xF3 que dividir un negativo entre un negativo da un n\xFAmero positivo."
+    },
+    "matematicas-key2-9": {
+      id: "matematicas-key2-9",
+      parte: "matematicas",
+      numero: 9,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Si $5 - 3(2 - a) = 2(a + 4)$, \xBFcu\xE1l es el valor de $a$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "\u20131"
+        },
+        {
+          id: "B",
+          texto: "5"
+        },
+        {
+          id: "C",
+          texto: "7"
+        },
+        {
+          id: "D",
+          texto: "9"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se quitan los par\xE9ntesis. En \u20133(2 \u2013 a), cada t\xE9rmino se multiplica por \u20133: \u20133 \xD7 2 = \u20136 y \u20133 \xD7 (\u2013a) = +3a. En 2(a + 4) = 2a + 8. La ecuaci\xF3n queda 5 \u2013 6 + 3a = 2a + 8.\nPaso 2. Se calcula 5 \u2013 6 = \u20131, y queda \u20131 + 3a = 2a + 8.\nPaso 3. Se pasan las letras a la izquierda y los n\xFAmeros a la derecha: 3a \u2013 2a = 8 + 1, es decir, a = 9.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar las opciones: con a = 9, el lado izquierdo es 5 \u2013 3(2 \u2013 9) = 5 \u2013 3(\u20137) = 5 + 21 = 26 y el derecho es 2(9 + 4) = 26. Con a = 7 resultan 20 y 22; con a = 5 resultan 14 y 18; con a = \u20131 resultan \u20134 y 6; no sirven.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) \u20131: efectu\xF3 primero 5 \u2013 3 = 2 y sigui\xF3 con 2(2 \u2013 a) = 2(a + 4), que lleva a 4 \u2013 2a = 2a + 8 y a = \u20131; pero en 5 \u2013 3(2 \u2013 a) la multiplicaci\xF3n va antes que la resta.\n- (B) 5: distribuy\xF3 mal el lado derecho (2(a + 4) = 2a + 4, sin multiplicar el 4 por 2): de \u20131 + 3a = 2a + 4 sale a = 5.\n- (C) 7: al pasar el \u20131 al otro lado lo rest\xF3 en vez de sumarlo (8 \u2013 1 = 7); deb\xEDa ser 8 + 1 = 9."
+    },
+    "matematicas-key2-10": {
+      id: "matematicas-key2-10",
+      parte: "matematicas",
+      numero: 10,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Si $\\dfrac{(2^{3})^{2} \\times 4^{-1}}{2^{-3}} = 2^{k}$, \xBFcu\xE1l es el valor de $k$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "7"
+        },
+        {
+          id: "B",
+          texto: "6"
+        },
+        {
+          id: "C",
+          texto: "4"
+        },
+        {
+          id: "D",
+          texto: "1"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** simplificar expresiones con exponentes enteros \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se escriben todos los n\xFAmeros con base 2. Por potencia de potencia, (2\xB3)\xB2 = 2\u2076. Adem\xE1s, 4 = 2\xB2, as\xED que 4\u207B\xB9 = (2\xB2)\u207B\xB9 = 2\u207B\xB2.\nPaso 2. En el numerador, al multiplicar potencias de la misma base se suman los exponentes: 2\u2076 \xD7 2\u207B\xB2 = 2\u2074.\nPaso 3. Al dividir potencias de la misma base se restan los exponentes: 2\u2074 \xF7 2\u207B\xB3 = 2\u2074 \u207B \u207D\u207B\xB3\u207E = 2\u2077.\nPaso 4. Como 2\u2077 = 2\u1D4F, k = 7.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Pasar a valores: (2\xB3)\xB2 = 64, 4\u207B\xB9 = 1/4 y 2\u207B\xB3 = 1/8. El numerador es 64 \xD7 1/4 = 16 y la fracci\xF3n vale 16 \xF7 1/8 = 128 = 2\u2077, as\xED que k = 7.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 6: en (2\xB3)\xB2 sum\xF3 los exponentes (3 + 2 = 5) en vez de multiplicarlos, y el resto 5 \u2013 2 + 3 dio 6.\n- (C) 4: se detuvo en el numerador, 2\u2074, sin dividir entre 2\u207B\xB3.\n- (D) 1: sum\xF3 el exponente del denominador (4 + (\u20133) = 1) en vez de restarlo."
+    },
+    "matematicas-key2-11": {
+      id: "matematicas-key2-11",
+      parte: "matematicas",
+      numero: 11,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Wilfredo gast\xF3 $\\dfrac{1}{3}$ de su dinero en pasajes y $\\dfrac{1}{4}$ en comida. Le quedaron \\$30. \xBFCu\xE1nto dinero ten\xEDa al principio?",
+      opciones: [
+        {
+          id: "A",
+          texto: "40"
+        },
+        {
+          id: "B",
+          texto: "42"
+        },
+        {
+          id: "C",
+          texto: "72"
+        },
+        {
+          id: "D",
+          texto: "90"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Entre pasajes y comida gast\xF3 1/3 + 1/4 = 4/12 + 3/12 = 7/12 del dinero.\nPaso 2. Le qued\xF3 12/12 \u2013 7/12 = 5/12 del dinero, y eso son \\$30.\nPaso 3. Si 5 partes (de 12) valen 30 d\xF3lares, cada parte vale 30 \xF7 5 = 6 d\xF3lares.\nPaso 4. El dinero completo son 12 partes: 12 \xD7 6 = 72 d\xF3lares.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Probar la clave: con 72 d\xF3lares gast\xF3 72 \xF7 3 = 24 en pasajes y 72 \xF7 4 = 18 en comida; 24 + 18 = 42, y 72 \u2013 42 = 30, como dice el enunciado.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 40: rest\xF3 solo el gasto en comida: le quedar\xEDa 3/4 del dinero y 30 \xF7 3/4 = 40.\n- (B) 42: sum\xF3 las fracciones con numeradores y denominadores (1/3 + 1/4 = 2/7); le quedar\xEDa 5/7 y 30 \xF7 5/7 = 42.\n- (D) 90: tom\xF3 los 30 d\xF3lares como la tercera parte del dinero (30 \xD7 3) y no us\xF3 los dos gastos juntos."
+    },
+    "matematicas-key2-12": {
+      id: "matematicas-key2-12",
+      parte: "matematicas",
+      numero: 12,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "En un taller de la escuela se eligen 2 estudiantes al azar para representar al grupo. La probabilidad de que Daniela y Mario sean los dos elegidos es $\\frac{1}{15}$. \xBFCu\xE1ntos estudiantes hay en el taller?",
+      opciones: [
+        {
+          id: "A",
+          texto: "6"
+        },
+        {
+          id: "B",
+          texto: "7"
+        },
+        {
+          id: "C",
+          texto: "15"
         },
         {
           id: "D",
           texto: "30"
         }
       ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** El volumen de un prisma rectangular es largo por ancho por alto.\nPaso 1. 6 \xB7 5 = 30.\nPaso 2. 30 \xB7 4 = 120.\nEl volumen es 120 metros c\xFAbicos.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Se puede multiplicar primero 5 \xB7 4 = 20 (\xE1rea de la cara lateral) y luego 20 \xB7 6 = 120.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 216: Tom\xF3 el prisma como un cubo de arista igual a la mayor dimensi\xF3n: 6 \xB7 6 \xB7 6.\n- (B) 148: Calcul\xF3 el \xE1rea de la superficie total del prisma, 2(30 + 24 + 20), en vez del volumen.\n- (D) 30: Multiplic\xF3 solo dos dimensiones (6 \xB7 5), es decir, el \xE1rea de la base, y no multiplic\xF3 por la altura."
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Probabilidad de un evento \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Si el taller tiene n estudiantes, cada elecci\xF3n es una pareja distinta. Daniela y Mario forman una sola de esas parejas, as\xED que la probabilidad es 1 sobre el n\xFAmero de parejas posibles.\nComo la probabilidad es 1/15, hay 15 parejas posibles.\nEl n\xFAmero de parejas es n(n \u2013 1) \xF7 2 = 15, o sea n(n \u2013 1) = 30.\nSe buscan dos n\xFAmeros seguidos cuyo producto sea 30: 6 \xD7 5 = 30. Por tanto n = 6.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Hacer una tabla de estudiantes y parejas: con 4 estudiantes hay 6 parejas; con 5, 10; con 6, 15. La probabilidad 1/15 aparece con 6 estudiantes.\n\n**Otro camino.** Probar la clave: con 6 estudiantes, cada uno forma pareja con otros 5 (6 \xD7 5 = 30), pero cada pareja se cuenta dos veces. Hay 30 \xF7 2 = 15 parejas y la probabilidad es 1/15.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 7: cont\xF3 un estudiante de m\xE1s; con 7 estudiantes hay 21 parejas y la probabilidad ser\xEDa 1/21.\n- (C) 15: tom\xF3 el n\xFAmero de parejas posibles como si fuera el n\xFAmero de estudiantes.\n- (D) 30: se detuvo en n(n \u2013 1) = 30 y no busc\xF3 los dos n\xFAmeros seguidos que dan ese producto."
     },
-    "matematicas-key2-39": {
-      id: "matematicas-key2-39",
+    "matematicas-key2-13": {
+      id: "matematicas-key2-13",
       parte: "matematicas",
-      numero: 39,
-      grupo: "matematicas-key2-g3",
+      numero: 13,
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si se triplica el radio del c\xEDrculo anterior, el n\xFAmero de veces que aumenta el \xE1rea del c\xEDrculo es",
+      enunciado: "Un comedor ofrece 2 platos fuertes y 3 postres. Cada almuerzo lleva un plato fuerte, un postre y un refresco. Si se pueden armar 48 almuerzos diferentes, \xBFcu\xE1ntos refrescos hay?",
       opciones: [
         {
           id: "A",
-          texto: "3"
+          texto: "16"
         },
         {
           id: "B",
-          texto: "9"
+          texto: "8"
         },
         {
           id: "C",
-          texto: "27"
+          texto: "6"
         },
         {
           id: "D",
-          texto: "36"
+          texto: "5"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-key2-39.webp",
-      descripcionFigura: "C\xEDrculo con su centro marcado y un radio trazado desde el centro, rotulado 2.",
       clave: "B",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** comparar figuras geom\xE9tricas (simetr\xEDa, congruencia y semejanza) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. El \xE1rea es \u03C0r\xB2. Con r = 2, el \xE1rea es \u03C0 \xB7 2\xB2 = 4\u03C0.\nPaso 2. Al triplicar el radio, r = 6 y el \xE1rea es \u03C0 \xB7 6\xB2 = 36\u03C0.\nPaso 3. El \xE1rea aumenta 36\u03C0 \xF7 4\u03C0 = 9 veces.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con un radio m\xE1s simple, r = 1: el \xE1rea pasa de \u03C0 a 9\u03C0, es decir, 9 veces. El resultado no depende del radio inicial.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 3: Pens\xF3 que el \xE1rea crece igual que el radio (6 \xF7 2 = 3), sin elevar al cuadrado.\n- (C) 27: Elev\xF3 el factor 3 al cubo, como si se tratara de un volumen.\n- (D) 36: Se detuvo en 6\xB2 = 36, el \xE1rea nueva sin el \u03C0, y no la dividi\xF3 entre el \xE1rea original."
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** T\xE9cnicas de conteo: combinaciones y permutaciones \xB7 **Capacidad que se mide:** aplicar los conceptos de contar, agrupar, notaci\xF3n cient\xEDfica y valor posicional \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Cada almuerzo combina un plato fuerte, un postre y un refresco. Por el principio de multiplicaci\xF3n, el n\xFAmero de almuerzos es (platos) \xD7 (postres) \xD7 (refrescos).\nPaso 2. Con los platos y los postres hay 2 \xD7 3 = 6 combinaciones.\nPaso 3. Como en total hay 48 almuerzos, 6 \xD7 (refrescos) = 48 y los refrescos son 48 \xF7 6 = 8.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con una lista por refresco: cada refresco forma 6 almuerzos (uno con cada combinaci\xF3n de plato y postre). Se cuentan los refrescos de 6 en 6 hasta 48: 6, 12, 18, 24, 30, 36, 42 y 48; son 8.\n\n**Otro camino.** Comprobar la clave: con 8 refrescos hay 2 \xD7 3 \xD7 8 = 48 almuerzos.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 16: dividi\xF3 48 entre 3, que da las combinaciones de plato fuerte con refresco (16), no el n\xFAmero de refrescos.\n- (C) 6: multiplic\xF3 los platos por los postres (2 \xD7 3) y se detuvo ah\xED.\n- (D) 5: sum\xF3 2 + 3 en vez de multiplicar."
     },
-    "matematicas-key2-40": {
-      id: "matematicas-key2-40",
+    "matematicas-key2-14": {
+      id: "matematicas-key2-14",
       parte: "matematicas",
-      numero: 40,
-      grupo: "matematicas-key2-g3",
+      numero: 14,
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "La figura anterior muestra dos conos circulares. Si el volumen de un cono circular est\xE1 dado por $V = \\dfrac{\\pi}{3}\\, r^2 h$, donde $r$ es el radio y $h$ es la altura del cono, \xBFcu\xE1l es la raz\xF3n del volumen del cono mayor al volumen del cono peque\xF1o?",
+      enunciado: "El promedio de 4 datos es 8.5. Al agregar el dato 16, \xBFcu\xE1l es el nuevo promedio?",
       opciones: [
         {
           id: "A",
-          texto: "2"
+          texto: "10"
         },
         {
           id: "B",
-          texto: "9/2"
-        },
-        {
-          id: "C",
-          texto: "9"
-        },
-        {
-          id: "D",
-          texto: "18"
-        }
-      ],
-      figura: "/simulacro/figuras/matematicas-key2-40.webp",
-      descripcionFigura: "Dos conos circulares con la base arriba. El mayor tiene 6 cm de di\xE1metro y 6 cm de altura; el peque\xF1o, 2 cm de di\xE1metro y 3 cm de altura.",
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** comparar figuras geom\xE9tricas (simetr\xEDa, congruencia y semejanza) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** La figura da los di\xE1metros, as\xED que los radios miden 3 cm (cono mayor) y 1 cm (cono peque\xF1o).\nPaso 1. Cono mayor: V = (\u03C0/3) \xB7 3\xB2 \xB7 6 = (\u03C0/3) \xB7 54 = 18\u03C0.\nPaso 2. Cono peque\xF1o: V = (\u03C0/3) \xB7 1\xB2 \xB7 3 = \u03C0.\nPaso 3. La raz\xF3n del mayor al peque\xF1o es 18\u03C0 \xF7 \u03C0 = 18.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Por semejanza: el cono mayor tiene el triple de radio (factor 3, al cuadrado: 9) y el doble de altura (factor 2). Entonces el volumen es 9 \xB7 2 = 18 veces mayor.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: Compar\xF3 solo las alturas (6 \xF7 3), como si el volumen creciera de forma lineal.\n- (B) 9/2: Pas\xF3 a radio el di\xE1metro del cono mayor pero us\xF3 el di\xE1metro del peque\xF1o como si fuera su radio: (3\xB2 \xB7 6) \xF7 (2\xB2 \xB7 3) = 54 \xF7 12 = 9/2.\n- (C) 9: Olvid\xF3 la altura y compar\xF3 solo las bases: (3 \xB7 3) \xF7 (1 \xB7 1)."
-    },
-    "matematicas-key2-41": {
-      id: "matematicas-key2-41",
-      parte: "matematicas",
-      numero: 41,
-      grupo: "matematicas-key2-g3",
-      tipo: "opcion",
-      enunciado: "En la figura anterior hay un c\xEDrculo inscrito en un cuadrado. \xBFCu\xE1ntas unidades cuadradas mide la parte sombreada?",
-      opciones: [
-        {
-          id: "A",
-          texto: "4"
-        },
-        {
-          id: "B",
-          texto: "$4\\pi$"
+          texto: "12.5"
         },
         {
           id: "C",
@@ -3830,29 +3047,27 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "$16\\pi$"
+          texto: "50"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-key2-41.webp",
-      descripcionFigura: "C\xEDrculo inscrito en un cuadrado, dividido en cuatro cuartos por un di\xE1metro horizontal y uno vertical que se cruzan en el centro. El radio de la izquierda est\xE1 rotulado 4. Est\xE1n sombreados el cuarto de c\xEDrculo de arriba a la derecha y la esquina del cuadrado de abajo a la izquierda que queda fuera del c\xEDrculo.",
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** El c\xEDrculo est\xE1 inscrito: su radio, 4, es la mitad del lado del cuadrado, as\xED que el lado mide 8. Los dos di\xE1metros dividen el cuadrado en cuatro cuadrados de 4 por 4.\nPaso 1. Cada cuadrado peque\xF1o est\xE1 formado por un cuarto de c\xEDrculo y un rinc\xF3n. En la figura est\xE1 sombreado el cuarto de c\xEDrculo de un cuadrado peque\xF1o y el rinc\xF3n de otro.\nPaso 2. Como los cuatro cuadrados peque\xF1os son iguales, el cuarto de c\xEDrculo y el rinc\xF3n sombreados juntos forman exactamente un cuadrado de 4 por 4.\nPaso 3. \xC1rea = 4 \xB7 4 = 16.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Camino largo: el sector mide (\u03C0 \xB7 4\xB2) \xF7 4 = 4\u03C0 y el rinc\xF3n mide 4 \xB7 4 \u2212 4\u03C0 = 16 \u2212 4\u03C0. Al sumar, 4\u03C0 + 16 \u2212 4\u03C0 = 16.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 4: Copi\xF3 el radio (4) como si fuera el \xE1rea.\n- (B) $4\\pi$: Us\xF3 solo el \xE1rea de un cuarto de c\xEDrculo, 4\u03C0, y no sum\xF3 el rinc\xF3n.\n- (D) $16\\pi$: Tom\xF3 el \xE1rea del c\xEDrculo completo, \u03C0 \xB7 4\xB2 = 16\u03C0."
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Si el promedio de 4 datos es 8.5, los 4 datos suman 4 \xD7 8.5 = 34 (4 \xD7 8 = 32 y 4 \xD7 0.5 = 2; 32 + 2 = 34).\nPaso 2. Con el dato 16, los 5 datos suman 34 + 16 = 50.\nPaso 3. El nuevo promedio es 50 \xF7 5 = 10.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Repartir el exceso: el dato 16 est\xE1 16 \u2013 8.5 = 7.5 por encima del promedio anterior; ese exceso se reparte entre los 5 datos, 7.5 \xF7 5 = 1.5, y el promedio sube de 8.5 a 8.5 + 1.5 = 10.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 12.5: dividi\xF3 la suma de los 5 datos (50) entre 4, los datos que hab\xEDa antes, y no entre los 5 que hay ahora.\n- (C) 16: copi\xF3 el dato agregado (16) como si fuera el nuevo promedio.\n- (D) 50: se detuvo en la suma de los 5 datos (34 + 16 = 50) y no la dividi\xF3 entre 5."
     },
-    "matematicas-key2-42": {
-      id: "matematicas-key2-42",
+    "matematicas-key2-15": {
+      id: "matematicas-key2-15",
       parte: "matematicas",
-      numero: 42,
-      grupo: "matematicas-key2-g3",
+      numero: 15,
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "El di\xE1metro de un c\xEDrculo es cinco veces el de otro c\xEDrculo m\xE1s peque\xF1o. \xBFCu\xE1l es la raz\xF3n del \xE1rea del c\xEDrculo m\xE1s grande al \xE1rea del c\xEDrculo m\xE1s peque\xF1o?",
+      enunciado: "La gr\xE1fica anterior muestra c\xF3mo llegan a la escuela los estudiantes de un grupo, excepto los que llegan en bus, que son el 60% del grupo. \xBFCu\xE1ntos estudiantes llegan en bus?",
       opciones: [
         {
           id: "A",
-          texto: "5/2"
+          texto: "5"
         },
         {
           id: "B",
-          texto: "25/4"
+          texto: "6"
         },
         {
           id: "C",
@@ -3860,97 +3075,865 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
+          texto: "15"
+        }
+      ],
+      figura: "/simulacro/figuras/matematicas-key2-15.webp",
+      descripcionFigura: "Gr\xE1fica de barras titulada \xABEstudiantes que no llegan en bus\xBB. Eje horizontal: medio de transporte. Eje vertical: cantidad de estudiantes, de 0 a 5. A pie, 3; bicicleta, 4; carro, 3.",
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Interpretaci\xF3n de tablas, gr\xE1ficas y figuras \xB7 **Capacidad que se mide:** leer e interpretar tablas y gr\xE1ficas de datos \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Se leen las barras: a pie 3, bicicleta 4 y carro 3 estudiantes. Juntos son 3 + 4 + 3 = 10 estudiantes.\nPaso 2. Los que llegan en bus son el 60% del grupo, as\xED que los dem\xE1s son 100% \u2013 60% = 40% del grupo. Entonces 10 estudiantes son el 40%.\nPaso 3. El 20% son 10 \xF7 2 = 5 estudiantes. El 60% es el triple del 20%: 3 \xD7 5 = 15 estudiantes.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Con el total: si 10 estudiantes son el 40%, el grupo completo es 10 \xF7 40 \xD7 100 = 25 estudiantes, y los que llegan en bus son 25 \u2013 10 = 15.\n\n**Otro camino.** Probar la clave: con 15 en bus y 10 en los otros medios, el grupo tiene 25 estudiantes y 15 de 25 es el 60%.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 5: se detuvo en el valor del 20% (10 \xF7 2) sin multiplicarlo por 3.\n- (B) 6: calcul\xF3 el 60% de los 10 estudiantes de las barras en vez del 60% del grupo completo.\n- (C) 10: respondi\xF3 cu\xE1ntos estudiantes no llegan en bus (la suma de las barras), que no es lo que se pide."
+    },
+    "matematicas-key2-16": {
+      id: "matematicas-key2-16",
+      parte: "matematicas",
+      numero: 16,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "\xBFCu\xE1l es la media (promedio) de los m\xFAltiplos de 6 mayores que 10 y menores que 40 ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "21"
+        },
+        {
+          id: "B",
+          texto: "24"
+        },
+        {
+          id: "C",
+          texto: "25"
+        },
+        {
+          id: "D",
+          texto: "27"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Los m\xFAltiplos de 6 mayores que 10 y menores que 40 son 12, 18, 24, 30 y 36: son 5 n\xFAmeros.\nPaso 2. Suben de 6 en 6, as\xED que est\xE1n repartidos por igual alrededor del centro. Por esa simetr\xEDa, su media es la del primero y el \xFAltimo: (12 + 36) \xF7 2 = 24.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Sumar y dividir: 12 + 18 + 24 + 30 + 36 = 120 y 120 \xF7 5 = 24.\n\n**Otro camino.** El dato de en medio es el 24: en una lista que sube de 6 en 6, el del centro es la media.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 21: dej\xF3 fuera el 36 (que es menor que 40) y promedi\xF3 solo 12, 18, 24 y 30: 84 \xF7 4 = 21.\n- (C) 25: promedi\xF3 los l\xEDmites del enunciado, 10 y 40, en vez de los m\xFAltiplos: (10 + 40) \xF7 2 = 25.\n- (D) 27: dej\xF3 fuera el 12 (que es mayor que 10) y promedi\xF3 solo 18, 24, 30 y 36: 108 \xF7 4 = 27."
+    },
+    "matematicas-key2-17": {
+      id: "matematicas-key2-17",
+      parte: "matematicas",
+      numero: 17,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "La gr\xE1fica anterior muestra cu\xE1ntos hermanos tiene cada estudiante de un grupo. \xBFCu\xE1l es el promedio de hermanos por estudiante?",
+      opciones: [
+        {
+          id: "A",
+          texto: "2.0"
+        },
+        {
+          id: "B",
+          texto: "1.5"
+        },
+        {
+          id: "C",
+          texto: "1.2"
+        },
+        {
+          id: "D",
+          texto: "1.0"
+        }
+      ],
+      figura: "/simulacro/figuras/matematicas-key2-17.webp",
+      descripcionFigura: "Diagrama de puntos sobre una recta rotulada \xABN\xFAmero de hermanos\xBB, con una cruz por estudiante: 0 hermanos, 3 cruces; 1 hermano, 2 cruces; 2 hermanos, 5 cruces.",
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Cada \xD7 de la gr\xE1fica es un estudiante: 3 tienen 0 hermanos, 2 tienen 1 hermano y 5 tienen 2 hermanos. En total hay 3 + 2 + 5 = 10 estudiantes.\nPaso 2. Entre todos tienen 0 \xD7 3 + 1 \xD7 2 + 2 \xD7 5 = 0 + 2 + 10 = 12 hermanos.\nPaso 3. El promedio es 12 \xF7 10 = 1.2 hermanos por estudiante.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Escribir los 10 datos: 0, 0, 0, 1, 1, 2, 2, 2, 2, 2. Su suma es 12 y 12 \xF7 10 = 1.2.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2.0: respondi\xF3 el valor que m\xE1s se repite (la moda), 2 hermanos, y no el promedio.\n- (B) 1.5: calcul\xF3 la mediana: los dos datos de en medio son 1 y 2, y su promedio es 1.5.\n- (D) 1.0: promedi\xF3 los tres valores de la gr\xE1fica (0, 1 y 2) sin tomar en cuenta cu\xE1ntos estudiantes hay en cada uno."
+    },
+    "matematicas-key2-18": {
+      id: "matematicas-key2-18",
+      parte: "matematicas",
+      numero: 18,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "\xBFEn cu\xE1l de los siguientes estudios se observa solo una parte del grupo que se quiere conocer?",
+      opciones: [
+        {
+          id: "A",
+          texto: "Para conocer el peso de los terneros de una finca, se pesa a todos."
+        },
+        {
+          id: "B",
+          texto: "Para conocer la opini\xF3n de los empleados de una tienda, se encuesta a cada uno de ellos."
+        },
+        {
+          id: "C",
+          texto: "Para conocer la estatura de las jugadoras de un equipo, se mide a todas."
+        },
+        {
+          id: "D",
+          texto: "Para conocer la opini\xF3n de los votantes de una ciudad, se entrevista a 50 de ellos."
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Poblaci\xF3n y muestra \xB7 **Capacidad que se mide:** identificar la poblaci\xF3n y la muestra en un problema estad\xEDstico \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Una muestra es solo una parte del grupo que se quiere conocer. Si se observa a todos los miembros del grupo, se trabaja con la poblaci\xF3n completa.\nPaso 2. En A (todos los terneros), B (cada empleado) y C (todas las jugadoras) se observa a todo el grupo que se quiere conocer. En D se quiere conocer a los votantes de una ciudad y se entrevista solo a 50 de ellos, una parte del grupo.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Buscar en cada opci\xF3n una palabra que diga \xABtodos\xBB, \xABtodas\xBB o \xABcada\xBB: A, B y C la tienen, as\xED que observan al grupo completo; D da una cantidad (50) de un grupo mucho mayor.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) Para conocer el peso de los terneros de una finca, se pesa a todos.: se pesa a todos los terneros de la finca, que es el grupo que se quiere conocer: se observa a todo el grupo, no a una parte.\n- (B) Para conocer la opini\xF3n de los empleados de una tienda, se encuesta a cada uno de ellos.: se encuesta a cada empleado de la tienda: aunque sea un grupo peque\xF1o, se observa a todos, no solo a una parte.\n- (C) Para conocer la estatura de las jugadoras de un equipo, se mide a todas.: se mide a todas las jugadoras del equipo: se observa al grupo completo, no a una parte."
+    },
+    "matematicas-key2-19": {
+      id: "matematicas-key2-19",
+      parte: "matematicas",
+      numero: 19,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "La gr\xE1fica anterior muestra el deporte favorito de 20 estudiantes. Si se escoge uno al azar, la probabilidad de que prefiera cierto deporte es $\\dfrac{1}{4}$. \xBFCu\xE1l es ese deporte?",
+      opciones: [
+        {
+          id: "A",
+          texto: "F\xFAtbol"
+        },
+        {
+          id: "B",
+          texto: "B\xE9isbol"
+        },
+        {
+          id: "C",
+          texto: "Atletismo"
+        },
+        {
+          id: "D",
+          texto: "Voleibol"
+        }
+      ],
+      figura: "/simulacro/figuras/matematicas-key2-19.webp",
+      descripcionFigura: "Gr\xE1fica de barras titulada \xABDeporte favorito de los estudiantes\xBB. Eje horizontal: deporte. Eje vertical: cantidad de estudiantes, de 0 a 9. F\xFAtbol, 8; b\xE9isbol, 5; atletismo, 4; voleibol, 3.",
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Interpretaci\xF3n de tablas, gr\xE1ficas y figuras \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Una probabilidad de 1/4 significa que el deporte lo prefiere 1/4 de los 20 estudiantes: 20 \xF7 4 = 5 estudiantes.\nPaso 2. En la gr\xE1fica, la barra que llega a 5 es la del b\xE9isbol.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Calcular la probabilidad de cada barra: f\xFAtbol 8/20 = 2/5, b\xE9isbol 5/20 = 1/4, atletismo 4/20 = 1/5 y voleibol 3/20. Solo el b\xE9isbol da 1/4.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) F\xFAtbol: escogi\xF3 la barra m\xE1s alta (8 estudiantes), que da 8/20 = 2/5 y no 1/4.\n- (C) Atletismo: calcul\xF3 20 \xF7 5 = 4 en lugar de 20 \xF7 4 = 5 y escogi\xF3 la barra de 4 estudiantes, que da una probabilidad de 1/5.\n- (D) Voleibol: tom\xF3 el 4 del denominador como si fuera el lugar de la barra (la cuarta categor\xEDa) sin compararlo con la gr\xE1fica."
+    },
+    "matematicas-key2-20": {
+      id: "matematicas-key2-20",
+      parte: "matematicas",
+      numero: 20,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Los minutos que tardaron 15 estudiantes en llegar a la escuela, ordenados de menor a mayor, fueron: 6, 9, 11, 13, 15, 18, 20, 22, 24, 26, 29, 31, 35, 37, 38. \xBFCu\xE1ntos estudiantes m\xE1s tardaron menos de 20 minutos que los que tardaron 30 minutos o m\xE1s?",
+      opciones: [
+        {
+          id: "A",
+          texto: "2"
+        },
+        {
+          id: "B",
+          texto: "6"
+        },
+        {
+          id: "C",
+          texto: "9"
+        },
+        {
+          id: "D",
+          texto: "10"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Interpretaci\xF3n de tablas, gr\xE1ficas y figuras \xB7 **Capacidad que se mide:** leer e interpretar tablas y gr\xE1ficas de datos \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Cada n\xFAmero de la lista es un estudiante. Tardaron menos de 20 minutos 6, 9, 11, 13, 15 y 18: 2 + 4 = 6 estudiantes.\nPaso 2. Tardaron 30 minutos o m\xE1s 31, 35, 37 y 38: 4 estudiantes.\nPaso 3. Hay 6 \u2013 4 = 2 estudiantes m\xE1s en el primer grupo.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Emparejar datos de la lista ordenada: los 4 estudiantes de 30 minutos o m\xE1s se compensan con 4 de los 6 que tardaron menos de 20; sobran 2 estudiantes (6 y 9 minutos).\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 6: cont\xF3 solo a los que tardaron menos de 20 minutos (2 + 4 = 6) y no los compar\xF3 con los que tardaron 30 minutos o m\xE1s.\n- (C) 9: tom\xF3 la condici\xF3n contraria: cont\xF3 a los que tardaron 20 minutos o m\xE1s (5 + 4 = 9) en lugar de los de menos de 20.\n- (D) 10: sum\xF3 los dos grupos (6 + 4 = 10) en lugar de restarlos."
+    },
+    "matematicas-key2-21": {
+      id: "matematicas-key2-21",
+      parte: "matematicas",
+      numero: 21,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Si $x = -3$ es una soluci\xF3n de $x^2 + bx + 15 = 0$, \xBFcu\xE1l es el valor de $b$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "2"
+        },
+        {
+          id: "B",
+          texto: "4"
+        },
+        {
+          id: "C",
+          texto: "5"
+        },
+        {
+          id: "D",
+          texto: "8"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones cuadr\xE1ticas, racionales y con radicales \xB7 **Capacidad que se mide:** resolver ecuaciones cuadr\xE1ticas, con radicales, y con valor absoluto \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Si $x = -3$ es una soluci\xF3n, al sustituir $x$ por $-3$ la ecuaci\xF3n debe cumplirse: $(-3)^2 + b(-3) + 15 = 0$.\nPaso 2. Se calcula $(-3)^2 = 9$ y queda $9 - 3b + 15 = 0$, es decir, $24 - 3b = 0$.\nPaso 3. Entonces $3b = 24$ y $b = 24 \\div 3 = 8$.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar las opciones: con $b = 8$ la ecuaci\xF3n es $x^2 + 8x + 15 = 0$, que se factoriza como $(x + 3)(x + 5) = 0$ y tiene a $-3$ como soluci\xF3n. Con $b = 2$ se obtiene $9 - 6 + 15 = 18$, con $b = 4$ se obtiene $9 - 12 + 15 = 12$ y con $b = 5$ se obtiene $9 - 15 + 15 = 9$; ninguno da 0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: Escribi\xF3 $(-3)^2 = -9$ (le puso el signo menos al resultado de elevar al cuadrado) y resolvi\xF3 $-9 - 3b + 15 = 0$, que da $b = 2$.\n- (B) 4: Tom\xF3 $(-3)^2$ como $-3$, es decir, no elev\xF3 al cuadrado, y de $-3 - 3b + 15 = 0$ sali\xF3 $b = 4$.\n- (C) 5: Olvid\xF3 el t\xE9rmino $x^2$ y resolvi\xF3 solo $-3b + 15 = 0$, que da $b = 5$."
+    },
+    "matematicas-key2-22": {
+      id: "matematicas-key2-22",
+      parte: "matematicas",
+      numero: 22,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Si $(x^2 + 5x - 3) + P = 4x^2 + 2x + 1$, \xBFcu\xE1l es el polinomio $P$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "$5x^2 + 7x - 2$"
+        },
+        {
+          id: "B",
+          texto: "$3x^2 - 3x + 4$"
+        },
+        {
+          id: "C",
+          texto: "$3x^2 - 3x - 2$"
+        },
+        {
+          id: "D",
+          texto: "$-3x^2 + 3x - 4$"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Polinomios \xB7 **Capacidad que se mide:** efectuar operaciones con polinomios \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Para hallar $P$ se resta el polinomio conocido del resultado: $P = (4x^2 + 2x + 1) - (x^2 + 5x - 3)$.\nPaso 1. Al quitar el par\xE9ntesis se cambian todos los signos del segundo polinomio: $4x^2 + 2x + 1 - x^2 - 5x + 3$.\nPaso 2. Se agrupan los t\xE9rminos semejantes: en $x^2$, $4 - 1 = 3$; en $x$, $2 - 5 = -3$; en los n\xFAmeros, $1 + 3 = 4$.\nPaso 3. Entonces $P = 3x^2 - 3x + 4$.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Comprobar con la suma: $(x^2 + 5x - 3) + (3x^2 - 3x + 4) = 4x^2 + 2x + 1$, que es el resultado dado. Con la opci\xF3n C la suma dar\xEDa $4x^2 + 2x - 5$, que no coincide.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $5x^2 + 7x - 2$: Sum\xF3 los dos polinomios que aparecen en el enunciado en vez de restar el conocido del resultado.\n- (C) $3x^2 - 3x - 2$: Rest\xF3 bien los t\xE9rminos en $x^2$ y en $x$, pero no cambi\xF3 el signo de $-3$ al quitar el par\xE9ntesis y calcul\xF3 $1 - 3 = -2$.\n- (D) $-3x^2 + 3x - 4$: Rest\xF3 en el orden contrario: al polinomio conocido le quit\xF3 el resultado, en vez de quitarle el polinomio conocido al resultado."
+    },
+    "matematicas-key2-23": {
+      id: "matematicas-key2-23",
+      parte: "matematicas",
+      numero: 23,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Marta ten\xEDa $n$ d\xF3lares. Gast\xF3 4 y luego triplic\xF3 lo que le quedaba. \xBFQu\xE9 expresi\xF3n da el dinero que tiene al final?",
+      opciones: [
+        {
+          id: "A",
+          texto: "$3n - 4$"
+        },
+        {
+          id: "B",
+          texto: "$4 - 3n$"
+        },
+        {
+          id: "C",
+          texto: "$n - 3(4)$"
+        },
+        {
+          id: "D",
+          texto: "$3(n - 4)$"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Expresiones algebraicas: simplificaci\xF3n, evaluaci\xF3n, factorizaci\xF3n \xB7 **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Marta ten\xEDa $n$ d\xF3lares y gast\xF3 4: le quedan $n - 4$ d\xF3lares.\nPaso 2. Luego triplic\xF3 lo que le quedaba, es decir, multiplic\xF3 por 3 toda la diferencia: $3(n - 4)$.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Poner un valor: si $n = 10$, gasta 4 y le quedan 6; al triplicar tiene 18. La opci\xF3n D da $3(10 - 4) = 18$. La A da $3(10) - 4 = 26$, la B da $4 - 3(10) = -26$ y la C da $10 - 3(4) = -2$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $3n - 4$: Triplic\xF3 primero el dinero ($3n$) y despu\xE9s gast\xF3 4: es $3n - 4$, con el orden de las acciones cambiado.\n- (B) $4 - 3n$: Triplic\xF3 el dinero y escribi\xF3 la resta al rev\xE9s: es $4 - 3n$.\n- (C) $n - 3(4)$: Triplic\xF3 solo el 4 que gast\xF3 y lo rest\xF3: es $n - 3(4)$, que equivale a $n - 12$."
+    },
+    "matematicas-key2-24": {
+      id: "matematicas-key2-24",
+      parte: "matematicas",
+      numero: 24,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "La figura anterior muestra cuatro puntos de la gr\xE1fica de una funci\xF3n par $f$. \xBFCu\xE1l es el valor de $f(-2)$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "3"
+        },
+        {
+          id: "B",
+          texto: "2"
+        },
+        {
+          id: "C",
+          texto: "\u20131"
+        },
+        {
+          id: "D",
+          texto: "\u20133"
+        }
+      ],
+      figura: "/simulacro/figuras/matematicas-key2-24.webp",
+      descripcionFigura: "Plano cartesiano con cuadr\xEDcula, ejes x e y de \u22125 a 5. Hay cuatro puntos: (0, 1), (1, 2), (2, 3) y (3, 4).",
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Funciones: dominio, campo de valores, evaluaci\xF3n, gr\xE1ficas \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. En la figura aparece el punto (2, 3): cuando x = 2, el valor de la funci\xF3n es f (2) = 3.\nPaso 2. Una funci\xF3n par cumple f (\u2013x) = f (x). Su gr\xE1fica es sim\xE9trica respecto del eje y, as\xED que los puntos con valores de x opuestos est\xE1n a la misma altura.\nPaso 3. Entonces f (\u20132) = f (2) = 3.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Completar la figura: se reflejan los puntos marcados respecto del eje y y se obtienen (\u20131, 2), (\u20132, 3) y (\u20133, 4). El punto con x = \u20132 est\xE1 a la altura 3.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 2: ley\xF3 la coordenada x del punto (2, 3) como si fuera el valor de la funci\xF3n.\n- (C) \u20131: prolong\xF3 hacia la izquierda la regla que siguen los puntos marcados (x + 1 = \u20132 + 1) sin usar que la funci\xF3n es par.\n- (D) \u20133: trat\xF3 la funci\xF3n como si fuera impar y cambi\xF3 el signo de f (2)."
+    },
+    "matematicas-key2-25": {
+      id: "matematicas-key2-25",
+      parte: "matematicas",
+      numero: 25,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "\xD3scar tiene \\$14. Cada semana gana \\$12 y gasta \\$3. \xBFEn cu\xE1ntas semanas tendr\xE1 \\$50?",
+      opciones: [
+        {
+          id: "A",
+          texto: "3"
+        },
+        {
+          id: "B",
+          texto: "4"
+        },
+        {
+          id: "C",
+          texto: "9"
+        },
+        {
+          id: "D",
+          texto: "36"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Cada semana \xD3scar suma \\$12 y gasta \\$3, as\xED que su dinero crece 12 \u2212 3 = 9 d\xF3lares por semana.\nPaso 2. Ahora tiene \\$14 y quiere llegar a \\$50, por lo que le faltan 50 \u2212 14 = 36 d\xF3lares.\nPaso 3. Con 9 d\xF3lares m\xE1s cada semana, tarda 36 \xF7 9 = 4 semanas. Como ecuaci\xF3n: $14 + 9s = 50$.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Probar las opciones: despu\xE9s de 4 semanas \xD3scar tiene 14 + 4 \xD7 9 = 50 d\xF3lares. Con 3 semanas tendr\xEDa 14 + 27 = 41 d\xF3lares, y con 9 semanas, 14 + 81 = 95 d\xF3lares; no coinciden con la meta.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 3: No descont\xF3 lo que gasta: us\xF3 solo los \\$12 que gana cada semana y dividi\xF3 36 \xF7 12 = 3.\n- (C) 9: Se qued\xF3 con el ahorro de cada semana (12 \u2212 3 = 9) y lo tom\xF3 como el n\xFAmero de semanas.\n- (D) 36: Se detuvo en lo que le falta, 50 \u2212 14 = 36, sin dividirlo entre el ahorro semanal."
+    },
+    "matematicas-key2-26": {
+      id: "matematicas-key2-26",
+      parte: "matematicas",
+      numero: 26,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "La suma de dos n\xFAmeros es 13 y su diferencia es 5. \xBFCu\xE1l es la diferencia de sus cuadrados?",
+      opciones: [
+        {
+          id: "A",
+          texto: "8"
+        },
+        {
+          id: "B",
+          texto: "18"
+        },
+        {
+          id: "C",
+          texto: "65"
+        },
+        {
+          id: "D",
+          texto: "144"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Sistemas de ecuaciones \xB7 **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representaci\xF3n gr\xE1fica de su conjunto soluci\xF3n \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Sean $x$ e $y$ los n\xFAmeros, con $x + y = 13$ y $x - y = 5$. Se pide $x^2 - y^2$.\nPaso 1. La diferencia de cuadrados se factoriza: $x^2 - y^2 = (x + y)(x - y)$.\nPaso 2. Se sustituyen los dos datos: $13 \\times 5 = 65$.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Hallar los n\xFAmeros. Al sumar las dos ecuaciones, $2x = 18$ y $x = 9$; entonces $y = 13 - 9 = 4$. Los cuadrados son $81$ y $16$, y $81 - 16 = 65$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 8: Rest\xF3 los dos datos ($13 - 5$) en lugar de multiplicarlos.\n- (B) 18: Sum\xF3 los dos datos ($13 + 5$); la suma y la diferencia se multiplican, no se suman.\n- (D) 144: Elev\xF3 al cuadrado los datos ($13^2 - 5^2 = 169 - 25$) como si fueran los n\xFAmeros, y no la suma y la diferencia de los n\xFAmeros."
+    },
+    "matematicas-key2-27": {
+      id: "matematicas-key2-27",
+      parte: "matematicas",
+      numero: 27,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Una recta con pendiente $-\\frac{3}{4}$ pasa por el punto $(4, 1)$. \xBFEn qu\xE9 punto corta la recta al eje $y$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "(0, 4)"
+        },
+        {
+          id: "B",
+          texto: "(0, 3)"
+        },
+        {
+          id: "C",
+          texto: "(0, \u20132)"
+        },
+        {
+          id: "D",
+          texto: "(0, \u20134)"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Rectas y sus propiedades \xB7 **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Una recta con pendiente $m$ tiene ecuaci\xF3n $y = mx + b$, y $b$ es la ordenada del punto donde corta al eje $y$.\nPaso 1. Se sustituyen la pendiente $m = -\\frac{3}{4}$ y el punto $(4, 1)$: $1 = -\\frac{3}{4}(4) + b$.\nPaso 2. Se calcula $-\\frac{3}{4}(4) = -3$, y queda $1 = -3 + b$.\nPaso 3. Se suma 3 en los dos lados: $b = 4$. La recta corta al eje $y$ en $(0, 4)$.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Moverse sobre la recta: la pendiente $-\\frac{3}{4}$ dice que cuando $x$ aumenta 4, $y$ baja 3. Para ir de $x = 4$ a $x = 0$ hay que retroceder 4 unidades en $x$, y entonces $y$ sube 3: $1 + 3 = 4$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) (0, 3): Calcul\xF3 $\\frac{3}{4}(4) = 3$ y tom\xF3 ese producto como la ordenada del punto, sin combinarlo con la ordenada 1 del punto dado.\n- (C) (0, \u20132): Ignor\xF3 el signo de la pendiente: con $+\\frac{3}{4}$ queda $1 = 3 + b$, que da $b = -2$.\n- (D) (0, \u20134): Lleg\xF3 a 4 pero lo escribi\xF3 con el signo contrario, $-4$, al pasar los t\xE9rminos de un lado al otro."
+    },
+    "matematicas-key2-28": {
+      id: "matematicas-key2-28",
+      parte: "matematicas",
+      numero: 28,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "\xBFCu\xE1l es el mayor entero que pertenece a la soluci\xF3n graficada en la figura anterior?",
+      opciones: [
+        {
+          id: "A",
+          texto: "2"
+        },
+        {
+          id: "B",
+          texto: "\u20131"
+        },
+        {
+          id: "C",
+          texto: "\u20132"
+        },
+        {
+          id: "D",
+          texto: "\u20133"
+        }
+      ],
+      figura: "/simulacro/figuras/matematicas-key2-28.webp",
+      descripcionFigura: "Recta num\xE9rica con marcas en los enteros de \u22125 a 3. Hay un c\xEDrculo abierto (sin rellenar) en \u22122 y, desde \xE9l, una flecha gruesa que va hacia la izquierda.",
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Inecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** En la figura, el c\xEDrculo est\xE1 vac\xEDo en $-2$ y el rayo va hacia la izquierda. Vac\xEDo significa que el $-2$ no se incluye, y hacia la izquierda est\xE1n los n\xFAmeros menores. La soluci\xF3n es $x < -2$.\nLos enteros que cumplen son $-3, -4, -5, \\dots$ El mayor de ellos es $-3$: el $-2$ queda fuera y el $-1$ est\xE1 a la derecha.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar las opciones sobre la figura: $2$ y $-1$ est\xE1n a la derecha del c\xEDrculo, fuera del rayo, y $-2$ est\xE1 justo en el c\xEDrculo vac\xEDo, que no se incluye. Solo $-3$ cae sobre el rayo.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: Ley\xF3 el rayo hacia la derecha o ignor\xF3 el signo y tom\xF3 el opuesto de $-2$.\n- (B) \u20131: Tom\xF3 el entero que est\xE1 a la derecha de $-2$, como si el rayo apuntara en ese sentido.\n- (C) \u20132: Tom\xF3 el extremo del rayo, sin ver que el c\xEDrculo vac\xEDo lo deja fuera de la soluci\xF3n."
+    },
+    "matematicas-key2-29": {
+      id: "matematicas-key2-29",
+      parte: "matematicas",
+      numero: 29,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Un minib\xFAs tiene 40 asientos y ya van 12 personas. Si suben grupos de 3 personas, \xBFcu\xE1ntos grupos como m\xE1ximo pueden subir?",
+      opciones: [
+        {
+          id: "A",
+          texto: "9"
+        },
+        {
+          id: "B",
+          texto: "10"
+        },
+        {
+          id: "C",
+          texto: "13"
+        },
+        {
+          id: "D",
+          texto: "28"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Inecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Con 12 personas a bordo quedan libres $40 - 12 = 28$ asientos.\nPaso 2. Si suben $g$ grupos de 3 personas, ocupan $3g$ asientos, y debe cumplirse $3g \\le 28$, es decir, $g \\le \\frac{28}{3} = 9.33\\ldots$\nPaso 3. Como los grupos suben completos, $g$ es un entero: el mayor es 9, porque 9 grupos ocupan 27 asientos.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar las opciones: con 9 grupos suben 27 personas y el total es $12 + 27 = 39$, que cabe en 40 asientos. Con 10 grupos son 30 personas y $12 + 30 = 42$, que pasa de 40.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 10: Redonde\xF3 $\\frac{28}{3} = 9.33\\ldots$ hacia arriba; pero un d\xE9cimo grupo ya no cabe, porque el total ser\xEDa 42 personas.\n- (C) 13: No rest\xF3 las 12 personas que ya van y dividi\xF3 los 40 asientos entre 3.\n- (D) 28: Se detuvo en los asientos libres, $40 - 12 = 28$, sin dividirlos entre 3."
+    },
+    "matematicas-key2-30": {
+      id: "matematicas-key2-30",
+      parte: "matematicas",
+      numero: 30,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Si $3x + 9 = 33$, \xBFcu\xE1l es el valor de $x + 3$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "5"
+        },
+        {
+          id: "B",
+          texto: "8"
+        },
+        {
+          id: "C",
+          texto: "11"
+        },
+        {
+          id: "D",
+          texto: "24"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se resta 9 en los dos lados: $3x = 33 - 9 = 24$.\nPaso 2. Se divide entre 3: $x = 24 \\div 3 = 8$.\nPaso 3. Se sustituye en lo que se pide: $x + 3 = 8 + 3 = 11$.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Ver la relaci\xF3n entre las expresiones: $3x + 9 = 3(x + 3)$. Entonces $3(x + 3) = 33$ y, al dividir entre 3, $x + 3 = 11$ sin necesidad de hallar $x$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 5: Hall\xF3 $x = 8$ y le rest\xF3 3 en vez de sumarlo: $8 - 3 = 5$.\n- (B) 8: Hall\xF3 $x = 8$ y se detuvo ah\xED; el enunciado pide el valor de $x + 3$, no el de $x$.\n- (D) 24: Se detuvo en $3x = 24$ y tom\xF3 ese valor como si fuera la respuesta."
+    },
+    "matematicas-key2-31": {
+      id: "matematicas-key2-31",
+      parte: "matematicas",
+      numero: 31,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Una funci\xF3n lineal $f$ asigna a $x = 2, 4, 6$ los valores $f(x) = 5, 11, 17$. \xBFCon qu\xE9 valor de $x$ se cumple $f(x) = 41$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "14"
+        },
+        {
+          id: "B",
+          texto: "18"
+        },
+        {
+          id: "C",
+          texto: "24"
+        },
+        {
+          id: "D",
+          texto: "122"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Relaciones de cambio \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. En la tabla, cuando $x$ sube 2 (de 2 a 4 y de 4 a 6), $f(x)$ sube 6 (de 5 a 11 y de 11 a 17). La pendiente es $6 \\div 2 = 3$.\nPaso 2. Como $f(2) = 5$ y la pendiente es 3, $f(x) = 3x - 1$ (porque $3 \\times 2 - 1 = 5$).\nPaso 3. Se resuelve $3x - 1 = 41$: $3x = 42$ y $x = 14$.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Prolongar la tabla: de $x = 6$, $f(x) = 17$, hay que llegar a 41, es decir, subir $41 - 17 = 24$. Como $f(x)$ sube 6 cada vez que $x$ sube 2, hacen falta $24 \\div 6 = 4$ saltos de 2, o sea $x = 6 + 8 = 14$.\n\n**Otro camino.** Probar la clave: $f(14) = 3 \\times 14 - 1 = 41$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 18: Tom\xF3 el valor inicial 5 como si fuera $f(0)$ y dividi\xF3 $41 - 5 = 36$ entre 2, el aumento de $x$ de la tabla, en vez de dividirlo entre la pendiente.\n- (C) 24: Se detuvo en $41 - 17 = 24$, lo que le falta a $f(x)$ para llegar a 41 desde el \xFAltimo valor de la tabla; eso es un aumento de $f(x)$, no el valor de $x$.\n- (D) 122: Calcul\xF3 $f(41) = 3 \\times 41 - 1 = 122$, es decir, evalu\xF3 la funci\xF3n en 41; la pregunta es con qu\xE9 $x$ se obtiene $f(x) = 41$."
+    },
+    "matematicas-key2-32": {
+      id: "matematicas-key2-32",
+      parte: "matematicas",
+      numero: 32,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Si $4 \\le a \\le 16$ y $2 \\le b \\le 3$, \xBFcu\xE1l es el MAYOR valor posible de $\\frac{a + 2}{b}$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "2"
+        },
+        {
+          id: "B",
+          texto: "3"
+        },
+        {
+          id: "C",
+          texto: "6"
+        },
+        {
+          id: "D",
+          texto: "9"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Inecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Para que una fracci\xF3n sea lo m\xE1s grande posible, el numerador debe ser lo m\xE1s grande y el denominador lo m\xE1s peque\xF1o.\nPaso 1. El numerador $a + 2$ es mayor cuando $a$ es mayor: con $a = 16$ vale $18$.\nPaso 2. El denominador $b$ es menor cuando $b = 2$.\nPaso 3. El mayor valor posible es $\\frac{18}{2} = 9$.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar los cuatro casos de los extremos: $\\frac{4 + 2}{3} = 2$, $\\frac{4 + 2}{2} = 3$, $\\frac{16 + 2}{3} = 6$ y $\\frac{16 + 2}{2} = 9$. El mayor es 9, y cada valor coincide con una de las opciones.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: Tom\xF3 el menor valor de $a$ y el mayor de $b$: eso da el MENOR valor posible, no el mayor.\n- (B) 3: Us\xF3 el menor valor de $a$ ($\\frac{4 + 2}{2} = 3$): con un numerador peque\xF1o la fracci\xF3n no es la mayor.\n- (C) 6: Us\xF3 $a = 16$ pero tambi\xE9n el mayor valor de $b$: $\\frac{18}{3} = 6$. Un denominador grande hace m\xE1s peque\xF1a la fracci\xF3n."
+    },
+    "matematicas-key2-33": {
+      id: "matematicas-key2-33",
+      parte: "matematicas",
+      numero: 33,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Las ecuaciones $2x + k = 11$ y $kx - 4 = 8$ tienen la misma soluci\xF3n, que es un entero positivo. \xBFCu\xE1l es el valor de $k$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "8"
+        },
+        {
+          id: "B",
+          texto: "4"
+        },
+        {
+          id: "C",
+          texto: "3"
+        },
+        {
+          id: "D",
+          texto: "2"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones cuadr\xE1ticas, racionales y con radicales \xB7 **Capacidad que se mide:** resolver ecuaciones cuadr\xE1ticas, con radicales, y con valor absoluto \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. De la primera ecuaci\xF3n, $2x = 11 - k$, as\xED que $x = \\frac{11 - k}{2}$. De la segunda, $kx = 12$. Los dos valores de $x$ deben ser iguales.\nPaso 2. Se prueban las opciones. Con $k = 3$: $x = \\frac{11 - 3}{2} = 4$ y $3 \\times 4 - 4 = 8$, as\xED que las dos ecuaciones se cumplen con $x = 4$, un entero positivo.\nPaso 3. Las otras opciones no sirven: con $k = 8$ las dos ecuaciones dan $x = 1.5$, que no es entero; con $k = 4$ la primera da $x = 3.5$ y la segunda ($4x - 4 = 8$) $x = 3$; con $k = 2$ la primera da $x = 4.5$ y la segunda ($2x - 4 = 8$) $x = 6$.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Trabajar hacia atr\xE1s con x entero: como $kx = 12$, $x$ es un divisor de 12 (1, 2, 3, 4, 6 o 12) y $k = 11 - 2x$ debe cumplir $kx = 12$. Con $x = 4$ resulta $k = 3$ y $3 \\times 4 = 12$. Cumple; con $x = 1$, $k = 9$ y $9 \\times 1 = 9$, no sirve; con $x = 2$, $k = 7$ y $14$, no sirve.\n\n**Otro camino.** Comprobar la clave: con $k = 3$, $2x + 3 = 11$ da $x = 4$ y $3x - 4 = 8$ da $x = 4$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 8: Con $k = 8$ las dos ecuaciones dan la misma soluci\xF3n, $x = 1.5$, pero el enunciado pide que sea un entero positivo; no tom\xF3 en cuenta esa condici\xF3n.\n- (B) 4: Hall\xF3 $x = 4$ (la soluci\xF3n com\xFAn) y lo respondi\xF3 como si fuera $k$; lo que se pide es el par\xE1metro.\n- (D) 2: Tom\xF3 el coeficiente 2 de la primera ecuaci\xF3n como valor de $k$; con $k = 2$ las ecuaciones tienen soluciones distintas ($x = 4.5$ y $x = 6$)."
+    },
+    "matematicas-key2-34": {
+      id: "matematicas-key2-34",
+      parte: "matematicas",
+      numero: 34,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Un tri\xE1ngulo rect\xE1ngulo is\xF3sceles tiene 32 cent\xEDmetros cuadrados de \xE1rea. \xBFCu\xE1ntos cent\xEDmetros mide su hipotenusa?",
+      opciones: [
+        {
+          id: "A",
+          texto: "$8\\sqrt{2}$"
+        },
+        {
+          id: "B",
+          texto: "$8\\sqrt{3}$"
+        },
+        {
+          id: "C",
+          texto: "$16$"
+        },
+        {
+          id: "D",
+          texto: "$64$"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Teorema de Pit\xE1goras \xB7 **Capacidad que se mide:** aplicar el Teorema de Pit\xE1goras \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** El tri\xE1ngulo es rect\xE1ngulo e is\xF3sceles: sus dos catetos miden lo mismo, $c$, y uno hace de base y el otro de altura.\nPaso 1. El \xE1rea es $\\dfrac{c \\cdot c}{2} = 32$, as\xED que $c^2 = 32 \\times 2 = 64$.\nPaso 2. $c = \\sqrt{64} = 8$ cent\xEDmetros.\nPaso 3. En un tri\xE1ngulo 45\xB0-45\xB0-90\xB0 la hipotenusa es el cateto por $\\sqrt{2}$: $8\\sqrt{2}$ cent\xEDmetros.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Con Pit\xE1goras: la hipotenusa $h$ cumple $h^2 = c^2 + c^2 = 64 + 64 = 128$, as\xED que $h = \\sqrt{128} = \\sqrt{64 \\cdot 2} = 8\\sqrt{2}$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) $8\\sqrt{3}$: Us\xF3 la raz\xF3n $\\sqrt{3}$ del tri\xE1ngulo 30\xB0-60\xB0-90\xB0 en lugar de la raz\xF3n $\\sqrt{2}$ del tri\xE1ngulo 45\xB0-45\xB0-90\xB0.\n- (C) $16$: Multiplic\xF3 el cateto por 2 ($8 \\times 2$) en lugar de por $\\sqrt{2}$; la hipotenusa mide $8\\sqrt{2}$, que es menos que 16.\n- (D) $64$: Se detuvo en $c^2 = 64$, el cuadrado del cateto, sin sacar la ra\xEDz ni hallar la hipotenusa."
+    },
+    "matematicas-key2-35": {
+      id: "matematicas-key2-35",
+      parte: "matematicas",
+      numero: 35,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Un cuadrado de \xE1rea 100 tiene un c\xEDrculo inscrito. \xBFCu\xE1l es el \xE1rea del c\xEDrculo?",
+      opciones: [
+        {
+          id: "A",
+          texto: "$100\\pi$"
+        },
+        {
+          id: "B",
+          texto: "$25\\pi$"
+        },
+        {
+          id: "C",
+          texto: "$10\\pi$"
+        },
+        {
+          id: "D",
+          texto: "$5\\pi$"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. El \xE1rea del cuadrado es 100, as\xED que su lado mide 10.\nPaso 2. Como el c\xEDrculo est\xE1 inscrito, toca los cuatro lados: su di\xE1metro es el lado del cuadrado, 10, y su radio es 5.\nPaso 3. El \xE1rea del c\xEDrculo es \u03C0r\xB2 = \u03C0 \xB7 5\xB2 = 25\u03C0.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Dibujar el cuadrado partido en 4 cuadraditos de lado r: cada uno tiene \xE1rea 100 \xF7 4 = 25, que es r\xB2. Entonces el \xE1rea del c\xEDrculo es \u03C0 \xB7 25 = 25\u03C0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $100\\pi$: Tom\xF3 el lado del cuadrado (10), que es el di\xE1metro, como si fuera el radio: \u03C0 \xB7 10\xB2 = 100\u03C0.\n- (C) $10\\pi$: Calcul\xF3 la circunferencia (2\u03C0 \xB7 5 = 10\u03C0) en lugar del \xE1rea.\n- (D) $5\\pi$: Olvid\xF3 elevar el radio al cuadrado: \u03C0 \xB7 5 = 5\u03C0."
+    },
+    "matematicas-key2-36": {
+      id: "matematicas-key2-36",
+      parte: "matematicas",
+      numero: 36,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "En la figura anterior, las dos rectas verticales son paralelas. \xBFCu\xE1ntos grados mide el \xE1ngulo marcado con $4x$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "20"
+        },
+        {
+          id: "B",
+          texto: "50"
+        },
+        {
+          id: "C",
+          texto: "80"
+        },
+        {
+          id: "D",
+          texto: "100"
+        }
+      ],
+      figura: "/simulacro/figuras/matematicas-key2-36.webp",
+      descripcionFigura: "Dos rectas verticales paralelas cortadas por una transversal que sube hacia la derecha. En la recta de la izquierda, el \xE1ngulo 4x est\xE1 arriba de la transversal, del lado derecho. En la recta de la derecha, el \xE1ngulo 5x est\xE1 arriba de la transversal, del lado izquierdo.",
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Los \xE1ngulos 4x y 5x quedan entre las dos paralelas y del mismo lado de la transversal. Son \xE1ngulos conjugados internos y suman 180\xB0.\nPaso 2. 4x + 5x = 180, es decir, 9x = 180 y x = 20.\nPaso 3. El \xE1ngulo marcado 4x mide 4 \xB7 20 = 80.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Probar las opciones: si 4x = 80, entonces x = 20 y 5x = 100; 80 + 100 = 180, as\xED que cumple. Con 4x = 100 se tendr\xEDa x = 25 y 5x = 125, y la suma ser\xEDa 225.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 20: Se detuvo en el valor de x (180 \xF7 9 = 20) y no lo multiplic\xF3 por 4.\n- (B) 50: Supuso que los \xE1ngulos suman 90\xB0 (como si fueran complementarios): 9x = 90 da x = 10 y tom\xF3 5x = 50.\n- (D) 100: Dio la medida del otro \xE1ngulo, 5x = 100, en lugar de la del \xE1ngulo marcado 4x."
+    },
+    "matematicas-key2-37": {
+      id: "matematicas-key2-37",
+      parte: "matematicas",
+      numero: 37,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "La rueda de adelante de un triciclo tiene 18 cent\xEDmetros de radio y la de atr\xE1s, 12 cent\xEDmetros. Si la de adelante da 120 vueltas completas, \xBFcu\xE1ntas vueltas completas da la de atr\xE1s en el mismo recorrido, sin resbalar?",
+      opciones: [
+        {
+          id: "A",
+          texto: "80"
+        },
+        {
+          id: "B",
+          texto: "180"
+        },
+        {
+          id: "C",
+          texto: "270"
+        },
+        {
+          id: "D",
+          texto: "360"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. La circunferencia de la rueda de adelante mide 2\u03C0(18) = 36\u03C0 cent\xEDmetros.\nPaso 2. En 120 vueltas recorre 120 \xD7 36\u03C0 = 4,320\u03C0 cent\xEDmetros. Esa distancia es la misma para las dos ruedas.\nPaso 3. La rueda de atr\xE1s tiene circunferencia 2\u03C0(12) = 24\u03C0 cent\xEDmetros.\nPaso 4. N\xFAmero de vueltas: 4,320\u03C0 \xF7 24\u03C0 = 180.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con una raz\xF3n: las dos ruedas recorren lo mismo, as\xED que las vueltas son inversamente proporcionales al radio. La de atr\xE1s tiene 12/18 = 2/3 del radio y da 3/2 de las vueltas: 120 \xD7 3/2 = 180.\n\n**Otro camino.** Comprobar la clave: 180 vueltas de 24\u03C0 son 4,320\u03C0, igual que 120 vueltas de 36\u03C0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 80: us\xF3 la raz\xF3n al rev\xE9s (120 \xD7 12/18). Una rueda m\xE1s peque\xF1a da m\xE1s vueltas, no menos.\n- (C) 270: us\xF3 el cuadrado de la raz\xF3n de radios, como si el recorrido dependiera del \xE1rea de la rueda y no de su circunferencia.\n- (D) 360: mezcl\xF3 el di\xE1metro de una rueda (36) con el radio de la otra (12) al comparar las circunferencias."
+    },
+    "matematicas-key2-38": {
+      id: "matematicas-key2-38",
+      parte: "matematicas",
+      numero: 38,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Marta tiene un tanque con forma de cubo de 2 metros de arista. Otro tanque, tambi\xE9n c\xFAbico, tiene 27 veces el volumen del primero. \xBFCu\xE1ntos metros mide la arista del tanque mayor?",
+      opciones: [
+        {
+          id: "A",
+          texto: "6"
+        },
+        {
+          id: "B",
+          texto: "18"
+        },
+        {
+          id: "C",
+          texto: "54"
+        },
+        {
+          id: "D",
+          texto: "216"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Si la arista de un cubo se multiplica por k, el volumen se multiplica por k \xB7 k \xB7 k = k\xB3.\nPaso 2. El volumen del tanque mayor es 27 veces el volumen del menor, as\xED que k\xB3 = 27 y k = 3.\nPaso 3. La arista del tanque mayor mide 3 \xB7 2 = 6 metros.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar con la opci\xF3n A: una arista de 6 da un volumen de 6\xB3 = 216; el tanque menor tiene 2\xB3 = 8 y 8 \xB7 27 = 216. Cumple.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 18: Dividi\xF3 el 27 entre 3 (27 \xF7 3 = 9) en lugar de sacarle la ra\xEDz c\xFAbica, y multiplic\xF3 9 por 2.\n- (C) 54: Multiplic\xF3 la arista por 27: tom\xF3 la raz\xF3n de vol\xFAmenes como si fuera la raz\xF3n de las aristas.\n- (D) 216: Calcul\xF3 el volumen del tanque mayor (8 \xB7 27 = 216), no su arista."
+    },
+    "matematicas-key2-39": {
+      id: "matematicas-key2-39",
+      parte: "matematicas",
+      numero: 39,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Las tangentes $PA$ y $PB$ a una circunferencia de centro $O$ forman un \xE1ngulo $APB$ de 50\xB0. \xBFCu\xE1ntos grados mide el \xE1ngulo $OAB$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "130"
+        },
+        {
+          id: "B",
+          texto: "65"
+        },
+        {
+          id: "C",
+          texto: "40"
+        },
+        {
+          id: "D",
           texto: "25"
         }
       ],
       clave: "D",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** comparar figuras geom\xE9tricas (simetr\xEDa, congruencia y semejanza) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Las \xE1reas de c\xEDrculos var\xEDan con el cuadrado de la raz\xF3n de sus di\xE1metros.\nPaso 1. La raz\xF3n de los di\xE1metros es 5.\nPaso 2. La raz\xF3n de las \xE1reas es 5\xB2 = 25.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Con n\xFAmeros: di\xE1metro peque\xF1o 2 (radio 1, \xE1rea \u03C0) y grande 10 (radio 5, \xE1rea 25\u03C0). La raz\xF3n es 25\u03C0 \xF7 \u03C0 = 25.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 5/2: dividi\xF3 la raz\xF3n entre 2 pensando en pasar de di\xE1metro a radio (5 \xF7 2); la raz\xF3n de radios es la misma que la de di\xE1metros.\n- (B) 25/4: pas\xF3 a radio dividiendo entre 2 y luego elev\xF3 al cuadrado: (5 \xF7 2)\xB2.\n- (C) 10: multiplic\xF3 por 2 en vez de elevar al cuadrado (2 \xB7 5)."
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Las dos tangentes desde P miden lo mismo (PA = PB), as\xED que el tri\xE1ngulo PAB es is\xF3sceles con \xE1ngulo de 50\xB0 en P.\nPaso 2. Los \xE1ngulos de la base suman 180\xB0 \u2212 50\xB0 = 130\xB0, y cada uno mide 130\xB0 \xF7 2 = 65\xB0. Entonces el \xE1ngulo PAB mide 65\xB0.\nPaso 3. El radio OA es perpendicular a la tangente PA, de modo que el \xE1ngulo OAP mide 90\xB0. Luego el \xE1ngulo OAB mide 90\xB0 \u2212 65\xB0 = 25\xB0.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Con el cuadril\xE1tero OAPB: los \xE1ngulos en A y B miden 90\xB0, el de P mide 50\xB0, as\xED que el \xE1ngulo AOB mide 360\xB0 \u2212 90\xB0 \u2212 90\xB0 \u2212 50\xB0 = 130\xB0. El tri\xE1ngulo OAB es is\xF3sceles (OA = OB), y el \xE1ngulo OAB mide (180\xB0 \u2212 130\xB0) \xF7 2 = 25\xB0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 130: se detuvo en la suma de los \xE1ngulos de la base del tri\xE1ngulo PAB (180 \u2212 50) sin repartirla.\n- (B) 65: dio el \xE1ngulo PAB, que es el de la tangente con la cuerda, en lugar del \xE1ngulo OAB que forma el radio con la cuerda.\n- (C) 40: rest\xF3 el \xE1ngulo de 50\xB0 a 90\xB0, como si OAB fuera el complemento del \xE1ngulo en P."
+    },
+    "matematicas-key2-40": {
+      id: "matematicas-key2-40",
+      parte: "matematicas",
+      numero: 40,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "\xD3scar tiene un tanque cil\xEDndrico de 4 metros de radio con agua hasta una altura de 9 metros. Toda el agua se pasa a otro tanque cil\xEDndrico de 12 metros de di\xE1metro. \xBFHasta qu\xE9 altura, en metros, llega el agua en el segundo tanque?",
+      opciones: [
+        {
+          id: "A",
+          texto: "144"
+        },
+        {
+          id: "B",
+          texto: "6"
+        },
+        {
+          id: "C",
+          texto: "4"
+        },
+        {
+          id: "D",
+          texto: "1"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. El volumen del agua es el del primer tanque: \u03C0 \xB7 4\xB2 \xB7 9 = 144\u03C0 metros c\xFAbicos.\nPaso 2. El segundo tanque tiene di\xE1metro 12, es decir, radio 6, y el \xE1rea de su base es \u03C0 \xB7 6\xB2 = 36\u03C0.\nPaso 3. El volumen no cambia: 36\u03C0 \xB7 h = 144\u03C0, as\xED que h = 144 \xF7 36 = 4 metros.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con razones: la base del segundo tanque es (6 \xF7 4)\xB2 = 9/4 veces la del primero, as\xED que el agua llega a 1/(9/4) = 4/9 de la altura anterior: 9 \xB7 4/9 = 4.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 144: dio el volumen del agua sin el factor \u03C0 (4\xB2 \xB7 9) y no lo dividi\xF3 entre el \xE1rea de la base del segundo tanque.\n- (B) 6: multiplic\xF3 la altura por la raz\xF3n de los radios (4 \xF7 6) como si el cambio fuera lineal, cuando el \xE1rea de la base depende del cuadrado del radio.\n- (D) 1: tom\xF3 los 12 metros de di\xE1metro como si fueran el radio del segundo tanque (144\u03C0 \xF7 144\u03C0)."
+    },
+    "matematicas-key2-41": {
+      id: "matematicas-key2-41",
+      parte: "matematicas",
+      numero: 41,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "En la figura anterior se muestra un cuadrado de 8 cent\xEDmetros de lado. Los v\xE9rtices de la regi\xF3n sombreada son los puntos medios de los lados del cuadrado. \xBFCu\xE1ntos cent\xEDmetros cuadrados mide el \xE1rea de la regi\xF3n sombreada?",
+      opciones: [
+        {
+          id: "A",
+          texto: "4"
+        },
+        {
+          id: "B",
+          texto: "8"
+        },
+        {
+          id: "C",
+          texto: "16"
+        },
+        {
+          id: "D",
+          texto: "32"
+        }
+      ],
+      figura: "/simulacro/figuras/matematicas-key2-41.webp",
+      descripcionFigura: "Cuadrado con marcas que muestran que cada lado est\xE1 partido en dos partes iguales. Los puntos medios son E (abajo), F (derecha), G (arriba) y H (izquierda); el cuadril\xE1tero EFGH, unido por esos puntos, est\xE1 sombreado.",
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Tri\xE1ngulos y cuadril\xE1teros: per\xEDmetro y \xE1rea \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. Como los v\xE9rtices de la regi\xF3n sombreada son los puntos medios de los lados, en cada esquina del cuadrado queda un tri\xE1ngulo rect\xE1ngulo con catetos de 4 cent\xEDmetros. Los cuatro tri\xE1ngulos son iguales.\nPaso 2. Si se doblan los cuatro tri\xE1ngulos hacia el centro, cubren exactamente la regi\xF3n sombreada. Entonces los tri\xE1ngulos de las esquinas y la regi\xF3n sombreada tienen la misma \xE1rea, y cada una es la mitad del cuadrado.\nPaso 3. El cuadrado mide 8 \xD7 8 = 64 cent\xEDmetros cuadrados y la regi\xF3n sombreada, 64 \xF7 2 = 32.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Camino largo: cada tri\xE1ngulo mide 4 \xD7 4 \xF7 2 = 8, los cuatro suman 32 y la regi\xF3n sombreada es 64 \u2013 32 = 32.\n\n**Otro camino.** Con la f\xF3rmula del cuadrado: el lado de la regi\xF3n sombreada es la hipotenusa de un tri\xE1ngulo con catetos 4 y 4, es decir, 4\u221A2. Su \xE1rea es (4\u221A2)\xB2 = 16 \xD7 2 = 32.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 4: tom\xF3 la mitad del lado del cuadrado (8 \xF7 2) y la respondi\xF3 como si fuera un \xE1rea.\n- (B) 8: dio el \xE1rea de uno solo de los tri\xE1ngulos de las esquinas, no la de la regi\xF3n sombreada.\n- (C) 16: tom\xF3 un cuarto del \xE1rea del cuadrado (64 \xF7 4) en lugar de la mitad."
+    },
+    "matematicas-key2-42": {
+      id: "matematicas-key2-42",
+      parte: "matematicas",
+      numero: 42,
+      grupo: "matematicas-key2-g1",
+      tipo: "opcion",
+      enunciado: "Dos \xE1ngulos son suplementarios. Uno mide 20\xB0 m\xE1s que el triple del otro, que mide $x$. \xBFCu\xE1l ecuaci\xF3n permite hallar $x$ ?",
+      opciones: [
+        {
+          id: "A",
+          texto: "$x + 3(x + 20) = 180$"
+        },
+        {
+          id: "B",
+          texto: "$x + (3x + 20) = 90$"
+        },
+        {
+          id: "C",
+          texto: "$x + (3x + 20) = 180$"
+        },
+        {
+          id: "D",
+          texto: "$x + 3x = 180 + 20$"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Los \xE1ngulos suplementarios suman 180\xB0.\nPaso 2. Uno mide x. El otro mide 20\xB0 m\xE1s que el triple de x, es decir, 3x + 20.\nPaso 3. La suma es x + (3x + 20) = 180, que es la opci\xF3n C.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Resolver la ecuaci\xF3n y comprobar: 4x + 20 = 180 da x = 40 y el otro \xE1ngulo mide 3 \xB7 40 + 20 = 140; 40 + 140 = 180.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $x + 3(x + 20) = 180$: Multiplic\xF3 por 3 la suma (x + 20) en lugar de sumar 20 al triple de x.\n- (B) $x + (3x + 20) = 90$: Igual\xF3 la suma a 90\xB0, el valor para \xE1ngulos complementarios, y no a 180\xB0.\n- (D) $x + 3x = 180 + 20$: Sum\xF3 los 20\xB0 al total (180 + 20) en lugar de sumarlos a la medida del segundo \xE1ngulo."
     },
     "matematicas-key2-43": {
       id: "matematicas-key2-43",
       parte: "matematicas",
       numero: 43,
-      grupo: "matematicas-key2-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Se instala una cerca a 4 metros a la redonda del borde de una fuente circular de 12 metros de di\xE1metro. \xBFCu\xE1l de las siguientes opciones expresa la longitud, en metros, de la cerca?",
+      enunciado: "Karla compr\xF3 un terreno con forma de trapecio, con 6 metros de altura y un lado paralelo de 12 metros. Si su \xE1rea es de 54 metros cuadrados, \xBFcu\xE1ntos metros mide el otro lado paralelo?",
       opciones: [
         {
           id: "A",
-          texto: "$8\\pi$"
+          texto: "6"
         },
         {
           id: "B",
-          texto: "$10\\pi$"
+          texto: "9"
         },
         {
           id: "C",
-          texto: "$20\\pi$"
+          texto: "12"
         },
         {
           id: "D",
-          texto: "$32\\pi$"
+          texto: "18"
         }
       ],
-      clave: "C",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. El radio de la fuente es 12 \xF7 2 = 6.\nPaso 2. La cerca est\xE1 4 metros m\xE1s lejos del centro: su radio es 6 + 4 = 10.\nPaso 3. La longitud es la circunferencia 2\u03C0r = 2\u03C0 \xB7 10 = 20\u03C0.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Sin pasar por la longitud de la fuente: la circunferencia es 2\u03C0 por el radio, y cada metro m\xE1s de radio a\xF1ade 2\u03C0. La fuente mide 12\u03C0 y se agregan 4 \xB7 2\u03C0 = 8\u03C0: 12\u03C0 + 8\u03C0 = 20\u03C0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $8\\pi$: Calcul\xF3 solo la parte de los 4 metros, 2\u03C0 \xB7 4, y no sum\xF3 el radio de la fuente.\n- (B) $10\\pi$: Us\xF3 \u03C0r en lugar de 2\u03C0r: olvid\xF3 el 2 de la circunferencia.\n- (D) $32\\pi$: Tom\xF3 el di\xE1metro 12 como radio de la fuente y le sum\xF3 4 antes de usar 2\u03C0r."
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Tri\xE1ngulos y cuadril\xE1teros: per\xEDmetro y \xE1rea \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. El \xE1rea de un trapecio es (B + b)/2 \xB7 h. Con h = 6 y B = 12: (12 + b)/2 \xB7 6 = 54.\nPaso 2. Se despeja la suma de las bases: 12 + b = 2 \xB7 54 \xF7 6 = 108 \xF7 6 = 18.\nPaso 3. b = 18 \u2212 12 = 6.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar con 6: (12 + 6)/2 \xB7 6 = 9 \xB7 6 = 54, que es el \xE1rea dada.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 9: Dividi\xF3 el \xE1rea entre la altura (54 \xF7 6 = 9) sin duplicarla, como si olvidara el 1/2 de la f\xF3rmula, y respondi\xF3 ese valor.\n- (C) 12: Repiti\xF3 el lado paralelo de 12 metros que da el enunciado.\n- (D) 18: Se detuvo en la suma de las bases (18) y no le rest\xF3 la base conocida."
     },
     "matematicas-key2-44": {
       id: "matematicas-key2-44",
       parte: "matematicas",
       numero: 44,
-      grupo: "matematicas-key2-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "La altura de un tanque cil\xEDndrico es 8 metros y su base tiene un di\xE1metro de 6 metros. \xBFCu\xE1ntos metros c\xFAbicos mide el volumen de este tanque?",
+      enunciado: "Ernesto llena una caja de 8 cm de largo, 6 cm de ancho y 4 cm de alto con cubos de 2 cm de arista. \xBFCu\xE1ntos cubos caben en la caja?",
       opciones: [
         {
           id: "A",
-          texto: "$72\\pi$"
+          texto: "192"
         },
         {
           id: "B",
-          texto: "$96\\pi$"
+          texto: "96"
         },
         {
           id: "C",
-          texto: "$144\\pi$"
+          texto: "48"
         },
         {
           id: "D",
-          texto: "$192\\pi$"
+          texto: "24"
         }
       ],
-      clave: "A",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. El radio es la mitad del di\xE1metro: 6 \xF7 2 = 3.\nPaso 2. El \xE1rea de la base es \u03C0 \xB7 3\xB2 = 9\u03C0.\nPaso 3. V = 9\u03C0 \xB7 8 = 72\u03C0 metros c\xFAbicos.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Se puede calcular como \u03C0 \xB7 r \xB7 r \xB7 h = \u03C0 \xB7 3 \xB7 3 \xB7 8, multiplicando 3 \xB7 3 \xB7 8 = 72.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) $96\\pi$: Confundi\xF3 los datos: tom\xF3 la mitad de la altura como radio (4) y el di\xE1metro como altura, 4 \xB7 4 \xB7 6.\n- (C) $144\\pi$: Mezcl\xF3 f\xF3rmulas y agreg\xF3 un factor 2: 2 \xB7 \u03C0 \xB7 3\xB2 \xB7 8.\n- (D) $192\\pi$: Coloc\xF3 mal el cuadrado: elev\xF3 la altura en lugar del radio, 3 \xB7 8 \xB7 8."
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. El volumen de la caja es 8 \xB7 6 \xB7 4 = 192 cent\xEDmetros c\xFAbicos.\nPaso 2. El volumen de cada cubo es 2 \xB7 2 \xB7 2 = 8 cent\xEDmetros c\xFAbicos.\nPaso 3. Caben 192 \xF7 8 = 24 cubos.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Contar por aristas: a lo largo caben 8 \xF7 2 = 4 cubos, a lo ancho 6 \xF7 2 = 3 y a lo alto 4 \xF7 2 = 2. En total, 4 \xB7 3 \xB7 2 = 24.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 192: Dio el volumen de la caja (192) y no lo dividi\xF3 entre el volumen de un cubo.\n- (B) 96: Dividi\xF3 el volumen de la caja entre la arista del cubo (2), no entre su volumen (8).\n- (C) 48: Dividi\xF3 entre el \xE1rea de una cara del cubo (2 \xB7 2 = 4), no entre su volumen."
     },
     "matematicas-key2-45": {
       id: "matematicas-key2-45",
       parte: "matematicas",
       numero: 45,
-      grupo: "matematicas-key2-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la figura anterior, m\u2220$x$ =",
+      enunciado: "Un c\xEDrculo tiene 64 veces el \xE1rea de otro. \xBFSu radio es cu\xE1ntas veces el radio del otro?",
       opciones: [
         {
           id: "A",
-          texto: "180 \u2013 $p$"
+          texto: "4"
         },
         {
           id: "B",
-          texto: "180 \u2013 $q$"
+          texto: "8"
         },
         {
           id: "C",
-          texto: "180 \u2013 $p$ \u2013 $q$"
+          texto: "32"
         },
         {
           id: "D",
-          texto: "$p$ + $q$"
+          texto: "64"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-key2-45.webp",
-      descripcionFigura: "Tri\xE1ngulo con un lado horizontal prolongado hacia la izquierda. En el v\xE9rtice de abajo a la izquierda se forma el \xE1ngulo exterior x. Los \xE1ngulos interiores de los otros dos v\xE9rtices est\xE1n rotulados q (arriba) y p (abajo a la derecha).",
-      clave: "D",
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** El \xE1ngulo x es exterior al tri\xE1ngulo; p y q son los dos \xE1ngulos interiores que no est\xE1n junto a \xE9l.\nPaso 1. El \xE1ngulo interior del v\xE9rtice izquierdo mide 180 \u2212 x, y los tres interiores suman 180: p + q + (180 \u2212 x) = 180.\nPaso 2. De ah\xED x = p + q.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Con n\xFAmeros: si p = 50 y q = 60, el tercer \xE1ngulo interior mide 70 y el exterior es 180 \u2212 70 = 110, que es 50 + 60.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 180 \u2013 $p$: Tom\xF3 x como el suplemento de p, 180 \u2212 p, aunque p no est\xE1 junto a x.\n- (B) 180 \u2013 $q$: Tom\xF3 x como el suplemento de q, 180 \u2212 q, aunque q no est\xE1 junto a x.\n- (C) 180 \u2013 $p$ \u2013 $q$: Dio la medida del \xE1ngulo interior vecino (180 \u2212 p \u2212 q) en lugar del exterior."
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. El \xE1rea de un c\xEDrculo es \u03C0r\xB2, as\xED que si el radio se multiplica por k, el \xE1rea se multiplica por k\xB2.\nPaso 2. El \xE1rea del c\xEDrculo es 64 veces el \xE1rea del otro: k\xB2 = 64.\nPaso 3. k = 8, porque 8 \xB7 8 = 64.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con n\xFAmeros: si el c\xEDrculo menor tiene radio 1, su \xE1rea es \u03C0. El mayor tiene \xE1rea 64\u03C0, es decir, \u03C0r\xB2 = 64\u03C0, y r = 8.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 4: Sac\xF3 la ra\xEDz c\xFAbica de 64 (como si fuera un volumen) en lugar de la ra\xEDz cuadrada.\n- (C) 32: Dividi\xF3 64 entre 2 en lugar de sacarle la ra\xEDz cuadrada.\n- (D) 64: Tom\xF3 la raz\xF3n de las \xE1reas como si fuera la raz\xF3n de los radios."
     },
     "matematicas-key2-46": {
       id: "matematicas-key2-46",
@@ -3958,13 +3941,13 @@ var simulacroPaa_default = {
       numero: 46,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En una tienda se le aplic\xF3 un descuento de 25% al precio $M$ de una mochila. En otra tienda se le aplic\xF3 un descuento de 50% al precio $N$ de la misma mochila. En ambas tiendas el precio final tras el descuento fue de \\$36. \xBFCu\xE1l es la diferencia, en d\xF3lares, entre los precios $M$ y $N$ ?",
+      enunciado: "El n\xFAmero $2^{k} \\times 3^{2} \\times 5$, donde $k$ es un entero positivo, tiene 36 divisores positivos. \xBFCu\xE1l es el valor de $k$ ?",
       opciones: [],
-      clave: "24",
+      clave: "5",
       aceptadas: [
-        "24"
+        "5"
       ],
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** En la primera tienda se paga el 75% del precio M, porque se descont\xF3 25%: 0.75 M = 36.\nM = 36 \xF7 0.75 = 36 \xD7 4 \xF7 3 = 48.\nEn la otra tienda se paga el 50% de N: 0.50 N = 36.\nN = 36 \xF7 0.50 = 36 \xD7 2 = 72.\nLa diferencia entre los precios es 72 \u2013 48 = 24.\nPor consiguiente, la respuesta correcta es 24.\n\n**Otro camino.** Usar fracciones: 75% = 3/4, as\xED que 36 son 3 de 4 partes; cada parte vale 12 y M = 48. Con 50% = 1/2, 36 es la mitad de N y N = 72.\n\n**Otro camino.** Probar: si M = 48, el 25% es 12 y 48 \u2013 12 = 36; si N = 72, el 50% es 36 y 72 \u2013 36 = 36.\n\n**Errores frecuentes.** Quien aplica el descuento sobre 36 en vez de plantear que 36 es lo que queda tras descontar obtiene 36 \xD7 0.25 \u2013 36 \xD7 0.50, que no es una respuesta v\xE1lida. Quien suma el descuento al precio final (36 + 25% y 36 + 50%) llega a 45 y 54 y la diferencia (9) es incorrecta. Quien calcula solo M o solo N se detiene antes de restar."
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** El n\xFAmero de divisores positivos de un n\xFAmero se cuenta con su factorizaci\xF3n prima: si n = p^a \xB7 q^b \xB7 r^c, tiene (a + 1)(b + 1)(c + 1) divisores.\nAqu\xED, 2^k \xD7 3\xB2 \xD7 5 tiene (k + 1)(2 + 1)(1 + 1) = 6(k + 1) divisores.\nComo son 36: 6(k + 1) = 36, entonces k + 1 = 6 y k = 5.\nPor consiguiente, la respuesta correcta es 5.\n\n**Otro camino.** Probar valores de k: con k = 1 hay (2)(3)(2) = 12 divisores; con k = 2, 18; con k = 3, 24; con k = 4, 30; con k = 5, 36.\n\n**Errores frecuentes.** Quien despeja k + 1 = 6 y responde 6 olvida restar 1 al final. Quien usa los exponentes sin sumarles 1, k \xB7 2 \xB7 1 = 36, obtiene k = 18, y quien suma 1 solo al exponente desconocido, (k + 1) \xB7 2 \xB7 1 = 36, obtiene k = 17; ninguno cuenta bien los divisores."
     },
     "matematicas-key2-47": {
       id: "matematicas-key2-47",
@@ -3972,15 +3955,13 @@ var simulacroPaa_default = {
       numero: 47,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "El n\xFAmero de cinco d\xEDgitos 26$K$38 es divisible por 3. \xBFCu\xE1l es un posible valor de $K$ ?",
+      enunciado: "Se reparten 84 l\xE1pices y 96 borradores en el mayor n\xFAmero posible de paquetes iguales, sin que sobre nada. \xBFCu\xE1ntos objetos lleva cada paquete?",
       opciones: [],
-      clave: "2",
+      clave: "15",
       aceptadas: [
-        "2",
-        "5",
-        "8"
+        "15"
       ],
-      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Un n\xFAmero es divisible por 3 si la suma de sus d\xEDgitos lo es.\nLos d\xEDgitos conocidos suman 2 + 6 + 3 + 8 = 19.\nLa suma total es 19 + K, y K es un d\xEDgito de 0 a 9.\nEl m\xFAltiplo de 3 que sigue a 19 es 21 (K = 2), luego 24 (K = 5) y 27 (K = 8). El siguiente, 30, necesitar\xEDa K = 11, que no es un d\xEDgito.\nLos valores posibles son 2, 5 y 8; cualquiera de ellos es correcto.\nPor consiguiente, la respuesta correcta es 2 (tambi\xE9n 5 y 8).\n\n**Otro camino.** Tantear: probar K = 0, 1, 2\u2026 y sumar los d\xEDgitos. Con K = 2 da 21, que es m\xFAltiplo de 3. Se verifica con 26238 \xF7 3 = 8,746.\n\n**Otro camino.** Usar restos: 19 deja resto 1 al dividirlo entre 3, as\xED que K debe dejar resto 2: 2, 5 u 8.\n\n**Errores frecuentes.** Respuestas como 0, 1 o 3 salen de sumar mal los d\xEDgitos o de probar solo K = 3 (por ser m\xFAltiplo de 3); no dan un total m\xFAltiplo de 3. Quien confunde con divisibilidad entre 9 busca 19 + K = 27 y solo encuentra 8."
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Para que no sobre nada y los paquetes sean iguales, el n\xFAmero de paquetes debe dividir a 84 y a 96; el mayor n\xFAmero posible es el m\xE1ximo com\xFAn divisor. Como 84 = 2\xB2 \xB7 3 \xB7 7 y 96 = 2\u2075 \xB7 3, el MCD es 2\xB2 \xB7 3 = 12 paquetes.\nPaso 2. Cada paquete lleva 84 \xF7 12 = 7 l\xE1pices y 96 \xF7 12 = 8 borradores.\nPaso 3. Los objetos por paquete son 7 + 8 = 15.\nPor consiguiente, la respuesta correcta es 15.\n\n**Otro camino.** Probar divisores comunes: 2, 3, 4, 6 y 12 dividen a 84 y a 96, y 12 es el mayor. Con 12 paquetes salen 7 + 8 = 15 objetos.\n\n**Otro camino.** Restar para hallar el MCD: 96 \u2212 84 = 12 y 12 divide a 84 (7 veces) y a 96 (8 veces).\n\n**Errores frecuentes.** Quien responde 12 da el n\xFAmero de paquetes y no los objetos de cada uno. Quien usa un divisor com\xFAn menor, como 6, obtiene 14 + 16 = 30 objetos por paquete, que no es el mayor n\xFAmero de paquetes, y quien suma 84 + 96 = 180 olvida repartir."
     },
     "matematicas-key2-48": {
       id: "matematicas-key2-48",
@@ -3988,14 +3969,16 @@ var simulacroPaa_default = {
       numero: 48,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En un juego se lanzan 2 dados y se suman los puntos de las caras de arriba. \xBFCu\xE1l es la probabilidad de que la suma sea 4?",
+      enunciado: "Se escoge al azar un n\xFAmero del 1 al 12. \xBFQu\xE9 probabilidad hay de que sea par o m\xFAltiplo de 3 ?",
       opciones: [],
-      clave: "1/12",
+      clave: "2/3",
       aceptadas: [
-        "1/12",
-        ".083"
+        "2/3",
+        ".666",
+        ".667",
+        ".666"
       ],
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Probabilidad de un evento \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Con dos dados hay 6 \xD7 6 = 36 resultados posibles, todos igualmente probables.\nPaso 2. Los que suman 4 son (1, 3), (2, 2) y (3, 1): son 3 resultados favorables.\nPaso 3. La probabilidad es 3/36, que se simplifica dividiendo entre 3: 1/12.\nPor consiguiente, la respuesta correcta es 1/12.\n\n**Otro camino.** Con una tabla de 6 filas por 6 columnas con las sumas de las caras: la suma 4 aparece 3 veces en 36 casillas.\n\n**Errores frecuentes.** Contar (1, 3) y (3, 1) pero olvidar el caso (2, 2), con lo que sale 2/36 = 1/18. Dividir entre los 6 n\xFAmeros de un dado y no entre los 36 resultados (3/6 = 1/2). Dejar la fracci\xF3n sin simplificar (3/36), que no cabe en el encasillado."
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Probabilidad de un evento \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Hay 12 n\xFAmeros en total. Los pares son 2, 4, 6, 8, 10 y 12: 6 n\xFAmeros. Los m\xFAltiplos de 3 son 3, 6, 9 y 12: 4 n\xFAmeros.\nPaso 2. El 6 y el 12 son pares y tambi\xE9n m\xFAltiplos de 3, as\xED que se contaron dos veces. Los que cumplen alguna de las dos condiciones son 6 + 4 \u2013 2 = 8: 2, 3, 4, 6, 8, 9, 10 y 12.\nPaso 3. La probabilidad es 8/12 = 2/3.\nPor consiguiente, la respuesta correcta es 2/3 (tambi\xE9n se aceptan .666 y .667).\n\n**Otro camino.** Por el complemento: no cumplen ninguna condici\xF3n el 1, 5, 7 y 11, que son 4 n\xFAmeros. Entonces cumplen 12 \u2013 4 = 8 y la probabilidad es 8/12 = 2/3.\n\n**Errores frecuentes.** Quien suma 6 + 4 = 10 y no resta los dos n\xFAmeros contados dos veces responde 10/12 = 5/6. Quien cuenta solo los pares responde 6/12 = 1/2, y quien cuenta solo los m\xFAltiplos de 3 responde 4/12 = 1/3."
     },
     "matematicas-key2-49": {
       id: "matematicas-key2-49",
@@ -4003,13 +3986,13 @@ var simulacroPaa_default = {
       numero: 49,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "Determine la moda del conjunto de datos {6, \u20131, 4, 9, 4, 0, 11}.",
+      enunciado: "En una encuesta sobre el n\xFAmero de hermanos, 6 personas dijeron 0, 9 dijeron 1, 7 dijeron 2 y $x$ dijeron 3. Si la moda es 3 y es la \xFAnica moda, \xBFcu\xE1l es el menor valor posible de $x$ ?",
       opciones: [],
-      clave: "4",
+      clave: "10",
       aceptadas: [
-        "4"
+        "10"
       ],
-      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. La moda es el dato que m\xE1s veces aparece.\nPaso 2. Se cuentan las repeticiones en {6, \u20131, 4, 9, 4, 0, 11}: el 4 aparece dos veces y cada uno de los dem\xE1s datos aparece una sola vez.\nPor consiguiente, la respuesta correcta es 4.\n\n**Otro camino.** Ordenando los datos de menor a mayor: \u20131, 0, 4, 4, 6, 9, 11. Los valores repetidos quedan juntos y se ve que el 4 es el \xFAnico repetido.\n\n**Errores frecuentes.** Dar la media o la mediana en vez de la moda. Dar cu\xE1ntas veces se repite el dato (2) y no el dato que se repite (4)."
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. La moda es el dato que tiene la mayor frecuencia. Las frecuencias de 0, 1 y 2 son 6, 9 y 7; la mayor es 9 (el 1).\nPaso 2. Para que el 3 sea la moda y la \xFAnica moda, su frecuencia $x$ debe ser mayor que 9, no solo igual: con $x = 9$ el 1 y el 3 empatar\xEDan.\nPaso 3. El menor entero mayor que 9 es 10.\nPor consiguiente, la respuesta correcta es 10.\n\n**Otro camino.** Probar valores: con $x = 9$ hay dos modas (el 1 y el 3); con $x = 10$ el 3 aparece 10 veces, m\xE1s que cualquier otro dato, y es la \xFAnica moda.\n\n**Errores frecuentes.** Quien responde 9 permite el empate entre el 1 y el 3, y entonces no hay una sola moda. Quien responde 3 da el valor que es la moda y no su frecuencia $x$. Quien responde 7 o 6 toma la frecuencia de otro dato en lugar de superar la mayor (9)."
     },
     "matematicas-key2-50": {
       id: "matematicas-key2-50",
@@ -4017,13 +4000,13 @@ var simulacroPaa_default = {
       numero: 50,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "Cuatro panes dulces y dos jugos cuestan \\$4.80. Dos jugos cuestan 30 centavos m\xE1s que un pan dulce. \xBFCu\xE1nto cuesta, en d\xF3lares, un pan dulce?",
+      enunciado: "Luc\xEDa vende camisas azules y rojas. Esta semana vendi\xF3 76 rojas, que son 4 m\xE1s que el triple de las azules. \xBFCu\xE1ntas camisas vendi\xF3 en total?",
       opciones: [],
-      clave: "0.9",
+      clave: "100",
       aceptadas: [
-        "0.9"
+        "100"
       ],
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Sistemas de ecuaciones \xB7 **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representaci\xF3n gr\xE1fica de su conjunto soluci\xF3n \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Sea $p$ el precio de un pan y $j$ el de un jugo. Dos jugos cuestan $p + 0.30$, as\xED que en la primera compra se sustituyen los 2 jugos: $4p + (p + 0.30) = 4.80$. Entonces $5p = 4.80 - 0.30 = 4.50$ y $p = 4.50 \\div 5 = 0.90$. Por consiguiente, la respuesta correcta es 0.9.\n\n**Otro camino.** Probar con un precio: si un pan cuesta \\$0.90, dos jugos cuestan \\$1.20; los cuatro panes cuestan \\$3.60 y en total $3.60 + 1.20 = 4.80$, que coincide con el enunciado.\n\n**Errores frecuentes.** Dividir 4.80 entre 5 sin restar antes los 30 centavos da 0.96. Restar los 30 centavos pero no dividir entre 5 da 4.5. Tomar los 30 centavos como el precio de un jugo no cierra con el total de \\$4.80."
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Sistemas de ecuaciones \xB7 **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representaci\xF3n gr\xE1fica de su conjunto soluci\xF3n \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Sea $a$ el n\xFAmero de camisas azules. Las rojas son 4 m\xE1s que el triple de las azules: $3a + 4 = 76$.\nPaso 1. Se resta 4: $3a = 72$.\nPaso 2. Se divide entre 3: $a = 24$ camisas azules.\nPaso 3. El total es $24 + 76 = 100$ camisas.\nPor consiguiente, la respuesta correcta es 100.\n\n**Otro camino.** Trabajar hacia atr\xE1s desde las rojas: 76 es 4 m\xE1s que el triple de las azules, as\xED que el triple de las azules es $76 - 4 = 72$, y las azules son $72 \\div 3 = 24$. El total es $76 + 24 = 100$.\n\n**Errores frecuentes.** Contestar 24, que es el n\xFAmero de camisas azules y no el total. Contestar 72, que es el triple de las azules y se queda a mitad de camino ($76 - 4$). Sumar 76 + 72 = 148, que usa el triple de las azules en vez de las azules."
     },
     "matematicas-key2-51": {
       id: "matematicas-key2-51",
@@ -4031,13 +4014,13 @@ var simulacroPaa_default = {
       numero: 51,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "La pendiente de la recta con ecuaci\xF3n $10x - 5y = 15$ es",
+      enunciado: "La recta que pasa por $(1, 2)$ y $(3, k)$ es paralela a $y = 4x - 7$. \xBFCu\xE1l es el valor de $k$ ?",
       opciones: [],
-      clave: "2",
+      clave: "10",
       aceptadas: [
-        "2"
+        "10"
       ],
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Rectas y sus propiedades \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Se despeja $y$ para escribir la ecuaci\xF3n como $y = mx + b$. En $10x - 5y = 15$ se resta $10x$: $-5y = -10x + 15$. Se divide todo entre $-5$: $y = 2x - 3$. El coeficiente de $x$ es la pendiente: 2. Por consiguiente, la respuesta correcta es 2.\n\n**Otro camino.** Con dos puntos: si $x = 0$, $-5y = 15$ y $y = -3$; si $x = 3$, $30 - 5y = 15$ y $y = 3$. La pendiente es $\\dfrac{3 - (-3)}{3 - 0} = \\dfrac{6}{3} = 2$.\n\n**Errores frecuentes.** Tomar el 10 que acompa\xF1a a $x$ como pendiente, sin despejar $y$. Contestar 3, que es el t\xE9rmino independiente de $y = 2x - 3$ sin su signo, y no la pendiente."
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Rectas y sus propiedades \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Dos rectas paralelas tienen la misma pendiente. La recta $y = 4x - 7$ tiene pendiente 4, as\xED que la recta que pasa por $(1, 2)$ y $(3, k)$ tambi\xE9n tiene pendiente 4.\nPaso 2. La pendiente entre los dos puntos es $\\frac{k - 2}{3 - 1} = \\frac{k - 2}{2}$. Entonces $\\frac{k - 2}{2} = 4$, y $k - 2 = 8$.\nPaso 3. $k = 8 + 2 = 10$.\nPor consiguiente, la respuesta correcta es 10.\n\n**Otro camino.** Con el avance: al ir de $x = 1$ a $x = 3$, $x$ avanza 2. Con pendiente 4, $y$ sube $4 \\times 2 = 8$ y pasa de 2 a $2 + 8 = 10$.\n\n**Errores frecuentes.** Contestar 8, que es lo que sube $y$ ($k - 2 = 8$) sin sumar el 2 del primer punto. Contestar 6, que sale de sumar 4 a 2 como si la pendiente fuera lo que sube $y$ de un punto al otro, sin multiplicar por lo que avanza $x$. Contestar 4, que es la pendiente, no la coordenada $k$."
     },
     "matematicas-key2-52": {
       id: "matematicas-key2-52",
@@ -4045,13 +4028,13 @@ var simulacroPaa_default = {
       numero: 52,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "Si $9^n \\times 27^n = 3^{20}$, entonces $n =$",
+      enunciado: "En una relaci\xF3n exponencial creciente entre $x$ y $y$, se sabe que $y = 6$ cuando $x = 1$, y que $y = 54$ cuando $x = 3$. \xBFCu\xE1l es el valor de $y$ cuando $x = 0$ ?",
       opciones: [],
-      clave: "4",
+      clave: "2",
       aceptadas: [
-        "4"
+        "2"
       ],
-      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Exponentes racionales y radicales \xB7 **Capacidad que se mide:** simplificar expresiones con exponentes enteros \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Se escriben las dos bases como potencias de 3: $9^n = (3^2)^n = 3^{2n}$ y $27^n = (3^3)^n = 3^{3n}$. Al multiplicar se suman los exponentes: $3^{2n + 3n} = 3^{5n}$. La ecuaci\xF3n es $3^{5n} = 3^{20}$, as\xED que $5n = 20$ y $n = 4$. Por consiguiente, la respuesta correcta es 4.\n\n**Otro camino.** Probar valores: $9 \\cdot 27 = 243 = 3^5$, as\xED que el producto vale $243^n = 3^{5n}$. Con $n = 1$ da $3^5$, con $n = 2$ da $3^{10}$, con $n = 3$ da $3^{15}$ y con $n = 4$ da $3^{20}$.\n\n**Errores frecuentes.** Multiplicar $9 \\cdot 27$ y comparar con 3 sin pasar todo a la base 3. Sumar los exponentes 2 y 3 pero olvidar la $n$ y contestar $20 \\div 2 = 10$. Dividir 20 entre 2 o entre 3 en lugar de entre $2 + 3 = 5$."
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Funciones lineales, cuadr\xE1ticas y exponenciales \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** En una relaci\xF3n exponencial, y se multiplica por la misma raz\xF3n r cada vez que x aumenta en 1.\nDe x = 1 a x = 3 hay dos aumentos de 1, as\xED que 6 \xD7 r \xD7 r = 54 y r\xB2 = 54 \xF7 6 = 9.\nComo la relaci\xF3n es creciente, r = 3. Se comprueba: y = 6 cuando x = 1, y = 18 cuando x = 2 y y = 54 cuando x = 3.\nPara pasar de x = 1 a x = 0 se divide entre r: 6 \xF7 3 = 2.\nPor consiguiente, la respuesta correcta es 2.\n\n**Otro camino.** Hacer una tabla hacia atr\xE1s: x = 3 da 54; x = 2 da 18, porque 6, 18, 54 sube con la misma raz\xF3n 3; x = 1 da 6; y x = 0 da 6 \xF7 3 = 2.\n\n**Errores frecuentes.** Quien toma 54 \xF7 6 = 9 como la raz\xF3n de cada paso obtiene 6 \xF7 9 = 2/3. Quien multiplica por la raz\xF3n en vez de dividir (6 \xD7 3) llega a 18, que es el valor para x = 2 y no para x = 0. Quien supone una relaci\xF3n lineal obtiene un valor negativo, que no corresponde a una relaci\xF3n exponencial."
     },
     "matematicas-key2-53": {
       id: "matematicas-key2-53",
@@ -4059,15 +4042,13 @@ var simulacroPaa_default = {
       numero: 53,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En la figura anterior, $PR = QR$. \xBFCu\xE1l es la medida del \xE1ngulo $x$, en grados?",
+      enunciado: "En el tri\xE1ngulo $PQR$, $PR = QR$, el \xE1ngulo en $P$ mide $(2x + 10)^\\circ$ y el \xE1ngulo $PRQ$ mide $(x + 30)^\\circ$. \xBFCu\xE1ntos grados mide el \xE1ngulo $PRQ$ ?",
       opciones: [],
-      figura: "/simulacro/figuras/matematicas-key2-53.webp",
-      descripcionFigura: "Tri\xE1ngulo PQR con P abajo. Los lados QR y PR llevan marcas de congruencia y el \xE1ngulo en P es x. Los lados PQ y QR se prolongan m\xE1s all\xE1 de Q, y el \xE1ngulo entre las prolongaciones, opuesto por el v\xE9rtice al \xE1ngulo interior en Q, mide 50\xB0.",
-      clave: "50",
+      clave: "56",
       aceptadas: [
-        "50"
+        "56"
       ],
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. El \xE1ngulo de 50\xB0 y el \xE1ngulo PQR son opuestos por el v\xE9rtice, as\xED que \u2220PQR = 50\xB0.\nPaso 2. Como PR = QR, el tri\xE1ngulo es is\xF3sceles con v\xE9rtice en R; los \xE1ngulos opuestos a los lados iguales son iguales: \u2220P = \u2220Q = 50\xB0.\nPaso 3. El \xE1ngulo x es el \xE1ngulo en P, entonces x = 50.\nPor consiguiente, la respuesta correcta es 50.\n\n**Otro camino.** Se puede comprobar: el \xE1ngulo en R mide 180 \u2212 50 \u2212 50 = 80, y los tres \xE1ngulos suman 180.\n\n**Errores frecuentes.** Hallar el \xE1ngulo del v\xE9rtice R (80) en lugar del \xE1ngulo en P; dar el suplemento del \xE1ngulo conocido (130); o duplicar el 50 (100)."
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. Como $PR = QR$, el tri\xE1ngulo es is\xF3sceles y los \xE1ngulos de la base, en $P$ y en $Q$, son iguales: los dos miden $(2x + 10)^\\circ$.\nPaso 2. Los tres \xE1ngulos de un tri\xE1ngulo suman $180^\\circ$: $(2x + 10) + (2x + 10) + (x + 30) = 180$. Se agrupa: $5x + 50 = 180$, as\xED que $5x = 130$ y $x = 26$.\nPaso 3. El \xE1ngulo $PRQ$ mide $x + 30 = 26 + 30 = 56$ grados.\nPor consiguiente, la respuesta correcta es 56.\n\n**Otro camino.** Comprobar: con $x = 26$, los \xE1ngulos en $P$ y en $Q$ miden $2(26) + 10 = 62^\\circ$ cada uno y el \xE1ngulo en $R$ mide $56^\\circ$. Como $62 + 62 + 56 = 180$ y los \xE1ngulos en $P$ y $Q$ son iguales, cumple.\n\n**Errores frecuentes.** Quien responde 26 da el valor de $x$ y no el del \xE1ngulo $PRQ$. Quien responde 62 da el \xE1ngulo en $P$ (o en $Q$). Quien olvida que los \xE1ngulos en $P$ y $Q$ son iguales plantea $(2x + 10) + (x + 30) = 180$ y obtiene $x = 46.\\overline{6}$, que no es entero, se\xF1al de que falta el otro \xE1ngulo de la base."
     },
     "matematicas-key2-54": {
       id: "matematicas-key2-54",
@@ -4075,15 +4056,13 @@ var simulacroPaa_default = {
       numero: 54,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En la figura anterior se muestran un cuadrado y un tri\xE1ngulo. Los v\xE9rtices del tri\xE1ngulo son: un v\xE9rtice del cuadrado, el centro del cuadrado y el punto medio de uno de los lados del cuadrado. Si el \xE1rea del tri\xE1ngulo es 6 cent\xEDmetros cuadrados, \xBFcu\xE1l es el \xE1rea del cuadrado, en cent\xEDmetros cuadrados?",
+      enunciado: "Un cuadrado y un rect\xE1ngulo tienen el mismo per\xEDmetro, 36 cm. El largo del rect\xE1ngulo es el doble de su ancho. \xBFCu\xE1ntos cent\xEDmetros cuadrados m\xE1s de \xE1rea tiene el cuadrado?",
       opciones: [],
-      figura: "/simulacro/figuras/matematicas-key2-54.webp",
-      descripcionFigura: "Cuadrado con el tri\xE1ngulo sombreado ABC: A es el v\xE9rtice de abajo a la izquierda, B es el centro del cuadrado y C es el punto medio del lado de arriba. Una diagonal punteada sigue de B hasta el v\xE9rtice de arriba a la derecha, con marcas que muestran que AB es igual a esa mitad; otras marcas muestran que C parte el lado de arriba en dos partes iguales.",
-      clave: "48",
+      clave: "9",
       aceptadas: [
-        "48"
+        "9"
       ],
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Tri\xE1ngulos y cuadril\xE1teros: per\xEDmetro y \xE1rea \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Sea s el lado del cuadrado. El tri\xE1ngulo tiene v\xE9rtices en una esquina, el centro y el punto medio de un lado.\nPaso 1. La base, del centro al punto medio del lado, mide s/2.\nPaso 2. La altura, desde la esquina hasta esa recta, tambi\xE9n mide s/2.\nPaso 3. \xC1rea del tri\xE1ngulo = (1/2)(s/2)(s/2) = s\xB2/8, es decir, un octavo del cuadrado.\nPaso 4. Si el tri\xE1ngulo mide 6, el cuadrado mide 8 \xB7 6 = 48.\nPor consiguiente, la respuesta correcta es 48.\n\n**Otro camino.** Con un caso simple: lado 4 en una cuadr\xEDcula. El tri\xE1ngulo tiene base 2 y altura 2, \xE1rea 2, que cabe 8 veces en 16. Entonces el cuadrado es 8 veces el tri\xE1ngulo.\n\n**Errores frecuentes.** Quien cree que el tri\xE1ngulo es un cuarto del cuadrado responde 4 \xB7 6 = 24; quien lo toma como la mitad, 2 \xB7 6 = 12; quien olvida el \xBD del \xE1rea del tri\xE1ngulo llega a que es un cuarto del cuadrado y tambi\xE9n responde 24. La clave es ver que base y altura miden la mitad del lado: el tri\xE1ngulo es un octavo."
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Tri\xE1ngulos y cuadril\xE1teros: per\xEDmetro y \xE1rea \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. El cuadrado tiene per\xEDmetro 36 cm, as\xED que su lado mide 36 \xF7 4 = 9 cm y su \xE1rea es 9 \xD7 9 = 81 cm\xB2.\nPaso 2. El rect\xE1ngulo tiene el mismo per\xEDmetro, as\xED que ancho + largo = 36 \xF7 2 = 18 cm. Como el largo es el doble del ancho, el ancho es una de tres partes iguales: 18 \xF7 3 = 6 cm y el largo es 12 cm.\nPaso 3. El \xE1rea del rect\xE1ngulo es 6 \xD7 12 = 72 cm\xB2, y el cuadrado tiene 81 \u2212 72 = 9 cm\xB2 m\xE1s.\nPor consiguiente, la respuesta correcta es 9.\n\n**Otro camino.** Con tanteo: ancho 5 y largo 10 dan per\xEDmetro 30, muy poco; ancho 6 y largo 12 dan 36. Su \xE1rea, 72, se resta de 81.\n\n**Errores frecuentes.** Quien usa 36 como suma del ancho y el largo (en vez de 18) obtiene un rect\xE1ngulo de 12 por 24 que no tiene el per\xEDmetro dado; quien calcula el rect\xE1ngulo pero olvida el cuadrado responde 72, y quien responde 81 solo hall\xF3 el \xE1rea del cuadrado."
     },
     "matematicas-key2-55": {
       id: "matematicas-key2-55",
@@ -4091,15 +4070,13 @@ var simulacroPaa_default = {
       numero: 55,
       grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En la figura anterior, $BC = \\dfrac{1}{4}\\, CD$. \xBFCu\xE1ntos cent\xEDmetros c\xFAbicos mide el volumen de la figura?",
+      enunciado: "Los \xE1ngulos interiores de un tri\xE1ngulo est\xE1n en la raz\xF3n 2 : 3 : 4. \xBFCu\xE1ntos grados mide el \xE1ngulo exterior adyacente al \xE1ngulo interior mayor?",
       opciones: [],
-      figura: "/simulacro/figuras/matematicas-key2-55.webp",
-      descripcionFigura: "Prisma rectangular con los v\xE9rtices A y D en la arista de abajo, al frente, que mide 5 cm; C est\xE1 atr\xE1s a la derecha, con CD = 8 cm, y B est\xE1 arriba de C, de modo que BC es la altura del prisma.",
-      clave: "80",
+      clave: "100",
       aceptadas: [
-        "80"
+        "100"
       ],
-      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. CD = 8, as\xED que BC = (1/4) \xB7 8 = 2.\nPaso 2. Las aristas del prisma miden 5, 8 y 2.\nPaso 3. V = 5 \xB7 8 \xB7 2 = 80.\nPor consiguiente, la respuesta correcta es 80.\n\n**Otro camino.** Se puede multiplicar en otro orden: 8 \xB7 2 = 16 y luego 16 \xB7 5 = 80.\n\n**Errores frecuentes.** Olvidar el alto y dar el \xE1rea de la base (5 \xB7 8 = 40); tomar BC como 4 en vez de 2 (160); o sumar las aristas (5 + 8 + 2 = 15)."
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. Los \xE1ngulos interiores de un tri\xE1ngulo suman 180\xB0. La raz\xF3n 2 : 3 : 4 reparte esa suma en 2 + 3 + 4 = 9 partes iguales, y cada parte mide 180\xB0 \xF7 9 = 20\xB0.\nPaso 2. Los \xE1ngulos miden 40\xB0, 60\xB0 y 80\xB0; el mayor es el de 4 partes: 4 \xB7 20 = 80\xB0.\nPaso 3. El \xE1ngulo exterior adyacente forma un \xE1ngulo llano con el interior: 180\xB0 \u2212 80\xB0 = 100\xB0.\nPor consiguiente, la respuesta correcta es 100.\n\n**Otro camino.** Con el teorema del \xE1ngulo exterior: el exterior adyacente al \xE1ngulo de 80\xB0 es igual a la suma de los otros dos interiores, 40\xB0 + 60\xB0 = 100\xB0.\n\n**Errores frecuentes.** Quien responde 80 da el \xE1ngulo interior mayor y no su exterior adyacente; quien responde 20 da lo que mide una parte de la raz\xF3n; quien responde 140 toma el exterior del \xE1ngulo menor (180 \u2212 40) y no el del mayor."
     }
   }
 };

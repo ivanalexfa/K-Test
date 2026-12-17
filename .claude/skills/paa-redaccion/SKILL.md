@@ -11,6 +11,8 @@ La salida es un solo `.md` con cuatro partes: cuadernillo, clave, retroalimentac
 
 **Versión 6 (15/12/2026).** Incorpora el análisis de proceso (`../investigacion/redaccion-proceso.md`, v5): ficha de proceso por ítem (sección 12), códigos de error mínimos, pruebas de sí o no del juez y verificación calibrada con la oficial corrida en el mismo ensayo. `paa_red.py` comprueba las reglas que se pueden contar. El proceso pesa tanto como la forma: un ítem con la forma correcta pero cuyo distractor fuerte no representa el error dominante de su operación no mide lo que mide el oficial.
 
+**Versión 10 (16/12/2026).** Añade las reglas del análisis complementario (`../investigacion/redaccion-analisis-complementario.md`): amplitud de las opciones, tiempo modelado por segmento, independencia entre ítems y equidad (sección 5.1). `capa_v2.py` las mide. La v9 está en `_desfasado/Redaccion/skill/versiones-anteriores/SKILL_v9.md`.
+
 **Material de apoyo**
 
 - `../investigacion/redaccion-analisis.md` es la investigación completa: taxonomía de los 43 ítems oficiales, longitudes, voz, defectos del oficial, Aprendo Libre y registro de errores. La versión viva está en https://claude.ai/artifact/MPwGJ1DrSUDZbEw6Vas64E.
@@ -258,6 +260,29 @@ Copiar palabra por palabra; solo cambian el tramo y el [tema] o el [rasgo].
 
 - **Reutilización (10.3.1).** El oficial reutiliza fragmentos entre ítems de operaciones distintas (la clave de P13 es distractor de P11), y eso obliga a aplicar el criterio de cada operación. Se permite, con tres límites: nunca una clave dentro de otra clave (defecto de la prueba 1, ítems 10 y 11); la clave de un ítem no es distractor del ítem contiguo; y el mismo fragmento no se repite dentro de una misma operación. El script avisa de cada solape para revisarlo.
 - **Pistas entre ítems (10.3.5).** La clave de integración puede compartir como mucho una idea o palabra con la clave de generalización del mismo segmento, como el oficial (P1 → P4), y el atacante sin segmento no debe acertar más integraciones que en el oficial.
+
+### 5.1 Reglas del análisis complementario (calibradas con el oficial)
+
+**Amplitud de las opciones** (Gen, Eli, Adi, Part). Es el número de enunciados que abarcan las cuatro opciones (máx − mín + 1). En el oficial va de 4 a 17, con mediana 7. Ningún ítem por debajo de 4 y mediana ≥ 7: con opciones apiñadas en dos enunciados, el alumno no busca en el tramo y el ítem se vuelve más fácil y más corto que el oficial. Para ganar amplitud sin sumar tiempo, se toman distractores de los extremos del tramo en ítems de generalización, adición o particularización, que solo releen entre opciones. Al ensanchar una elisión se relee desde 2 enunciados antes de la primera opción.
+
+**Tiempo modelado por segmento** (sección 4.1 del análisis: segmento a 150 palabras por minuto una sola vez; enunciado y opciones a 150; relectura a 200; 10 s por ítem). Cada segmento ≤ su par oficial (I 676, II 472, III 604, IV 533 s) y el total ≤ 2,285 s. El largo del texto se elige dentro del rango de la sección 1: un segmento largo no se compensa después.
+
+**Independencia** (eje 1). Lo mide `capa_v2.py` (claves en otro ítem) y lo revisa el juez:
+- palabras de contenido del enunciado de un ítem que solo están en la clave de otro del mismo segmento: ≤ 8 pares, en ≤ 4 ítems (oficial). Un enunciado no nombra la clave de otro con las mismas palabras (en la prueba 2: el 6 decía *el despertar de la huerta* y la clave del 5 es *Despertaba la huerta*);
+- claves que comparten una palabra que las distingue: ≤ 4 pares;
+- claves de integración con una palabra tomada de otro ítem: ≤ 3 de 5;
+- la clave de generalización como antecedente de la clave de elisión del mismo segmento: ≤ 1 por prueba.
+- **La reutilización de fragmentos no es una cuota.** El oficial tiene 15 pares, pero es un efecto de segmentos cortos con muchos ítems, no una propiedad que el alumno note. Se permite (10.3.1) y no se fuerza.
+
+**Equidad** (eje 4; pautas de revisión de equidad del College Board y ETS):
+- ninguna palabra rara decide la clave o el distractor fuerte sin estar explicada en el tramo (oficial: 1 ítem, P22);
+- ningún tema sensible como tema central (alcohol, drogas, violencia, riesgo de menores); las menciones laterales se anotan en `decisiones.md`;
+- como mucho 2 de 4 segmentos de la misma región, y ningún ítem decidido por conocimiento regional;
+- ningún ítem pide haber visitado, comprado o consumido algo de nivel alto;
+- representación: buscar textos con personas de los dos sexos; si todo logro o autoridad es masculino, se anota (oficial: ninguna mujer en los cuatro segmentos; no se copia);
+- ortografía antigua (*á*, *ó*, *fué*): pendiente de la decisión de Soham; hasta entonces se conserva (regla 2.1) y se anota cuántos ítems la llevan en las opciones.
+
+**Dificultad** (eje 2). La dificultad oficial está en III y IV (fallos 14, 20, 50 y 35% con 4 corridas). La verificación de la sección 13 corre H, S1, S2 y otra Haiku sobre la prueba y el oficial en la misma sesión. Si un resolvedor falla con opción competidora, la clave debe ser esa competidora; si no la nombra, el ítem se revisa.
 
 ---
 
@@ -624,6 +649,14 @@ Todo se guarda directamente en la carpeta del proyecto (`Proyecto PAA (Claude)`)
    - **Generalización:** al menos 3 enunciados del tramo son casos de la clave; ningún distractor abarca **todos** los casos de la clave, dicho con números de enunciado; ninguno tiene como casos la mitad o más del tramo; ninguna oración fuera de las opciones es más abarcadora.
    - **Integración:** se aceptan I-foc (partes cubiertas con el foco o la postura equivocados) e I-obj; la «postura» solo cuenta si el texto la tiene.
    - **Particularización:** una opción es sinónima, y por tanto forma directa, si el DLE define la clave con la palabra del rasgo.
-4. **Capa v2 frente al oficial** (`tools/capa_v2.py <carpeta> referencia/red_oficial.json`): clave más larga, coincidencia léxica con el enunciado, absolutos, largo del tramo, distancia de la elisión a su antecedente (anótala en `proceso.objeto` como «antecedente (a) … → clave (b)»), independencia, orden y palabras. El umbral es el valor del oficial. Al elegir texto, busca repeticiones entre enunciados para las elisiones: el oficial pone el antecedente en el enunciado anterior en 5 de 7.
+4. **Capa v2 frente al oficial** (`tools/capa_v2.py <carpeta> referencia/red_oficial.json`): clave más larga, coincidencia léxica con el enunciado, absolutos, largo del tramo, distancia de la elisión a su antecedente (anótala en `proceso.objeto` como «antecedente (a) … → clave (b)»), independencia, orden, palabras, amplitud de las opciones (mínimo y mediana) y tiempo modelado por segmento (5.1). El umbral es el valor del oficial. Al elegir texto, busca repeticiones entre enunciados para las elisiones: el oficial pone el antecedente en el enunciado anterior en 5 de 7.
 5. **Revisión final por script:** 25 ítems, 30 minutos, letras 4-9, sin vecinos iguales, 10.2.3, fichas completas.
 
+
+
+## Descargo en el cuadernillo (decisión de Soham, 17/12/2026)
+
+Como hace el College Board, el cuadernillo que ve el estudiante lleva un descargo en la NOTA que va antes de las instrucciones. Lo pone el generador (`paa_red.py`, en el .md, el PDF y `alumno.txt`), así que sobrevive a cada regeneración: no lo escribas a mano ni lo quites.
+- Sobre los textos: «Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos.»
+- Sobre la marca: «PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.»
+- Nada de lo que ve el estudiante dice «oficial» (ni «prueba oficial», ni una opción con esa palabra). La comparación con la prueba de práctica del College Board va solo en `decisiones.md` y en la ficha técnica para el docente.

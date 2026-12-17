@@ -1,4 +1,4 @@
-# Matemáticas, prueba 1, v4 (16/12/2026)
+# Matemáticas, prueba 1, v5 (17/12/2026)
 
 KEY INSTITUTE. Uso interno. Parte 3 de la PAA (Matemáticas): 55 ejercicios, 60 minutos, sin calculadora.
 
@@ -8,9 +8,9 @@ KEY INSTITUTE. Uso interno. Parte 3 de la PAA (Matemáticas): 55 ejercicios, 60 
 
 1. **No modifiques los enunciados, las opciones, las figuras ni el orden.** La clave depende de la letra y las figuras están dibujadas por script a partir de los mismos datos que la clave.
 2. **Las fórmulas van en LaTeX entre `$…$`.** Muéstralas con MathJax o KaTeX. No las conviertas a texto plano.
-3. **Las figuras están en `img/`** y se insertan donde aparecen, **encima** del enunciado, a un ancho de unos 8-9 cm (media columna). La figura de los ejercicios 16 y 17 se muestra una sola vez, antes del 16, con el anuncio que la acompaña.
+3. **Las figuras están en `img/`** y se insertan donde aparecen, **encima** del enunciado, a un ancho de unos 8-9 cm (media columna).
 4. **La clave y la retroalimentación no se muestran mientras el estudiante responde.** Muéstralas al final, o después de cada ejercicio, según el modo de la plataforma.
-5. **Del 46 al 55 no hay opciones:** el estudiante escribe la respuesta (encasillado de 4 espacios). Se acepta cualquier forma equivalente que indique la clave: fracción, decimal exacto y, en el 47, cualquiera de los valores listados.
+5. **Del 46 al 55 no hay opciones:** el estudiante escribe la respuesta (encasillado de 4 espacios). Se acepta cualquier forma equivalente que indique la clave: fracción, decimal exacto y, cuando la clave lista varias respuestas, cualquiera de ellas.
 6. **Maquetación impresa de referencia** (copia la prueba oficial): tamaño carta, dos columnas, cada número en un recuadro negro sobre una barra gris, mucho espacio en blanco para cálculos, «CONTINÚE» al pie de cada página y «DETÉNGASE» al final.
 7. **Puntuación:** cada ejercicio vale 1 punto, sin penalización. Al final se da el total y el subtotal por área (la tabla de la sección 2 dice el área de cada ejercicio).
 
@@ -44,352 +44,338 @@ Si el ∠*CDA* es un ángulo recto, entonces (1) (*AC*)² = (*AD*)² + (*DC*)² 
 
 ![Fórmulas: círculo A = πr², C = 2πr; rectángulo A = la; triángulo A = ½bh; prisma V = lah; cilindro V = πr²h; c² = a² + b²; triángulos rectángulos 30°-60°-90° (x, √3x, 2x) y 45°-45°-90° (s, s, √2s)](img/formulario.png)
 
+<small>PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.</small>
+
 ---
 
-![Figura del ejercicio 1](img/fig_01.png)
+**1.** En un salón, por cada 5 niñas hay 8 niños. Si hay 9 niños más que niñas, ¿cuántas niñas hay?
 
-**1.** En la figura anterior, ¿cuál es el número que está representado por el punto $A$ ?
+A) 39  
+B) 24  
+C) 15  
+D) 3  
 
-A) $\dfrac{1}{2}$  
-B) 2.3  
-C) $\dfrac{5}{2}$  
-D) $3 - \dfrac{1}{4}$  
+**2.** Rosa, Mauricio y Carmen son socios de una panadería y se reparten las ganancias del mes en razón 3 : 4 : 5, respectivamente. Si Carmen recibió \$350, ¿cuánto ganó la panadería en total?
 
-**2.** Tres socios abrieron un negocio. Ana aportó \$4,000, Beto \$5,000 y Carla \$3,000. Al final del año repartieron una ganancia de \$24,000 en proporción a lo aportado. ¿Cuánto recibió Ana?
+A) \$1,050  
+B) \$840  
+C) \$490  
+D) \$70  
 
-A) \$10,000  
-B) \$8,000  
-C) \$6,000  
-D) \$2,000  
+**3.** Una luz se enciende cada 4 segundos y otra cada 6. Si se encienden juntas al inicio, ¿cuántas veces más se encienden juntas en los siguientes 96 segundos?
 
-**3.** En una fábrica de dulces, una máquina pega una etiqueta roja a cada cuarto frasco que pasa por la cinta transportadora. Otra máquina pega una etiqueta azul a cada quinto frasco de la misma cinta. ¿Qué número de frasco será el segundo que reciba las dos etiquetas?
+A) 24  
+B) 16  
+C) 8  
+D) 4  
+
+**4.** ¿Cuántos números del 1 al 120 dejan residuo 2 entre 3 y residuo 3 entre 4 ?
 
 A) 9  
-B) 20  
-C) 40  
-D) 60  
+B) 10  
+C) 11  
+D) 12  
 
-**4.** Si $p$ es un número primo, $p > 3$, ¿cuántos factores positivos tiene $9p$ ?
+**5.** Una libra de masa alcanza para hacer 4 pupusas grandes. Una pupusa pequeña lleva la mitad de la masa de una grande. Con la masa que compró, Ana hizo 24 pupusas grandes y 16 pequeñas, sin que le sobrara nada. ¿Cuántas libras de masa compró?
+
+A) 14  
+B) 10  
+C) 8  
+D) 6  
+
+**6.** ¿Cuál es el menor entero positivo $n$ tal que $756 \cdot n$ es el cuadrado de un número entero?
+
+A) 189  
+B) 21  
+C) 7  
+D) 3  
+
+**7.** Un celular cuesta \$240. Daniela pagó una prima y el resto en 4 cuotas de \$45. ¿Qué por ciento del precio fue la prima?
+
+A) 75  
+B) 45  
+C) 25  
+D) 20  
+
+**8.** El producto de $-\dfrac{5}{9}$ y un número $x$ es $-\dfrac{5}{6}$. ¿Cuál es el valor de $x$ ?
+
+A) $\dfrac{3}{2}$  
+B) $\dfrac{2}{3}$  
+C) $-\dfrac{2}{3}$  
+D) $-\dfrac{3}{2}$  
+
+**9.** Si $5 - 3(2 - a) = 2(a + 4)$, ¿cuál es el valor de $a$ ?
+
+A) –1  
+B) 5  
+C) 7  
+D) 9  
+
+**10.** Si $\dfrac{(2^{3})^{2} \times 4^{-1}}{2^{-3}} = 2^{k}$, ¿cuál es el valor de $k$ ?
+
+A) 7  
+B) 6  
+C) 4  
+D) 1  
+
+**11.** Wilfredo gastó $\dfrac{1}{3}$ de su dinero en pasajes y $\dfrac{1}{4}$ en comida. Le quedaron \$30. ¿Cuánto dinero tenía al principio?
+
+A) 40  
+B) 42  
+C) 72  
+D) 90  
+
+**12.** En un taller de la escuela se eligen 2 estudiantes al azar para representar al grupo. La probabilidad de que Daniela y Mario sean los dos elegidos es $\frac{1}{15}$. ¿Cuántos estudiantes hay en el taller?
 
 A) 6  
 B) 7  
-C) 8  
-D) 9  
+C) 15  
+D) 30  
 
-![Figura del ejercicio 5](img/fig_05.png)
+**13.** Un comedor ofrece 2 platos fuertes y 3 postres. Cada almuerzo lleva un plato fuerte, un postre y un refresco. Si se pueden armar 48 almuerzos diferentes, ¿cuántos refrescos hay?
 
-**5.** En la multiplicación anterior $p$ y $q$ representan dígitos diferentes a 0. ¿Cuál es el valor de $q$ ?
-
-A) 2  
-B) 3  
+A) 16  
+B) 8  
 C) 6  
-D) 9  
+D) 5  
 
-**6.** Si $360 = 2^3 \times 3^2 \times 5$, ¿cuál de los siguientes es un múltiplo de 360 ?
+**14.** El promedio de 4 datos es 8.5. Al agregar el dato 16, ¿cuál es el nuevo promedio?
 
-A) $2^2 \times 3^3 \times 5^2$  
-B) $2^4 \times 3 \times 5^2$  
-C) $2^4 \times 3^2 \times 5$  
-D) $2 \times 3 \times 5$  
-
-**7.** Una bicicleta tiene un 40% de descuento sobre su precio original. Además, quien paga en efectivo recibe un 50% de descuento adicional sobre el precio ya rebajado. ¿Cuál es el porcentaje de descuento real, sobre el precio original, que recibe quien paga en efectivo?
-
-A) 20  
-B) 30  
-C) 60  
-D) 70  
-
-**8.** Marta compró 7 litros de pintura y usó $\dfrac{5}{6}$ de esa cantidad. ¿Cuántos litros de pintura le sobraron?
-
-A) $\dfrac{1}{6}$  
-B) $1\dfrac{1}{6}$  
-C) $5\dfrac{5}{6}$  
-D) $6\dfrac{1}{6}$  
-
-**9.** El valor de –3 – 2(4 + 1)(2 – 5) es
-
-A) –33  
-B) –13  
-C) 27  
-D) 75  
-
-**10.** ¿Cuál es la simplificación de la expresión $\sqrt{20} + \sqrt{45} - \sqrt{5}$ ?
-
-A) $2\sqrt{15}$  
-B) $4\sqrt{5}$  
-C) $5\sqrt{5}$  
-D) $6\sqrt{5}$  
-
-**11.** Al simplificar la expresión $\dfrac{3^2 + 2^0}{4^2 - 2}$ se obtiene
-
-A) $\dfrac{1}{2}$  
-B) $\dfrac{4}{7}$  
-C) $\dfrac{9}{14}$  
-D) $\dfrac{5}{7}$  
-
-**12.** En una escuela, 40% de los estudiantes participa en el taller de música, 35% en el de teatro y 20% en ambos talleres. Si se selecciona al azar a uno de los estudiantes, ¿cuál es la probabilidad de que NO participe en música ni en teatro?
-
-A) 0.05  
-B) 0.25  
-C) 0.45  
-D) 0.55  
-
-**13.** En una cooperativa de panadería, cuatro socios descubrieron que podían formarse en fila para recibir su pago de 24 formas diferentes. ¿De cuántas formas diferentes, en total, se podrían formar 5 socios, uno detrás del otro?
-
-A) 20  
-B) 120  
-C) 125  
-D) 144  
-
-**14.** ¿Cuál es el promedio de los factores primos de 78 ?
-
-A) 2  
-B) 3  
-C) 6  
-D) 18  
+A) 10  
+B) 12.5  
+C) 16  
+D) 50  
 
 ![Figura del ejercicio 15](img/fig_15.png)
 
-**15.** La gráfica anterior representa la cantidad de bolas de cada color que hay en una bolsa. Si se saca una bola al azar, ¿cuál es la probabilidad de que esta sea azul?
+**15.** La gráfica anterior muestra cómo llegan a la escuela los estudiantes de un grupo, excepto los que llegan en bus, que son el 60% del grupo. ¿Cuántos estudiantes llegan en bus?
 
-A) 0.2  
-B) 0.3  
-C) 0.4  
-D) 0.8  
-
-**Utilice la siguiente gráfica para contestar los ejercicios 16 y 17.**
-
-![Figura del ejercicio 16](img/fig_16.png)
-
-**16.** En la gráfica anterior, ¿cuál es la moda de la cantidad de libros leídos durante las vacaciones?
-
-A) 0  
-B) 1  
-C) 4  
-D) 5  
-
-**17.** En la gráfica anterior, ¿cuál es la mediana de la cantidad de libros leídos durante las vacaciones?
-
-A) 1  
-B) 2.5  
-C) 3  
-D) 3.5  
-
-**18.** Una empresa de transporte quiere saber la proporción de las familias de cierto barrio que usan el autobús para ir al trabajo. Para ello, selecciona al azar 150 familias del barrio y les pregunta. ¿Cuál es la población del estudio?
-
-A) Las familias del país  
-B) Las familias del barrio  
-C) Las 150 familias seleccionadas  
-D) Las familias del barrio que usan el autobús  
-
-**19.** En un examen de Ciencias, la media aritmética de los puntos fue 62 con una desviación estándar de 4. Si la puntuación de una estudiante está a 3 desviaciones estándar sobre la media aritmética, ¿qué puntuación obtuvo esta estudiante?
-
-A) 74  
-B) 65  
-C) 62  
-D) 50  
-
-![Figura del ejercicio 20](img/fig_20.png)
-
-**20.** En la figura anterior se muestra un diagrama de tallo y hoja de las puntuaciones de un examen de un máximo de 40 puntos para optar por una beca. ¿Cuántos estudiantes tienen la oportunidad de recibirla si se requiere obtener al menos un 60% del examen?
-
-A) 3  
-B) 7  
-C) 8  
-D) 11  
-
-**21.** ¿Cuál de las siguientes opciones es una solución de la ecuación $4x^2 + 12 = 156$ ?
-
-A) 6  
-B) 12  
-C) 18  
-D) 36  
-
-![Figura del ejercicio 22](img/fig_22.png)
-
-**22.** Luis comienza un recorrido en la parada $P$, cuya localización se muestra en la figura anterior. Luego se mueve a la parada $Q$, que está 5 kilómetros al sur. Para terminar, se mueve 4 kilómetros al este. Si cada unidad del plano representa 1 kilómetro, ¿cuáles son las coordenadas de Luis al finalizar el recorrido?
-
-A) (–2, –2)  
-B) (–2, 2)  
-C) (2, 2)  
-D) (2, –2)  
-
-**23.** La frase “cuatro menos que el triple de un número $n$” se traduce algebraicamente como
-
-A) $4 - n^3$  
-B) $3n - 4$  
-C) $n^3 - 4$  
-D) $4 - 3n$  
-
-**24.** El dominio de la función $f\,(x) = 1 + \sqrt{x - 4}$ es
-
-A) [–4, ∞)  
-B) [0, ∞)  
-C) [1, ∞)  
-D) [4, ∞)  
-
-**25.** Si $f\,(x) = 2x^2 + 3x - 5$, ¿cuánto es $f\,(4)$ ?
-
-A) 23  
-B) 30  
-C) 39  
-D) 49  
-
-![Figura del ejercicio 26](img/fig_26.png)
-
-**26.** La figura anterior muestra la solución gráfica de
-
-A) $x - 1 < 0$  
-B) $x - 1 > 0$  
-C) $x + 1 > 0$  
-D) $x + 1 < 0$  
-
-**27.** Andrés arma un rompecabezas de 100 piezas: el primer día coloca 9 piezas y en cada uno de los días siguientes coloca 4 piezas solamente. ¿Cuántos días necesita para completarlo?
-
-A) 24  
-B) 23  
-C) 22  
-D) 21  
-
-**28.** Si $3x = \dfrac{2}{5}y$, entonces $2y =$
-
-A) $\dfrac{3}{5}x$  
-B) $6x$  
-C) $15x$  
-D) $30x$  
-
-**29.** Suponga que $m$ y $n$ varían inversamente, esto es, el producto entre $m$ y $n$ es constante. Además, cuando $n = 9$, entonces $m = 6$. ¿Cuál es el valor de $n$ cuando $m = 18$ ?
-
-A) 3  
-B) 12  
-C) 27  
-D) 54  
-
-**30.** Una cooperativa recolectó 24,000 libras de café en dos fincas. La finca II produjo 1,500 libras más que la finca I. ¿Cuántas libras recolectó la finca I?
-
-A) 25,500  
-B) 22,500  
-C) 12,750  
-D) 11,250  
-
-**31.** Si $f\,(x) = \dfrac{1}{2}x + 3$ y $x$ aumenta 8 unidades, ¿cuántas unidades aumenta $f\,(x)$ ?
-
-A) 4  
-B) 7  
-C) 8  
-D) 11  
-
-**32.** ¿Cuál es el valor de $k$ de manera que la ecuación $2 + 3\left(\dfrac{x+5}{x-1}\right) = k$ tenga la misma solución que $\dfrac{x+5}{x-1} = 4$ ?
-
-A) 4  
-B) 11  
-C) 14  
-D) 20  
-
-**33.** Si para cierto valor de $a$ la solución de la ecuación $\sqrt{x} + a\sqrt{x + 7} = 7$ es $x = 9$, entonces para ese mismo valor de $a$, ¿cuál es la solución de $a\sqrt{x - 6} = 1$ ?
-
-A) –5  
-B) 3  
-C) 5  
-D) 7  
-
-![Figura del ejercicio 34](img/fig_34.png)
-
-**34.** Halle la medida del lado $x$ del triángulo que se muestra en la figura anterior.
-
-A) $16\sqrt{2}$  
-B) $16\sqrt{3}$  
-C) $8\sqrt{2}$  
-D) $4\sqrt{2}$  
-
-![Figura del ejercicio 35](img/fig_35.png)
-
-**35.** En la figura anterior, $\overline{MN} \cong \overline{PQ}$. ¿Cuál es la medida, en grados, del arco $MN$ ?
-
-A) 160  
-B) 140  
-C) 80  
-D) 20  
-
-**36.** Si dos ángulos son complementarios y sus medidas, en grados, son $x$ y $x$ – 26, ¿cuál es el valor de $x$ ?
-
-A) 116  
-B) 114  
-C) 103  
-D) 58  
-
-![Figura del ejercicio 37](img/fig_37.png)
-
-**37.** En la figura anterior, las tres rectas verticales son paralelas. ¿Cuál es el valor de $x$ ?
-
-A) 3  
-B) 5  
-C) 8  
+A) 5  
+B) 6  
+C) 10  
 D) 15  
 
-**38.** Una bodega con forma de prisma rectangular mide 6 metros de largo por 5 metros de ancho por 4 metros de alto. ¿Cuál es el volumen de esta bodega, en metros cúbicos?
+**16.** ¿Cuál es la media (promedio) de los múltiplos de 6 mayores que 10 y menores que 40 ?
 
-A) 216  
-B) 148  
-C) 120  
-D) 30  
+A) 21  
+B) 24  
+C) 25  
+D) 27  
 
-![Figura del ejercicio 39](img/fig_39.png)
+![Figura del ejercicio 17](img/fig_17.png)
 
-**39.** Si se triplica el radio del círculo anterior, el número de veces que aumenta el área del círculo es
+**17.** La gráfica anterior muestra cuántos hermanos tiene cada estudiante de un grupo. ¿Cuál es el promedio de hermanos por estudiante?
 
-A) 3  
-B) 9  
-C) 27  
-D) 36  
+A) 2.0  
+B) 1.5  
+C) 1.2  
+D) 1.0  
 
-![Figura del ejercicio 40](img/fig_40.png)
+**18.** ¿En cuál de los siguientes estudios se observa solo una parte del grupo que se quiere conocer?
 
-**40.** La figura anterior muestra dos conos circulares. Si el volumen de un cono circular está dado por $V = \dfrac{\pi}{3}\, r^2 h$, donde $r$ es el radio y $h$ es la altura del cono, ¿cuál es la razón del volumen del cono mayor al volumen del cono pequeño?
+A) Para conocer el peso de los terneros de una finca, se pesa a todos.  
+B) Para conocer la opinión de los empleados de una tienda, se encuesta a cada uno de ellos.  
+C) Para conocer la estatura de las jugadoras de un equipo, se mide a todas.  
+D) Para conocer la opinión de los votantes de una ciudad, se entrevista a 50 de ellos.  
+
+![Figura del ejercicio 19](img/fig_19.png)
+
+**19.** La gráfica anterior muestra el deporte favorito de 20 estudiantes. Si se escoge uno al azar, la probabilidad de que prefiera cierto deporte es $\dfrac{1}{4}$. ¿Cuál es ese deporte?
+
+A) Fútbol  
+B) Béisbol  
+C) Atletismo  
+D) Voleibol  
+
+**20.** Los minutos que tardaron 15 estudiantes en llegar a la escuela, ordenados de menor a mayor, fueron: 6, 9, 11, 13, 15, 18, 20, 22, 24, 26, 29, 31, 35, 37, 38. ¿Cuántos estudiantes más tardaron menos de 20 minutos que los que tardaron 30 minutos o más?
 
 A) 2  
-B) 9/2  
+B) 6  
 C) 9  
-D) 18  
+D) 10  
+
+**21.** Si $x = -3$ es una solución de $x^2 + bx + 15 = 0$, ¿cuál es el valor de $b$ ?
+
+A) 2  
+B) 4  
+C) 5  
+D) 8  
+
+**22.** Si $(x^2 + 5x - 3) + P = 4x^2 + 2x + 1$, ¿cuál es el polinomio $P$ ?
+
+A) $5x^2 + 7x - 2$  
+B) $3x^2 - 3x + 4$  
+C) $3x^2 - 3x - 2$  
+D) $-3x^2 + 3x - 4$  
+
+**23.** Marta tenía $n$ dólares. Gastó 4 y luego triplicó lo que le quedaba. ¿Qué expresión da el dinero que tiene al final?
+
+A) $3n - 4$  
+B) $4 - 3n$  
+C) $n - 3(4)$  
+D) $3(n - 4)$  
+
+![Figura del ejercicio 24](img/fig_24.png)
+
+**24.** La figura anterior muestra cuatro puntos de la gráfica de una función par $f$. ¿Cuál es el valor de $f(-2)$ ?
+
+A) 3  
+B) 2  
+C) –1  
+D) –3  
+
+**25.** Óscar tiene \$14. Cada semana gana \$12 y gasta \$3. ¿En cuántas semanas tendrá \$50?
+
+A) 3  
+B) 4  
+C) 9  
+D) 36  
+
+**26.** La suma de dos números es 13 y su diferencia es 5. ¿Cuál es la diferencia de sus cuadrados?
+
+A) 8  
+B) 18  
+C) 65  
+D) 144  
+
+**27.** Una recta con pendiente $-\frac{3}{4}$ pasa por el punto $(4, 1)$. ¿En qué punto corta la recta al eje $y$ ?
+
+A) (0, 4)  
+B) (0, 3)  
+C) (0, –2)  
+D) (0, –4)  
+
+![Figura del ejercicio 28](img/fig_28.png)
+
+**28.** ¿Cuál es el mayor entero que pertenece a la solución graficada en la figura anterior?
+
+A) 2  
+B) –1  
+C) –2  
+D) –3  
+
+**29.** Un minibús tiene 40 asientos y ya van 12 personas. Si suben grupos de 3 personas, ¿cuántos grupos como máximo pueden subir?
+
+A) 9  
+B) 10  
+C) 13  
+D) 28  
+
+**30.** Si $3x + 9 = 33$, ¿cuál es el valor de $x + 3$ ?
+
+A) 5  
+B) 8  
+C) 11  
+D) 24  
+
+**31.** Una función lineal $f$ asigna a $x = 2, 4, 6$ los valores $f(x) = 5, 11, 17$. ¿Con qué valor de $x$ se cumple $f(x) = 41$ ?
+
+A) 14  
+B) 18  
+C) 24  
+D) 122  
+
+**32.** Si $4 \le a \le 16$ y $2 \le b \le 3$, ¿cuál es el MAYOR valor posible de $\frac{a + 2}{b}$ ?
+
+A) 2  
+B) 3  
+C) 6  
+D) 9  
+
+**33.** Las ecuaciones $2x + k = 11$ y $kx - 4 = 8$ tienen la misma solución, que es un entero positivo. ¿Cuál es el valor de $k$ ?
+
+A) 8  
+B) 4  
+C) 3  
+D) 2  
+
+**34.** Un triángulo rectángulo isósceles tiene 32 centímetros cuadrados de área. ¿Cuántos centímetros mide su hipotenusa?
+
+A) $8\sqrt{2}$  
+B) $8\sqrt{3}$  
+C) $16$  
+D) $64$  
+
+**35.** Un cuadrado de área 100 tiene un círculo inscrito. ¿Cuál es el área del círculo?
+
+A) $100\pi$  
+B) $25\pi$  
+C) $10\pi$  
+D) $5\pi$  
+
+![Figura del ejercicio 36](img/fig_36.png)
+
+**36.** En la figura anterior, las dos rectas verticales son paralelas. ¿Cuántos grados mide el ángulo marcado con $4x$ ?
+
+A) 20  
+B) 50  
+C) 80  
+D) 100  
+
+**37.** La rueda de adelante de un triciclo tiene 18 centímetros de radio y la de atrás, 12 centímetros. Si la de adelante da 120 vueltas completas, ¿cuántas vueltas completas da la de atrás en el mismo recorrido, sin resbalar?
+
+A) 80  
+B) 180  
+C) 270  
+D) 360  
+
+**38.** Marta tiene un tanque con forma de cubo de 2 metros de arista. Otro tanque, también cúbico, tiene 27 veces el volumen del primero. ¿Cuántos metros mide la arista del tanque mayor?
+
+A) 6  
+B) 18  
+C) 54  
+D) 216  
+
+**39.** Las tangentes $PA$ y $PB$ a una circunferencia de centro $O$ forman un ángulo $APB$ de 50°. ¿Cuántos grados mide el ángulo $OAB$ ?
+
+A) 130  
+B) 65  
+C) 40  
+D) 25  
+
+**40.** Óscar tiene un tanque cilíndrico de 4 metros de radio con agua hasta una altura de 9 metros. Toda el agua se pasa a otro tanque cilíndrico de 12 metros de diámetro. ¿Hasta qué altura, en metros, llega el agua en el segundo tanque?
+
+A) 144  
+B) 6  
+C) 4  
+D) 1  
 
 ![Figura del ejercicio 41](img/fig_41.png)
 
-**41.** En la figura anterior hay un círculo inscrito en un cuadrado. ¿Cuántas unidades cuadradas mide la parte sombreada?
+**41.** En la figura anterior se muestra un cuadrado de 8 centímetros de lado. Los vértices de la región sombreada son los puntos medios de los lados del cuadrado. ¿Cuántos centímetros cuadrados mide el área de la región sombreada?
 
 A) 4  
-B) $4\pi$  
+B) 8  
 C) 16  
-D) $16\pi$  
+D) 32  
 
-**42.** El diámetro de un círculo es cinco veces el de otro círculo más pequeño. ¿Cuál es la razón del área del círculo más grande al área del círculo más pequeño?
+**42.** Dos ángulos son suplementarios. Uno mide 20° más que el triple del otro, que mide $x$. ¿Cuál ecuación permite hallar $x$ ?
 
-A) 5/2  
-B) 25/4  
-C) 10  
-D) 25  
+A) $x + 3(x + 20) = 180$  
+B) $x + (3x + 20) = 90$  
+C) $x + (3x + 20) = 180$  
+D) $x + 3x = 180 + 20$  
 
-**43.** Se instala una cerca a 4 metros a la redonda del borde de una fuente circular de 12 metros de diámetro. ¿Cuál de las siguientes opciones expresa la longitud, en metros, de la cerca?
+**43.** Karla compró un terreno con forma de trapecio, con 6 metros de altura y un lado paralelo de 12 metros. Si su área es de 54 metros cuadrados, ¿cuántos metros mide el otro lado paralelo?
 
-A) $8\pi$  
-B) $10\pi$  
-C) $20\pi$  
-D) $32\pi$  
+A) 6  
+B) 9  
+C) 12  
+D) 18  
 
-**44.** La altura de un tanque cilíndrico es 8 metros y su base tiene un diámetro de 6 metros. ¿Cuántos metros cúbicos mide el volumen de este tanque?
+**44.** Ernesto llena una caja de 8 cm de largo, 6 cm de ancho y 4 cm de alto con cubos de 2 cm de arista. ¿Cuántos cubos caben en la caja?
 
-A) $72\pi$  
-B) $96\pi$  
-C) $144\pi$  
-D) $192\pi$  
+A) 192  
+B) 96  
+C) 48  
+D) 24  
 
-![Figura del ejercicio 45](img/fig_45.png)
+**45.** Un círculo tiene 64 veces el área de otro. ¿Su radio es cuántas veces el radio del otro?
 
-**45.** En la figura anterior, m∠$x$ =
-
-A) 180 – $p$  
-B) 180 – $q$  
-C) 180 – $p$ – $q$  
-D) $p$ + $q$  
+A) 4  
+B) 8  
+C) 32  
+D) 64  
 
 ---
 
@@ -410,40 +396,34 @@ En esta parte los ejercicios tienen un formato diferente. No se tienen opciones 
 
 ---
 
-**46.** En una tienda se le aplicó un descuento de 25% al precio $M$ de una mochila. En otra tienda se le aplicó un descuento de 50% al precio $N$ de la misma mochila. En ambas tiendas el precio final tras el descuento fue de \$36. ¿Cuál es la diferencia, en dólares, entre los precios $M$ y $N$ ?
+**46.** El número $2^{k} \times 3^{2} \times 5$, donde $k$ es un entero positivo, tiene 36 divisores positivos. ¿Cuál es el valor de $k$ ?
 
 
-**47.** El número de cinco dígitos 26$K$38 es divisible por 3. ¿Cuál es un posible valor de $K$ ?
+**47.** Se reparten 84 lápices y 96 borradores en el mayor número posible de paquetes iguales, sin que sobre nada. ¿Cuántos objetos lleva cada paquete?
 
 
-**48.** En un juego se lanzan 2 dados y se suman los puntos de las caras de arriba. ¿Cuál es la probabilidad de que la suma sea 4?
+**48.** Se escoge al azar un número del 1 al 12. ¿Qué probabilidad hay de que sea par o múltiplo de 3 ?
 
 
-**49.** Determine la moda del conjunto de datos {6, –1, 4, 9, 4, 0, 11}.
+**49.** En una encuesta sobre el número de hermanos, 6 personas dijeron 0, 9 dijeron 1, 7 dijeron 2 y $x$ dijeron 3. Si la moda es 3 y es la única moda, ¿cuál es el menor valor posible de $x$ ?
 
 
-**50.** Cuatro panes dulces y dos jugos cuestan \$4.80. Dos jugos cuestan 30 centavos más que un pan dulce. ¿Cuánto cuesta, en dólares, un pan dulce?
+**50.** Lucía vende camisas azules y rojas. Esta semana vendió 76 rojas, que son 4 más que el triple de las azules. ¿Cuántas camisas vendió en total?
 
 
-**51.** La pendiente de la recta con ecuación $10x - 5y = 15$ es
+**51.** La recta que pasa por $(1, 2)$ y $(3, k)$ es paralela a $y = 4x - 7$. ¿Cuál es el valor de $k$ ?
 
 
-**52.** Si $9^n \times 27^n = 3^{20}$, entonces $n =$
+**52.** En una relación exponencial creciente entre $x$ y $y$, se sabe que $y = 6$ cuando $x = 1$, y que $y = 54$ cuando $x = 3$. ¿Cuál es el valor de $y$ cuando $x = 0$ ?
 
 
-![Figura del ejercicio 53](img/fig_53.png)
-
-**53.** En la figura anterior, $PR = QR$. ¿Cuál es la medida del ángulo $x$, en grados?
+**53.** En el triángulo $PQR$, $PR = QR$, el ángulo en $P$ mide $(2x + 10)^\circ$ y el ángulo $PRQ$ mide $(x + 30)^\circ$. ¿Cuántos grados mide el ángulo $PRQ$ ?
 
 
-![Figura del ejercicio 54](img/fig_54.png)
-
-**54.** En la figura anterior se muestran un cuadrado y un triángulo. Los vértices del triángulo son: un vértice del cuadrado, el centro del cuadrado y el punto medio de uno de los lados del cuadrado. Si el área del triángulo es 6 centímetros cuadrados, ¿cuál es el área del cuadrado, en centímetros cuadrados?
+**54.** Un cuadrado y un rectángulo tienen el mismo perímetro, 36 cm. El largo del rectángulo es el doble de su ancho. ¿Cuántos centímetros cuadrados más de área tiene el cuadrado?
 
 
-![Figura del ejercicio 55](img/fig_55.png)
-
-**55.** En la figura anterior, $BC = \dfrac{1}{4}\, CD$. ¿Cuántos centímetros cúbicos mide el volumen de la figura?
+**55.** Los ángulos interiores de un triángulo están en la razón 2 : 3 : 4. ¿Cuántos grados mide el ángulo exterior adyacente al ángulo interior mayor?
 
 
 **DETÉNGASE**
@@ -457,61 +437,61 @@ No trabaje en ninguna otra parte de la prueba.
 
 | Ejercicio | Clave | Área | Habilidad |
 |---|---|---|---|
-| 1 | C | Aritmética | Uso de diferentes representaciones |
+| 1 | C | Aritmética | Identificación de relaciones |
 | 2 | B | Aritmética | Identificación de relaciones |
 | 3 | C | Aritmética | Razonamiento inductivo y deductivo en problemas no rutinarios |
-| 4 | A | Aritmética | Razonamiento inductivo y deductivo en problemas no rutinarios |
-| 5 | B | Aritmética | Razonamiento inductivo y deductivo en problemas no rutinarios |
-| 6 | C | Aritmética | Identificación de relaciones |
-| 7 | D | Aritmética | Identificación de relaciones |
-| 8 | B | Aritmética | Identificación de relaciones |
-| 9 | C | Aritmética | Identificación de relaciones |
-| 10 | B | Aritmética | Identificación de relaciones |
-| 11 | D | Aritmética | Identificación de relaciones |
-| 12 | C | Análisis de datos y probabilidad | Identificación de relaciones |
+| 4 | B | Aritmética | Razonamiento inductivo y deductivo en problemas no rutinarios |
+| 5 | C | Aritmética | Razonamiento inductivo y deductivo en problemas no rutinarios |
+| 6 | B | Aritmética | Identificación de relaciones |
+| 7 | C | Aritmética | Identificación de relaciones |
+| 8 | A | Aritmética | Identificación de relaciones |
+| 9 | D | Aritmética | Identificación de relaciones |
+| 10 | A | Aritmética | Identificación de relaciones |
+| 11 | C | Aritmética | Identificación de relaciones |
+| 12 | A | Análisis de datos y probabilidad | Identificación de relaciones |
 | 13 | B | Análisis de datos y probabilidad | Identificación de relaciones |
-| 14 | C | Análisis de datos y probabilidad | Identificación de relaciones |
-| 15 | A | Análisis de datos y probabilidad | Uso de diferentes representaciones |
-| 16 | B | Análisis de datos y probabilidad | Uso de diferentes representaciones |
-| 17 | C | Análisis de datos y probabilidad | Uso de diferentes representaciones |
-| 18 | B | Análisis de datos y probabilidad | Identificación de relaciones |
-| 19 | A | Análisis de datos y probabilidad | Identificación de relaciones |
-| 20 | B | Análisis de datos y probabilidad | Uso de diferentes representaciones |
-| 21 | A | Álgebra | Identificación de relaciones |
-| 22 | D | Álgebra | Sentido espacial |
-| 23 | B | Álgebra | Uso de diferentes representaciones |
-| 24 | D | Álgebra | Identificación de relaciones |
-| 25 | C | Álgebra | Identificación de relaciones |
-| 26 | D | Álgebra | Uso de diferentes representaciones |
+| 14 | A | Análisis de datos y probabilidad | Identificación de relaciones |
+| 15 | D | Análisis de datos y probabilidad | Uso de diferentes representaciones |
+| 16 | B | Análisis de datos y probabilidad | Identificación de relaciones |
+| 17 | C | Análisis de datos y probabilidad | Identificación de relaciones |
+| 18 | D | Análisis de datos y probabilidad | Identificación de relaciones |
+| 19 | B | Análisis de datos y probabilidad | Uso de diferentes representaciones |
+| 20 | A | Análisis de datos y probabilidad | Uso de diferentes representaciones |
+| 21 | D | Álgebra | Identificación de relaciones |
+| 22 | B | Álgebra | Identificación de relaciones |
+| 23 | D | Álgebra | Uso de diferentes representaciones |
+| 24 | A | Álgebra | Uso de diferentes representaciones |
+| 25 | B | Álgebra | Uso de diferentes representaciones |
+| 26 | C | Álgebra | Identificación de relaciones |
 | 27 | A | Álgebra | Identificación de relaciones |
-| 28 | C | Álgebra | Identificación de relaciones |
+| 28 | D | Álgebra | Uso de diferentes representaciones |
 | 29 | A | Álgebra | Identificación de relaciones |
-| 30 | D | Álgebra | Identificación de relaciones |
+| 30 | C | Álgebra | Identificación de relaciones |
 | 31 | A | Álgebra | Identificación de relaciones |
-| 32 | C | Álgebra | Razonamiento inductivo y deductivo en problemas no rutinarios |
-| 33 | D | Álgebra | Razonamiento inductivo y deductivo en problemas no rutinarios |
+| 32 | D | Álgebra | Razonamiento inductivo y deductivo en problemas no rutinarios |
+| 33 | C | Álgebra | Razonamiento inductivo y deductivo en problemas no rutinarios |
 | 34 | A | Geometría | Identificación de relaciones |
-| 35 | C | Geometría | Identificación de relaciones |
-| 36 | D | Geometría | Identificación de relaciones |
-| 37 | A | Geometría | Razonamiento inductivo y deductivo en problemas no rutinarios |
-| 38 | C | Geometría | Identificación de relaciones |
-| 39 | B | Geometría | Identificación de relaciones |
-| 40 | D | Geometría | Identificación de relaciones |
-| 41 | C | Geometría | Razonamiento inductivo y deductivo en problemas no rutinarios |
-| 42 | D | Geometría | Identificación de relaciones |
-| 43 | C | Geometría | Sentido espacial |
-| 44 | A | Geometría | Identificación de relaciones |
-| 45 | D | Geometría | Identificación de relaciones |
-| 46 | 24 | Aritmética | Identificación de relaciones |
-| 47 | 2 o 5 o 8 | Aritmética | Identificación de relaciones |
-| 48 | 1/12 | Análisis de datos y probabilidad | Identificación de relaciones |
-| 49 | 4 | Análisis de datos y probabilidad | Identificación de relaciones |
-| 50 | 0.9 | Álgebra | Identificación de relaciones |
-| 51 | 2 | Álgebra | Identificación de relaciones |
-| 52 | 4 | Álgebra | Identificación de relaciones |
-| 53 | 50 | Geometría | Sentido espacial |
-| 54 | 48 | Geometría | Razonamiento inductivo y deductivo en problemas no rutinarios |
-| 55 | 80 | Geometría | Sentido espacial |
+| 35 | B | Geometría | Sentido espacial |
+| 36 | C | Geometría | Identificación de relaciones |
+| 37 | B | Geometría | Razonamiento inductivo y deductivo en problemas no rutinarios |
+| 38 | A | Geometría | Identificación de relaciones |
+| 39 | D | Geometría | Identificación de relaciones |
+| 40 | C | Geometría | Identificación de relaciones |
+| 41 | D | Geometría | Razonamiento inductivo y deductivo en problemas no rutinarios |
+| 42 | C | Geometría | Identificación de relaciones |
+| 43 | A | Geometría | Sentido espacial |
+| 44 | D | Geometría | Identificación de relaciones |
+| 45 | B | Geometría | Identificación de relaciones |
+| 46 | 5 | Aritmética | Identificación de relaciones |
+| 47 | 15 | Aritmética | Identificación de relaciones |
+| 48 | 2/3 o  .666 o  .667 | Análisis de datos y probabilidad | Identificación de relaciones |
+| 49 | 10 | Análisis de datos y probabilidad | Identificación de relaciones |
+| 50 | 100 | Álgebra | Identificación de relaciones |
+| 51 | 10 | Álgebra | Identificación de relaciones |
+| 52 | 2 | Álgebra | Uso de diferentes representaciones |
+| 53 | 56 | Geometría | Sentido espacial |
+| 54 | 9 | Geometría | Razonamiento inductivo y deductivo en problemas no rutinarios |
+| 55 | 100 | Geometría | Sentido espacial |
 
 ---
 
@@ -519,922 +499,933 @@ No trabaje en ninguna otra parte de la prueba.
 
 ### Ejercicio 1 (clave C)
 
-**Área:** Aritmética · **Tema:** Propiedades y operaciones de los números reales · **Capacidad que se mide:** reconocer representaciones diferentes de un mismo número · **Habilidad:** Uso de diferentes representaciones
+**Área:** Aritmética · **Tema:** Razón, proporción y porcentaje · **Capacidad que se mide:** aplicar los conceptos de razón, proporción y por cientos · **Habilidad:** Identificación de relaciones
 
-**Solución.** El punto A está justo a la mitad entre las marcas 2 y 3.
-Punto medio: (2 + 3) ÷ 2 = 5 ÷ 2 = 2.5.
-Como 2.5 = 2 + 1/2 = 4/2 + 1/2, se escribe 5/2.
-Las demás opciones son otros números: 1/2 = 0.5, 2.3 y 3 − 1/4 = 2.75.
+**Solución.** Paso 1. Por cada 5 niñas hay 8 niños: las niñas son 5 partes iguales y los niños son 8 partes iguales.
+Paso 2. La diferencia entre niños y niñas es 8 – 5 = 3 partes, y el enunciado dice que esa diferencia es de 9 niños. Entonces una parte vale 9 ÷ 3 = 3.
+Paso 3. Las niñas son 5 partes: 5 × 3 = 15.
 Por consiguiente, la opción correcta es la C.
 
-**Otro camino.** Escribir cada opción como decimal (0.5; 2.3; 2.5; 2.75) y ubicarla en la recta: solo 2.5 cae exactamente a la mitad entre 2 y 3, donde está A.
+**Otro camino.** Con grupos: cada grupo de 5 niñas y 8 niños tiene 3 niños más que niñas. Para tener 9 niños más hacen falta 3 grupos, es decir, 3 × 5 = 15 niñas y 3 × 8 = 24 niños.
 
-**Otro camino.** Dividir mentalmente el segmento de 2 a 3 en dos partes iguales: cada una mide 1/2, así que A = 2 + 1/2 = 5/2.
+**Otro camino.** Probar la clave: con 15 niñas, los niños serían 15 × 8 ÷ 5 = 24, y 24 – 15 = 9, como dice el enunciado.
 
 **Por qué fallan las otras opciones.**
 
-- (A) $\dfrac{1}{2}$: 1/2: leyó bien que A está a «medio paso» de la marca 2, pero se quedó con la fracción sobrante y olvidó sumarle las 2 unidades enteras.
-- (B) 2.3: pensó que «entre 2 y 3» se escribe 2.3, pegando los dos enteros como si fueran la parte entera y la decimal.
-- (D) $3 - \dfrac{1}{4}$: 3 − 1/4: restó un cuarto a 3 en lugar de medio; esa expresión vale 2.75, que queda más cerca del 3 que A.
+- (A) 39: sumó las niñas y los niños (15 + 24) y respondió el total del salón en vez de las niñas.
+- (B) 24: halló bien el valor de una parte, pero multiplicó por las 8 partes de los niños; respondió cuántos niños hay y no cuántas niñas.
+- (D) 3: se detuvo en el valor de una parte (9 ÷ 3) sin multiplicarlo por las 5 partes de las niñas.
 
 ### Ejercicio 2 (clave B)
 
 **Área:** Aritmética · **Tema:** Razón, proporción y porcentaje · **Capacidad que se mide:** aplicar los conceptos de razón, proporción y por cientos · **Habilidad:** Identificación de relaciones
 
-**Solución.** Primero se suma lo aportado: 4,000 + 5,000 + 3,000 = 12,000 dólares.
-Ana puso 4,000 de esos 12,000, es decir 4/12 = 1/3 del total.
-Su parte de la ganancia es 4/12 de 24,000.
-24,000 ÷ 12 = 2,000 es lo que corresponde a cada parte de 1,000 dólares aportados.
-2,000 × 4 = 8,000.
+**Solución.** Las partes de los tres socios están en razón 3 : 4 : 5, así que la ganancia se reparte en 3 + 4 + 5 = 12 partes iguales.
+Carmen recibe 5 de esas partes y le tocaron 350 dólares, de modo que cada parte vale 350 ÷ 5 = 70 dólares.
+La ganancia total es de 12 partes: 70 × 12 = 840 dólares.
 Por consiguiente, la opción correcta es la B.
 
-**Otro camino.** Razonar con el modelo de partes: la ganancia se reparte en 12 partes iguales de 2,000; Ana recibe 4 partes y 4 × 2,000 = 8,000.
+**Otro camino.** Con fracciones: Carmen recibe 5/12 de la ganancia. Si 5/12 de la ganancia son 350 dólares, la ganancia es 350 × 12/5 = 840.
 
-**Otro camino.** Comprobar que las tres partes suman la ganancia: Ana 8,000, Beto 10,000 y Carla 6,000 dan 24,000.
+**Otro camino.** Comprobar la clave: con una ganancia de 840 dólares cada parte vale 840 ÷ 12 = 70, y Carmen recibe 5 × 70 = 350, como dice el enunciado.
 
 **Por qué fallan las otras opciones.**
 
-- (A) \$10,000: 10,000: calculó la parte de Beto (5 de 12 partes) en vez de la de Ana; respondió otra cantidad del problema.
-- (C) \$6,000: 6,000: calculó la parte de Carla (3 de 12 partes), otra persona distinta de la que pide el enunciado.
-- (D) \$2,000: 2,000: dividió la ganancia entre 12, pero se detuvo ahí y no multiplicó por las 4 partes que aportó Ana.
+- (A) \$1,050: 1,050: tomó los 350 dólares como las 4 partes de Mauricio en vez de las 5 de Carmen (350 ÷ 4 y luego por 12); respondió con la persona equivocada.
+- (C) \$490: 490: al sumar las partes dejó fuera la de Carmen (3 + 4 = 7) y multiplicó 70 × 7.
+- (D) \$70: 70: calculó lo que vale una sola parte, 350 ÷ 5, y se detuvo ahí sin multiplicar por las 12 partes.
 
 ### Ejercicio 3 (clave C)
 
 **Área:** Aritmética · **Tema:** Conceptos simples de teoría de números: divisibilidad, factorización prima, múltiplos, máximo común divisor y mínimo común múltiplo · **Capacidad que se mide:** hallar factores, múltiplos y factorización prima · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
 
-**Solución.** Las dos máquinas coinciden en los frascos que son múltiplos de 4 y de 5 a la vez.
-Como 4 y 5 no tienen factores comunes, el primer frasco con ambas etiquetas es 4 × 5 = 20.
-El siguiente múltiplo común se obtiene sumando otros 20: 20 × 2 = 40.
-El segundo frasco con las dos etiquetas es el 40.
+**Solución.** Paso 1. La primera luz se enciende en los segundos 4, 8, 12, 16,… (múltiplos de 4) y la segunda en los segundos 6, 12, 18,… (múltiplos de 6).
+Paso 2. Se encienden juntas en los segundos que están en las dos listas. El primero es el 12, y después siguen 24, 36,…: los múltiplos de 12.
+Paso 3. En los siguientes 96 segundos hay 96 ÷ 12 = 8 múltiplos de 12 (12, 24, 36, 48, 60, 72, 84 y 96), así que se encienden juntas 8 veces más.
 Por consiguiente, la opción correcta es la C.
 
-**Otro camino.** Hacer una lista: múltiplos de 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40; múltiplos de 5: 5, 10, 15, 20, 25, 30, 35, 40. Coinciden en 20 y en 40; el segundo es 40.
-
-**Otro camino.** Reconocer un patrón: las coincidencias se repiten cada 20 frascos, así que son 20, 40, 60…
+**Otro camino.** Con un caso más simple: en los primeros 24 segundos solo coinciden el 12 y el 24. Cada 24 segundos hay 2 coincidencias, y 96 segundos son 4 veces 24, así que hay 4 × 2 = 8.
 
 **Por qué fallan las otras opciones.**
 
-- (A) 9: sumó 4 + 5 en lugar de buscar el primer número que sea múltiplo de ambos; confundió la operación.
-- (B) 20: encontró el primer frasco que recibe las dos etiquetas, pero la pregunta pide el segundo y se detuvo antes.
-- (D) 60: contó un múltiplo de más; llegó al tercer frasco con las dos etiquetas en vez del segundo.
+- (A) 24: contó cuántas veces se enciende solo la primera luz (96 ÷ 4 = 24); no pidió que la otra también esté encendida.
+- (B) 16: contó cuántas veces se enciende solo la segunda luz (96 ÷ 6 = 16).
+- (D) 4: usó 4 × 6 = 24 como cada cuántos segundos coinciden, pero coinciden antes, en el segundo 12, que es el menor múltiplo común de 4 y 6.
 
-### Ejercicio 4 (clave A)
+### Ejercicio 4 (clave B)
 
 **Área:** Aritmética · **Tema:** Conceptos simples de teoría de números: divisibilidad, factorización prima, múltiplos, máximo común divisor y mínimo común múltiplo · **Capacidad que se mide:** hallar factores, múltiplos y factorización prima · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
 
-**Solución.** Se puede probar con un primo mayor que 3, por ejemplo p = 5: 9p = 45.
-Los factores positivos de 45 son 1, 3, 5, 9, 15 y 45: son 6.
-También se puede factorizar: 9p = 3 × 3 × p. Los factores son 1, 3, 9, p, 3p y 9p, que otra vez son 6.
-Con cualquier primo p > 3 el conteo es el mismo.
-Por consiguiente, la opción correcta es la A.
-
-**Otro camino.** Probar con otro primo, p = 7: 9p = 63 y sus factores son 1, 3, 7, 9, 21 y 63. Vuelve a dar 6.
-
-**Otro camino.** Contar con los exponentes: 9p = 3² × p¹ y el número de factores es (2 + 1)(1 + 1) = 3 × 2 = 6.
-
-**Por qué fallan las otras opciones.**
-
-- (B) 7: listó bien los seis factores pero contó uno de más, por ejemplo agregando un factor que no existe.
-- (C) 8: trató 3 × 3 como si fueran dos primos distintos y multiplicó 2 × 2 × 2, sin darse cuenta de que el 3 se repite.
-- (D) 9: tomó los tres factores de 9 (1, 3 y 9) y los multiplicó por 3 sin combinarlos de verdad con p, quedándose a medio camino.
-
-### Ejercicio 5 (clave B)
-
-**Área:** Aritmética · **Tema:** Propiedades y operaciones de los números reales · **Capacidad que se mide:** aplicar los conceptos de contar, agrupar, notación científica y valor posicional · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
-
-**Solución.** En pp × p = q9p, el producto termina en p. Eso solo pasa si p es 1, 5 o 6 (p × p termina en p).
-Si p = 1: 11 × 1 = 11, que no tiene tres cifras. No sirve.
-Si p = 5: 55 × 5 = 275, y el producto debería terminar en 5 pero tiene 7 en el centro y no 9. No sirve.
-Si p = 6: 66 × 6 = 396, que tiene la forma q9p con q = 3 y p = 6. Sirve.
+**Solución.** Paso 1. Si un número deja residuo 2 al dividirlo entre 3, le falta 1 para ser múltiplo de 3. Si deja residuo 3 al dividirlo entre 4, también le falta 1 para ser múltiplo de 4. Entonces, al sumarle 1, queda múltiplo de 3 y de 4 a la vez.
+Paso 2. Los múltiplos de 3 y de 4 a la vez son los múltiplos de 12. Los números buscados son 12 – 1, 24 – 1, 36 – 1,…: 11, 23, 35,….
+Paso 3. Hasta 120 hay 120 ÷ 12 = 10 múltiplos de 12, así que hay 10 números buscados (el último es 119).
 Por consiguiente, la opción correcta es la B.
 
-**Otro camino.** Probar las opciones de q: con q = 3 hay que encontrar p tal que pp × p = 39p; 66 × 6 = 396 lo cumple. Con q = 2 o q = 6 o q = 9 ningún pp × p da 29p, 69p ni 99p.
+**Otro camino.** Tantear: los números que dejan residuo 2 entre 3 son 2, 5, 8, 11, 14,…; entre ellos, el primero que deja residuo 3 entre 4 es el 11, y después aparecen cada 12 unidades: 11, 23, 35, 47, 59, 71, 83, 95, 107 y 119. Son 10.
 
-**Otro camino.** Trabajar hacia atrás desde el 9 central: el producto está entre 300 y 400, así que pp × p ≈ 396; p es 6 porque 66 × 6 = 396.
+**Otro camino.** Comprobar el último: 119 ÷ 3 = 39 y sobran 2; 119 ÷ 4 = 29 y sobran 3.
 
 **Por qué fallan las otras opciones.**
 
-- (A) 2: probó p = 5, vio 275 y tomó el 2 inicial sin comprobar que el producto no tiene la forma q9p; se quedó con un intento parcial.
-- (C) 6: respondió el valor de p (dígito de las unidades) en lugar del valor de q que pide la pregunta.
-- (D) 9: copió el dígito que ya está escrito en el producto sin resolver la multiplicación.
+- (A) 9: restó 1 a la cantidad de múltiplos de 12 (10 – 1), cuando el 1 que se resta es a cada número y no al conteo.
+- (C) 11: se detuvo en el primer número que cumple las dos condiciones, el 11, y no contó los demás.
+- (D) 12: tomó el 12, el menor múltiplo común de 3 y 4, como si fuera la cantidad pedida.
 
-### Ejercicio 6 (clave C)
+### Ejercicio 5 (clave C)
+
+**Área:** Aritmética · **Tema:** Razón, proporción y porcentaje · **Capacidad que se mide:** aplicar los conceptos de razón, proporción y por cientos · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
+
+**Solución.** Una pupusa pequeña lleva la mitad de la masa de una grande, así que dos pequeñas gastan lo mismo que una grande. Las 16 pequeñas equivalen a 16 ÷ 2 = 8 pupusas grandes.
+En total, Ana usó masa para 24 + 8 = 32 pupusas grandes.
+Como cada libra alcanza para 4 grandes, compró 32 ÷ 4 = 8 libras.
+Por consiguiente, la opción correcta es la C.
+
+**Otro camino.** Pasar a libras por separado: las 24 grandes usan 24 ÷ 4 = 6 libras. Una pequeña usa 1/8 de libra, así que las 16 pequeñas usan 16 ÷ 8 = 2 libras. En total, 6 + 2 = 8 libras.
+
+**Otro camino.** Probar la clave: con 8 libras se hacen 32 pupusas grandes; si 24 son grandes, quedan masa para 8 más, y esas 8 grandes de masa dan justo 16 pequeñas.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 14: multiplicó las 16 pequeñas por 2 en vez de tomar su mitad (24 + 32 = 56) y dividió 56 ÷ 4.
+- (B) 10: sumó las grandes y las pequeñas como si todas gastaran lo mismo (24 + 16 = 40) y dividió 40 ÷ 4, sin usar que las pequeñas llevan la mitad de masa.
+- (D) 6: solo contó la masa de las 24 grandes (24 ÷ 4) y se olvidó de la masa de las pequeñas.
+
+### Ejercicio 6 (clave B)
 
 **Área:** Aritmética · **Tema:** Conceptos simples de teoría de números: divisibilidad, factorización prima, múltiplos, máximo común divisor y mínimo común múltiplo · **Capacidad que se mide:** hallar factores, múltiplos y factorización prima · **Habilidad:** Identificación de relaciones
 
-**Solución.** Un número es múltiplo de 360 = 2³ × 3² × 5 solo si contiene cada primo con exponente igual o mayor.
-Se necesita: 2 al menos a la 3, 3 al menos a la 2 y 5 al menos a la 1.
-Opción A: 2² tiene exponente 2 < 3. No sirve.
-Opción B: 3 tiene exponente 1 < 2. No sirve.
-Opción C: 2⁴ (4 ≥ 3), 3² (2 ≥ 2), 5 (1 ≥ 1). Sirve: es 2 × 360 = 720.
-Opción D: es 30, un divisor de 360 y no un múltiplo.
-Por consiguiente, la opción correcta es la C.
+**Solución.** Paso 1. Se factoriza 756: 756 ÷ 4 = 189 y 189 = 27 × 7, así que 756 = 2² × 3³ × 7.
+Paso 2. Un número es cuadrado perfecto cuando todos los exponentes de su factorización prima son pares. En 756 el exponente del 2 es par, pero el del 3 (3) y el del 7 (1) son impares.
+Paso 3. Para volverlos pares basta multiplicar por un 3 y por un 7: n = 3 × 7 = 21. Entonces 756 × 21 = 2² × 3⁴ × 7² = (2 × 3² × 7)² = 126², un cuadrado perfecto.
+Por consiguiente, la opción correcta es la B.
 
-**Otro camino.** Calcular el cociente: 2⁴ × 3² × 5 = 720 y 720 ÷ 360 = 2, exacto. Con las otras: 2² × 3³ × 5² = 2,700 y 2,700 ÷ 360 = 7.5; 2⁴ × 3 × 5² = 1,200 y 1,200 ÷ 360 no es entero.
+**Otro camino.** Probar las opciones más chicas, ya con 756 = 2² × 3³ × 7: 756 × 3 = 2² × 3⁴ × 7 todavía tiene el 7 con exponente impar, y 756 × 7 = 2² × 3³ × 7² todavía tiene el 3 con exponente impar. Solo 756 × 21 tiene todos los exponentes pares, y no hay un múltiplo menor que cumpla.
 
 **Por qué fallan las otras opciones.**
 
-- (A) $2^2 \times 3^3 \times 5^2$: 2² × 3³ × 5²: revisó 3 y 5 pero dejó el 2 con exponente 2, menor que el 3 que se pide.
-- (B) $2^4 \times 3 \times 5^2$: 2⁴ × 3 × 5²: puso el 2 y el 5 con exponentes grandes, pero el 3 queda con exponente 1, menor que el 2 requerido.
-- (D) $2 \times 3 \times 5$: 2 × 3 × 5: confundió múltiplo con divisor; escogió el producto de los primos distintos, que es mucho menor que 360.
+- (A) 189: multiplicó por 3³ × 7 = 189, que también deja todos los exponentes pares (756 × 189 = 378²), pero no es el menor: basta agregar un 3, no 3³.
+- (C) 7: corrigió solo el 7: 756 × 7 = 2² × 3³ × 7² todavía tiene el 3 con exponente impar (3).
+- (D) 3: corrigió solo el 3: 756 × 3 = 2² × 3⁴ × 7 todavía tiene el 7 con exponente impar (1).
 
-### Ejercicio 7 (clave D)
+### Ejercicio 7 (clave C)
 
 **Área:** Aritmética · **Tema:** Razón, proporción y porcentaje · **Capacidad que se mide:** aplicar los conceptos de razón, proporción y por cientos · **Habilidad:** Identificación de relaciones
 
-**Solución.** Se toma el precio original como 100.
-Con el 40% de descuento queda 100 − 40 = 60.
-El descuento adicional es 50% del precio rebajado: 60 ÷ 2 = 30.
-El precio final es 60 − 30 = 30.
-El descuento real sobre el precio original es 100 − 30 = 70, es decir 70%.
-Por consiguiente, la opción correcta es la D.
-
-**Otro camino.** Multiplicar lo que se paga: 60% del precio, luego la mitad: 0.60 × 0.50 = 0.30. Se paga 30% y se ahorra 70%.
-
-**Otro camino.** Probar con un precio concreto, por ejemplo 200: rebaja de 80 deja 120; la mitad deja 60; ahorró 140 de 200 = 70%.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 20: multiplicó los porcentajes 40 × 50 ÷ 100 como si el descuento fuera el producto de ambos.
-- (B) 30: calculó bien el precio final pero lo dio como si fuera el descuento, sin restarlo de 100.
-- (C) 60: se detuvo después del primer paso (precio tras el 40%) y no aplicó el descuento adicional.
-
-### Ejercicio 8 (clave B)
-
-**Área:** Aritmética · **Tema:** Propiedades y operaciones de los números reales · **Capacidad que se mide:** efectuar operaciones con números reales e identificar sus propiedades · **Habilidad:** Identificación de relaciones
-
-**Solución.** Marta usó 5/6 de la pintura, así que le sobra 1 − 5/6 = 1/6 de los 7 litros.
-1/6 de 7 = 7 ÷ 6 = 7/6.
-Como 7/6 = 6/6 + 1/6, queda 1 + 1/6 litros.
-Por consiguiente, la opción correcta es la B.
-
-**Otro camino.** Calcular cuánto usó y restar: 5/6 de 7 = 35/6 = 5 5/6 litros; 7 − 5 5/6 = 1 1/6.
-
-**Otro camino.** Dibujar una barra de 7 litros dividida en sextos: cada litro tiene 6 sextos, hay 42 sextos en total; usó 35 y sobran 7 sextos = 1 1/6.
-
-**Por qué fallan las otras opciones.**
-
-- (A) $\dfrac{1}{6}$: 1/6: halló la fracción que sobra, pero no la aplicó a los 7 litros y se detuvo en ese paso.
-- (C) $5\dfrac{5}{6}$: 5 5/6: calculó 5/6 de 7, que es lo que Marta usó, y no lo que le sobró.
-- (D) $6\dfrac{1}{6}$: 6 1/6: restó 7 − 5/6 como si la fracción fueran litros, en lugar de tomar la fracción de los 7 litros.
-
-### Ejercicio 9 (clave C)
-
-**Área:** Aritmética · **Tema:** Propiedades y operaciones de los números reales · **Capacidad que se mide:** efectuar operaciones con números reales e identificar sus propiedades · **Habilidad:** Identificación de relaciones
-
-**Solución.** Primero los paréntesis: 4 + 1 = 5 y 2 – 5 = –3.
-La expresión queda –3 – 2(5)(–3).
-La multiplicación va antes de la resta: 2 × 5 = 10 y 10 × (–3) = –30.
-Ahora –3 – (–30) = –3 + 30 = 27.
+**Solución.** Paso 1. Las 4 cuotas de \$45 suman 4 × 45 = 180 dólares.
+Paso 2. La prima es lo que falta del precio: 240 – 180 = 60 dólares.
+Paso 3. La prima es 60 de 240, es decir, 60/240 = 1/4 del precio, que es el 25%.
 Por consiguiente, la opción correcta es la C.
 
-**Otro camino.** Ir paso a paso con los signos: el producto 2(5)(–3) es negativo, y restar un negativo equivale a sumar su valor: –3 + 30.
+**Otro camino.** Con fracciones: como 240 ÷ 4 = 60, cada cuarto del precio vale 60 dólares; la prima es de 60, un cuarto del precio, el 25%.
 
-**Otro camino.** Comprobar con una estimación: el término que se resta es –30, así que el resultado debe ser 30 menos 3, o sea positivo y cercano a 30.
-
-**Por qué fallan las otras opciones.**
-
-- (A) –33: trató (2 – 5) como 3 y restó 30 del –3, perdiendo el signo negativo que hace que se sume.
-- (B) –13: hizo –3 – 2 × 5 y se detuvo, sin multiplicar por el valor del último paréntesis.
-- (D) 75: restó primero (–3 – 2 = –5) y luego multiplicó, cuando el producto debe resolverse antes de la resta.
-
-### Ejercicio 10 (clave B)
-
-**Área:** Aritmética (con conexión a Álgebra) · **Tema:** Exponentes racionales y radicales · **Capacidad que se mide:** efectuar operaciones con números reales e identificar sus propiedades · **Habilidad:** Identificación de relaciones
-
-**Solución.** Se extrae del radical el cuadrado perfecto de cada término.
-√20 = √(4 × 5) = 2√5.
-√45 = √(9 × 5) = 3√5.
-La expresión queda 2√5 + 3√5 – √5.
-Como los tres tienen el mismo radical, se suman los coeficientes: 2 + 3 – 1 = 4.
-Resultado: 4√5.
-Por consiguiente, la opción correcta es la B.
-
-**Otro camino.** Estimar con valores: √20 ≈ 4.5, √45 ≈ 6.7 y √5 ≈ 2.2; 4.5 + 6.7 – 2.2 ≈ 9. Entre las opciones, 4√5 ≈ 8.9 es la que se acerca; 2√15 ≈ 7.7 y 5√5 ≈ 11.2 no.
+**Otro camino.** Probar la clave: el 25% de 240 es 60; con la prima de 60 y 4 cuotas de 45 (180) se completan los 240 dólares.
 
 **Por qué fallan las otras opciones.**
 
-- (A) $2\sqrt{15}$: 2√15: juntó todo bajo un solo radical, √(20 + 45 – 5) = √60, como si la raíz de una suma fuera la suma de raíces.
-- (C) $5\sqrt{5}$: 5√5: sumó 2√5 + 3√5 y olvidó restar el último √5.
-- (D) $6\sqrt{5}$: 6√5: tomó el último √5 con signo positivo en lugar de restarlo.
+- (A) 75: calculó el porcentaje que se pagó en cuotas (180 de 240 = 75%), no el de la prima.
+- (B) 45: copió el valor de una cuota (45) como si fuera el porcentaje de la prima.
+- (D) 20: tomó como base 300, que es la prima más el precio (60 ÷ 300 = 20%), en lugar del precio de 240.
 
-### Ejercicio 11 (clave D)
+### Ejercicio 8 (clave A)
+
+**Área:** Aritmética · **Tema:** Propiedades y operaciones de los números reales · **Capacidad que se mide:** efectuar operaciones con números reales e identificar sus propiedades · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Si el producto de –5/9 y x es –5/6, entonces x = (–5/6) ÷ (–5/9).
+Paso 2. Dividir entre una fracción es multiplicar por su inversa: (–5/6) × (–9/5). El producto de dos números negativos es positivo.
+Paso 3. Se multiplica y se simplifica el 5: (5 × 9)/(6 × 5) = 9/6 = 3/2.
+Por consiguiente, la opción correcta es la A.
+
+**Otro camino.** Razonar con el signo y el tamaño: un factor es negativo y el producto también, así que x es positivo. Además, 5/6 es mayor que 5/9, por lo que x debe ser mayor que 1. De las opciones positivas, solo 3/2 es mayor que 1.
+
+**Otro camino.** Comprobar la clave: (–5/9) × (3/2) = –15/18 = –5/6, como dice el enunciado.
+
+**Por qué fallan las otras opciones.**
+
+- (B) $\dfrac{2}{3}$: dividió al revés: (–5/9) ÷ (–5/6) en lugar de (–5/6) ÷ (–5/9).
+- (C) $-\dfrac{2}{3}$: dividió al revés y además dejó el signo negativo en el resultado.
+- (D) $-\dfrac{3}{2}$: hizo bien la división de los valores, pero olvidó que dividir un negativo entre un negativo da un número positivo.
+
+### Ejercicio 9 (clave D)
+
+**Área:** Aritmética · **Tema:** Propiedades y operaciones de los números reales · **Capacidad que se mide:** efectuar operaciones con números reales e identificar sus propiedades · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Se quitan los paréntesis. En –3(2 – a), cada término se multiplica por –3: –3 × 2 = –6 y –3 × (–a) = +3a. En 2(a + 4) = 2a + 8. La ecuación queda 5 – 6 + 3a = 2a + 8.
+Paso 2. Se calcula 5 – 6 = –1, y queda –1 + 3a = 2a + 8.
+Paso 3. Se pasan las letras a la izquierda y los números a la derecha: 3a – 2a = 8 + 1, es decir, a = 9.
+Por consiguiente, la opción correcta es la D.
+
+**Otro camino.** Probar las opciones: con a = 9, el lado izquierdo es 5 – 3(2 – 9) = 5 – 3(–7) = 5 + 21 = 26 y el derecho es 2(9 + 4) = 26. Con a = 7 resultan 20 y 22; con a = 5 resultan 14 y 18; con a = –1 resultan –4 y 6; no sirven.
+
+**Por qué fallan las otras opciones.**
+
+- (A) –1: efectuó primero 5 – 3 = 2 y siguió con 2(2 – a) = 2(a + 4), que lleva a 4 – 2a = 2a + 8 y a = –1; pero en 5 – 3(2 – a) la multiplicación va antes que la resta.
+- (B) 5: distribuyó mal el lado derecho (2(a + 4) = 2a + 4, sin multiplicar el 4 por 2): de –1 + 3a = 2a + 4 sale a = 5.
+- (C) 7: al pasar el –1 al otro lado lo restó en vez de sumarlo (8 – 1 = 7); debía ser 8 + 1 = 9.
+
+### Ejercicio 10 (clave A)
 
 **Área:** Aritmética · **Tema:** Propiedades y operaciones de los números reales · **Capacidad que se mide:** simplificar expresiones con exponentes enteros · **Habilidad:** Identificación de relaciones
 
-**Solución.** Se calcula cada potencia: 3² = 9, 2⁰ = 1 (todo número distinto de cero elevado a 0 vale 1) y 4² = 16.
-Numerador: 9 + 1 = 10.
-Denominador: 16 – 2 = 14.
-La fracción es 10/14.
-Se simplifica dividiendo entre 2: 5/7.
-Por consiguiente, la opción correcta es la D.
+**Solución.** Paso 1. Se escriben todos los números con base 2. Por potencia de potencia, (2³)² = 2⁶. Además, 4 = 2², así que 4⁻¹ = (2²)⁻¹ = 2⁻².
+Paso 2. En el numerador, al multiplicar potencias de la misma base se suman los exponentes: 2⁶ × 2⁻² = 2⁴.
+Paso 3. Al dividir potencias de la misma base se restan los exponentes: 2⁴ ÷ 2⁻³ = 2⁴ ⁻ ⁽⁻³⁾ = 2⁷.
+Paso 4. Como 2⁷ = 2ᵏ, k = 7.
+Por consiguiente, la opción correcta es la A.
 
-**Otro camino.** Simplificar al final con el máximo común divisor: 10 y 14 comparten solo el factor 2, así que 10/14 = 5/7 y ya no se puede reducir más.
+**Otro camino.** Pasar a valores: (2³)² = 64, 4⁻¹ = 1/4 y 2⁻³ = 1/8. El numerador es 64 × 1/4 = 16 y la fracción vale 16 ÷ 1/8 = 128 = 2⁷, así que k = 7.
 
 **Por qué fallan las otras opciones.**
 
-- (A) $\dfrac{1}{2}$: 1/2: tomó 3² como 3 × 2 = 6, de modo que el numerador quedó 6 + 1 = 7 y la fracción 7/14.
-- (B) $\dfrac{4}{7}$: 4/7: calculó 3² como 6 y además tomó 2⁰ como 2, con lo que el numerador fue 8 y la fracción 8/14.
-- (C) $\dfrac{9}{14}$: 9/14: pensó que 2⁰ = 0 y el numerador quedó solo en 9.
+- (B) 6: en (2³)² sumó los exponentes (3 + 2 = 5) en vez de multiplicarlos, y el resto 5 – 2 + 3 dio 6.
+- (C) 4: se detuvo en el numerador, 2⁴, sin dividir entre 2⁻³.
+- (D) 1: sumó el exponente del denominador (4 + (–3) = 1) en vez de restarlo.
 
-### Ejercicio 12 (clave C)
+### Ejercicio 11 (clave C)
+
+**Área:** Aritmética · **Tema:** Propiedades y operaciones de los números reales · **Capacidad que se mide:** efectuar operaciones con números reales e identificar sus propiedades · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Entre pasajes y comida gastó 1/3 + 1/4 = 4/12 + 3/12 = 7/12 del dinero.
+Paso 2. Le quedó 12/12 – 7/12 = 5/12 del dinero, y eso son \$30.
+Paso 3. Si 5 partes (de 12) valen 30 dólares, cada parte vale 30 ÷ 5 = 6 dólares.
+Paso 4. El dinero completo son 12 partes: 12 × 6 = 72 dólares.
+Por consiguiente, la opción correcta es la C.
+
+**Otro camino.** Probar la clave: con 72 dólares gastó 72 ÷ 3 = 24 en pasajes y 72 ÷ 4 = 18 en comida; 24 + 18 = 42, y 72 – 42 = 30, como dice el enunciado.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 40: restó solo el gasto en comida: le quedaría 3/4 del dinero y 30 ÷ 3/4 = 40.
+- (B) 42: sumó las fracciones con numeradores y denominadores (1/3 + 1/4 = 2/7); le quedaría 5/7 y 30 ÷ 5/7 = 42.
+- (D) 90: tomó los 30 dólares como la tercera parte del dinero (30 × 3) y no usó los dos gastos juntos.
+
+### Ejercicio 12 (clave A)
 
 **Área:** Análisis de datos y probabilidad · **Tema:** Probabilidad de un evento · **Capacidad que se mide:** determinar la probabilidad de un evento simple · **Habilidad:** Identificación de relaciones
 
-**Solución.** Paso 1. Los estudiantes que participan en música o en teatro (o en ambos) son la unión de los dos grupos. Al sumar 40% + 35% se cuenta dos veces a quienes participan en ambos talleres, por eso se resta ese 20%:
-40% + 35% – 20% = 55%.
-Paso 2. Los que NO participan en ninguno de los dos son el resto del total:
-100% – 55% = 45%.
-Paso 3. Como probabilidad, 45% = 0.45.
-Por consiguiente, la opción correcta es la C.
+**Solución.** Si el taller tiene n estudiantes, cada elección es una pareja distinta. Daniela y Mario forman una sola de esas parejas, así que la probabilidad es 1 sobre el número de parejas posibles.
+Como la probabilidad es 1/15, hay 15 parejas posibles.
+El número de parejas es n(n – 1) ÷ 2 = 15, o sea n(n – 1) = 30.
+Se buscan dos números seguidos cuyo producto sea 30: 6 × 5 = 30. Por tanto n = 6.
+Por consiguiente, la opción correcta es la A.
 
-**Otro camino.** Con un diagrama de Venn de dos círculos que se cruzan: en la intersección van 20%; solo música son 40% – 20% = 20%; solo teatro son 35% – 20% = 15%. Dentro de los círculos hay 20% + 20% + 15% = 55%, y fuera quedan 100% – 55% = 45%, es decir, 0.45.
+**Otro camino.** Hacer una tabla de estudiantes y parejas: con 4 estudiantes hay 6 parejas; con 5, 10; con 6, 15. La probabilidad 1/15 aparece con 6 estudiantes.
 
-**Otro camino.** Imaginando 100 estudiantes: 20 participan en ambos talleres, 20 solo en música y 15 solo en teatro. Son 55 los que participan en alguno, así que 45 no participan en ninguno y la probabilidad es 45/100 = 0.45.
+**Otro camino.** Probar la clave: con 6 estudiantes, cada uno forma pareja con otros 5 (6 × 5 = 30), pero cada pareja se cuenta dos veces. Hay 30 ÷ 2 = 15 parejas y la probabilidad es 1/15.
 
 **Por qué fallan las otras opciones.**
 
-- (A) 0.05: sumó los tres porcentajes (40% + 35% + 20% = 95%) como si el 20% fuera un grupo aparte, y le quitó ese total al 100%.
-- (B) 0.25: restó de 100% solo el 40% y el 35% (75%) y olvidó que los que participan en ambos talleres están contados dos veces; no quitó la intersección.
-- (D) 0.55: calculó bien cuántos participan en música, en teatro o en ambos (55%), pero esa es la probabilidad contraria; se detuvo antes de restarla de 100%.
+- (B) 7: contó un estudiante de más; con 7 estudiantes hay 21 parejas y la probabilidad sería 1/21.
+- (C) 15: tomó el número de parejas posibles como si fuera el número de estudiantes.
+- (D) 30: se detuvo en n(n – 1) = 30 y no buscó los dos números seguidos que dan ese producto.
 
 ### Ejercicio 13 (clave B)
 
 **Área:** Análisis de datos y probabilidad · **Tema:** Técnicas de conteo: combinaciones y permutaciones · **Capacidad que se mide:** aplicar los conceptos de contar, agrupar, notación científica y valor posicional · **Habilidad:** Identificación de relaciones
 
-**Solución.** Paso 1. Dato: con 4 socios hay 24 formas de ponerse en fila.
-Paso 2. Al agregar un quinto socio, este puede quedar en cualquiera de las 5 posiciones de la fila, y en cada caso los otros 4 se ordenan de las 24 formas conocidas. Entonces las formas se multiplican por 5:
-5 × 24 = 120.
+**Solución.** Paso 1. Cada almuerzo combina un plato fuerte, un postre y un refresco. Por el principio de multiplicación, el número de almuerzos es (platos) × (postres) × (refrescos).
+Paso 2. Con los platos y los postres hay 2 × 3 = 6 combinaciones.
+Paso 3. Como en total hay 48 almuerzos, 6 × (refrescos) = 48 y los refrescos son 48 ÷ 6 = 8.
 Por consiguiente, la opción correcta es la B.
 
-**Otro camino.** Con el patrón: con 3 socios son 6 formas y con 4 socios son 24 = 4 × 6; cada vez que se agrega uno, se multiplica por el nuevo número de socios. Con 5 socios: 24 × 5 = 120.
+**Otro camino.** Con una lista por refresco: cada refresco forma 6 almuerzos (uno con cada combinación de plato y postre). Se cuentan los refrescos de 6 en 6 hasta 48: 6, 12, 18, 24, 30, 36, 42 y 48; son 8.
 
-**Otro camino.** Armando la fila lugar por lugar: el primer lugar lo puede ocupar cualquiera de los 5 socios, el segundo cualquiera de los 4 que quedan, y así: 5 × 4 × 3 × 2 × 1 = 120.
+**Otro camino.** Comprobar la clave: con 8 refrescos hay 2 × 3 × 8 = 48 almuerzos.
 
 **Por qué fallan las otras opciones.**
 
-- (A) 20: multiplicó los números de socios (5 × 4) y dejó de lado las 24 formas que ya conocía.
-- (C) 125: multiplicó el 5 por sí mismo tres veces (5 × 5 × 5) en lugar de usar las 24 formas que ya conocía.
-- (D) 144: contó una posición de más y multiplicó 24 por 6, como si hubiera 6 lugares donde poner al nuevo socio.
+- (A) 16: dividió 48 entre 3, que da las combinaciones de plato fuerte con refresco (16), no el número de refrescos.
+- (C) 6: multiplicó los platos por los postres (2 × 3) y se detuvo ahí.
+- (D) 5: sumó 2 + 3 en vez de multiplicar.
 
-### Ejercicio 14 (clave C)
+### Ejercicio 14 (clave A)
 
 **Área:** Análisis de datos y probabilidad · **Tema:** Medidas de tendencia central: media, mediana y moda · **Capacidad que se mide:** determinar medidas de tendencia central (media aritmética o promedio, mediana y moda) · **Habilidad:** Identificación de relaciones
 
-**Solución.** Paso 1. Se descompone 78 en factores primos:
-78 ÷ 2 = 39
-39 ÷ 3 = 13
-Y 13 ya es primo, así que 78 = 2 · 3 · 13.
-Paso 2. El promedio es la suma de los factores dividida entre cuántos son:
-(2 + 3 + 13) ÷ 3 = 18 ÷ 3 = 6.
-Por consiguiente, la opción correcta es la C.
-
-**Otro camino.** Probando que cada factor sea primo: 2, 3 y 13 solo se dividen entre 1 y entre sí mismos, y su producto 2 × 3 × 13 = 78 confirma que no falta ninguno. Luego se promedian como en el paso 2.
-
-**Otro camino.** Estimando: el promedio de tres números queda entre el menor (2) y el mayor (13). Eso descarta 18; entre 2, 3 y 6 hay que calcular, porque 2 y 3 son factores y no promedios.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 2: tomó el menor de los factores primos en lugar de calcular el promedio.
-- (B) 3: tomó el factor que queda en medio de la lista (2, 3, 13), es decir, la mediana, sin sumar ni dividir.
-- (D) 18: sumó los factores (2 + 3 + 13 = 18) y se olvidó de dividir entre 3.
-
-### Ejercicio 15 (clave A)
-
-**Área:** Análisis de datos y probabilidad · **Tema:** Interpretación de tablas, gráficas y figuras · **Capacidad que se mide:** determinar la probabilidad de un evento simple · **Habilidad:** Uso de diferentes representaciones
-
-**Solución.** Paso 1. Cada marca × es una bola. Se cuentan las de cada color: azul 4, verde 6, rojo 3 y amarillo 7.
-Paso 2. El total de bolas en la bolsa es:
-4 + 6 + 3 + 7 = 20.
-Paso 3. La probabilidad es los casos favorables entre los casos posibles:
-4/20 = 1/5 = 0.2.
+**Solución.** Paso 1. Si el promedio de 4 datos es 8.5, los 4 datos suman 4 × 8.5 = 34 (4 × 8 = 32 y 4 × 0.5 = 2; 32 + 2 = 34).
+Paso 2. Con el dato 16, los 5 datos suman 34 + 16 = 50.
+Paso 3. El nuevo promedio es 50 ÷ 5 = 10.
 Por consiguiente, la opción correcta es la A.
 
-**Otro camino.** Con una tabla de conteo: azul 4, verde 6, rojo 3, amarillo 7. La fila de azul representa 4 de 20, y como 20 se divide en 5 grupos de 4, la fracción es 1/5 = 0.2.
-
-**Otro camino.** Pensando en porcentaje: 4 de 20 bolas es 4 × 5 = 20 de cada 100, es decir, 20% = 0.2.
+**Otro camino.** Repartir el exceso: el dato 16 está 16 – 8.5 = 7.5 por encima del promedio anterior; ese exceso se reparte entre los 5 datos, 7.5 ÷ 5 = 1.5, y el promedio sube de 8.5 a 8.5 + 1.5 = 10.
 
 **Por qué fallan las otras opciones.**
 
-- (B) 0.3: leyó la columna de al lado (verde, con 6 bolas) en vez de la azul y dividió 6/20.
-- (C) 0.4: tomó como total solo las bolas de las dos primeras columnas (4 + 6 = 10) y dividió 4/10, en lugar de contar todas las bolas.
-- (D) 0.8: calculó la probabilidad de que la bola NO sea azul (16/20); respondió por el evento contrario.
+- (B) 12.5: dividió la suma de los 5 datos (50) entre 4, los datos que había antes, y no entre los 5 que hay ahora.
+- (C) 16: copió el dato agregado (16) como si fuera el nuevo promedio.
+- (D) 50: se detuvo en la suma de los 5 datos (34 + 16 = 50) y no la dividió entre 5.
 
-### Ejercicio 16 (clave B)
-
-**Área:** Análisis de datos y probabilidad · **Tema:** Medidas de tendencia central: media, mediana y moda · **Capacidad que se mide:** determinar medidas de tendencia central (media aritmética o promedio, mediana y moda) · **Habilidad:** Uso de diferentes representaciones
-
-**Solución.** Paso 1. La moda es el dato que más se repite. En la gráfica, la altura de cada barra dice cuántos estudiantes leyeron esa cantidad de libros.
-Paso 2. La barra más alta es la de 1 libro leído, con 5 estudiantes; las demás son 2, 4, 1, 0 y 3.
-Por consiguiente, la opción correcta es la B.
-
-**Otro camino.** Con una lista de los datos: 1 se repite 5 veces, 2 se repite 2 veces, 3 se repite 4 veces, 4 una vez, 5 ninguna y 6 tres veces. El dato con más repeticiones es 1.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 0: eligió un valor que no tiene barra (nadie leyó 0 libros en la gráfica) pensando en la menor frecuencia; la moda es la mayor.
-- (C) 4: leyó la altura de la barra de 3 libros (4 estudiantes) y la tomó como el dato; confundió la frecuencia con el valor.
-- (D) 5: dio la altura de la barra más alta, que es cuántos estudiantes son, en vez de la cantidad de libros a la que corresponde esa barra.
-
-### Ejercicio 17 (clave C)
-
-**Área:** Análisis de datos y probabilidad · **Tema:** Medidas de tendencia central: media, mediana y moda · **Capacidad que se mide:** determinar medidas de tendencia central (media aritmética o promedio, mediana y moda) · **Habilidad:** Uso de diferentes representaciones
-
-**Solución.** Paso 1. Se suman las alturas de las barras para saber cuántos datos hay: 5 + 2 + 4 + 1 + 0 + 3 = 15 estudiantes.
-Paso 2. Con 15 datos ordenados, la mediana es el dato del medio, el 8.º (7 quedan a cada lado).
-Paso 3. Se acumulan las frecuencias: con 1 libro hay 5 datos (del 1.º al 5.º); con 2 libros, 5 + 2 = 7 datos (6.º y 7.º); con 3 libros, 7 + 4 = 11 datos (del 8.º al 11.º). El 8.º dato es 3.
-Por consiguiente, la opción correcta es la C.
-
-**Otro camino.** Escribiendo la lista ordenada: 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 4, 6, 6, 6. Tiene 15 datos y el que está en la posición 8 es 3.
-
-**Otro camino.** Tachando de los dos extremos: se quita un dato de cada lado, de a uno, hasta que queda uno solo. Al quitar 7 datos de cada lado, el que sobra es el primer 3 de la lista, es decir, 3.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 1: tomó el dato de la barra más alta (la moda) y no la mediana.
-- (B) 2.5: promedió 2 y 3 como si la mediana estuviera entre ellos, sin ver que los datos son 15 y el del medio es el 8.º.
-- (D) 3.5: promedió el menor y el mayor valor del eje (1 y 6), o sea el centro del eje, sin tomar en cuenta cuántos estudiantes hay en cada barra.
-
-### Ejercicio 18 (clave B)
-
-**Área:** Análisis de datos y probabilidad · **Tema:** Población y muestra · **Capacidad que se mide:** identificar la población y la muestra en un problema estadístico · **Habilidad:** Identificación de relaciones
-
-**Solución.** Paso 1. La población del estudio es el conjunto completo sobre el que se quiere saber algo. La empresa quiere la proporción de las familias del barrio que usan el autobús, así que la población son todas las familias del barrio.
-Paso 2. Las 150 familias que se escogen al azar son solo una muestra de esa población, y las familias que usan el autobús son la característica que se mide, no el conjunto completo.
-Por consiguiente, la opción correcta es la B.
-
-**Otro camino.** Probando cada opción con la pregunta «¿a quiénes se quiere generalizar el resultado?». El resultado vale para las familias del barrio completo, no para todo el país ni solo para las 150 que respondieron.
-
-**Por qué fallan las otras opciones.**
-
-- (A) Las familias del país: tomó un grupo más grande de lo que estudia la empresa; el estudio es de un solo barrio.
-- (C) Las 150 familias seleccionadas: confundió la población con la muestra; esas 150 familias solo sirven para estimar lo que pasa en todo el barrio.
-- (D) Las familias del barrio que usan el autobús: tomó como población a las familias que tienen la característica que se mide; la proporción se calcula sobre todas las familias del barrio, no solo sobre ellas.
-
-### Ejercicio 19 (clave A)
-
-**Área:** Análisis de datos y probabilidad · **Tema:** Medidas de dispersión · **Capacidad que se mide:** determinar medidas de tendencia central (media aritmética o promedio, mediana y moda) · **Habilidad:** Identificación de relaciones
-
-**Solución.** Paso 1. Una desviación estándar vale 4 puntos, así que 3 desviaciones estándar son:
-3 × 4 = 12.
-Paso 2. Como la puntuación está sobre la media, se suma ese valor a la media:
-62 + 12 = 74.
-Por consiguiente, la opción correcta es la A.
-
-**Otro camino.** Con una recta numérica centrada en la media: 62, y cada salto de 4 puntos hacia la derecha es una desviación estándar. Tres saltos: 66, 70, 74.
-
-**Por qué fallan las otras opciones.**
-
-- (B) 65: sumó el 3 a la media (62 + 3) en vez de multiplicar 3 por la desviación estándar, y se detuvo.
-- (C) 62: respondió con la media aritmética, que es un dato del enunciado, sin usar las desviaciones.
-- (D) 50: restó las 3 desviaciones estándar de la media (62 – 12); la puntuación está sobre la media, no debajo.
-
-### Ejercicio 20 (clave B)
+### Ejercicio 15 (clave D)
 
 **Área:** Análisis de datos y probabilidad · **Tema:** Interpretación de tablas, gráficas y figuras · **Capacidad que se mide:** leer e interpretar tablas y gráficas de datos · **Habilidad:** Uso de diferentes representaciones
 
-**Solución.** Paso 1. Se calcula la puntuación mínima: 60% de 40 es
-40 × 6/10 = 24 puntos.
-Paso 2. Se buscan las hojas que corresponden a 24 o más. En la fila del tallo 2 las puntuaciones son 20, 21, 22, 23, 25, 26, 28 y 29: las que llegan a 24 son 25, 26, 28 y 29, o sea 4. En la fila del tallo 3 hay 3 puntuaciones (31, 35 y 38) y todas pasan de 24.
-Paso 3. Total: 4 + 3 = 7 estudiantes.
-Por consiguiente, la opción correcta es la B.
+**Solución.** Paso 1. Se leen las barras: a pie 3, bicicleta 4 y carro 3 estudiantes. Juntos son 3 + 4 + 3 = 10 estudiantes.
+Paso 2. Los que llegan en bus son el 60% del grupo, así que los demás son 100% – 60% = 40% del grupo. Entonces 10 estudiantes son el 40%.
+Paso 3. El 20% son 10 ÷ 2 = 5 estudiantes. El 60% es el triple del 20%: 3 × 5 = 15 estudiantes.
+Por consiguiente, la opción correcta es la D.
 
-**Otro camino.** Escribiendo la lista de las puntuaciones desde la mayor: 38, 35, 31, 29, 28, 26, 25 y la siguiente es 23, que ya no llega a 24. Son 7.
+**Otro camino.** Con el total: si 10 estudiantes son el 40%, el grupo completo es 10 ÷ 40 × 100 = 25 estudiantes, y los que llegan en bus son 25 – 10 = 15.
+
+**Otro camino.** Probar la clave: con 15 en bus y 10 en los otros medios, el grupo tiene 25 estudiantes y 15 de 25 es el 60%.
 
 **Por qué fallan las otras opciones.**
 
-- (A) 3: contó solo los estudiantes de la fila 3 (31, 35 y 38) y no revisó la fila 2, donde también hay puntuaciones desde 24.
-- (C) 8: contó los 8 estudiantes de la fila del tallo 2 completa, sin separar los que no llegan a 24, y no tomó en cuenta la fila 3.
-- (D) 11: sumó las dos filas completas (8 + 3) sin aplicar el corte de 24 puntos; contó estudiantes que no llegan al 60%.
+- (A) 5: se detuvo en el valor del 20% (10 ÷ 2) sin multiplicarlo por 3.
+- (B) 6: calculó el 60% de los 10 estudiantes de las barras en vez del 60% del grupo completo.
+- (C) 10: respondió cuántos estudiantes no llegan en bus (la suma de las barras), que no es lo que se pide.
 
-### Ejercicio 21 (clave A)
+### Ejercicio 16 (clave B)
+
+**Área:** Análisis de datos y probabilidad · **Tema:** Medidas de tendencia central: media, mediana y moda · **Capacidad que se mide:** determinar medidas de tendencia central (media aritmética o promedio, mediana y moda) · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Los múltiplos de 6 mayores que 10 y menores que 40 son 12, 18, 24, 30 y 36: son 5 números.
+Paso 2. Suben de 6 en 6, así que están repartidos por igual alrededor del centro. Por esa simetría, su media es la del primero y el último: (12 + 36) ÷ 2 = 24.
+Por consiguiente, la opción correcta es la B.
+
+**Otro camino.** Sumar y dividir: 12 + 18 + 24 + 30 + 36 = 120 y 120 ÷ 5 = 24.
+
+**Otro camino.** El dato de en medio es el 24: en una lista que sube de 6 en 6, el del centro es la media.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 21: dejó fuera el 36 (que es menor que 40) y promedió solo 12, 18, 24 y 30: 84 ÷ 4 = 21.
+- (C) 25: promedió los límites del enunciado, 10 y 40, en vez de los múltiplos: (10 + 40) ÷ 2 = 25.
+- (D) 27: dejó fuera el 12 (que es mayor que 10) y promedió solo 18, 24, 30 y 36: 108 ÷ 4 = 27.
+
+### Ejercicio 17 (clave C)
+
+**Área:** Análisis de datos y probabilidad · **Tema:** Medidas de tendencia central: media, mediana y moda · **Capacidad que se mide:** determinar medidas de tendencia central (media aritmética o promedio, mediana y moda) · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Cada × de la gráfica es un estudiante: 3 tienen 0 hermanos, 2 tienen 1 hermano y 5 tienen 2 hermanos. En total hay 3 + 2 + 5 = 10 estudiantes.
+Paso 2. Entre todos tienen 0 × 3 + 1 × 2 + 2 × 5 = 0 + 2 + 10 = 12 hermanos.
+Paso 3. El promedio es 12 ÷ 10 = 1.2 hermanos por estudiante.
+Por consiguiente, la opción correcta es la C.
+
+**Otro camino.** Escribir los 10 datos: 0, 0, 0, 1, 1, 2, 2, 2, 2, 2. Su suma es 12 y 12 ÷ 10 = 1.2.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 2.0: respondió el valor que más se repite (la moda), 2 hermanos, y no el promedio.
+- (B) 1.5: calculó la mediana: los dos datos de en medio son 1 y 2, y su promedio es 1.5.
+- (D) 1.0: promedió los tres valores de la gráfica (0, 1 y 2) sin tomar en cuenta cuántos estudiantes hay en cada uno.
+
+### Ejercicio 18 (clave D)
+
+**Área:** Análisis de datos y probabilidad · **Tema:** Población y muestra · **Capacidad que se mide:** identificar la población y la muestra en un problema estadístico · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Una muestra es solo una parte del grupo que se quiere conocer. Si se observa a todos los miembros del grupo, se trabaja con la población completa.
+Paso 2. En A (todos los terneros), B (cada empleado) y C (todas las jugadoras) se observa a todo el grupo que se quiere conocer. En D se quiere conocer a los votantes de una ciudad y se entrevista solo a 50 de ellos, una parte del grupo.
+Por consiguiente, la opción correcta es la D.
+
+**Otro camino.** Buscar en cada opción una palabra que diga «todos», «todas» o «cada»: A, B y C la tienen, así que observan al grupo completo; D da una cantidad (50) de un grupo mucho mayor.
+
+**Por qué fallan las otras opciones.**
+
+- (A) Para conocer el peso de los terneros de una finca, se pesa a todos.: se pesa a todos los terneros de la finca, que es el grupo que se quiere conocer: se observa a todo el grupo, no a una parte.
+- (B) Para conocer la opinión de los empleados de una tienda, se encuesta a cada uno de ellos.: se encuesta a cada empleado de la tienda: aunque sea un grupo pequeño, se observa a todos, no solo a una parte.
+- (C) Para conocer la estatura de las jugadoras de un equipo, se mide a todas.: se mide a todas las jugadoras del equipo: se observa al grupo completo, no a una parte.
+
+### Ejercicio 19 (clave B)
+
+**Área:** Análisis de datos y probabilidad · **Tema:** Interpretación de tablas, gráficas y figuras · **Capacidad que se mide:** determinar la probabilidad de un evento simple · **Habilidad:** Uso de diferentes representaciones
+
+**Solución.** Paso 1. Una probabilidad de 1/4 significa que el deporte lo prefiere 1/4 de los 20 estudiantes: 20 ÷ 4 = 5 estudiantes.
+Paso 2. En la gráfica, la barra que llega a 5 es la del béisbol.
+Por consiguiente, la opción correcta es la B.
+
+**Otro camino.** Calcular la probabilidad de cada barra: fútbol 8/20 = 2/5, béisbol 5/20 = 1/4, atletismo 4/20 = 1/5 y voleibol 3/20. Solo el béisbol da 1/4.
+
+**Por qué fallan las otras opciones.**
+
+- (A) Fútbol: escogió la barra más alta (8 estudiantes), que da 8/20 = 2/5 y no 1/4.
+- (C) Atletismo: calculó 20 ÷ 5 = 4 en lugar de 20 ÷ 4 = 5 y escogió la barra de 4 estudiantes, que da una probabilidad de 1/5.
+- (D) Voleibol: tomó el 4 del denominador como si fuera el lugar de la barra (la cuarta categoría) sin compararlo con la gráfica.
+
+### Ejercicio 20 (clave A)
+
+**Área:** Análisis de datos y probabilidad · **Tema:** Interpretación de tablas, gráficas y figuras · **Capacidad que se mide:** leer e interpretar tablas y gráficas de datos · **Habilidad:** Uso de diferentes representaciones
+
+**Solución.** Paso 1. Cada número de la lista es un estudiante. Tardaron menos de 20 minutos 6, 9, 11, 13, 15 y 18: 2 + 4 = 6 estudiantes.
+Paso 2. Tardaron 30 minutos o más 31, 35, 37 y 38: 4 estudiantes.
+Paso 3. Hay 6 – 4 = 2 estudiantes más en el primer grupo.
+Por consiguiente, la opción correcta es la A.
+
+**Otro camino.** Emparejar datos de la lista ordenada: los 4 estudiantes de 30 minutos o más se compensan con 4 de los 6 que tardaron menos de 20; sobran 2 estudiantes (6 y 9 minutos).
+
+**Por qué fallan las otras opciones.**
+
+- (B) 6: contó solo a los que tardaron menos de 20 minutos (2 + 4 = 6) y no los comparó con los que tardaron 30 minutos o más.
+- (C) 9: tomó la condición contraria: contó a los que tardaron 20 minutos o más (5 + 4 = 9) en lugar de los de menos de 20.
+- (D) 10: sumó los dos grupos (6 + 4 = 10) en lugar de restarlos.
+
+### Ejercicio 21 (clave D)
 
 **Área:** Álgebra · **Tema:** Ecuaciones cuadráticas, racionales y con radicales · **Capacidad que se mide:** resolver ecuaciones cuadráticas, con radicales, y con valor absoluto · **Habilidad:** Identificación de relaciones
 
-**Solución.** Se despeja la parte con $x$. Primero se resta 12 en los dos lados: $4x^2 = 156 - 12 = 144$. Luego se divide entre 4: $x^2 = 144 \div 4 = 36$. Ahora se busca un número cuyo cuadrado sea 36: $\sqrt{36} = 6$. Por consiguiente, la opción correcta es la A.
+**Solución.** Paso 1. Si $x = -3$ es una solución, al sustituir $x$ por $-3$ la ecuación debe cumplirse: $(-3)^2 + b(-3) + 15 = 0$.
+Paso 2. Se calcula $(-3)^2 = 9$ y queda $9 - 3b + 15 = 0$, es decir, $24 - 3b = 0$.
+Paso 3. Entonces $3b = 24$ y $b = 24 \div 3 = 8$.
+Por consiguiente, la opción correcta es la D.
 
-**Otro camino.** Probar las opciones: con $x = 6$ se tiene $4 \cdot 36 + 12 = 144 + 12 = 156$, que es lo que pide la ecuación. Con $x = 12$ ya se obtiene $4 \cdot 144 + 12$, que es muchísimo mayor que 156.
-
-**Por qué fallan las otras opciones.**
-
-- (B) 12: Obtuvo 144 y sacó la raíz cuadrada enseguida ($\sqrt{144} = 12$), pero olvidó dividir entre 4 antes de sacar la raíz.
-- (C) 18: Llegó a 36 y, en lugar de sacar la raíz cuadrada, lo dividió entre 2 para «deshacer» el cuadrado ($36 \div 2 = 18$).
-- (D) 36: Se detuvo en $x^2 = 36$ y tomó ese valor como si fuera $x$, sin sacar la raíz.
-
-### Ejercicio 22 (clave D)
-
-**Área:** Álgebra (con conexión a Geometría) · **Tema:** Coordenadas cartesianas · **Capacidad que se mide:** identificar transformaciones geométricas (traslación, ampliación, reducción, reflexión y rotación) · **Habilidad:** Sentido espacial
-
-**Solución.** Cada unidad del plano vale 1 kilómetro. En la figura, la parada $P$ está en $(–2, 3)$. Al ir 5 kilómetros al sur, la coordenada $y$ baja y la $x$ no cambia: $y = 3 - 5 = –2$, así que $Q = (–2, –2)$. Al ir 4 kilómetros al este, la coordenada $x$ sube y la $y$ no cambia: $x = –2 + 4 = 2$. Luis termina en $(2, –2)$. Por consiguiente, la opción correcta es la D.
-
-**Otro camino.** Dibujar el recorrido sobre la cuadrícula: desde $P$ bajar 5 cuadritos hasta $y = –2$ y avanzar 4 cuadritos a la derecha hasta $x = 2$. El punto de llegada se lee directamente.
+**Otro camino.** Probar las opciones: con $b = 8$ la ecuación es $x^2 + 8x + 15 = 0$, que se factoriza como $(x + 3)(x + 5) = 0$ y tiene a $-3$ como solución. Con $b = 2$ se obtiene $9 - 6 + 15 = 18$, con $b = 4$ se obtiene $9 - 12 + 15 = 12$ y con $b = 5$ se obtiene $9 - 15 + 15 = 9$; ninguno da 0.
 
 **Por qué fallan las otras opciones.**
 
-- (A) (–2, –2): Bajó los 5 kilómetros al sur y se detuvo en $Q$ $(–2, –2)$; olvidó el desplazamiento de 4 kilómetros al este.
-- (B) (–2, 2): Invirtió el signo de las dos coordenadas del punto de llegada: se confundió con el sentido de los dos movimientos.
-- (C) (2, 2): Calculó bien la $x$ pero escribió la $y$ con el signo contrario: bajar hasta debajo del eje $x$ da una coordenada negativa, no positiva.
+- (A) 2: Escribió $(-3)^2 = -9$ (le puso el signo menos al resultado de elevar al cuadrado) y resolvió $-9 - 3b + 15 = 0$, que da $b = 2$.
+- (B) 4: Tomó $(-3)^2$ como $-3$, es decir, no elevó al cuadrado, y de $-3 - 3b + 15 = 0$ salió $b = 4$.
+- (C) 5: Olvidó el término $x^2$ y resolvió solo $-3b + 15 = 0$, que da $b = 5$.
 
-### Ejercicio 23 (clave B)
+### Ejercicio 22 (clave B)
+
+**Área:** Álgebra · **Tema:** Polinomios · **Capacidad que se mide:** efectuar operaciones con polinomios · **Habilidad:** Identificación de relaciones
+
+**Solución.** Para hallar $P$ se resta el polinomio conocido del resultado: $P = (4x^2 + 2x + 1) - (x^2 + 5x - 3)$.
+Paso 1. Al quitar el paréntesis se cambian todos los signos del segundo polinomio: $4x^2 + 2x + 1 - x^2 - 5x + 3$.
+Paso 2. Se agrupan los términos semejantes: en $x^2$, $4 - 1 = 3$; en $x$, $2 - 5 = -3$; en los números, $1 + 3 = 4$.
+Paso 3. Entonces $P = 3x^2 - 3x + 4$.
+Por consiguiente, la opción correcta es la B.
+
+**Otro camino.** Comprobar con la suma: $(x^2 + 5x - 3) + (3x^2 - 3x + 4) = 4x^2 + 2x + 1$, que es el resultado dado. Con la opción C la suma daría $4x^2 + 2x - 5$, que no coincide.
+
+**Por qué fallan las otras opciones.**
+
+- (A) $5x^2 + 7x - 2$: Sumó los dos polinomios que aparecen en el enunciado en vez de restar el conocido del resultado.
+- (C) $3x^2 - 3x - 2$: Restó bien los términos en $x^2$ y en $x$, pero no cambió el signo de $-3$ al quitar el paréntesis y calculó $1 - 3 = -2$.
+- (D) $-3x^2 + 3x - 4$: Restó en el orden contrario: al polinomio conocido le quitó el resultado, en vez de quitarle el polinomio conocido al resultado.
+
+### Ejercicio 23 (clave D)
 
 **Área:** Álgebra · **Tema:** Expresiones algebraicas: simplificación, evaluación, factorización · **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas · **Habilidad:** Uso de diferentes representaciones
 
-**Solución.** La frase se arma por partes. «El triple de un número $n$» es $3n$. «Cuatro menos que» eso significa que a ese resultado se le quitan 4: $3n - 4$. En «a menos que b» el orden se invierte: se escribe $b - a$. Por consiguiente, la opción correcta es la B.
+**Solución.** Paso 1. Marta tenía $n$ dólares y gastó 4: le quedan $n - 4$ dólares.
+Paso 2. Luego triplicó lo que le quedaba, es decir, multiplicó por 3 toda la diferencia: $3(n - 4)$.
+Por consiguiente, la opción correcta es la D.
 
-**Otro camino.** Poner un valor: si $n = 5$, el triple es 15 y cuatro menos que 15 es 11. La opción que da 11 con $n = 5$ es $3n - 4 = 15 - 4 = 11$; las otras dan $-121$, $121$ y $-11$ (con $4 - n^3$, $n^3 - 4$ y $4 - 3n$).
-
-**Por qué fallan las otras opciones.**
-
-- (A) $4 - n^3$: Entendió «triple» como $n^3$ y además escribió la resta al revés, 4 menos el número.
-- (C) $n^3 - 4$: Entendió «triple» como $n$ elevado a 3, aunque ordenó bien la resta.
-- (D) $4 - 3n$: Escribió bien el triple, $3n$, pero leyó «cuatro menos que» como $4 - 3n$, es decir, restó en el orden en que aparecen las palabras.
-
-### Ejercicio 24 (clave D)
-
-**Área:** Álgebra · **Tema:** Funciones: dominio, campo de valores, evaluación, gráficas · **Capacidad que se mide:** identificar gráficamente las propiedades de las funciones · **Habilidad:** Identificación de relaciones
-
-**Solución.** Una raíz cuadrada solo está definida cuando lo que hay dentro no es negativo. Dentro está $x - 4$, así que debe cumplirse $x - 4 \ge 0$, lo que da $x \ge 4$. El 1 que se suma afuera no pone ninguna restricción. El dominio es $[4, \infty)$. Por consiguiente, la opción correcta es la D.
-
-**Otro camino.** Probar valores: con $x = 4$ queda $1 + \sqrt{0} = 1$, que sí existe; con $x = 3$ queda $\sqrt{-1}$, que no existe. Por eso 4 es el primer valor permitido y el dominio empieza ahí.
+**Otro camino.** Poner un valor: si $n = 10$, gasta 4 y le quedan 6; al triplicar tiene 18. La opción D da $3(10 - 4) = 18$. La A da $3(10) - 4 = 26$, la B da $4 - 3(10) = -26$ y la C da $10 - 3(4) = -2$.
 
 **Por qué fallan las otras opciones.**
 
-- (A) [–4, ∞): Resolvió $x + 4 \ge 0$ en lugar de $x - 4 \ge 0$: pasó el 4 al otro lado con el signo equivocado.
-- (B) [0, ∞): Pensó que toda raíz pide $x \ge 0$ y no tomó en cuenta que dentro de la raíz está $x - 4$.
-- (C) [1, ∞): Dio los valores que toma la función ($f(x) \ge 1$), que es el campo de valores, en lugar de las $x$ permitidas.
+- (A) $3n - 4$: Triplicó primero el dinero ($3n$) y después gastó 4: es $3n - 4$, con el orden de las acciones cambiado.
+- (B) $4 - 3n$: Triplicó el dinero y escribió la resta al revés: es $4 - 3n$.
+- (C) $n - 3(4)$: Triplicó solo el 4 que gastó y lo restó: es $n - 3(4)$, que equivale a $n - 12$.
 
-### Ejercicio 25 (clave C)
+### Ejercicio 24 (clave A)
 
-**Área:** Álgebra · **Tema:** Funciones: dominio, campo de valores, evaluación, gráficas · **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas · **Habilidad:** Identificación de relaciones
+**Área:** Álgebra · **Tema:** Funciones: dominio, campo de valores, evaluación, gráficas · **Capacidad que se mide:** identificar gráficamente las propiedades de las funciones · **Habilidad:** Uso de diferentes representaciones
 
-**Solución.** Se sustituye $x = 4$ en la función: $f(4) = 2 \cdot 4^2 + 3 \cdot 4 - 5$. Primero la potencia: $4^2 = 16$. Luego los productos: $2 \cdot 16 = 32$ y $3 \cdot 4 = 12$. Por último: $32 + 12 - 5 = 39$. Por consiguiente, la opción correcta es la C.
+**Solución.** Paso 1. En la figura aparece el punto (2, 3): cuando x = 2, el valor de la función es f (2) = 3.
+Paso 2. Una función par cumple f (–x) = f (x). Su gráfica es simétrica respecto del eje y, así que los puntos con valores de x opuestos están a la misma altura.
+Paso 3. Entonces f (–2) = f (2) = 3.
+Por consiguiente, la opción correcta es la A.
 
-**Otro camino.** Factorizar antes de sustituir: $2x^2 + 3x - 5 = (2x + 5)(x - 1)$. Entonces $f(4) = (2 \cdot 4 + 5)(4 - 1) = 13 \cdot 3 = 39$.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 23: Calculó $4^2$ como $4 \cdot 2 = 8$ y obtuvo $2 \cdot 8 + 12 - 5 = 23$.
-- (B) 30: En el término $3x$ usó solo el 3, sin multiplicarlo por 4: $32 + 3 - 5 = 30$.
-- (D) 49: Sumó el 5 en lugar de restarlo: $32 + 12 + 5 = 49$.
-
-### Ejercicio 26 (clave D)
-
-**Área:** Álgebra · **Tema:** Inecuaciones lineales en una variable · **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable · **Habilidad:** Uso de diferentes representaciones
-
-**Solución.** En la figura el círculo está vacío en $-1$ y la flecha va hacia la izquierda. Vacío significa que el $-1$ no se incluye, y hacia la izquierda significa «menor que»: $x < -1$. Para llevarlo a la forma de las opciones se suma 1 en los dos lados: $x + 1 < 0$. Por consiguiente, la opción correcta es la D.
-
-**Otro camino.** Probar puntos: un número del rayo, como $x = -3$, debe cumplir la desigualdad, y uno fuera, como $x = 0$, no. Con $x + 1 < 0$: $-2 < 0$ es cierto y $1 < 0$ es falso. Las otras opciones fallan con alguno de los dos puntos.
+**Otro camino.** Completar la figura: se reflejan los puntos marcados respecto del eje y y se obtienen (–1, 2), (–2, 3) y (–3, 4). El punto con x = –2 está a la altura 3.
 
 **Por qué fallan las otras opciones.**
 
-- (A) $x - 1 < 0$: Leyó el $-1$ como 1 y escribió $x - 1 < 0$, que corresponde a $x < 1$.
-- (B) $x - 1 > 0$: Cambió a la vez el signo del número y el sentido de la desigualdad: $x - 1 > 0$ corresponde a $x > 1$.
-- (C) $x + 1 > 0$: Escribió bien el número, pero con el sentido al revés: $x + 1 > 0$ corresponde a $x > -1$, una flecha hacia la derecha.
+- (B) 2: leyó la coordenada x del punto (2, 3) como si fuera el valor de la función.
+- (C) –1: prolongó hacia la izquierda la regla que siguen los puntos marcados (x + 1 = –2 + 1) sin usar que la función es par.
+- (D) –3: trató la función como si fuera impar y cambió el signo de f (2).
 
-### Ejercicio 27 (clave A)
+### Ejercicio 25 (clave B)
 
-**Área:** Álgebra · **Tema:** Patrones algebraicos · **Capacidad que se mide:** hallar el término que falta en una sucesión · **Habilidad:** Identificación de relaciones
+**Área:** Álgebra · **Tema:** Ecuaciones lineales en una variable · **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable · **Habilidad:** Uso de diferentes representaciones
 
-**Solución.** Después del primer día faltan $100 - 9 = 91$ piezas. Cada día siguiente se colocan 4: $91 \div 4 = 22$ y sobran 3. En 22 días se colocan 88 piezas y todavía faltan 3, así que hace falta un día más: 23 días. Con el primer día: $1 + 23 = 24$. Por consiguiente, la opción correcta es la A.
+**Solución.** Paso 1. Cada semana Óscar suma \$12 y gasta \$3, así que su dinero crece 12 − 3 = 9 dólares por semana.
+Paso 2. Ahora tiene \$14 y quiere llegar a \$50, por lo que le faltan 50 − 14 = 36 dólares.
+Paso 3. Con 9 dólares más cada semana, tarda 36 ÷ 9 = 4 semanas. Como ecuación: $14 + 9s = 50$.
+Por consiguiente, la opción correcta es la B.
 
-**Otro camino.** Con una desigualdad: $9 + 4(d - 1) \ge 100$, de donde $4(d - 1) \ge 91$ y $d - 1 \ge 22.75$. Como $d$ debe ser entero, $d = 24$.
-
-**Otro camino.** Probar días: al terminar el día 23 lleva $9 + 4 \cdot 22 = 97$ piezas, todavía no; al terminar el día 24 lleva 101, ya completó.
-
-**Por qué fallan las otras opciones.**
-
-- (B) 23: Contó el primer día y los 22 días del cociente, pero ignoró el día extra que se necesita para las 3 piezas que sobran.
-- (C) 22: Se quedó con el cociente 22 de la división, sin contar el primer día ni el día del resto.
-- (D) 21: Al cociente 22 le restó 1 pensando que el primer día ya estaba incluido, cuando el cociente solo cuenta los días de 4 piezas.
-
-### Ejercicio 28 (clave C)
-
-**Área:** Álgebra · **Tema:** Ecuaciones lineales en una variable · **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas · **Habilidad:** Identificación de relaciones
-
-**Solución.** Se busca $2y$. En $3x = \dfrac{2}{5}y$ se multiplican los dos lados por 5 para quitar el denominador: $5 \cdot 3x = 2y$, es decir, $15x = 2y$. Por consiguiente, la opción correcta es la C.
-
-**Otro camino.** Dar un valor a $x$: con $x = 2$, $3x = 6 = \dfrac{2}{5}y$, así que $y = 15$ y $2y = 30$. Entre las opciones, solo $15x$ da 30 cuando $x = 2$.
+**Otro camino.** Probar las opciones: después de 4 semanas Óscar tiene 14 + 4 × 9 = 50 dólares. Con 3 semanas tendría 14 + 27 = 41 dólares, y con 9 semanas, 14 + 81 = 95 dólares; no coinciden con la meta.
 
 **Por qué fallan las otras opciones.**
 
-- (A) $\dfrac{3}{5}x$: Dividió entre 5 en lugar de multiplicar, y obtuvo $\dfrac{3}{5}x$.
-- (B) $6x$: Multiplicó el 3 por el 2 del numerador, $3 \cdot 2 = 6$, en vez de multiplicar por el denominador 5.
-- (D) $30x$: Multiplicó por 5 y después otra vez por 2, como si hubiera que multiplicar de nuevo para obtener $2y$: $3 \cdot 5 \cdot 2 = 30$.
+- (A) 3: No descontó lo que gasta: usó solo los \$12 que gana cada semana y dividió 36 ÷ 12 = 3.
+- (C) 9: Se quedó con el ahorro de cada semana (12 − 3 = 9) y lo tomó como el número de semanas.
+- (D) 36: Se detuvo en lo que le falta, 50 − 14 = 36, sin dividirlo entre el ahorro semanal.
 
-### Ejercicio 29 (clave A)
-
-**Área:** Álgebra · **Tema:** Variación · **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable · **Habilidad:** Identificación de relaciones
-
-**Solución.** Si $m$ y $n$ varían inversamente, su producto es constante. Con $n = 9$ y $m = 6$: $mn = 9 \cdot 6 = 54$. Cuando $m = 18$: $18n = 54$, de donde $n = 54 \div 18 = 3$. Por consiguiente, la opción correcta es la A.
-
-**Otro camino.** Razonar con el cambio: $m$ pasó de 6 a 18, es decir, se triplicó. En una variación inversa, $n$ queda dividido entre 3: $9 \div 3 = 3$.
-
-**Por qué fallan las otras opciones.**
-
-- (B) 12: Armó una proporción con los papeles de $m$ y $n$ cambiados ($6 \cdot 18 \div 9 = 12$) y no usó el producto constante.
-- (C) 27: Trató la relación como directa: si $m$ se triplica, también $n$ ($9 \cdot 3 = 27$).
-- (D) 54: Se detuvo en el producto $9 \cdot 6 = 54$, que es la constante, y no lo dividió entre 18.
-
-### Ejercicio 30 (clave D)
+### Ejercicio 26 (clave C)
 
 **Área:** Álgebra · **Tema:** Sistemas de ecuaciones · **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representación gráfica de su conjunto solución · **Habilidad:** Identificación de relaciones
 
-**Solución.** Sea $x$ lo que recolectó la finca I; la finca II recolectó $x + 1{,}500$. Entre las dos: $x + (x + 1{,}500) = 24{,}000$, es decir, $2x = 24{,}000 - 1{,}500 = 22{,}500$. Entonces $x = 22{,}500 \div 2 = 11{,}250$. Por consiguiente, la opción correcta es la D.
+**Solución.** Sean $x$ e $y$ los números, con $x + y = 13$ y $x - y = 5$. Se pide $x^2 - y^2$.
+Paso 1. La diferencia de cuadrados se factoriza: $x^2 - y^2 = (x + y)(x - y)$.
+Paso 2. Se sustituyen los dos datos: $13 \times 5 = 65$.
+Por consiguiente, la opción correcta es la C.
 
-**Otro camino.** Probar las opciones: si la finca I produjo 11,250, la II produjo $11{,}250 + 1{,}500 = 12{,}750$ y entre las dos $24{,}000$, que es el total.
-
-**Otro camino.** Quitar la diferencia: si se descuentan las 1,500 libras extra, quedan 22,500 que se reparten por igual, 11,250 para cada finca; la finca I tiene esa cantidad.
+**Otro camino.** Hallar los números. Al sumar las dos ecuaciones, $2x = 18$ y $x = 9$; entonces $y = 13 - 9 = 4$. Los cuadrados son $81$ y $16$, y $81 - 16 = 65$.
 
 **Por qué fallan las otras opciones.**
 
-- (A) 25,500: Sumó las 1,500 libras al total en lugar de restarlas: $24{,}000 + 1{,}500 = 25{,}500$.
-- (B) 22,500: Restó las 1,500 libras al total, pero no dividió entre 2 para repartir lo que queda entre las dos fincas.
-- (C) 12,750: Halló la producción de la finca II (le sumó 1,500 a la de la I) y contestó con ella, aunque se preguntaba por la finca I.
+- (A) 8: Restó los dos datos ($13 - 5$) en lugar de multiplicarlos.
+- (B) 18: Sumó los dos datos ($13 + 5$); la suma y la diferencia se multiplican, no se suman.
+- (D) 144: Elevó al cuadrado los datos ($13^2 - 5^2 = 169 - 25$) como si fueran los números, y no la suma y la diferencia de los números.
+
+### Ejercicio 27 (clave A)
+
+**Área:** Álgebra · **Tema:** Rectas y sus propiedades · **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas · **Habilidad:** Identificación de relaciones
+
+**Solución.** Una recta con pendiente $m$ tiene ecuación $y = mx + b$, y $b$ es la ordenada del punto donde corta al eje $y$.
+Paso 1. Se sustituyen la pendiente $m = -\frac{3}{4}$ y el punto $(4, 1)$: $1 = -\frac{3}{4}(4) + b$.
+Paso 2. Se calcula $-\frac{3}{4}(4) = -3$, y queda $1 = -3 + b$.
+Paso 3. Se suma 3 en los dos lados: $b = 4$. La recta corta al eje $y$ en $(0, 4)$.
+Por consiguiente, la opción correcta es la A.
+
+**Otro camino.** Moverse sobre la recta: la pendiente $-\frac{3}{4}$ dice que cuando $x$ aumenta 4, $y$ baja 3. Para ir de $x = 4$ a $x = 0$ hay que retroceder 4 unidades en $x$, y entonces $y$ sube 3: $1 + 3 = 4$.
+
+**Por qué fallan las otras opciones.**
+
+- (B) (0, 3): Calculó $\frac{3}{4}(4) = 3$ y tomó ese producto como la ordenada del punto, sin combinarlo con la ordenada 1 del punto dado.
+- (C) (0, –2): Ignoró el signo de la pendiente: con $+\frac{3}{4}$ queda $1 = 3 + b$, que da $b = -2$.
+- (D) (0, –4): Llegó a 4 pero lo escribió con el signo contrario, $-4$, al pasar los términos de un lado al otro.
+
+### Ejercicio 28 (clave D)
+
+**Área:** Álgebra · **Tema:** Inecuaciones lineales en una variable · **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable · **Habilidad:** Uso de diferentes representaciones
+
+**Solución.** En la figura, el círculo está vacío en $-2$ y el rayo va hacia la izquierda. Vacío significa que el $-2$ no se incluye, y hacia la izquierda están los números menores. La solución es $x < -2$.
+Los enteros que cumplen son $-3, -4, -5, \dots$ El mayor de ellos es $-3$: el $-2$ queda fuera y el $-1$ está a la derecha.
+Por consiguiente, la opción correcta es la D.
+
+**Otro camino.** Probar las opciones sobre la figura: $2$ y $-1$ están a la derecha del círculo, fuera del rayo, y $-2$ está justo en el círculo vacío, que no se incluye. Solo $-3$ cae sobre el rayo.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 2: Leyó el rayo hacia la derecha o ignoró el signo y tomó el opuesto de $-2$.
+- (B) –1: Tomó el entero que está a la derecha de $-2$, como si el rayo apuntara en ese sentido.
+- (C) –2: Tomó el extremo del rayo, sin ver que el círculo vacío lo deja fuera de la solución.
+
+### Ejercicio 29 (clave A)
+
+**Área:** Álgebra · **Tema:** Inecuaciones lineales en una variable · **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Con 12 personas a bordo quedan libres $40 - 12 = 28$ asientos.
+Paso 2. Si suben $g$ grupos de 3 personas, ocupan $3g$ asientos, y debe cumplirse $3g \le 28$, es decir, $g \le \frac{28}{3} = 9.33\ldots$
+Paso 3. Como los grupos suben completos, $g$ es un entero: el mayor es 9, porque 9 grupos ocupan 27 asientos.
+Por consiguiente, la opción correcta es la A.
+
+**Otro camino.** Probar las opciones: con 9 grupos suben 27 personas y el total es $12 + 27 = 39$, que cabe en 40 asientos. Con 10 grupos son 30 personas y $12 + 30 = 42$, que pasa de 40.
+
+**Por qué fallan las otras opciones.**
+
+- (B) 10: Redondeó $\frac{28}{3} = 9.33\ldots$ hacia arriba; pero un décimo grupo ya no cabe, porque el total sería 42 personas.
+- (C) 13: No restó las 12 personas que ya van y dividió los 40 asientos entre 3.
+- (D) 28: Se detuvo en los asientos libres, $40 - 12 = 28$, sin dividirlos entre 3.
+
+### Ejercicio 30 (clave C)
+
+**Área:** Álgebra · **Tema:** Ecuaciones lineales en una variable · **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Se resta 9 en los dos lados: $3x = 33 - 9 = 24$.
+Paso 2. Se divide entre 3: $x = 24 \div 3 = 8$.
+Paso 3. Se sustituye en lo que se pide: $x + 3 = 8 + 3 = 11$.
+Por consiguiente, la opción correcta es la C.
+
+**Otro camino.** Ver la relación entre las expresiones: $3x + 9 = 3(x + 3)$. Entonces $3(x + 3) = 33$ y, al dividir entre 3, $x + 3 = 11$ sin necesidad de hallar $x$.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 5: Halló $x = 8$ y le restó 3 en vez de sumarlo: $8 - 3 = 5$.
+- (B) 8: Halló $x = 8$ y se detuvo ahí; el enunciado pide el valor de $x + 3$, no el de $x$.
+- (D) 24: Se detuvo en $3x = 24$ y tomó ese valor como si fuera la respuesta.
 
 ### Ejercicio 31 (clave A)
 
 **Área:** Álgebra · **Tema:** Relaciones de cambio · **Capacidad que se mide:** identificar gráficamente las propiedades de las funciones · **Habilidad:** Identificación de relaciones
 
-**Solución.** La pendiente de $f(x) = \dfrac{1}{2}x + 3$ es $\dfrac{1}{2}$: por cada unidad que aumenta $x$, $f(x)$ aumenta $\dfrac{1}{2}$. Si $x$ aumenta 8 unidades, $f(x)$ aumenta $\dfrac{1}{2} \cdot 8 = 4$. Por consiguiente, la opción correcta es la A.
+**Solución.** Paso 1. En la tabla, cuando $x$ sube 2 (de 2 a 4 y de 4 a 6), $f(x)$ sube 6 (de 5 a 11 y de 11 a 17). La pendiente es $6 \div 2 = 3$.
+Paso 2. Como $f(2) = 5$ y la pendiente es 3, $f(x) = 3x - 1$ (porque $3 \times 2 - 1 = 5$).
+Paso 3. Se resuelve $3x - 1 = 41$: $3x = 42$ y $x = 14$.
+Por consiguiente, la opción correcta es la A.
 
-**Otro camino.** Comparar dos valores: $f(0) = 3$ y $f(8) = \dfrac{1}{2} \cdot 8 + 3 = 7$. El aumento es $7 - 3 = 4$.
+**Otro camino.** Prolongar la tabla: de $x = 6$, $f(x) = 17$, hay que llegar a 41, es decir, subir $41 - 17 = 24$. Como $f(x)$ sube 6 cada vez que $x$ sube 2, hacen falta $24 \div 6 = 4$ saltos de 2, o sea $x = 6 + 8 = 14$.
 
-**Por qué fallan las otras opciones.**
-
-- (B) 7: Calculó el valor de la función, $f(8) = 7$, en vez de cuánto aumentó.
-- (C) 8: Contestó con el aumento de $x$, que ya estaba en el enunciado, no el de $f(x)$.
-- (D) 11: Sumó el 3 al aumento de $x$ ($8 + 3 = 11$), como si el término independiente también cambiara.
-
-### Ejercicio 32 (clave C)
-
-**Área:** Álgebra · **Tema:** Ecuaciones cuadráticas, racionales y con radicales · **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
-
-**Solución.** No hace falta hallar $x$. La ecuación $\dfrac{x+5}{x-1} = 4$ dice que la fracción completa vale 4. Esa misma fracción aparece en la otra ecuación, así que se sustituye por 4: $k = 2 + 3 \cdot 4$. Primero se multiplica, $3 \cdot 4 = 12$, y luego se suma, $2 + 12 = 14$. Por consiguiente, la opción correcta es la C.
-
-**Otro camino.** Resolver con $x$: de $\dfrac{x+5}{x-1} = 4$ sale $x + 5 = 4x - 4$, es decir $9 = 3x$ y $x = 3$. Al sustituir $x = 3$ en la otra ecuación, la fracción vale $\dfrac{8}{2} = 4$ y $k = 2 + 3 \cdot 4 = 14$. Es más largo, pero da lo mismo.
+**Otro camino.** Probar la clave: $f(14) = 3 \times 14 - 1 = 41$.
 
 **Por qué fallan las otras opciones.**
 
-- (A) 4: Copió el 4 que aparece en la segunda ecuación y lo tomó como el valor de $k$, sin sustituirlo en la expresión $2 + 3(\ldots)$.
-- (B) 11: Despejó $x = 3$ y lo puso en lugar de la fracción ($2 + 3 \cdot 3 = 11$), cuando lo que vale 3 es $x$ y la fracción vale 4.
-- (D) 20: Sumó primero ($2 + 3 = 5$) y después multiplicó por 4, sin respetar que la multiplicación se hace antes que la suma.
+- (B) 18: Tomó el valor inicial 5 como si fuera $f(0)$ y dividió $41 - 5 = 36$ entre 2, el aumento de $x$ de la tabla, en vez de dividirlo entre la pendiente.
+- (C) 24: Se detuvo en $41 - 17 = 24$, lo que le falta a $f(x)$ para llegar a 41 desde el último valor de la tabla; eso es un aumento de $f(x)$, no el valor de $x$.
+- (D) 122: Calculó $f(41) = 3 \times 41 - 1 = 122$, es decir, evaluó la función en 41; la pregunta es con qué $x$ se obtiene $f(x) = 41$.
 
-### Ejercicio 33 (clave D)
+### Ejercicio 32 (clave D)
+
+**Área:** Álgebra · **Tema:** Inecuaciones lineales en una variable · **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
+
+**Solución.** Para que una fracción sea lo más grande posible, el numerador debe ser lo más grande y el denominador lo más pequeño.
+Paso 1. El numerador $a + 2$ es mayor cuando $a$ es mayor: con $a = 16$ vale $18$.
+Paso 2. El denominador $b$ es menor cuando $b = 2$.
+Paso 3. El mayor valor posible es $\frac{18}{2} = 9$.
+Por consiguiente, la opción correcta es la D.
+
+**Otro camino.** Probar los cuatro casos de los extremos: $\frac{4 + 2}{3} = 2$, $\frac{4 + 2}{2} = 3$, $\frac{16 + 2}{3} = 6$ y $\frac{16 + 2}{2} = 9$. El mayor es 9, y cada valor coincide con una de las opciones.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 2: Tomó el menor valor de $a$ y el mayor de $b$: eso da el MENOR valor posible, no el mayor.
+- (B) 3: Usó el menor valor de $a$ ($\frac{4 + 2}{2} = 3$): con un numerador pequeño la fracción no es la mayor.
+- (C) 6: Usó $a = 16$ pero también el mayor valor de $b$: $\frac{18}{3} = 6$. Un denominador grande hace más pequeña la fracción.
+
+### Ejercicio 33 (clave C)
 
 **Área:** Álgebra · **Tema:** Ecuaciones cuadráticas, racionales y con radicales · **Capacidad que se mide:** resolver ecuaciones cuadráticas, con radicales, y con valor absoluto · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
 
-**Solución.** Primero hay que hallar $a$. Como $x = 9$ es solución de la primera ecuación: $\sqrt{9} + a\sqrt{9 + 7} = 7$, o sea $3 + 4a = 7$. Entonces $4a = 4$ y $a = 1$. Ahora la segunda ecuación es $\sqrt{x - 6} = 1$. Se eleva al cuadrado: $x - 6 = 1$, así que $x = 7$. Por consiguiente, la opción correcta es la D.
+**Solución.** Paso 1. De la primera ecuación, $2x = 11 - k$, así que $x = \frac{11 - k}{2}$. De la segunda, $kx = 12$. Los dos valores de $x$ deben ser iguales.
+Paso 2. Se prueban las opciones. Con $k = 3$: $x = \frac{11 - 3}{2} = 4$ y $3 \times 4 - 4 = 8$, así que las dos ecuaciones se cumplen con $x = 4$, un entero positivo.
+Paso 3. Las otras opciones no sirven: con $k = 8$ las dos ecuaciones dan $x = 1.5$, que no es entero; con $k = 4$ la primera da $x = 3.5$ y la segunda ($4x - 4 = 8$) $x = 3$; con $k = 2$ la primera da $x = 4.5$ y la segunda ($2x - 4 = 8$) $x = 6$.
+Por consiguiente, la opción correcta es la C.
 
-**Otro camino.** Descartar con el dominio: para que exista $\sqrt{x - 6}$ se necesita $x \ge 6$. De las opciones, $-5$, $3$ y $5$ no lo cumplen, y solo queda 7. Se comprueba con $a = 1$: $\sqrt{7 - 6} = 1$.
+**Otro camino.** Trabajar hacia atrás con x entero: como $kx = 12$, $x$ es un divisor de 12 (1, 2, 3, 4, 6 o 12) y $k = 11 - 2x$ debe cumplir $kx = 12$. Con $x = 4$ resulta $k = 3$ y $3 \times 4 = 12$. Cumple; con $x = 1$, $k = 9$ y $9 \times 1 = 9$, no sirve; con $x = 2$, $k = 7$ y $14$, no sirve.
+
+**Otro camino.** Comprobar la clave: con $k = 3$, $2x + 3 = 11$ da $x = 4$ y $3x - 4 = 8$ da $x = 4$.
 
 **Por qué fallan las otras opciones.**
 
-- (A) –5: Pasó el 6 con signo equivocado: de $x - 6 = 1$ escribió $x = 1 - 6 = -5$.
-- (B) 3: Restó el 6 al 9 de la primera ecuación ($9 - 6 = 3$), como si la solución de la segunda ecuación fuera la misma $x$; así no usó $a$.
-- (C) 5: Pasó el 6 al otro lado al revés: escribió $x = 6 - 1 = 5$.
+- (A) 8: Con $k = 8$ las dos ecuaciones dan la misma solución, $x = 1.5$, pero el enunciado pide que sea un entero positivo; no tomó en cuenta esa condición.
+- (B) 4: Halló $x = 4$ (la solución común) y lo respondió como si fuera $k$; lo que se pide es el parámetro.
+- (D) 2: Tomó el coeficiente 2 de la primera ecuación como valor de $k$; con $k = 2$ las ecuaciones tienen soluciones distintas ($x = 4.5$ y $x = 6$).
 
 ### Ejercicio 34 (clave A)
 
 **Área:** Geometría · **Tema:** Teorema de Pitágoras · **Capacidad que se mide:** aplicar el Teorema de Pitágoras · **Habilidad:** Identificación de relaciones
 
-**Solución.** El triángulo tiene un ángulo recto y un ángulo de 45°, así que el tercer ángulo también mide 45° y es isósceles: los dos catetos miden 16.
-Paso 1. Se aplica el teorema de Pitágoras: x² = 16² + 16².
-Paso 2. 16² = 256, así que x² = 256 + 256 = 512.
-Paso 3. 512 = 256 · 2, entonces x = √512 = 16√2.
+**Solución.** El triángulo es rectángulo e isósceles: sus dos catetos miden lo mismo, $c$, y uno hace de base y el otro de altura.
+Paso 1. El área es $\dfrac{c \cdot c}{2} = 32$, así que $c^2 = 32 \times 2 = 64$.
+Paso 2. $c = \sqrt{64} = 8$ centímetros.
+Paso 3. En un triángulo 45°-45°-90° la hipotenusa es el cateto por $\sqrt{2}$: $8\sqrt{2}$ centímetros.
 Por consiguiente, la opción correcta es la A.
 
-**Otro camino.** En un triángulo 45°-45°-90° la hipotenusa es √2 veces el cateto (hoja de fórmulas: s, s, √2 s). Con s = 16, x = 16√2.
+**Otro camino.** Con Pitágoras: la hipotenusa $h$ cumple $h^2 = c^2 + c^2 = 64 + 64 = 128$, así que $h = \sqrt{128} = \sqrt{64 \cdot 2} = 8\sqrt{2}$.
 
 **Por qué fallan las otras opciones.**
 
-- (B) $16\sqrt{3}$: Usó la razón del triángulo 30°-60°-90° (√3) en lugar de la del 45°-45°-90°.
-- (C) $8\sqrt{2}$: Dividió el cateto entre √2 en vez de multiplicar: tomó la hipotenusa como si fuera menor que el cateto, cuando es el lado más largo.
-- (D) $4\sqrt{2}$: Sacó la raíz de 16 por separado (4) y la multiplicó por √2, como si la raíz del producto se aplicara solo a uno de los factores.
+- (B) $8\sqrt{3}$: Usó la razón $\sqrt{3}$ del triángulo 30°-60°-90° en lugar de la razón $\sqrt{2}$ del triángulo 45°-45°-90°.
+- (C) $16$: Multiplicó el cateto por 2 ($8 \times 2$) en lugar de por $\sqrt{2}$; la hipotenusa mide $8\sqrt{2}$, que es menos que 16.
+- (D) $64$: Se detuvo en $c^2 = 64$, el cuadrado del cateto, sin sacar la raíz ni hallar la hipotenusa.
 
-### Ejercicio 35 (clave C)
-
-**Área:** Geometría (con conexión a Álgebra) · **Tema:** Círculos y polígonos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Identificación de relaciones
-
-**Solución.** Cuerdas congruentes subtienden arcos congruentes, así que los arcos MN y PQ miden lo mismo.
-Paso 1. Se igualan las medidas de los arcos: 7x − 60 = 4x.
-Paso 2. 7x − 4x = 60, entonces 3x = 60 y x = 20.
-Paso 3. El arco MN mide 7 · 20 − 60 = 140 − 60 = 80 (el arco PQ mide 4 · 20 = 80).
-Por consiguiente, la opción correcta es la C.
-
-**Otro camino.** Probar las opciones: si el arco MN mide 80, entonces 4x = 80 y x = 20; con ese valor 7x − 60 = 80, así que los dos arcos coinciden. Con 140 o con 20 no coinciden.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 160: Sumó las medidas de los dos arcos (80 + 80) en vez de dar solo el arco MN.
-- (B) 140: Se detuvo en 7x = 140 y olvidó restar los 60.
-- (D) 20: Se detuvo en x = 20 y contestó el valor de x, no la medida del arco.
-
-### Ejercicio 36 (clave D)
-
-**Área:** Geometría (con conexión a Álgebra) · **Tema:** Rectas y ángulos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Identificación de relaciones
-
-**Solución.** Dos ángulos complementarios suman 90°.
-Paso 1. Se plantea x + (x − 26) = 90.
-Paso 2. Se reducen términos: 2x − 26 = 90, entonces 2x = 90 + 26 = 116.
-Paso 3. x = 116 ÷ 2 = 58.
-Comprobación: el otro ángulo mide 58 − 26 = 32 y 58 + 32 = 90.
-Por consiguiente, la opción correcta es la D.
-
-**Otro camino.** Probar las opciones: con x = 58 el otro ángulo es 32 y suman 90. Con 103 el otro ángulo sería 77 y la suma es 180, no 90.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 116: Se detuvo en 2x = 116 y no dividió entre 2.
-- (B) 114: Restó 2 en vez de dividir entre 2 al despejar (116 − 2).
-- (C) 103: Confundió complementarios con suplementarios: usó 180 en lugar de 90 y calculó (180 + 26) ÷ 2.
-
-### Ejercicio 37 (clave A)
-
-**Área:** Geometría (con conexión a Álgebra) · **Tema:** Rectas y ángulos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
-
-**Solución.** La figura no da una ecuación por sí sola: hay que ver qué ángulos son iguales. Por ser paralelas las rectas verticales, los ángulos correspondientes miden lo mismo.
-Paso 1. En la transversal de arriba: 6x + 12y = 78, o sea x + 2y = 13, entonces x = 13 − 2y.
-Paso 2. En la de abajo: 20x + 10y = 110. Se sustituye: 20(13 − 2y) + 10y = 110.
-Paso 3. 260 − 40y + 10y = 110, entonces 30y = 150 y y = 5.
-Paso 4. x = 13 − 2 · 5 = 3.
-Por consiguiente, la opción correcta es la A.
-
-**Otro camino.** Probar las opciones: con x = 3, la primera igualdad da 18 + 12y = 78 y y = 5; la segunda se confirma: 20 · 3 + 10 · 5 = 110. Con x = 5 saldría y = 4 y 20 · 5 + 10 · 4 = 140, que no es 110.
-
-**Por qué fallan las otras opciones.**
-
-- (B) 5: Halló bien el sistema pero contestó y (5) en lugar de x.
-- (C) 8: Sumó las dos incógnitas (3 + 5) en vez de dar solo x.
-- (D) 15: Multiplicó las dos incógnitas (3 · 5) en lugar de contestar x.
-
-### Ejercicio 38 (clave C)
-
-**Área:** Geometría · **Tema:** Volumen y área de superficie de sólidos · **Capacidad que se mide:** determinar volumen y área de superficie de figuras tridimensionales · **Habilidad:** Identificación de relaciones
-
-**Solución.** El volumen de un prisma rectangular es largo por ancho por alto.
-Paso 1. 6 · 5 = 30.
-Paso 2. 30 · 4 = 120.
-El volumen es 120 metros cúbicos.
-Por consiguiente, la opción correcta es la C.
-
-**Otro camino.** Se puede multiplicar primero 5 · 4 = 20 (área de la cara lateral) y luego 20 · 6 = 120.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 216: Tomó el prisma como un cubo de arista igual a la mayor dimensión: 6 · 6 · 6.
-- (B) 148: Calculó el área de la superficie total del prisma, 2(30 + 24 + 20), en vez del volumen.
-- (D) 30: Multiplicó solo dos dimensiones (6 · 5), es decir, el área de la base, y no multiplicó por la altura.
-
-### Ejercicio 39 (clave B)
-
-**Área:** Geometría · **Tema:** Círculos y polígonos · **Capacidad que se mide:** comparar figuras geométricas (simetría, congruencia y semejanza) · **Habilidad:** Identificación de relaciones
-
-**Solución.** Paso 1. El área es πr². Con r = 2, el área es π · 2² = 4π.
-Paso 2. Al triplicar el radio, r = 6 y el área es π · 6² = 36π.
-Paso 3. El área aumenta 36π ÷ 4π = 9 veces.
-Por consiguiente, la opción correcta es la B.
-
-**Otro camino.** Con un radio más simple, r = 1: el área pasa de π a 9π, es decir, 9 veces. El resultado no depende del radio inicial.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 3: Pensó que el área crece igual que el radio (6 ÷ 2 = 3), sin elevar al cuadrado.
-- (C) 27: Elevó el factor 3 al cubo, como si se tratara de un volumen.
-- (D) 36: Se detuvo en 6² = 36, el área nueva sin el π, y no la dividió entre el área original.
-
-### Ejercicio 40 (clave D)
-
-**Área:** Geometría · **Tema:** Volumen y área de superficie de sólidos · **Capacidad que se mide:** comparar figuras geométricas (simetría, congruencia y semejanza) · **Habilidad:** Identificación de relaciones
-
-**Solución.** La figura da los diámetros, así que los radios miden 3 cm (cono mayor) y 1 cm (cono pequeño).
-Paso 1. Cono mayor: V = (π/3) · 3² · 6 = (π/3) · 54 = 18π.
-Paso 2. Cono pequeño: V = (π/3) · 1² · 3 = π.
-Paso 3. La razón del mayor al pequeño es 18π ÷ π = 18.
-Por consiguiente, la opción correcta es la D.
-
-**Otro camino.** Por semejanza: el cono mayor tiene el triple de radio (factor 3, al cuadrado: 9) y el doble de altura (factor 2). Entonces el volumen es 9 · 2 = 18 veces mayor.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 2: Comparó solo las alturas (6 ÷ 3), como si el volumen creciera de forma lineal.
-- (B) 9/2: Pasó a radio el diámetro del cono mayor pero usó el diámetro del pequeño como si fuera su radio: (3² · 6) ÷ (2² · 3) = 54 ÷ 12 = 9/2.
-- (C) 9: Olvidó la altura y comparó solo las bases: (3 · 3) ÷ (1 · 1).
-
-### Ejercicio 41 (clave C)
-
-**Área:** Geometría · **Tema:** Círculos y polígonos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
-
-**Solución.** El círculo está inscrito: su radio, 4, es la mitad del lado del cuadrado, así que el lado mide 8. Los dos diámetros dividen el cuadrado en cuatro cuadrados de 4 por 4.
-Paso 1. Cada cuadrado pequeño está formado por un cuarto de círculo y un rincón. En la figura está sombreado el cuarto de círculo de un cuadrado pequeño y el rincón de otro.
-Paso 2. Como los cuatro cuadrados pequeños son iguales, el cuarto de círculo y el rincón sombreados juntos forman exactamente un cuadrado de 4 por 4.
-Paso 3. Área = 4 · 4 = 16.
-Por consiguiente, la opción correcta es la C.
-
-**Otro camino.** Camino largo: el sector mide (π · 4²) ÷ 4 = 4π y el rincón mide 4 · 4 − 4π = 16 − 4π. Al sumar, 4π + 16 − 4π = 16.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 4: Copió el radio (4) como si fuera el área.
-- (B) $4\pi$: Usó solo el área de un cuarto de círculo, 4π, y no sumó el rincón.
-- (D) $16\pi$: Tomó el área del círculo completo, π · 4² = 16π.
-
-### Ejercicio 42 (clave D)
-
-**Área:** Geometría · **Tema:** Círculos y polígonos · **Capacidad que se mide:** comparar figuras geométricas (simetría, congruencia y semejanza) · **Habilidad:** Identificación de relaciones
-
-**Solución.** Las áreas de círculos varían con el cuadrado de la razón de sus diámetros.
-Paso 1. La razón de los diámetros es 5.
-Paso 2. La razón de las áreas es 5² = 25.
-Por consiguiente, la opción correcta es la D.
-
-**Otro camino.** Con números: diámetro pequeño 2 (radio 1, área π) y grande 10 (radio 5, área 25π). La razón es 25π ÷ π = 25.
-
-**Por qué fallan las otras opciones.**
-
-- (A) 5/2: dividió la razón entre 2 pensando en pasar de diámetro a radio (5 ÷ 2); la razón de radios es la misma que la de diámetros.
-- (B) 25/4: pasó a radio dividiendo entre 2 y luego elevó al cuadrado: (5 ÷ 2)².
-- (C) 10: multiplicó por 2 en vez de elevar al cuadrado (2 · 5).
-
-### Ejercicio 43 (clave C)
+### Ejercicio 35 (clave B)
 
 **Área:** Geometría · **Tema:** Círculos y polígonos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Sentido espacial
 
-**Solución.** Paso 1. El radio de la fuente es 12 ÷ 2 = 6.
-Paso 2. La cerca está 4 metros más lejos del centro: su radio es 6 + 4 = 10.
-Paso 3. La longitud es la circunferencia 2πr = 2π · 10 = 20π.
-Por consiguiente, la opción correcta es la C.
+**Solución.** Paso 1. El área del cuadrado es 100, así que su lado mide 10.
+Paso 2. Como el círculo está inscrito, toca los cuatro lados: su diámetro es el lado del cuadrado, 10, y su radio es 5.
+Paso 3. El área del círculo es πr² = π · 5² = 25π.
+Por consiguiente, la opción correcta es la B.
 
-**Otro camino.** Sin pasar por la longitud de la fuente: la circunferencia es 2π por el radio, y cada metro más de radio añade 2π. La fuente mide 12π y se agregan 4 · 2π = 8π: 12π + 8π = 20π.
-
-**Por qué fallan las otras opciones.**
-
-- (A) $8\pi$: Calculó solo la parte de los 4 metros, 2π · 4, y no sumó el radio de la fuente.
-- (B) $10\pi$: Usó πr en lugar de 2πr: olvidó el 2 de la circunferencia.
-- (D) $32\pi$: Tomó el diámetro 12 como radio de la fuente y le sumó 4 antes de usar 2πr.
-
-### Ejercicio 44 (clave A)
-
-**Área:** Geometría · **Tema:** Volumen y área de superficie de sólidos · **Capacidad que se mide:** determinar volumen y área de superficie de figuras tridimensionales · **Habilidad:** Identificación de relaciones
-
-**Solución.** Paso 1. El radio es la mitad del diámetro: 6 ÷ 2 = 3.
-Paso 2. El área de la base es π · 3² = 9π.
-Paso 3. V = 9π · 8 = 72π metros cúbicos.
-Por consiguiente, la opción correcta es la A.
-
-**Otro camino.** Se puede calcular como π · r · r · h = π · 3 · 3 · 8, multiplicando 3 · 3 · 8 = 72.
+**Otro camino.** Dibujar el cuadrado partido en 4 cuadraditos de lado r: cada uno tiene área 100 ÷ 4 = 25, que es r². Entonces el área del círculo es π · 25 = 25π.
 
 **Por qué fallan las otras opciones.**
 
-- (B) $96\pi$: Confundió los datos: tomó la mitad de la altura como radio (4) y el diámetro como altura, 4 · 4 · 6.
-- (C) $144\pi$: Mezcló fórmulas y agregó un factor 2: 2 · π · 3² · 8.
-- (D) $192\pi$: Colocó mal el cuadrado: elevó la altura en lugar del radio, 3 · 8 · 8.
+- (A) $100\pi$: Tomó el lado del cuadrado (10), que es el diámetro, como si fuera el radio: π · 10² = 100π.
+- (C) $10\pi$: Calculó la circunferencia (2π · 5 = 10π) en lugar del área.
+- (D) $5\pi$: Olvidó elevar el radio al cuadrado: π · 5 = 5π.
 
-### Ejercicio 45 (clave D)
+### Ejercicio 36 (clave C)
 
 **Área:** Geometría · **Tema:** Rectas y ángulos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Identificación de relaciones
 
-**Solución.** El ángulo x es exterior al triángulo; p y q son los dos ángulos interiores que no están junto a él.
-Paso 1. El ángulo interior del vértice izquierdo mide 180 − x, y los tres interiores suman 180: p + q + (180 − x) = 180.
-Paso 2. De ahí x = p + q.
-Por consiguiente, la opción correcta es la D.
+**Solución.** Paso 1. Los ángulos 4x y 5x quedan entre las dos paralelas y del mismo lado de la transversal. Son ángulos conjugados internos y suman 180°.
+Paso 2. 4x + 5x = 180, es decir, 9x = 180 y x = 20.
+Paso 3. El ángulo marcado 4x mide 4 · 20 = 80.
+Por consiguiente, la opción correcta es la C.
 
-**Otro camino.** Con números: si p = 50 y q = 60, el tercer ángulo interior mide 70 y el exterior es 180 − 70 = 110, que es 50 + 60.
+**Otro camino.** Probar las opciones: si 4x = 80, entonces x = 20 y 5x = 100; 80 + 100 = 180, así que cumple. Con 4x = 100 se tendría x = 25 y 5x = 125, y la suma sería 225.
 
 **Por qué fallan las otras opciones.**
 
-- (A) 180 – $p$: Tomó x como el suplemento de p, 180 − p, aunque p no está junto a x.
-- (B) 180 – $q$: Tomó x como el suplemento de q, 180 − q, aunque q no está junto a x.
-- (C) 180 – $p$ – $q$: Dio la medida del ángulo interior vecino (180 − p − q) en lugar del exterior.
+- (A) 20: Se detuvo en el valor de x (180 ÷ 9 = 20) y no lo multiplicó por 4.
+- (B) 50: Supuso que los ángulos suman 90° (como si fueran complementarios): 9x = 90 da x = 10 y tomó 5x = 50.
+- (D) 100: Dio la medida del otro ángulo, 5x = 100, en lugar de la del ángulo marcado 4x.
 
-### Ejercicio 46 (clave 24)
+### Ejercicio 37 (clave B)
 
-**Área:** Aritmética · **Tema:** Razón, proporción y porcentaje · **Capacidad que se mide:** aplicar los conceptos de razón, proporción y por cientos · **Habilidad:** Identificación de relaciones
+**Área:** Geometría · **Tema:** Círculos y polígonos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
 
-**Solución.** En la primera tienda se paga el 75% del precio M, porque se descontó 25%: 0.75 M = 36.
-M = 36 ÷ 0.75 = 36 × 4 ÷ 3 = 48.
-En la otra tienda se paga el 50% de N: 0.50 N = 36.
-N = 36 ÷ 0.50 = 36 × 2 = 72.
-La diferencia entre los precios es 72 – 48 = 24.
-Por consiguiente, la respuesta correcta es 24.
+**Solución.** Paso 1. La circunferencia de la rueda de adelante mide 2π(18) = 36π centímetros.
+Paso 2. En 120 vueltas recorre 120 × 36π = 4,320π centímetros. Esa distancia es la misma para las dos ruedas.
+Paso 3. La rueda de atrás tiene circunferencia 2π(12) = 24π centímetros.
+Paso 4. Número de vueltas: 4,320π ÷ 24π = 180.
+Por consiguiente, la opción correcta es la B.
 
-**Otro camino.** Usar fracciones: 75% = 3/4, así que 36 son 3 de 4 partes; cada parte vale 12 y M = 48. Con 50% = 1/2, 36 es la mitad de N y N = 72.
+**Otro camino.** Con una razón: las dos ruedas recorren lo mismo, así que las vueltas son inversamente proporcionales al radio. La de atrás tiene 12/18 = 2/3 del radio y da 3/2 de las vueltas: 120 × 3/2 = 180.
 
-**Otro camino.** Probar: si M = 48, el 25% es 12 y 48 – 12 = 36; si N = 72, el 50% es 36 y 72 – 36 = 36.
+**Otro camino.** Comprobar la clave: 180 vueltas de 24π son 4,320π, igual que 120 vueltas de 36π.
 
-**Errores frecuentes.** Quien aplica el descuento sobre 36 en vez de plantear que 36 es lo que queda tras descontar obtiene 36 × 0.25 – 36 × 0.50, que no es una respuesta válida. Quien suma el descuento al precio final (36 + 25% y 36 + 50%) llega a 45 y 54 y la diferencia (9) es incorrecta. Quien calcula solo M o solo N se detiene antes de restar.
+**Por qué fallan las otras opciones.**
 
-### Ejercicio 47 (clave 2 o 5 o 8)
+- (A) 80: usó la razón al revés (120 × 12/18). Una rueda más pequeña da más vueltas, no menos.
+- (C) 270: usó el cuadrado de la razón de radios, como si el recorrido dependiera del área de la rueda y no de su circunferencia.
+- (D) 360: mezcló el diámetro de una rueda (36) con el radio de la otra (12) al comparar las circunferencias.
 
-**Área:** Aritmética · **Tema:** Conceptos simples de teoría de números: divisibilidad, factorización prima, múltiplos, máximo común divisor y mínimo común múltiplo · **Capacidad que se mide:** hallar factores, múltiplos y factorización prima · **Habilidad:** Identificación de relaciones
+### Ejercicio 38 (clave A)
 
-**Solución.** Un número es divisible por 3 si la suma de sus dígitos lo es.
-Los dígitos conocidos suman 2 + 6 + 3 + 8 = 19.
-La suma total es 19 + K, y K es un dígito de 0 a 9.
-El múltiplo de 3 que sigue a 19 es 21 (K = 2), luego 24 (K = 5) y 27 (K = 8). El siguiente, 30, necesitaría K = 11, que no es un dígito.
-Los valores posibles son 2, 5 y 8; cualquiera de ellos es correcto.
-Por consiguiente, la respuesta correcta es 2 (también 5 y 8).
+**Área:** Geometría · **Tema:** Volumen y área de superficie de sólidos · **Capacidad que se mide:** determinar volumen y área de superficie de figuras tridimensionales · **Habilidad:** Identificación de relaciones
 
-**Otro camino.** Tantear: probar K = 0, 1, 2… y sumar los dígitos. Con K = 2 da 21, que es múltiplo de 3. Se verifica con 26238 ÷ 3 = 8,746.
+**Solución.** Paso 1. Si la arista de un cubo se multiplica por k, el volumen se multiplica por k · k · k = k³.
+Paso 2. El volumen del tanque mayor es 27 veces el volumen del menor, así que k³ = 27 y k = 3.
+Paso 3. La arista del tanque mayor mide 3 · 2 = 6 metros.
+Por consiguiente, la opción correcta es la A.
 
-**Otro camino.** Usar restos: 19 deja resto 1 al dividirlo entre 3, así que K debe dejar resto 2: 2, 5 u 8.
+**Otro camino.** Probar con la opción A: una arista de 6 da un volumen de 6³ = 216; el tanque menor tiene 2³ = 8 y 8 · 27 = 216. Cumple.
 
-**Errores frecuentes.** Respuestas como 0, 1 o 3 salen de sumar mal los dígitos o de probar solo K = 3 (por ser múltiplo de 3); no dan un total múltiplo de 3. Quien confunde con divisibilidad entre 9 busca 19 + K = 27 y solo encuentra 8.
+**Por qué fallan las otras opciones.**
 
-### Ejercicio 48 (clave 1/12)
+- (B) 18: Dividió el 27 entre 3 (27 ÷ 3 = 9) en lugar de sacarle la raíz cúbica, y multiplicó 9 por 2.
+- (C) 54: Multiplicó la arista por 27: tomó la razón de volúmenes como si fuera la razón de las aristas.
+- (D) 216: Calculó el volumen del tanque mayor (8 · 27 = 216), no su arista.
 
-**Área:** Análisis de datos y probabilidad · **Tema:** Probabilidad de un evento · **Capacidad que se mide:** determinar la probabilidad de un evento simple · **Habilidad:** Identificación de relaciones
+### Ejercicio 39 (clave D)
 
-**Solución.** Paso 1. Con dos dados hay 6 × 6 = 36 resultados posibles, todos igualmente probables.
-Paso 2. Los que suman 4 son (1, 3), (2, 2) y (3, 1): son 3 resultados favorables.
-Paso 3. La probabilidad es 3/36, que se simplifica dividiendo entre 3: 1/12.
-Por consiguiente, la respuesta correcta es 1/12.
+**Área:** Geometría · **Tema:** Círculos y polígonos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Identificación de relaciones
 
-**Otro camino.** Con una tabla de 6 filas por 6 columnas con las sumas de las caras: la suma 4 aparece 3 veces en 36 casillas.
+**Solución.** Paso 1. Las dos tangentes desde P miden lo mismo (PA = PB), así que el triángulo PAB es isósceles con ángulo de 50° en P.
+Paso 2. Los ángulos de la base suman 180° − 50° = 130°, y cada uno mide 130° ÷ 2 = 65°. Entonces el ángulo PAB mide 65°.
+Paso 3. El radio OA es perpendicular a la tangente PA, de modo que el ángulo OAP mide 90°. Luego el ángulo OAB mide 90° − 65° = 25°.
+Por consiguiente, la opción correcta es la D.
 
-**Errores frecuentes.** Contar (1, 3) y (3, 1) pero olvidar el caso (2, 2), con lo que sale 2/36 = 1/18. Dividir entre los 6 números de un dado y no entre los 36 resultados (3/6 = 1/2). Dejar la fracción sin simplificar (3/36), que no cabe en el encasillado.
+**Otro camino.** Con el cuadrilátero OAPB: los ángulos en A y B miden 90°, el de P mide 50°, así que el ángulo AOB mide 360° − 90° − 90° − 50° = 130°. El triángulo OAB es isósceles (OA = OB), y el ángulo OAB mide (180° − 130°) ÷ 2 = 25°.
 
-### Ejercicio 49 (clave 4)
+**Por qué fallan las otras opciones.**
 
-**Área:** Análisis de datos y probabilidad · **Tema:** Medidas de tendencia central: media, mediana y moda · **Capacidad que se mide:** determinar medidas de tendencia central (media aritmética o promedio, mediana y moda) · **Habilidad:** Identificación de relaciones
+- (A) 130: se detuvo en la suma de los ángulos de la base del triángulo PAB (180 − 50) sin repartirla.
+- (B) 65: dio el ángulo PAB, que es el de la tangente con la cuerda, en lugar del ángulo OAB que forma el radio con la cuerda.
+- (C) 40: restó el ángulo de 50° a 90°, como si OAB fuera el complemento del ángulo en P.
 
-**Solución.** Paso 1. La moda es el dato que más veces aparece.
-Paso 2. Se cuentan las repeticiones en {6, –1, 4, 9, 4, 0, 11}: el 4 aparece dos veces y cada uno de los demás datos aparece una sola vez.
-Por consiguiente, la respuesta correcta es 4.
+### Ejercicio 40 (clave C)
 
-**Otro camino.** Ordenando los datos de menor a mayor: –1, 0, 4, 4, 6, 9, 11. Los valores repetidos quedan juntos y se ve que el 4 es el único repetido.
+**Área:** Geometría · **Tema:** Volumen y área de superficie de sólidos · **Capacidad que se mide:** determinar volumen y área de superficie de figuras tridimensionales · **Habilidad:** Identificación de relaciones
 
-**Errores frecuentes.** Dar la media o la mediana en vez de la moda. Dar cuántas veces se repite el dato (2) y no el dato que se repite (4).
+**Solución.** Paso 1. El volumen del agua es el del primer tanque: π · 4² · 9 = 144π metros cúbicos.
+Paso 2. El segundo tanque tiene diámetro 12, es decir, radio 6, y el área de su base es π · 6² = 36π.
+Paso 3. El volumen no cambia: 36π · h = 144π, así que h = 144 ÷ 36 = 4 metros.
+Por consiguiente, la opción correcta es la C.
 
-### Ejercicio 50 (clave 0.9)
+**Otro camino.** Con razones: la base del segundo tanque es (6 ÷ 4)² = 9/4 veces la del primero, así que el agua llega a 1/(9/4) = 4/9 de la altura anterior: 9 · 4/9 = 4.
 
-**Área:** Álgebra · **Tema:** Sistemas de ecuaciones · **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representación gráfica de su conjunto solución · **Habilidad:** Identificación de relaciones
+**Por qué fallan las otras opciones.**
 
-**Solución.** Sea $p$ el precio de un pan y $j$ el de un jugo. Dos jugos cuestan $p + 0.30$, así que en la primera compra se sustituyen los 2 jugos: $4p + (p + 0.30) = 4.80$. Entonces $5p = 4.80 - 0.30 = 4.50$ y $p = 4.50 \div 5 = 0.90$. Por consiguiente, la respuesta correcta es 0.9.
+- (A) 144: dio el volumen del agua sin el factor π (4² · 9) y no lo dividió entre el área de la base del segundo tanque.
+- (B) 6: multiplicó la altura por la razón de los radios (4 ÷ 6) como si el cambio fuera lineal, cuando el área de la base depende del cuadrado del radio.
+- (D) 1: tomó los 12 metros de diámetro como si fueran el radio del segundo tanque (144π ÷ 144π).
 
-**Otro camino.** Probar con un precio: si un pan cuesta \$0.90, dos jugos cuestan \$1.20; los cuatro panes cuestan \$3.60 y en total $3.60 + 1.20 = 4.80$, que coincide con el enunciado.
-
-**Errores frecuentes.** Dividir 4.80 entre 5 sin restar antes los 30 centavos da 0.96. Restar los 30 centavos pero no dividir entre 5 da 4.5. Tomar los 30 centavos como el precio de un jugo no cierra con el total de \$4.80.
-
-### Ejercicio 51 (clave 2)
-
-**Área:** Álgebra · **Tema:** Rectas y sus propiedades · **Capacidad que se mide:** identificar gráficamente las propiedades de las funciones · **Habilidad:** Identificación de relaciones
-
-**Solución.** Se despeja $y$ para escribir la ecuación como $y = mx + b$. En $10x - 5y = 15$ se resta $10x$: $-5y = -10x + 15$. Se divide todo entre $-5$: $y = 2x - 3$. El coeficiente de $x$ es la pendiente: 2. Por consiguiente, la respuesta correcta es 2.
-
-**Otro camino.** Con dos puntos: si $x = 0$, $-5y = 15$ y $y = -3$; si $x = 3$, $30 - 5y = 15$ y $y = 3$. La pendiente es $\dfrac{3 - (-3)}{3 - 0} = \dfrac{6}{3} = 2$.
-
-**Errores frecuentes.** Tomar el 10 que acompaña a $x$ como pendiente, sin despejar $y$. Contestar 3, que es el término independiente de $y = 2x - 3$ sin su signo, y no la pendiente.
-
-### Ejercicio 52 (clave 4)
-
-**Área:** Álgebra · **Tema:** Exponentes racionales y radicales · **Capacidad que se mide:** simplificar expresiones con exponentes enteros · **Habilidad:** Identificación de relaciones
-
-**Solución.** Se escriben las dos bases como potencias de 3: $9^n = (3^2)^n = 3^{2n}$ y $27^n = (3^3)^n = 3^{3n}$. Al multiplicar se suman los exponentes: $3^{2n + 3n} = 3^{5n}$. La ecuación es $3^{5n} = 3^{20}$, así que $5n = 20$ y $n = 4$. Por consiguiente, la respuesta correcta es 4.
-
-**Otro camino.** Probar valores: $9 \cdot 27 = 243 = 3^5$, así que el producto vale $243^n = 3^{5n}$. Con $n = 1$ da $3^5$, con $n = 2$ da $3^{10}$, con $n = 3$ da $3^{15}$ y con $n = 4$ da $3^{20}$.
-
-**Errores frecuentes.** Multiplicar $9 \cdot 27$ y comparar con 3 sin pasar todo a la base 3. Sumar los exponentes 2 y 3 pero olvidar la $n$ y contestar $20 \div 2 = 10$. Dividir 20 entre 2 o entre 3 en lugar de entre $2 + 3 = 5$.
-
-### Ejercicio 53 (clave 50)
-
-**Área:** Geometría · **Tema:** Rectas y ángulos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Sentido espacial
-
-**Solución.** Paso 1. El ángulo de 50° y el ángulo PQR son opuestos por el vértice, así que ∠PQR = 50°.
-Paso 2. Como PR = QR, el triángulo es isósceles con vértice en R; los ángulos opuestos a los lados iguales son iguales: ∠P = ∠Q = 50°.
-Paso 3. El ángulo x es el ángulo en P, entonces x = 50.
-Por consiguiente, la respuesta correcta es 50.
-
-**Otro camino.** Se puede comprobar: el ángulo en R mide 180 − 50 − 50 = 80, y los tres ángulos suman 180.
-
-**Errores frecuentes.** Hallar el ángulo del vértice R (80) en lugar del ángulo en P; dar el suplemento del ángulo conocido (130); o duplicar el 50 (100).
-
-### Ejercicio 54 (clave 48)
+### Ejercicio 41 (clave D)
 
 **Área:** Geometría · **Tema:** Triángulos y cuadriláteros: perímetro y área · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
 
-**Solución.** Sea s el lado del cuadrado. El triángulo tiene vértices en una esquina, el centro y el punto medio de un lado.
-Paso 1. La base, del centro al punto medio del lado, mide s/2.
-Paso 2. La altura, desde la esquina hasta esa recta, también mide s/2.
-Paso 3. Área del triángulo = (1/2)(s/2)(s/2) = s²/8, es decir, un octavo del cuadrado.
-Paso 4. Si el triángulo mide 6, el cuadrado mide 8 · 6 = 48.
-Por consiguiente, la respuesta correcta es 48.
+**Solución.** Paso 1. Como los vértices de la región sombreada son los puntos medios de los lados, en cada esquina del cuadrado queda un triángulo rectángulo con catetos de 4 centímetros. Los cuatro triángulos son iguales.
+Paso 2. Si se doblan los cuatro triángulos hacia el centro, cubren exactamente la región sombreada. Entonces los triángulos de las esquinas y la región sombreada tienen la misma área, y cada una es la mitad del cuadrado.
+Paso 3. El cuadrado mide 8 × 8 = 64 centímetros cuadrados y la región sombreada, 64 ÷ 2 = 32.
+Por consiguiente, la opción correcta es la D.
 
-**Otro camino.** Con un caso simple: lado 4 en una cuadrícula. El triángulo tiene base 2 y altura 2, área 2, que cabe 8 veces en 16. Entonces el cuadrado es 8 veces el triángulo.
+**Otro camino.** Camino largo: cada triángulo mide 4 × 4 ÷ 2 = 8, los cuatro suman 32 y la región sombreada es 64 – 32 = 32.
 
-**Errores frecuentes.** Quien cree que el triángulo es un cuarto del cuadrado responde 4 · 6 = 24; quien lo toma como la mitad, 2 · 6 = 12; quien olvida el ½ del área del triángulo llega a que es un cuarto del cuadrado y también responde 24. La clave es ver que base y altura miden la mitad del lado: el triángulo es un octavo.
+**Otro camino.** Con la fórmula del cuadrado: el lado de la región sombreada es la hipotenusa de un triángulo con catetos 4 y 4, es decir, 4√2. Su área es (4√2)² = 16 × 2 = 32.
 
-### Ejercicio 55 (clave 80)
+**Por qué fallan las otras opciones.**
 
-**Área:** Geometría · **Tema:** Volumen y área de superficie de sólidos · **Capacidad que se mide:** determinar volumen y área de superficie de figuras tridimensionales · **Habilidad:** Sentido espacial
+- (A) 4: tomó la mitad del lado del cuadrado (8 ÷ 2) y la respondió como si fuera un área.
+- (B) 8: dio el área de uno solo de los triángulos de las esquinas, no la de la región sombreada.
+- (C) 16: tomó un cuarto del área del cuadrado (64 ÷ 4) en lugar de la mitad.
 
-**Solución.** Paso 1. CD = 8, así que BC = (1/4) · 8 = 2.
-Paso 2. Las aristas del prisma miden 5, 8 y 2.
-Paso 3. V = 5 · 8 · 2 = 80.
-Por consiguiente, la respuesta correcta es 80.
+### Ejercicio 42 (clave C)
 
-**Otro camino.** Se puede multiplicar en otro orden: 8 · 2 = 16 y luego 16 · 5 = 80.
+**Área:** Geometría · **Tema:** Rectas y ángulos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Identificación de relaciones
 
-**Errores frecuentes.** Olvidar el alto y dar el área de la base (5 · 8 = 40); tomar BC como 4 en vez de 2 (160); o sumar las aristas (5 + 8 + 2 = 15).
+**Solución.** Paso 1. Los ángulos suplementarios suman 180°.
+Paso 2. Uno mide x. El otro mide 20° más que el triple de x, es decir, 3x + 20.
+Paso 3. La suma es x + (3x + 20) = 180, que es la opción C.
+Por consiguiente, la opción correcta es la C.
+
+**Otro camino.** Resolver la ecuación y comprobar: 4x + 20 = 180 da x = 40 y el otro ángulo mide 3 · 40 + 20 = 140; 40 + 140 = 180.
+
+**Por qué fallan las otras opciones.**
+
+- (A) $x + 3(x + 20) = 180$: Multiplicó por 3 la suma (x + 20) en lugar de sumar 20 al triple de x.
+- (B) $x + (3x + 20) = 90$: Igualó la suma a 90°, el valor para ángulos complementarios, y no a 180°.
+- (D) $x + 3x = 180 + 20$: Sumó los 20° al total (180 + 20) en lugar de sumarlos a la medida del segundo ángulo.
+
+### Ejercicio 43 (clave A)
+
+**Área:** Geometría · **Tema:** Triángulos y cuadriláteros: perímetro y área · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Sentido espacial
+
+**Solución.** Paso 1. El área de un trapecio es (B + b)/2 · h. Con h = 6 y B = 12: (12 + b)/2 · 6 = 54.
+Paso 2. Se despeja la suma de las bases: 12 + b = 2 · 54 ÷ 6 = 108 ÷ 6 = 18.
+Paso 3. b = 18 − 12 = 6.
+Por consiguiente, la opción correcta es la A.
+
+**Otro camino.** Probar con 6: (12 + 6)/2 · 6 = 9 · 6 = 54, que es el área dada.
+
+**Por qué fallan las otras opciones.**
+
+- (B) 9: Dividió el área entre la altura (54 ÷ 6 = 9) sin duplicarla, como si olvidara el 1/2 de la fórmula, y respondió ese valor.
+- (C) 12: Repitió el lado paralelo de 12 metros que da el enunciado.
+- (D) 18: Se detuvo en la suma de las bases (18) y no le restó la base conocida.
+
+### Ejercicio 44 (clave D)
+
+**Área:** Geometría · **Tema:** Volumen y área de superficie de sólidos · **Capacidad que se mide:** determinar volumen y área de superficie de figuras tridimensionales · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. El volumen de la caja es 8 · 6 · 4 = 192 centímetros cúbicos.
+Paso 2. El volumen de cada cubo es 2 · 2 · 2 = 8 centímetros cúbicos.
+Paso 3. Caben 192 ÷ 8 = 24 cubos.
+Por consiguiente, la opción correcta es la D.
+
+**Otro camino.** Contar por aristas: a lo largo caben 8 ÷ 2 = 4 cubos, a lo ancho 6 ÷ 2 = 3 y a lo alto 4 ÷ 2 = 2. En total, 4 · 3 · 2 = 24.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 192: Dio el volumen de la caja (192) y no lo dividió entre el volumen de un cubo.
+- (B) 96: Dividió el volumen de la caja entre la arista del cubo (2), no entre su volumen (8).
+- (C) 48: Dividió entre el área de una cara del cubo (2 · 2 = 4), no entre su volumen.
+
+### Ejercicio 45 (clave B)
+
+**Área:** Geometría · **Tema:** Círculos y polígonos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. El área de un círculo es πr², así que si el radio se multiplica por k, el área se multiplica por k².
+Paso 2. El área del círculo es 64 veces el área del otro: k² = 64.
+Paso 3. k = 8, porque 8 · 8 = 64.
+Por consiguiente, la opción correcta es la B.
+
+**Otro camino.** Con números: si el círculo menor tiene radio 1, su área es π. El mayor tiene área 64π, es decir, πr² = 64π, y r = 8.
+
+**Por qué fallan las otras opciones.**
+
+- (A) 4: Sacó la raíz cúbica de 64 (como si fuera un volumen) en lugar de la raíz cuadrada.
+- (C) 32: Dividió 64 entre 2 en lugar de sacarle la raíz cuadrada.
+- (D) 64: Tomó la razón de las áreas como si fuera la razón de los radios.
+
+### Ejercicio 46 (clave 5)
+
+**Área:** Aritmética · **Tema:** Conceptos simples de teoría de números: divisibilidad, factorización prima, múltiplos, máximo común divisor y mínimo común múltiplo · **Capacidad que se mide:** hallar factores, múltiplos y factorización prima · **Habilidad:** Identificación de relaciones
+
+**Solución.** El número de divisores positivos de un número se cuenta con su factorización prima: si n = p^a · q^b · r^c, tiene (a + 1)(b + 1)(c + 1) divisores.
+Aquí, 2^k × 3² × 5 tiene (k + 1)(2 + 1)(1 + 1) = 6(k + 1) divisores.
+Como son 36: 6(k + 1) = 36, entonces k + 1 = 6 y k = 5.
+Por consiguiente, la respuesta correcta es 5.
+
+**Otro camino.** Probar valores de k: con k = 1 hay (2)(3)(2) = 12 divisores; con k = 2, 18; con k = 3, 24; con k = 4, 30; con k = 5, 36.
+
+**Errores frecuentes.** Quien despeja k + 1 = 6 y responde 6 olvida restar 1 al final. Quien usa los exponentes sin sumarles 1, k · 2 · 1 = 36, obtiene k = 18, y quien suma 1 solo al exponente desconocido, (k + 1) · 2 · 1 = 36, obtiene k = 17; ninguno cuenta bien los divisores.
+
+### Ejercicio 47 (clave 15)
+
+**Área:** Aritmética · **Tema:** Conceptos simples de teoría de números: divisibilidad, factorización prima, múltiplos, máximo común divisor y mínimo común múltiplo · **Capacidad que se mide:** hallar factores, múltiplos y factorización prima · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Para que no sobre nada y los paquetes sean iguales, el número de paquetes debe dividir a 84 y a 96; el mayor número posible es el máximo común divisor. Como 84 = 2² · 3 · 7 y 96 = 2⁵ · 3, el MCD es 2² · 3 = 12 paquetes.
+Paso 2. Cada paquete lleva 84 ÷ 12 = 7 lápices y 96 ÷ 12 = 8 borradores.
+Paso 3. Los objetos por paquete son 7 + 8 = 15.
+Por consiguiente, la respuesta correcta es 15.
+
+**Otro camino.** Probar divisores comunes: 2, 3, 4, 6 y 12 dividen a 84 y a 96, y 12 es el mayor. Con 12 paquetes salen 7 + 8 = 15 objetos.
+
+**Otro camino.** Restar para hallar el MCD: 96 − 84 = 12 y 12 divide a 84 (7 veces) y a 96 (8 veces).
+
+**Errores frecuentes.** Quien responde 12 da el número de paquetes y no los objetos de cada uno. Quien usa un divisor común menor, como 6, obtiene 14 + 16 = 30 objetos por paquete, que no es el mayor número de paquetes, y quien suma 84 + 96 = 180 olvida repartir.
+
+### Ejercicio 48 (clave 2/3 o  .666 o  .667)
+
+**Área:** Análisis de datos y probabilidad · **Tema:** Probabilidad de un evento · **Capacidad que se mide:** determinar la probabilidad de un evento simple · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Hay 12 números en total. Los pares son 2, 4, 6, 8, 10 y 12: 6 números. Los múltiplos de 3 son 3, 6, 9 y 12: 4 números.
+Paso 2. El 6 y el 12 son pares y también múltiplos de 3, así que se contaron dos veces. Los que cumplen alguna de las dos condiciones son 6 + 4 – 2 = 8: 2, 3, 4, 6, 8, 9, 10 y 12.
+Paso 3. La probabilidad es 8/12 = 2/3.
+Por consiguiente, la respuesta correcta es 2/3 (también se aceptan .666 y .667).
+
+**Otro camino.** Por el complemento: no cumplen ninguna condición el 1, 5, 7 y 11, que son 4 números. Entonces cumplen 12 – 4 = 8 y la probabilidad es 8/12 = 2/3.
+
+**Errores frecuentes.** Quien suma 6 + 4 = 10 y no resta los dos números contados dos veces responde 10/12 = 5/6. Quien cuenta solo los pares responde 6/12 = 1/2, y quien cuenta solo los múltiplos de 3 responde 4/12 = 1/3.
+
+### Ejercicio 49 (clave 10)
+
+**Área:** Análisis de datos y probabilidad · **Tema:** Medidas de tendencia central: media, mediana y moda · **Capacidad que se mide:** determinar medidas de tendencia central (media aritmética o promedio, mediana y moda) · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. La moda es el dato que tiene la mayor frecuencia. Las frecuencias de 0, 1 y 2 son 6, 9 y 7; la mayor es 9 (el 1).
+Paso 2. Para que el 3 sea la moda y la única moda, su frecuencia $x$ debe ser mayor que 9, no solo igual: con $x = 9$ el 1 y el 3 empatarían.
+Paso 3. El menor entero mayor que 9 es 10.
+Por consiguiente, la respuesta correcta es 10.
+
+**Otro camino.** Probar valores: con $x = 9$ hay dos modas (el 1 y el 3); con $x = 10$ el 3 aparece 10 veces, más que cualquier otro dato, y es la única moda.
+
+**Errores frecuentes.** Quien responde 9 permite el empate entre el 1 y el 3, y entonces no hay una sola moda. Quien responde 3 da el valor que es la moda y no su frecuencia $x$. Quien responde 7 o 6 toma la frecuencia de otro dato en lugar de superar la mayor (9).
+
+### Ejercicio 50 (clave 100)
+
+**Área:** Álgebra · **Tema:** Sistemas de ecuaciones · **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representación gráfica de su conjunto solución · **Habilidad:** Identificación de relaciones
+
+**Solución.** Sea $a$ el número de camisas azules. Las rojas son 4 más que el triple de las azules: $3a + 4 = 76$.
+Paso 1. Se resta 4: $3a = 72$.
+Paso 2. Se divide entre 3: $a = 24$ camisas azules.
+Paso 3. El total es $24 + 76 = 100$ camisas.
+Por consiguiente, la respuesta correcta es 100.
+
+**Otro camino.** Trabajar hacia atrás desde las rojas: 76 es 4 más que el triple de las azules, así que el triple de las azules es $76 - 4 = 72$, y las azules son $72 \div 3 = 24$. El total es $76 + 24 = 100$.
+
+**Errores frecuentes.** Contestar 24, que es el número de camisas azules y no el total. Contestar 72, que es el triple de las azules y se queda a mitad de camino ($76 - 4$). Sumar 76 + 72 = 148, que usa el triple de las azules en vez de las azules.
+
+### Ejercicio 51 (clave 10)
+
+**Área:** Álgebra · **Tema:** Rectas y sus propiedades · **Capacidad que se mide:** identificar gráficamente las propiedades de las funciones · **Habilidad:** Identificación de relaciones
+
+**Solución.** Paso 1. Dos rectas paralelas tienen la misma pendiente. La recta $y = 4x - 7$ tiene pendiente 4, así que la recta que pasa por $(1, 2)$ y $(3, k)$ también tiene pendiente 4.
+Paso 2. La pendiente entre los dos puntos es $\frac{k - 2}{3 - 1} = \frac{k - 2}{2}$. Entonces $\frac{k - 2}{2} = 4$, y $k - 2 = 8$.
+Paso 3. $k = 8 + 2 = 10$.
+Por consiguiente, la respuesta correcta es 10.
+
+**Otro camino.** Con el avance: al ir de $x = 1$ a $x = 3$, $x$ avanza 2. Con pendiente 4, $y$ sube $4 \times 2 = 8$ y pasa de 2 a $2 + 8 = 10$.
+
+**Errores frecuentes.** Contestar 8, que es lo que sube $y$ ($k - 2 = 8$) sin sumar el 2 del primer punto. Contestar 6, que sale de sumar 4 a 2 como si la pendiente fuera lo que sube $y$ de un punto al otro, sin multiplicar por lo que avanza $x$. Contestar 4, que es la pendiente, no la coordenada $k$.
+
+### Ejercicio 52 (clave 2)
+
+**Área:** Álgebra · **Tema:** Funciones lineales, cuadráticas y exponenciales · **Capacidad que se mide:** identificar gráficamente las propiedades de las funciones · **Habilidad:** Uso de diferentes representaciones
+
+**Solución.** En una relación exponencial, y se multiplica por la misma razón r cada vez que x aumenta en 1.
+De x = 1 a x = 3 hay dos aumentos de 1, así que 6 × r × r = 54 y r² = 54 ÷ 6 = 9.
+Como la relación es creciente, r = 3. Se comprueba: y = 6 cuando x = 1, y = 18 cuando x = 2 y y = 54 cuando x = 3.
+Para pasar de x = 1 a x = 0 se divide entre r: 6 ÷ 3 = 2.
+Por consiguiente, la respuesta correcta es 2.
+
+**Otro camino.** Hacer una tabla hacia atrás: x = 3 da 54; x = 2 da 18, porque 6, 18, 54 sube con la misma razón 3; x = 1 da 6; y x = 0 da 6 ÷ 3 = 2.
+
+**Errores frecuentes.** Quien toma 54 ÷ 6 = 9 como la razón de cada paso obtiene 6 ÷ 9 = 2/3. Quien multiplica por la razón en vez de dividir (6 × 3) llega a 18, que es el valor para x = 2 y no para x = 0. Quien supone una relación lineal obtiene un valor negativo, que no corresponde a una relación exponencial.
+
+### Ejercicio 53 (clave 56)
+
+**Área:** Geometría · **Tema:** Rectas y ángulos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Sentido espacial
+
+**Solución.** Paso 1. Como $PR = QR$, el triángulo es isósceles y los ángulos de la base, en $P$ y en $Q$, son iguales: los dos miden $(2x + 10)^\circ$.
+Paso 2. Los tres ángulos de un triángulo suman $180^\circ$: $(2x + 10) + (2x + 10) + (x + 30) = 180$. Se agrupa: $5x + 50 = 180$, así que $5x = 130$ y $x = 26$.
+Paso 3. El ángulo $PRQ$ mide $x + 30 = 26 + 30 = 56$ grados.
+Por consiguiente, la respuesta correcta es 56.
+
+**Otro camino.** Comprobar: con $x = 26$, los ángulos en $P$ y en $Q$ miden $2(26) + 10 = 62^\circ$ cada uno y el ángulo en $R$ mide $56^\circ$. Como $62 + 62 + 56 = 180$ y los ángulos en $P$ y $Q$ son iguales, cumple.
+
+**Errores frecuentes.** Quien responde 26 da el valor de $x$ y no el del ángulo $PRQ$. Quien responde 62 da el ángulo en $P$ (o en $Q$). Quien olvida que los ángulos en $P$ y $Q$ son iguales plantea $(2x + 10) + (x + 30) = 180$ y obtiene $x = 46.\overline{6}$, que no es entero, señal de que falta el otro ángulo de la base.
+
+### Ejercicio 54 (clave 9)
+
+**Área:** Geometría · **Tema:** Triángulos y cuadriláteros: perímetro y área · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios
+
+**Solución.** Paso 1. El cuadrado tiene perímetro 36 cm, así que su lado mide 36 ÷ 4 = 9 cm y su área es 9 × 9 = 81 cm².
+Paso 2. El rectángulo tiene el mismo perímetro, así que ancho + largo = 36 ÷ 2 = 18 cm. Como el largo es el doble del ancho, el ancho es una de tres partes iguales: 18 ÷ 3 = 6 cm y el largo es 12 cm.
+Paso 3. El área del rectángulo es 6 × 12 = 72 cm², y el cuadrado tiene 81 − 72 = 9 cm² más.
+Por consiguiente, la respuesta correcta es 9.
+
+**Otro camino.** Con tanteo: ancho 5 y largo 10 dan perímetro 30, muy poco; ancho 6 y largo 12 dan 36. Su área, 72, se resta de 81.
+
+**Errores frecuentes.** Quien usa 36 como suma del ancho y el largo (en vez de 18) obtiene un rectángulo de 12 por 24 que no tiene el perímetro dado; quien calcula el rectángulo pero olvida el cuadrado responde 72, y quien responde 81 solo halló el área del cuadrado.
+
+### Ejercicio 55 (clave 100)
+
+**Área:** Geometría · **Tema:** Rectas y ángulos · **Capacidad que se mide:** determinar longitud, medida de ángulos, capacidad, perímetro, área y volumen · **Habilidad:** Sentido espacial
+
+**Solución.** Paso 1. Los ángulos interiores de un triángulo suman 180°. La razón 2 : 3 : 4 reparte esa suma en 2 + 3 + 4 = 9 partes iguales, y cada parte mide 180° ÷ 9 = 20°.
+Paso 2. Los ángulos miden 40°, 60° y 80°; el mayor es el de 4 partes: 4 · 20 = 80°.
+Paso 3. El ángulo exterior adyacente forma un ángulo llano con el interior: 180° − 80° = 100°.
+Por consiguiente, la respuesta correcta es 100.
+
+**Otro camino.** Con el teorema del ángulo exterior: el exterior adyacente al ángulo de 80° es igual a la suma de los otros dos interiores, 40° + 60° = 100°.
+
+**Errores frecuentes.** Quien responde 80 da el ángulo interior mayor y no su exterior adyacente; quien responde 20 da lo que mide una parte de la razón; quien responde 140 toma el exterior del ángulo menor (180 − 40) y no el del mayor.
 
 ---
 
@@ -1447,12 +1438,13 @@ Por consiguiente, la respuesta correcta es 80.
 | J3 Distractores con error nombrado | 81% | 100% | sí |
 | J4 Fórmulas con operación que reproducen el valor | 61/61 | todas | sí |
 | J5 Carga de cálculo CC total; máx. | 144; 6 | 143; 6 | sí |
-| J6 Razonamiento RZ total; NR | 164; 8 | 164; 8 | sí |
-| J7 Habilidad principal | {'H1': 8, 'H2': 36, 'H3': 7, 'H4': 4} | {'H1': 8, 'H2': 36, 'H3': 7, 'H4': 4} | sí |
-| J8 Estrategias por ítem; ítems con TE | 2.07; 13 | 2.07; 13 | sí |
-| J9 Opciones numéricas en orden | 89% | 97% | sí |
-| J10 Letras (8-15; racha ≤ 3) | A 8, B 10, C 14, D 13; racha 3 | {'A': 10, 'B': 10, 'C': 14, 'D': 11}; racha 1 | sí |
-| J11 Posición de la clave (1.ª a 4.ª) | {1: 6, 2: 9, 3: 11, 4: 12} | {1: 9, 2: 10, 3: 13, 4: 7} | sí |
-| J12 Gemelo (cadena, estrategias, CC ±1) | 55/55 | 55/55 | sí |
+| J6 Razonamiento RZ total; NR | 164; 8 | 170; 8 | sí |
+| J7 Habilidad principal | {'H1': 8, 'H2': 36, 'H3': 7, 'H4': 4} | {'H1': 8, 'H2': 35, 'H3': 8, 'H4': 4} | sí |
+| J8 Estrategias por ítem; ítems con TE | 2.07; 13 | 2.22; 14 | sí |
+| J9 Opciones numéricas en orden | 89% | 100% | sí |
+| J10 Letras (8-15; racha ≤ 3) | A 8, B 10, C 14, D 13; racha 3 | {'A': 12, 'B': 11, 'C': 12, 'D': 10}; racha 1 | sí |
+| J11 Posición de la clave (1.ª a 4.ª) | {1: 6, 2: 9, 3: 11, 4: 12} | {1: 11, 2: 12, 3: 8, 4: 9} | sí |
+| J12 Fuentes: ≤ 1/3 del oficial, nunca dos seguidos de la misma fuente; CC ±1 de la posición oficial | — | P 7/55; seguidos ninguno; fuera de carga 0 | sí |
+| J13 Distancia a la fuente (juez: no es el mismo ítem con otros números o contexto) | — | 55/55 lejos | sí |
 
-Cada ejercicio es gemelo de proceso del ejercicio oficial de la misma posición: copia su área, tema, capacidad, habilidad, cadena de operaciones, carga de cálculo y estrategias, con otro contexto y otros números. La carga de cálculo (CC) y el razonamiento (RZ) se miden por script (`Matematicas/skill/tools/medir.py`).
+Cada ejercicio sale de un patrón del banco (`Matematicas/investigacion/banco-patrones.json`): área, tema, capacidad, habilidad, estrategias, longitud de la cadena y mapa de errores, armado sobre el plano oficial (área por posición y carga de cálculo de esa posición), con otra incógnita, otro sentido u otra representación que la fuente. Como máximo un tercio sale del oficial y nunca dos seguidos de la misma fuente. La carga de cálculo (CC) y el razonamiento (RZ) se miden por script (`Matematicas/skill/tools/medir.py`).

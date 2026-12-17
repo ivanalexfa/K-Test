@@ -15,7 +15,7 @@ def main(d):
                 if v and F.text_length(v, 10) > COL_W: print(f"AVISO: verso más ancho que la columna: {v[:40]}…")
     with open(P.lines_path(), 'w', encoding='utf-8', newline='\n') as fh: json.dump(L, fh, ensure_ascii=False, indent=1)
     off = P.offsets(L)
-    A = []
+    A = [DESCARGO_TEXTOS, DESCARGO_MARCA, '']
     def texto(r):
         marked, _ = marca_nota(P, r, L[r['id']], off[r['id']])
         n = off[r['id']] - 1

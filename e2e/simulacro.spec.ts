@@ -60,16 +60,16 @@ test.describe('Simulacro de la PAA', () => {
     await page.goto('/examen/sprint-m2');
     await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
-    // La pregunta 48 (dos dados que suman 4) es la décima del sprint de datos y probabilidad.
+    // La pregunta 48 (par o múltiplo de 3, del 1 al 12) es del sprint de datos y probabilidad.
     await page.getByRole('button', { name: /Mapa de preguntas/ }).click();
     await page.getByRole('button', { name: /^48/ }).click();
     const campo = page.getByLabel('Tu respuesta a la pregunta 48');
-    await campo.fill('1/12');
-    await expect(campo).toHaveValue('1/12');
+    await campo.fill('2/3');
+    await expect(campo).toHaveValue('2/3');
     await terminarAhora(page);
 
     await expect(page).toHaveURL(/\/resultados\//);
-    await expect(page.getByText('Correcta (1/12)')).toBeVisible();
+    await expect(page.getByText('Correcta (2/3)')).toBeVisible();
     await expect(page.getByText('Nivel estimado del tema')).toBeVisible();
   });
 

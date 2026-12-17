@@ -132,9 +132,9 @@ if fails: sys.exit(1)
 def md_it(s): return re.sub(r'_([^_]+)_', r'*\1*', s)
 def plain(s): return s.replace('_', '')
 nombre = E['nombre']
-alumno = []; md = [f"# {E['titulo']}", '', *( [f"Versión {E['version']} · {E['fecha']}", ''] if E.get('version') else [] ), '> **Cómo mostrar este archivo en la web:** el bloque "Cuadernillo" es lo que ve el estudiante; "Clave" y "Retroalimentación" se muestran solo después de que responda. Los números entre paréntesis del texto son parte del formato (numeran los enunciados). Las letras cursivas del texto son del autor.', '',
+alumno = ['NOTA: Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos. PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.', '']; md = [f"# {E['titulo']}", '', *( [f"Versión {E['version']} · {E['fecha']}", ''] if E.get('version') else [] ), '> **Cómo mostrar este archivo en la web:** el bloque "Cuadernillo" es lo que ve el estudiante; "Clave" y "Retroalimentación" se muestran solo después de que responda. Los números entre paréntesis del texto son parte del formato (numeran los enunciados). Las letras cursivas del texto son del autor.', '',
       f"**Parte 2 · {E['tiempo_min']} minutos · {len(I)} ejercicios**", '',
-      '**NOTA:** Los textos para esta prueba se tomaron de material impreso que presenta planteamientos para el análisis o evaluación. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.', '',
+      '**NOTA:** Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos. PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.', '',
       '**INSTRUCCIONES:** Seleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.', '', '## Cuadernillo', '']
 for s in E['segmentos']:
     a, b = s['items']
@@ -182,7 +182,7 @@ p {{margin: 0 0 4pt 0; text-align: justify;}} .t {{text-indent: 12pt; margin:0;}
 .cab {{font-family: A; font-weight:bold; font-size: 14pt; text-align:center;}} .c2 {{font-family:A; text-align:center;}}"""
 def h(s): return re.sub(r'_([^_]+)_', r'<i>\1</i>', s.replace('&', '&amp;').replace('<', '&lt;'))
 html = [f'<p class="cab">Parte 2</p><p class="c2">{E["tiempo_min"]} minutos · {len(I)} ejercicios</p>',
-        '<p class="h"><b>NOTA</b><br/>Los textos para esta prueba se tomaron de material impreso que presenta planteamientos para el análisis o evaluación. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.</p>',
+        '<p class="h"><b>NOTA</b><br/>Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos. PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.</p>',
         '<p class="h"><b>INSTRUCCIONES</b><br/>Seleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.</p>']
 for s in E['segmentos']:
     a, b = s['items']

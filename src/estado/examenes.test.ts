@@ -47,12 +47,11 @@ describe('banco del simulacro', () => {
     }
   });
 
-  it('Matemáticas tiene 45 de selección múltiple y 10 abiertas, con la figura compartida del 16 y 17', () => {
+  it('Matemáticas tiene 45 de selección múltiple y 10 abiertas', () => {
     const mat = preguntasDeParte('matematicas');
     expect(mat).toHaveLength(55);
     expect(mat.filter((q) => q.tipo === 'abierta').map((q) => q.numero)).toEqual([46, 47, 48, 49, 50, 51, 52, 53, 54, 55]);
-    expect(parteDe('matematicas').grupos.map((g) => g.preguntas.length)).toEqual([15, 2, 28, 10]);
-    expect(parteDe('matematicas').grupos[1].figura).toBe('/simulacro/figuras/matematicas-key2-g2.webp');
+    expect(parteDe('matematicas').grupos.map((g) => g.preguntas.length)).toEqual([45, 10]);
     for (const q of mat) if (q.figura) expect(q.descripcionFigura?.length ?? 0, q.id).toBeGreaterThan(30);
   });
 
@@ -98,16 +97,14 @@ describe('banco del simulacro', () => {
 
   it('acepta respuestas abiertas equivalentes', () => {
     const q48 = simulacro.preguntas['matematicas-key2-48'];
-    expect(esCorrecta(q48, '1/12')).toBe(true);
-    expect(esCorrecta(q48, '.083')).toBe(true);
-    expect(esCorrecta(q48, '3/36')).toBe(true);
-    expect(esCorrecta(q48, '.08')).toBe(false);
+    expect(esCorrecta(q48, '2/3')).toBe(true);
+    expect(esCorrecta(q48, '.666')).toBe(true);
+    expect(esCorrecta(q48, '.667')).toBe(true);
+    expect(esCorrecta(q48, '4/6')).toBe(true);
+    expect(esCorrecta(q48, '.67')).toBe(false);
     const q50 = simulacro.preguntas['matematicas-key2-50'];
-    expect(esCorrecta(q50, '0,9')).toBe(true);
-    expect(esCorrecta(q50, '.9')).toBe(true);
-    expect(esCorrecta(q50, '9/10')).toBe(true);
-    for (const k of ['2', '5', '8']) expect(esCorrecta(simulacro.preguntas['matematicas-key2-47'], k)).toBe(true);
-    expect(esCorrecta(simulacro.preguntas['matematicas-key2-47'], '4')).toBe(false);
+    expect(esCorrecta(q50, '100')).toBe(true);
+    expect(esCorrecta(q50, '10')).toBe(false);
 
     expect(respuestaAbiertaValida('1/9')).toBe(true);
     expect(respuestaAbiertaValida('.111')).toBe(true);

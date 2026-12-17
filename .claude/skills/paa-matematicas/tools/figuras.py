@@ -52,13 +52,14 @@ def digitos(f, p):
     ax.set_xlim(0, W + 1); ax.set_ylim(-len(filas), 1); guardar(fig, p)
 
 def puntos(f, p):
-    cats, cn = f['categorias'], f['conteos']; fig, ax = plt.subplots(figsize=(3.2, 1.6), dpi=200); ax.axis('off')
+    cats, cn = f['categorias'], f['conteos']; eje = f.get('eje'); fig, ax = plt.subplots(figsize=(3.2, 1.6 + (0.25 if eje else 0)), dpi=200); ax.axis('off')
     n = len(cats); ax.plot([-0.6, n - 0.4], [0, 0], 'k', lw=LW)
     for x in [-0.6, n - 0.4]: ax.plot([x, x], [-0.12, 0.12], 'k', lw=LW)
     for i, (c, k) in enumerate(zip(cats, cn)):
         ax.plot([i, i], [-0.12, 0.12], 'k', lw=LW); ax.text(i, -0.3, c, ha='center', va='top', fontsize=10)
         for j in range(k): ax.text(i, 0.45 + 0.42*j, '×', ha='center', va='center', fontsize=12)
-    ax.set_xlim(-0.8, n - 0.2); ax.set_ylim(-0.8, 0.45 + 0.42*max(cn)); guardar(fig, p)
+    if eje: ax.text((n - 1) / 2, -0.68, eje, ha='center', va='top', fontsize=9)  # rótulo opcional del eje
+    ax.set_xlim(-0.8, n - 0.2); ax.set_ylim(-1.1 if eje else -0.8, 0.45 + 0.42*max(cn)); guardar(fig, p)
 
 def barras(f, p):
     fig, ax = plt.subplots(figsize=(3.4, 2.3), dpi=200)

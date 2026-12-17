@@ -1,12 +1,12 @@
-# Prueba de Redacción 2 (formato PAA), v4
+# Prueba de Redacción 2 (formato PAA), v5
 
-Versión v4 · 16/12/2026
+Versión v5 · 16/12/2026
 
 > **Cómo mostrar este archivo en la web:** el bloque "Cuadernillo" es lo que ve el estudiante; "Clave" y "Retroalimentación" se muestran solo después de que responda. Los números entre paréntesis del texto son parte del formato (numeran los enunciados). Las letras cursivas del texto son del autor.
 
 **Parte 2 · 30 minutos · 25 ejercicios**
 
-**NOTA:** Los textos para esta prueba se tomaron de material impreso que presenta planteamientos para el análisis o evaluación. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.
+**NOTA:** Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos. PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.
 
 **INSTRUCCIONES:** Seleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.
 
@@ -24,9 +24,7 @@ Versión v4 · 16/12/2026
 
  (7) Despertaba la huerta, y sus bostezos eran cada vez más ruidosos. (8) Rodaba el canto del gallo de barraca en barraca. (9) Los campanarios de los pueblecitos devolvían con ruidoso badajeo el toque de misa primera que sonaba á lo lejos, en las torres de Valencia, esfumadas por la distancia. (10) De los corrales salía un discordante concierto animal: (11) relinchos de caballos, mugidos de vacas, cloquear de gallinas, balidos de corderos, ronquidos de cerdos; (12) un despertar ruidoso de bestias que, al sentir la fresca caricia del alba cargada de acre perfume de vegetación, deseaban correr por los campos.
 
- (13) El espacio se empapaba de luz; (14) disolvíanse las sombras, como tragadas por los abiertos surcos y las masas de follaje. (15) En la indecisa neblina del amanecer iban fijando sus contornos húmedos y brillantes las filas de moreras y frutales, las ondulantes líneas de cañas, los grandes cuadros de hortalizas, semejantes á enormes pañuelos verdes, y la tierra roja cuidadosamente labrada.
-
-<small>Fuente: Vicente Blasco Ibáñez, *La barraca (1898), cap. I, párrafos 1-5*. https://www.gutenberg.org/ebooks/14944</small>
+<small>Fuente: Vicente Blasco Ibáñez, *La barraca (1898), cap. I, párrafos 1-4*. https://www.gutenberg.org/ebooks/14944</small>
 
 **1.** Los enunciados del 1 al 6 del Segmento I describen un paisaje rural. ¿Cuál de ellos recoge MEJOR su contenido general?
 
@@ -40,7 +38,7 @@ D) ... el borboteo de las acequias,... (6)
 A) ... cansados de animar con sus trinos... (2)  
 B) ... por lo tibio de su ambiente... (2)  
 C) ... del alba... (2)  
-D) ... con el roce de sus blusas de plumas. (4)  
+D) ... lentamente... (5)  
 
 **3.** ¿Cuál de los siguientes enunciados le añade información y enriquece ESTILÍSTICAMENTE la secuencia de los enunciados del 1 al 6 del Segmento I sin negar lo que en ellos se expresa?
 
@@ -63,28 +61,28 @@ B) Despertaba la huerta, y sus bostezos eran cada vez más ruidosos. (7)
 C) ... devolvían con ruidoso badajeo... (9)  
 D) ... mugidos de vacas,... (11)  
 
-**6.** Los enunciados del 7 al 15 del Segmento I describen el despertar de la huerta. ¿Cuál de ellos puede omitirse sin perder información necesaria?
+**6.** Los enunciados del 7 al 12 del Segmento I tratan sobre la mañana en el campo. ¿Cuál de ellos puede omitirse sin perder información necesaria?
 
 A) ... de barraca en barraca. (8)  
 B) ... de misa primera... (9)  
 C) ... por la distancia. (9)  
 D) ... cargada de acre perfume de vegetación,... (12)  
 
-**7.** ¿Cuál de los siguientes enunciados le añade información y enriquece ESTILÍSTICAMENTE la secuencia de los enunciados del 7 al 15 del Segmento I sin negar lo que en ellos se expresa?
+**7.** ¿Cuál de los siguientes enunciados le añade información y enriquece ESTILÍSTICAMENTE la secuencia de los enunciados del 7 al 12 del Segmento I sin negar lo que en ellos se expresa?
 
 A) Rodaba el canto del gallo... (8)  
-B) ... disolvíanse las sombras,... (14)  
-C) ... las ondulantes líneas de cañas,... (15)  
-D) ... semejantes á enormes pañuelos verdes,... (15)  
+B) ... en las torres de Valencia, esfumadas... (9)  
+C) ... relinchos de caballos, mugidos de vacas,... (11)  
+D) ... la fresca caricia del alba... (12)  
 
 **8.** ¿Cuál de los siguientes enunciados del 7 al 12 del Segmento I expresa INDIRECTAMENTE MEJOR lo que se oía en los corrales?
 
-A) ... salía un discordante concierto animal:... (10)  
-B) ... balidos de corderos, ronquidos de cerdos;... (11)  
-C) ... un despertar ruidoso de bestias... (12)  
-D) ... deseaban correr por los campos. (12)  
+A) ... el toque de misa primera... (9)  
+B) ... salía un discordante concierto animal:... (10)  
+C) ... balidos de corderos, ronquidos de cerdos;... (11)  
+D) ... un despertar ruidoso de bestias... (12)  
 
-**9.** ¿Cuál de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 15 del Segmento I?
+**9.** ¿Cuál de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 12 del Segmento I?
 
 A) La luz sobre los campos  
 B) Los ruidos de los corrales  
@@ -107,8 +105,8 @@ D) Una noche de otoño en la huerta
 
 A) Pasábamos el día entero huroneando por la quinta... (1)  
 B) El pozo también suscitaba nuestras preocupaciones geográficas. (2)  
-C) ... lo que sobre todo atrajo nuestros asaltos diarios fué el cañaveral. (8)  
-D) ... gozamos horas enteras el orgullo de no sentir miedo. (12)  
+C) Era éste un viejo pozo inconcluso,... (3)  
+D) ... lo que sobre todo atrajo nuestros asaltos diarios fué el cañaveral. (8)  
 
 **11.** Los enunciados del 1 al 12 del Segmento II tratan sobre los juegos de unos niños. ¿Cuál de ellos puede omitirse sin perder información necesaria?
 
@@ -124,12 +122,12 @@ B) ... a los catorce metros sobre el fondo de piedra,... (3)
 C) ... atrajo nuestros asaltos diarios... (8)  
 D) ... entretejían el macizo,... (10)  
 
-**13.** ¿Cuál de los siguientes enunciados del 2 al 7 del Segmento II expresa INDIRECTAMENTE MEJOR el tamaño de la carga que acarrearon los niños?
+**13.** ¿Cuál de los siguientes enunciados del 2 al 8 del Segmento II expresa INDIRECTAMENTE MEJOR el tamaño de la carga que acarrearon los niños?
 
-A) ... por vía de avanzada... (5)  
-B) ... logramos con infinitos esfuerzos... (5)  
-C) ... llevar hasta su borde una gran piedra. (5)  
-D) ... nos fué permitida esta maniobra... (6)  
+A) ... logramos con infinitos esfuerzos... (5)  
+B) ... llevar hasta su borde una gran piedra. (5)  
+C) ... hasta que una gran lluvia,... (7)  
+D) ... fué el cañaveral. (8)  
 
 **14.** ¿Cuál de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 12 del Segmento II?
 
@@ -153,14 +151,14 @@ B) ... lo mismo tienen que hervirlo, y mezclarlo, y enfriarlo, y aplastarlo en l
 C) ... parece que está uno en las entrañas de la tierra,... (3)  
 D) En una caldera hierven juntos el níquel, el cobre y el zinc,... (7)  
 
-**16.** Los enunciados del 5 al 9 del Segmento III tratan de lo que pasa en los hornos. ¿Cuál de ellos puede omitirse sin perder información necesaria?
+**16.** Los enunciados del 3 al 9 del Segmento III tratan del trabajo con el metal. ¿Cuál de ellos puede omitirse sin perder información necesaria?
 
-A) ... que dan humo... (6)  
+A) Es hermoso ver eso,... (3)  
 B) ... y se van desmoronando,... (6)  
 C) ... de los tres metales,... (7)  
-D) ... antes que se acabe de enfriar. (7)  
+D) ... con la pala larga... (9)  
 
-**17.** Los enunciados del 8 al 13 del Segmento III tratan de lo que ocurre en el taller. ¿Cuál de ellos puede omitirse sin perder información necesaria?
+**17.** Los enunciados del 8 al 16 del Segmento III tratan de lo que ocurre en el taller. ¿Cuál de ellos puede omitirse sin perder información necesaria?
 
 A) ... pero... (9)  
 B) ... aquellos hombres de cachucha:... (10)  
@@ -200,9 +198,9 @@ D) Los hombres de cachucha
 
 <small>Fuente: José Ingenieros, *El hombre mediocre (1913), cap. VIII, "El clima del genio", párrafos 3-5*. https://www.gutenberg.org/ebooks/64974</small>
 
-**21.** Los enunciados del 13 al 17 del Segmento IV tratan sobre el destino del genio. ¿Cuál de ellos puede omitirse sin perder información necesaria?
+**21.** Los enunciados del 11 al 17 del Segmento IV tratan sobre el destino del genio. ¿Cuál de ellos puede omitirse sin perder información necesaria?
 
-A) ... ó atraviesan por una renovación fundamental,... (13)  
+A) ... ni una enfermedad;... (11)  
 B) ... como artista ó profeta,... (14)  
 C) ... superior á todos los obstáculos,... (16)  
 D) ... si se acomodara á alguna de sus vocaciones adventicias,... (17)  
@@ -214,9 +212,9 @@ B) ... personificando nuevas orientaciones de los pueblos ó de las ideas. (13)
 C) ... las emprende como conquistador ó estadista. (14)  
 D) No podría serlo. Nunca. (18)  
 
-**23.** ¿Cuál de los siguientes enunciados del 6 al 10 del Segmento IV expresa INDIRECTAMENTE MEJOR la condición del éxito de un ingenio?
+**23.** ¿Cuál de los siguientes enunciados del 6 al 12 del Segmento IV expresa INDIRECTAMENTE MEJOR la condición del éxito de un ingenio?
 
-A) Uno, entre cien,... (7)  
+A) Nacen muchos ingenios excelentes en cada siglo. (6)  
 B) ... es como si la buena semilla cayera en terreno fértil... (8)  
 C) ... coincidir con la oportunidad que necesita de él. (9)  
 D) ... sintetizando un ideal implícito en el porvenir inminente ó remoto:... (10)  
@@ -226,7 +224,7 @@ D) ... sintetizando un ideal implícito en el porvenir inminente ó remoto:... (
 A) El genio no es un azar ni una enfermedad;... (11)  
 B) ... ni es, tampoco, un capricho intercalado en el curso de la historia. (11)  
 C) Es una convergencia de aptitudes personales y de circunstancias infinitas. (12)  
-D) Sus obras le sobreviven y permiten reconocer su huella á través del tiempo. (15)  
+D) Llegando á deshoras viviría inquieto, fluctuante, desorientado;... (17)  
 
 **25.** ¿Cuál de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 18 del Segmento IV?
 
@@ -241,7 +239,7 @@ Si termina antes de que se le avise, repase esta sección únicamente. No trabaj
 
 ## Clave
 
-1 A · 2 C · 3 B · 4 D · 5 B · 6 C · 7 D · 8 A · 9 C · 10 A · 11 D · 12 C · 13 B · 14 D · 15 B · 16 C · 17 B · 18 C · 19 D · 20 A · 21 C · 22 D · 23 B · 24 C · 25 D
+1 A · 2 C · 3 B · 4 D · 5 B · 6 C · 7 D · 8 B · 9 C · 10 A · 11 D · 12 C · 13 A · 14 D · 15 B · 16 C · 17 B · 18 C · 19 D · 20 A · 21 C · 22 D · 23 B · 24 C · 25 D
 
 ## Retroalimentación
 
@@ -251,7 +249,7 @@ Este ejercicio es de generalización. La respuesta correcta es la opción (A) po
 
 **2. Respuesta correcta: (C)**
 
-Este ejercicio es de elisión. La respuesta correcta es la opción (C) porque *del alba* repite lo que el enunciado 1 ya dejó claro con *del amanecer*: la luz que hiere a los ruiseñores es la de esa hora; sin el fragmento, la oración queda *como si les hiriese la luz con sus reflejos de acero*, completa. La opción (B) es la más tentadora porque parece un inciso, pero *por lo tibio de su ambiente* explica por qué la noche de otoño parecía de primavera. Las opciones (A) y (D) son necesarias: por qué callan los ruiseñores y cómo alborotaban los gorriones las copas de los árboles.
+Este ejercicio es de elisión. La respuesta correcta es la opción (C) porque *del alba* repite lo que el enunciado 1 ya dejó claro con *del amanecer*: la luz que hiere a los ruiseñores es la de esa hora; sin el fragmento, la oración queda *como si les hiriese la luz con sus reflejos de acero*, completa. La opción (B) es la más tentadora porque parece un inciso, pero *por lo tibio de su ambiente* explica por qué la noche de otoño parecía de primavera. Las opciones (A) y (D) son necesarias: una dice por qué callan los ruiseñores y la otra dice cómo se apagaban los rumores de la noche.
 
 **3. Respuesta correcta: (B)**
 
@@ -271,19 +269,19 @@ Este ejercicio es de elisión. La respuesta correcta es la opción (C) porque *p
 
 **7. Respuesta correcta: (D)**
 
-Este ejercicio es de adición. La respuesta correcta es la opción (D) porque *semejantes á enormes pañuelos verdes* es un símil vivo: compara los cuadros de hortalizas con pañuelos tendidos sobre la tierra y así enriquece la imagen del campo. La opción (B) es la más tentadora porque *disolvíanse las sombras* parece una metáfora, pero el diccionario ya registra *disolver* como «deshacer, destruir»: es una figura gastada. La opción (A) también usa un verbo de movimiento ya habitual para el sonido, y la (C) describe de forma literal la forma de las cañas.
+Este ejercicio es de adición. La respuesta correcta es la opción (D) porque *la fresca caricia del alba* es una personificación viva: el amanecer acaricia a los animales como lo haría una mano, y así enriquece la imagen del despertar del campo. La opción (B) es la más tentadora porque *esfumadas* parece una imagen, pero el diccionario ya registra *esfumarse* como «disiparse, desvanecerse»: es una figura gastada. La opción (A) también usa un verbo de movimiento ya habitual para el sonido, y la (C) nombra de forma literal las voces de los animales.
 
-**8. Respuesta correcta: (A)**
+**8. Respuesta correcta: (B)**
 
-Este ejercicio es de particularización. La respuesta correcta es la opción (A) porque *salía un discordante concierto animal* expresa lo que se oía en los corrales sin nombrarlo: llama *concierto* a la mezcla de voces de los animales y lo califica de *discordante*. La opción (C) es la más tentadora, pero *un despertar ruidoso de bestias* dice el ruido de forma directa. La opción (B) también es directa: nombra los balidos y los ronquidos. La (D) habla de las ganas de los animales de salir al campo, no de lo que se oía.
+Este ejercicio es de particularización. La respuesta correcta es la opción (B) porque *salía un discordante concierto animal* expresa lo que se oía en los corrales sin nombrarlo: llama *concierto* a la mezcla de voces de los animales y lo califica de *discordante*. La opción (D) es la más tentadora, pero *un despertar ruidoso de bestias* dice el ruido de forma directa. La opción (C) también es directa: nombra los balidos y los ronquidos. La (A) habla de las campanas de los pueblos, no de lo que se oía en los corrales.
 
 **9. Respuesta correcta: (C)**
 
-Este ejercicio es de integración. La respuesta correcta es la opción (C) porque *La llegada del día al campo* cubre todo el texto: el fin de la noche, el despertar ruidoso de la huerta y la luz que descubre los campos. La opción (A) es la más tentadora, pero *La luz sobre los campos* recoge solo la luz del primer y del último párrafo. La (B) se limita a los enunciados 10 a 12. La (D) pone el foco en el escenario, la noche de otoño que se acaba, y no en lo que el texto cuenta: la llegada del día.
+Este ejercicio es de integración. La respuesta correcta es la opción (C) porque *La llegada del día al campo* cubre todo el texto: el fin de la noche con la primera luz y el despertar ruidoso de la huerta. La opción (A) es la más tentadora, pero *La luz sobre los campos* recoge solo el amanecer del primer enunciado. La (B) se limita a los enunciados 10 a 12. La (D) pone el foco en el escenario, la noche de otoño que se acaba, y no en lo que el texto cuenta: la llegada del día.
 
 **10. Respuesta correcta: (A)**
 
-Este ejercicio es de generalización. La respuesta correcta es la opción (A) porque *Pasábamos el día entero huroneando por la quinta* anuncia lo que el resto del segmento desarrolla: las dos exploraciones de los niños, la del pozo y la del cañaveral. La opción (C) es la más tentadora porque también presenta un tema, pero solo el de la segunda parte, el cañaveral. La opción (B) hace lo mismo con la primera parte, el pozo, y la (D) es un detalle: lo que sentían en el escondite.
+Este ejercicio es de generalización. La respuesta correcta es la opción (A) porque *Pasábamos el día entero huroneando por la quinta* anuncia lo que el resto del segmento desarrolla: las dos exploraciones de los niños, la del pozo y la del cañaveral. La opción (D) es la más tentadora porque también presenta un tema, pero solo el de la segunda parte, el cañaveral. La opción (B) hace lo mismo con la primera parte, el pozo, y la (C) es un detalle: cómo era ese pozo.
 
 **11. Respuesta correcta: (D)**
 
@@ -293,9 +291,9 @@ Este ejercicio es de elisión. La respuesta correcta es la opción (D) porque *e
 
 Este ejercicio es de adición. La respuesta correcta es la opción (C) porque *atrajo nuestros asaltos diarios* es una metáfora viva: presenta el juego de los niños como el ataque a una fortaleza, y así enriquece el relato. La opción (A) es la más tentadora porque *huroneando* parece figurado, pero el diccionario ya registra *huronear* como «escudriñar»: es una metáfora gastada. La opción (D) también usa un verbo con sentido figurado ya registrado, *entretejer* («trabar y enlazar una cosa con otra»), y la (B) es literal: da la profundidad del pozo.
 
-**13. Respuesta correcta: (B)**
+**13. Respuesta correcta: (A)**
 
-Este ejercicio es de particularización. La respuesta correcta es la opción (B) porque *logramos con infinitos esfuerzos* da a entender, por el trabajo que costó moverla, que la piedra era enorme: es el efecto que revela la causa. La opción (C) es la más tentadora porque trata del mismo objeto, pero lo dice de forma directa: *una gran piedra*. Las opciones (A) y (D) hablan de la misma maniobra, pero no de la carga: una dice con qué fin se hizo y la otra que nadie la impidió.
+Este ejercicio es de particularización. La respuesta correcta es la opción (A) porque *logramos con infinitos esfuerzos* da a entender, por el trabajo que costó moverla, que la piedra era enorme: es el efecto que revela la causa. La opción (B) es la más tentadora porque trata del mismo objeto, pero lo dice de forma directa: *una gran piedra*. Las opciones (C) y (D) no hablan de la carga: una dice qué esperaban para soltar la piedra y la otra, qué atraía sobre todo a los niños.
 
 **14. Respuesta correcta: (D)**
 
@@ -307,7 +305,7 @@ Este ejercicio es de generalización. La respuesta correcta es la opción (B) po
 
 **16. Respuesta correcta: (C)**
 
-Este ejercicio es de elisión. La respuesta correcta es la opción (C) porque *de los tres metales* repite lo que el mismo enunciado 7 acaba de decir: en la caldera hierven *el níquel, el cobre y el zinc*. Sin el fragmento queda *enfrían la mezcla*, y se sabe de qué. La opción (B) es la más tentadora porque parece un detalle de paso, pero *y se van desmoronando* dice qué les pasa a las piedras en el horno. Las opciones (A) y (D) también dan información nueva: que las piedras echan humo y en qué momento se cortan las barras.
+Este ejercicio es de elisión. La respuesta correcta es la opción (C) porque *de los tres metales* repite lo que el mismo enunciado 7 acaba de decir: en la caldera hierven *el níquel, el cobre y el zinc*. Sin el fragmento queda *enfrían la mezcla*, y se sabe de qué. La opción (B) es la más tentadora porque parece un detalle de paso, pero *y se van desmoronando* dice qué les pasa a las piedras en el horno. Las opciones (A) y (D) también dan información nueva: lo que siente el narrador al mirar el taller y con qué sacan los hombres el metal hirviente.
 
 **17. Respuesta correcta: (B)**
 
@@ -327,7 +325,7 @@ Este ejercicio es de integración. La respuesta correcta es la opción (A) porqu
 
 **21. Respuesta correcta: (C)**
 
-Este ejercicio es de elisión. La respuesta correcta es la opción (C) porque *superior á todos los obstáculos* repite lo que el mismo enunciado 16 ya dijo con *rectilíneo é incontrastable*: que nada detiene al genio. Sin el fragmento queda *vuela y vuela, hasta alcanzar la genialidad*, completa. La opción (D) es la más tentadora porque parece un añadido, pero es una condición: sin ella, el texto afirmaría que el ingenio llega al talento sin más. La (A) dice la segunda situación en que aparece el genio, y la (B), uno de sus papeles.
+Este ejercicio es de elisión. La respuesta correcta es la opción (C) porque *superior á todos los obstáculos* repite lo que el mismo enunciado 16 ya dijo con *rectilíneo é incontrastable*: que nada detiene al genio. Sin el fragmento queda *vuela y vuela, hasta alcanzar la genialidad*, completa. La opción (D) es la más tentadora porque parece un añadido, pero es una condición: sin ella, el texto afirmaría que el ingenio llega al talento sin más. La (A) descarta otra idea falsa sobre el genio, y la (B) nombra uno de sus papeles.
 
 **22. Respuesta correcta: (D)**
 
@@ -335,11 +333,11 @@ Este ejercicio es de elisión. La respuesta correcta es la opción (D) porque *N
 
 **23. Respuesta correcta: (B)**
 
-Este ejercicio es de particularización. La respuesta correcta es la opción (B) porque *es como si la buena semilla cayera en terreno fértil* expresa la condición del éxito sin nombrarla, por medio de una analogía: el ingenio triunfa como la semilla que cae en buena tierra y a buen tiempo. La opción (C) es la más tentadora, pero *coincidir con la oportunidad que necesita de él* dice esa condición de forma directa. Las opciones (A) y (D) no la tratan: una dice qué proporción llega a la cumbre y la otra, qué hace el genio cuando aparece.
+Este ejercicio es de particularización. La respuesta correcta es la opción (B) porque *es como si la buena semilla cayera en terreno fértil* expresa la condición del éxito sin nombrarla, por medio de una analogía: el ingenio triunfa como la semilla que cae en buena tierra y a buen tiempo. La opción (C) es la más tentadora, pero *coincidir con la oportunidad que necesita de él* dice esa condición de forma directa. Las opciones (A) y (D) no la tratan: una dice cuántos ingenios nacen en cada siglo y la otra, qué hace el genio cuando aparece.
 
 **24. Respuesta correcta: (C)**
 
-Este ejercicio es de generalización. La respuesta correcta es la opción (C) porque *Es una convergencia de aptitudes personales y de circunstancias infinitas* define al genio, y el resto del tramo lo desarrolla: cuándo aparece, qué papeles cumple, qué deja y qué le pasa si llega a deshoras. La opción (A) es la más tentadora porque también habla del genio en general, pero solo descarta dos ideas falsas sobre él. La (B) descarta otra idea falsa, y la (D) trata solo de la permanencia de su obra.
+Este ejercicio es de generalización. La respuesta correcta es la opción (C) porque *Es una convergencia de aptitudes personales y de circunstancias infinitas* define al genio, y el resto del tramo lo desarrolla: cuándo aparece, qué papeles cumple, qué deja y qué le pasa si llega a deshoras. La opción (A) es la más tentadora porque también habla del genio en general, pero solo descarta dos ideas falsas sobre él. La (B) descarta otra idea falsa, y la (D) trata solo de lo que le pasaría si llegara a deshoras.
 
 **25. Respuesta correcta: (D)**
 
@@ -349,7 +347,7 @@ Este ejercicio es de integración. La respuesta correcta es la opción (D) porqu
 
 Textos reales copiados palabra por palabra de la edición indicada (se conserva su ortografía); solo se recortó por párrafos y se numeraron los enunciados.
 
-- Segmento I: Vicente Blasco Ibáñez, La barraca (1898), cap. I, párrafos 1-5. Valencia, Prometeo; Project Gutenberg #14944. https://www.gutenberg.org/ebooks/14944
+- Segmento I: Vicente Blasco Ibáñez, La barraca (1898), cap. I, párrafos 1-4. Valencia, Prometeo; Project Gutenberg #14944. https://www.gutenberg.org/ebooks/14944
 - Segmento II: Horacio Quiroga, "Nuestro primer cigarro", en Cuentos de amor de locura y de muerte (1917). ed. de 1917; Project Gutenberg #13507. https://www.gutenberg.org/ebooks/13507
 - Segmento III: José Martí, «Historia de la cuchara y el tenedor», en La Edad de Oro (1889). Nueva York, 1889; Project Gutenberg #19898. https://www.gutenberg.org/ebooks/19898
 - Segmento IV: José Ingenieros, El hombre mediocre (1913), cap. VIII, "El clima del genio", párrafos 3-5. Madrid, Renacimiento; Project Gutenberg #64974. https://www.gutenberg.org/ebooks/64974

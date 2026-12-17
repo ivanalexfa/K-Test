@@ -3,7 +3,7 @@
 Verifica items.json (ficha de proceso, clave por cálculo, distractores por fórmula, plano, juez calibrado contra el oficial)
 y genera alumno.txt y <nombre>.md (cuadernillo, clave, retroalimentación).
 
-items.json: lista de {n, gemelo, area, tema, cap, hab, estr, nr, t, fig, opts, vals, key, calc, cadena, ops, calculo_mental, dist, atajo}
+items.json: lista de {n, gemelo | (patron, origen, distancia), area, tema, cap, hab, estr, nr, t, fig, opts, vals, key, calc, cadena, ops, calculo_mental, dist, atajo}
   - opts: texto que se muestra (puede llevar $…$ de LaTeX); vals: expresiones Python del valor de cada opción (o null si no es numérica)
   - key: letra (SM) o respuesta (SR, p. ej. "12" o "1/9"); calc: expresión de la clave
 feedback.json: {"n": {"solucion": "...", "caminos": ["..."], "distractores": {"A": "..."}}}
@@ -26,6 +26,14 @@ FECHA = arg('--fecha', datetime.date.today().strftime('%d/%m/%Y'))
 I = json.load(open(os.path.join(d, 'items.json'), encoding='utf-8'))
 FBp = os.path.join(d, 'feedback.json'); FB = json.load(open(FBp, encoding='utf-8')) if os.path.exists(FBp) else {}
 OF = {i['id']: i for i in M.cargar(os.path.join(HERE, '..', 'referencia', 'corpus_oficial.json'))}
+# v5 (banco de patrones): las fuentes incluyen Aprendo Libre; cada ítem declara patron (id del banco) y origen (ítem fuente)
+_alp = os.path.join(HERE, '..', 'referencia', 'corpus_aprendo_libre.json')
+FUENTES = dict(OF)
+if os.path.exists(_alp): FUENTES.update({i['id']: i for i in M.cargar(_alp)})
+_bp = os.path.join(HERE, '..', '..', 'investigacion', 'banco-patrones.json')
+BANCO = {p['id']: p for p in json.load(open(_bp, encoding='utf-8'))['patrones']} if os.path.exists(_bp) else {}
+def familia(i):  # P (incluye AM: Amarilla repite el patrón oficial en 52 de 55 posiciones), G (GE, GP), AZ, VI, VE
+    f = re.sub(r'\d', '', i or ''); return {'AM': 'P', 'GE': 'G', 'GP': 'G'}.get(f, f)
 fails, warns = [], []
 PLANO = {**{n: ('AR', 'SM') for n in range(1, 12)}, **{n: ('DP', 'SM') for n in range(12, 21)},
          **{n: ('AL', 'SM') for n in range(21, 34)}, **{n: ('GE', 'SM') for n in range(34, 46)},
@@ -60,13 +68,24 @@ for it in I:
     if it['area'] != a: fails.append(f'{tag}: área {it["area"]}, el plano pide {a}')
     fmt = 'SR' if it.get('opts') is None else 'SM'
     if fmt != f: fails.append(f'{tag}: formato {fmt}, el plano pide {f}')
-    for k in ['gemelo', 'tema', 'cap', 'hab', 'estr', 't', 'calc', 'cadena', 'ops', 'calculo_mental', 'atajo']:
+    for k in (['patron', 'origen'] if 'patron' in it else ['gemelo']) + ['tema', 'cap', 'hab', 'estr', 't', 'calc', 'cadena', 'ops', 'calculo_mental', 'atajo']:
         if k not in it or it[k] in (None, '', []):
             if k == 'ops' and it.get(k) == []: continue
             fails.append(f'{tag}: falta el campo {k}')
-    g = OF.get(it.get('gemelo'))
-    if not g: fails.append(f'{tag}: gemelo {it.get("gemelo")} no está en el corpus'); continue
-    variante = it.get('variante', False)
+    if 'patron' in it:
+        pt = BANCO.get(it['patron']); g = FUENTES.get(it.get('origen'))
+        if not pt: fails.append(f'{tag}: patrón {it["patron"]} no está en el banco'); continue
+        if not g: fails.append(f'{tag}: origen {it.get("origen")} no está en las fuentes'); continue
+        if it['origen'] not in pt['fuentes']: fails.append(f'{tag}: el origen {it["origen"]} no es fuente del patrón {it["patron"]}')
+        if it['cap'] != pt['cap']: warns.append(f'{tag}: cap {it["cap"]} distinta del patrón ({pt["cap"]})')
+        if it['hab'][0] not in pt['hab']: fails.append(f'{tag}: habilidad {it["hab"][0]} fuera del patrón {pt["hab"]}')
+        lo, hi = pt['pasos']
+        if not lo - 1 <= len(it['cadena']) <= hi + 1: warns.append(f'{tag}: cadena de {len(it["cadena"])} pasos; el patrón tiene {lo}-{hi}')
+        variante = True
+    else:
+        g = OF.get(it.get('gemelo'))
+        if not g: fails.append(f'{tag}: gemelo {it.get("gemelo")} no está en el corpus'); continue
+        variante = it.get('variante', False)
     if not variante:
         for k in ['tema', 'cap']:
             if it.get(k) != g.get(k): warns.append(f'{tag}: {k} {it.get(k)} distinto del gemelo {g["id"]} ({g.get(k)})')
@@ -74,8 +93,8 @@ for it in I:
         if set(it['estr']) != set(g['estr']): warns.append(f'{tag}: estrategias {it["estr"]} distintas del gemelo {g["estr"]}')
         if len(it['cadena']) != len(g['cadena']): warns.append(f'{tag}: cadena de {len(it["cadena"])} pasos; el gemelo tiene {len(g["cadena"])}')
     if bool(it.get('nr')) != (n in NR_POS): fails.append(f'{tag}: nr={it.get("nr")} y el plano dice {n in NR_POS}')
-    mi, mg = M.medir_item(fmt_item(it)), M.medir_item(g)
-    if abs(mi['CC'] - mg['CC']) > 1: warns.append(f'{tag}: CC {mi["CC"]} frente a {mg["CC"]} del gemelo (±1)')
+    mi, mg = M.medir_item(fmt_item(it)), M.medir_item(OF[f'P{n}'] if 'patron' in it else g)
+    if abs(mi['CC'] - mg['CC']) > 1: warns.append(f'{tag}: CC {mi["CC"]} frente a {mg["CC"]} del {"oficial en esa posición" if "patron" in it else "gemelo"} (±1)')
     if mi['CC'] > 7: fails.append(f'{tag}: CC {mi["CC"]} > 7 (máximo oficial 6, +1)')
     if mi['dig'] > 4: fails.append(f'{tag}: número de {mi["dig"]} cifras significativas')
     try: kv = val(it['calc'])
@@ -183,8 +202,18 @@ if not PILOTO:
     juez.append(('J10 Letras (8-15; racha ≤ 3)', 'A 8, B 10, C 14, D 13; racha 3', f'{dict(sorted(cnt.items()))}; racha {runs}', all(8 <= cnt[x] <= 15 for x in 'ABCD') and runs <= 3))
     pp_, pn_ = posiciones(P, False), posiciones(N, True)
     juez.append(('J11 Posición de la clave (1.ª a 4.ª)', dict(sorted(pp_.items())), dict(sorted(pn_.items())), all(5 <= pn_[k] <= 14 for k in [1, 2, 3, 4])))
-    ng = sum(1 for w in warns if 'gemelo' in w or 'CC' in w)
-    juez.append(('J12 Gemelo (cadena, estrategias, CC ±1)', '55/55', f'{55 - len({w.split(":")[0] for w in warns if "gemelo" in w or "CC" in w or "cadena" in w})}/55', ng == 0))
+    if all('patron' in x for x in I):
+        fam = [familia(x['origen']) for x in sorted(I, key=lambda y: y['n'])]
+        nP = fam.count('P'); seg = [i + 1 for i in range(54) if fam[i] == fam[i + 1]]
+        ncc = len({w.split(':')[0] for w in warns if 'CC' in w or 'cadena' in w})
+        juez.append(('J12 Fuentes: ≤ 1/3 del oficial, nunca dos seguidos de la misma fuente; CC ±1 de la posición oficial', '—', f'P {nP}/55; seguidos {seg or "ninguno"}; fuera de carga {ncc}', nP <= 18 and not seg and ncc == 0))
+        if nP > 18: fails.append(f'{nP} ítems salen del oficial (máximo 18, 1/3)')
+        for i in seg: fails.append(f'Ítems {i} y {i + 1}: misma fuente {fam[i - 1]}')
+        dz = [x['n'] for x in I if x.get('distancia') != 'lejos']
+        juez.append(('J13 Distancia a la fuente (juez: no es el mismo ítem con otros números o contexto)', '—', f'{55 - len(dz)}/55 lejos' + (f'; revisar {dz}' if dz else ''), not dz))
+    else:
+        ng = sum(1 for w in warns if 'gemelo' in w or 'CC' in w)
+        juez.append(('J12 Gemelo (cadena, estrategias, CC ±1)', '55/55', f'{55 - len({w.split(":")[0] for w in warns if "gemelo" in w or "CC" in w or "cadena" in w})}/55', ng == 0))
 
 # ---------- informe ----------
 print(f'Ítems: {len(I)}  |  letras: {dict(sorted(cnt.items()))}')
@@ -196,6 +225,7 @@ if juez:
 print('\nResultado:', 'OK' if not fails else f'{len(fails)} fallas')
 
 # ---------- salida ----------
+DESCARGO_MARCA = 'PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.'  # decisión de Soham, 17/12/2026
 HOJA_REF = """INSTRUCCIONES
 Resuelva cada problema de esta sección. Use cualquier espacio disponible de la página para hacer cálculos y anotaciones. Indique luego la única respuesta correcta en el espacio correspondiente de la hoja de respuestas. La siguiente información es para su conveniencia al resolver algunos de los problemas."""
 REF_TXT = ["**Círculo:** En un círculo de radio *r*, el área es igual a π*r*². La circunferencia es igual a 2π*r*. El número de grados en la curva total de la circunferencia es igual a 360.",
@@ -235,7 +265,7 @@ def item_md(it, alumno=False):
 
 name = os.path.basename(os.path.normpath(d))
 with open(os.path.join(d, 'alumno.txt'), 'w', encoding='utf-8') as fh:
-    fh.write(f'{TIT} ({VER})\nParte 3 · 60 minutos · {len(I)} ejercicios · sin calculadora\n\n')
+    fh.write(f'{TIT} ({VER})\nParte 3 · 60 minutos · {len(I)} ejercicios · sin calculadora\n\n{DESCARGO_MARCA}\n\n')
     for it in sorted(I, key=lambda x: x['n']):
         if it['n'] == 46: fh.write('\n--- Ejercicios 46 a 55: suplir la respuesta (sin opciones; respuesta positiva de hasta 4 espacios) ---\n\n')
         fh.write(item_md(it, alumno=True) + '\n')
@@ -246,13 +276,13 @@ if '--md' in args or not PILOTO:
          '## 0. Instrucciones para quien publique esta prueba (persona o IA)', '',
          '1. **No modifiques los enunciados, las opciones, las figuras ni el orden.** La clave depende de la letra y las figuras están dibujadas por script a partir de los mismos datos que la clave.',
          '2. **Las fórmulas van en LaTeX entre `$…$`.** Muéstralas con MathJax o KaTeX. No las conviertas a texto plano.',
-         '3. **Las figuras están en `img/`** y se insertan donde aparecen, **encima** del enunciado, a un ancho de unos 8-9 cm (media columna). La figura de los ejercicios 16 y 17 se muestra una sola vez, antes del 16, con el anuncio que la acompaña.',
+         '3. **Las figuras están en `img/`** y se insertan donde aparecen, **encima** del enunciado, a un ancho de unos 8-9 cm (media columna).',
          '4. **La clave y la retroalimentación no se muestran mientras el estudiante responde.** Muéstralas al final, o después de cada ejercicio, según el modo de la plataforma.',
-         '5. **Del 46 al 55 no hay opciones:** el estudiante escribe la respuesta (encasillado de 4 espacios). Se acepta cualquier forma equivalente que indique la clave: fracción, decimal exacto y, en el 47, cualquiera de los valores listados.',
+         '5. **Del 46 al 55 no hay opciones:** el estudiante escribe la respuesta (encasillado de 4 espacios). Se acepta cualquier forma equivalente que indique la clave: fracción, decimal exacto y, cuando la clave lista varias respuestas, cualquiera de ellas.',
          '6. **Maquetación impresa de referencia** (copia la prueba oficial): tamaño carta, dos columnas, cada número en un recuadro negro sobre una barra gris, mucho espacio en blanco para cálculos, «CONTINÚE» al pie de cada página y «DETÉNGASE» al final.',
          '7. **Puntuación:** cada ejercicio vale 1 punto, sin penalización. Al final se da el total y el subtotal por área (la tabla de la sección 2 dice el área de cada ejercicio).', '', '---', '',
          '## 1. Cuadernillo del estudiante', '', '**Parte 3**  ', '**60 minutos**  ', f'**{len(I)} ejercicios**', '', HOJA_REF.replace('INSTRUCCIONES\n', '**INSTRUCCIONES**\n\n'), '']
-    L += [x + '\n' for x in REF_TXT[:-1]] + ['**NOTAS**', ''] + [f'{i+1}. {t}' for i, t in enumerate(NOTAS)] + ['', REF_TXT[-1], '', '---', '']
+    L += [x + '\n' for x in REF_TXT[:-1]] + ['**NOTAS**', ''] + [f'{i+1}. {t}' for i, t in enumerate(NOTAS)] + ['', REF_TXT[-1], '', f'<small>{DESCARGO_MARCA}</small>', '', '---', '']
     for it in sorted(I, key=lambda x: x['n']):
         if it['n'] == 46: L += ['---', '', SUPLIR, '', '---', '']
         L.append(item_md(it))
@@ -281,7 +311,7 @@ if '--md' in args or not PILOTO:
     if juez:
         L += ['---', '', '## 4. Ficha técnica (juez calibrado contra la prueba de práctica oficial)', '', '| Criterio | Oficial | Esta prueba | Pasa |', '|---|---|---|---|']
         for j in juez: L.append(f'| {j[0]} | {j[1]} | {j[2]} | {"sí" if j[3] else "no"} |')
-        L += ['', 'Cada ejercicio es gemelo de proceso del ejercicio oficial de la misma posición: copia su área, tema, capacidad, habilidad, cadena de operaciones, carga de cálculo y estrategias, con otro contexto y otros números. La carga de cálculo (CC) y el razonamiento (RZ) se miden por script (`Matematicas/skill/tools/medir.py`).', '']
+        L += ['', ('Cada ejercicio sale de un patrón del banco (`Matematicas/investigacion/banco-patrones.json`): área, tema, capacidad, habilidad, estrategias, longitud de la cadena y mapa de errores, armado sobre el plano oficial (área por posición y carga de cálculo de esa posición), con otra incógnita, otro sentido u otra representación que la fuente. Como máximo un tercio sale del oficial y nunca dos seguidos de la misma fuente.' if all('patron' in x for x in I) else 'Cada ejercicio es gemelo de proceso del ejercicio oficial de la misma posición: copia su área, tema, capacidad, habilidad, cadena de operaciones, carga de cálculo y estrategias, con otro contexto y otros números.') + ' La carga de cálculo (CC) y el razonamiento (RZ) se miden por script (`Matematicas/skill/tools/medir.py`).', '']
     nm = arg('--nombre', name.split('-', 1)[-1].replace('-', '_'))
     with open(os.path.join(d, f'{nm}.md'), 'w', encoding='utf-8') as fh: fh.write('\n'.join(L))
     print(f'Generado {nm}.md y alumno.txt')

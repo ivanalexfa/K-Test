@@ -45,3 +45,10 @@ El ADR 0006 puso en el simulacro la Lectura y la Redacción de Key, pero Matemá
 - Las figuras y los documentos de la Prueba de práctica (`matematicas-<N>.webp`, `matematicas-g2.webp`, `referencia-formulas.webp`, `lectura-g3.webp` y el ADR 0003) se quedan en el repo por decisión de Soham, pendiente del #48. Se borró solo `lectura-key1-g3.svg`, que generaba el importador y ya nadie usa.
 - El título del intento de simulacro pasa de «Simulacro PAA (Prueba de práctica)» a «Simulacro PAA».
 - Matemáticas ya tiene retroalimentación: el solucionario la muestra en las tres partes.
+
+## Actualización del 17/12/2026: versión final (v5)
+
+- Las tres pruebas se actualizaron a su versión final, la v5 de las skills. Lectura y Redacción conservan sus textos y sus rangos de sprints, con ítems y retroalimentación revisados.
+- Matemáticas v5 ya no hace gemelos del oficial: arma cada ejercicio desde un banco de patrones. Las áreas y los rangos de M-01 a M-04 no cambian. Ahora tiene 7 figuras (15, 17, 19, 24, 28, 36 y 41) más la hoja de referencia; las figuras anteriores se borraron y su texto alternativo se reescribió mirando cada imagen.
+- Los ids siguen siendo `key2`, porque esta versión todavía no llegó a `main`.
+- Las skills `paa-lectura`, `paa-redaccion` y `paa-matematicas` quedan iguales a las vigentes. De `paa-matematicas` no se sube `referencia/corpus_aprendo_libre.json` (preguntas de Aprendo Libre), porque el repositorio es público.

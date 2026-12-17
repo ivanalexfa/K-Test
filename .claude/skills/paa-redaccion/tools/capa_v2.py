@@ -40,7 +40,8 @@ def cargar_nuestra(d):
         antec = None
         m2 = re.search(r'antecedente \((\d+)\).*clave \((\d+)\)', (it.get('proceso') or {}).get('objeto', ''))
         if it['op'] == 'Eli' and m2: antec = int(m2[2]) - int(m2[1])
-        items.append(dict(n=it['n'], seg=it['seg'], op=it['op'], stem=it['stem'], opts=opts, key=it['key'], tramo=tramo, titulo=bool(it.get('titles')), antec=antec))
+        nums = [o['e'] if isinstance(o, dict) and o.get('e') else donde(segs, it['seg'], limpia(o)) for o in (it.get('opts') or [])]
+        items.append(dict(n=it['n'], seg=it['seg'], op=it['op'], stem=it['stem'], opts=opts, key=it['key'], tramo=tramo, titulo=bool(it.get('titles')), antec=antec, nums=[x for x in nums if x]))
     return segs, items
 
 # Distancia (en enunciados) entre la clave de elisión y su antecedente, codificada a mano desde
@@ -56,7 +57,8 @@ def cargar_oficial(p):
         opts = [limpia(o) for o in it['opts']]
         tramo = it.get('tramo') or [1, len(segs[it['seg']])]
         items.append(dict(n=it['n'], seg=it['seg'], op=it['op'], stem=it['stem'], opts=opts, key=it['key'], tramo=tramo,
-                          titulo=it['op'] == 'Int', antec=ANTEC_OFICIAL.get(it['n'])))
+                          titulo=it['op'] == 'Int', antec=ANTEC_OFICIAL.get(it['n']),
+                          nums=[int(m) for o in it['opts'] for m in re.findall(r'\((\d+)\)\s*$', o.strip())]))
     return segs, items
 
 def donde(segs, seg, frag):
@@ -85,13 +87,20 @@ def medir(segs, items):
         if it['op'] != 'Eli': continue
         if it.get('antec') is not None: dist.append(it['antec'])
     R['eli_dist'] = sorted(dist)
-    sep = []
+    # amplitud de las opciones: enunciados que abarcan (máx − mín + 1), en Gen, Eli, Adi y Part
+    R['amp'] = sorted(max(it['nums']) - min(it['nums']) + 1 for it in items if it['op'] in ('Gen', 'Part', 'Eli', 'Adi') and it['nums'])
+    # tiempo modelado (Redaccion/investigacion/redaccion-analisis-complementario.md, 4.1): segmento a 150 ppm una vez;
+    # enunciado y opciones a 150 ppm; relectura a 200 ppm (Int: tramo; Eli: 2 antes de la 1.ª opción hasta la última; resto: entre opciones); 10 s por ítem
+    wc = lambda t: len([x for x in re.sub(r'\(\d+\)', '', t).replace('...', '').split() if re.search(r'\w', x)])
+    T = {k: sum(wc(e) for e in v) / 150 * 60 for k, v in segs.items()}
     for it in items:
-        if it['op'] in ('Gen', 'Part', 'Eli', 'Adi'):
-            ps = [donde(segs, it['seg'], o) for o in it['opts']]
-            ps = [p for p in ps if p]
-            if len(ps) >= 2: sep.append(max(ps) - min(ps))
-    R['sep'] = sorted(sep)
+        S = segs[it['seg']]; a, b = it['tramo']
+        lo, hi = (min(it['nums']), max(it['nums'])) if it['nums'] else (a, b)
+        if it['op'] == 'Int': lo, hi = a, b
+        elif it['op'] == 'Eli': lo = max(a, lo - 2)
+        rr = sum(wc(S[i - 1]) for i in range(lo, hi + 1))
+        T[it['seg']] += (wc(it['stem']) + sum(wc(o) for o in it['opts'])) / 150 * 60 + rr / 200 * 60 + 10
+    R['t_seg'] = {k: round(v) for k, v in T.items()}
     # 3. independencia
     def grams(t): t = toks(t); return {tuple(t[i:i + 4]) for i in range(len(t) - 3)}
     pares = []
@@ -131,8 +140,9 @@ def tabla(O, N):
       (sum(N['eli_dist']) / max(1, len(N['eli_dist']))) >= 0.8 * (sum(g) / len(g)))
     f('2. Dispersión', 'elisión: distancia clave-antecedente (en enunciados)', dstr(O['eli_dist']), dstr(N['eli_dist']),
       (sum(N['eli_dist']) / max(1, len(N['eli_dist']))) >= 0.8 * (sum(O['eli_dist']) / max(1, len(O['eli_dist']))))
-    f('2. Dispersión', 'enunciados que separan las opciones (Gen, Eli, Adi, Part)', dstr(O['sep']), dstr(N['sep']),
-      (sum(N['sep']) / max(1, len(N['sep']))) >= 0.8 * (sum(O['sep']) / max(1, len(O['sep']))))
+    med = lambda xs: xs[len(xs) // 2]
+    f('2. Dispersión', 'amplitud de las opciones en enunciados (Gen, Eli, Adi, Part): mínimo y mediana', f"mín {O['amp'][0]}; mediana {med(O['amp'])}", f"mín {N['amp'][0]}; mediana {med(N['amp'])}",
+      N['amp'][0] >= O['amp'][0] and med(N['amp']) >= med(O['amp']))
     ind = lambda R, t: sum(1 for p in R['indep'] if p[2] == t)
     f('3. Independencia', 'clave de un ítem dentro del enunciado o la clave de otro', ind(O, 'enunciado') + ind(O, 'clave'), f"{ind(N, 'enunciado') + ind(N, 'clave')} {[p for p in N['indep'] if p[2] != 'distractor'] or ''}",
       ind(N, 'enunciado') + ind(N, 'clave') <= ind(O, 'enunciado') + ind(O, 'clave'))
@@ -140,6 +150,9 @@ def tabla(O, N):
     f('4. Orden', 'operaciones por segmento', '; '.join(f'{k}: {v}' for k, v in O['ops'].items()), '; '.join(f'{k}: {v}' for k, v in N['ops'].items()), True)
     f('5. Tiempo', 'palabras de los segmentos', O['pal_seg'], N['pal_seg'], N['pal_seg'] <= 1.1 * O['pal_seg'])
     f('5. Tiempo', 'palabras de enunciados y opciones; media por opción', f"{O['pal_items']}; {O['pal_op']}", f"{N['pal_items']}; {N['pal_op']}", N['pal_items'] <= 1.1 * O['pal_items'])
+    for k in O['t_seg']:
+        f('5. Tiempo', f'tiempo modelado del segmento {k} (s)', O['t_seg'][k], N['t_seg'].get(k), N['t_seg'].get(k, 0) <= O['t_seg'][k])
+    f('5. Tiempo', 'tiempo modelado total (s)', sum(O['t_seg'].values()), sum(N['t_seg'].values()), sum(N['t_seg'].values()) <= sum(O['t_seg'].values()))
     return '\n'.join(L)
 
 if __name__ == '__main__':

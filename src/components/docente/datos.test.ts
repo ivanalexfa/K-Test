@@ -25,7 +25,7 @@ describe('desglosarPorTema', () => {
         answers: {
           'matematicas-key2-1': 'C', // M-01 correcta
           'matematicas-key2-2': 'A', // M-01 incorrecta (clave es B)
-          'matematicas-key2-46': '24', // M-01 abierta correcta
+          'matematicas-key2-46': '5', // M-01 abierta correcta
           'lectura-key2-1': 'B', // L-01 correcta
           'redaccion-key2-1': 'B', // R-01 incorrecta (clave es A)
         },

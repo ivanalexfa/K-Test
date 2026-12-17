@@ -1,4 +1,4 @@
-# Prueba completa 1 de Lectura (formato PAA), versión 4 (16/12/2026)
+# Prueba completa 1 de Lectura (formato PAA), versión 5 (16/12/2026)
 
 KEY INSTITUTE. Uso interno. 45 ítems, 5 lecturas (6 textos). Tiempo sugerido: 50 minutos.
 
@@ -72,6 +72,8 @@ No se cambió ninguna palabra de los textos. Solo se recortó por párrafos y se
 ---
 
 ## 2. Cuadernillo del estudiante
+
+<small>Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos. PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.</small>
 
 ### 2.1 Lectura 1 (ítems 1-11): literario narrativo con nota al pie
 
@@ -171,19 +173,19 @@ Nota al pie (llamada en “traviesas”, línea 24):
 
 **4.** ¿Cuál de las siguientes opciones resume MEJOR la lectura?
 
-- A) Un caballo cegado por el sol busca una salida entre obstáculos.
-- B) Unos buitres esperan que un caballo agonizante muera en la llanura.
-- C) Un caballo maltrecho es sacado de la mina y abandonado.
-- D) Un caballo enfermo es llevado a un lugar tranquilo para descansar.
+- A) Un caballo cegado busca una salida entre obstáculos.
+- B) Unos buitres esperan que un caballo agonizante muera.
+- C) Un caballo maltrecho es abandonado fuera de la mina.
+- D) Un caballo enfermo es llevado a descansar.
 
-**5.** Según la lectura, se puede INFERIR que la luz del sol cegaba al caballo porque
+**5.** Se puede INFERIR que la luz del sol cegaba al caballo porque
 
-- A) una enfermedad le había dañado la vista hacía tiempo.
+- A) una enfermedad antigua le había dañado la vista.
 - B) sus ojos solo toleraban la penumbra de las galerías.
 - C) el calor de la llanura le irritaba los ojos.
 - D) su vista estaba muy debilitada por la vejez.
 
-**6.** De la lectura se puede INFERIR que, ya en la superficie, el caballo
+**6.** Se puede INFERIR que, ya en la superficie, el caballo
 
 - A) se guiaba por el olfato y el oído.
 - B) seguía a su guía porque lo reconocía.
@@ -192,10 +194,10 @@ Nota al pie (llamada en “traviesas”, línea 24):
 
 **7.** ¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?
 
-- A) Líneas 12-14 (“Pero aquel resplandor... cada vez más”)
-- B) Líneas 16-18 (“Pareció sorprendido... de inquietud”)
-- C) Líneas 22-24 (“Al andar... de arrastre”)
-- D) Líneas 33-36 (“Su estadía... del ronzal”)
+- A) Líneas 12-14 (“Pero aquel... más”)
+- B) Líneas 16-18 (“Pareció... inquietud”)
+- C) Líneas 22-24 (“Al andar... arrastre”)
+- D) Líneas 33-36 (“Su estadía... ronzal”)
 
 **8.** En la lectura, la expresión “como un ciego que ha perdido su lazarillo” (líneas 21-22) es un ejemplo de
 
@@ -204,26 +206,26 @@ Nota al pie (llamada en “traviesas”, línea 24):
 - C) hipérbole.
 - D) personificación.
 
-**9.** En la lectura, la expresión “aquel andrajo de carne palpitante” (líneas 43-44) se refiere a que el caballo
+**9.** La expresión “aquel andrajo de carne palpitante” (líneas 43-44) significa que el caballo
 
 - A) tenía el cuerpo cubierto de llagas y heridas.
 - B) temblaba de miedo ante los buitres.
 - C) estaba destrozado, aunque seguía con vida.
 - D) llevaba encima unos arreos viejos y rotos.
 
-**10.** Según la lectura, el conductor le dio una palmada al caballo en el anca para que
+**10.** La palmada en el anca buscaba que el caballo
 
 - A) se dirigiera a las charcas de la hondonada.
 - B) avanzara por su cuenta, sin quien lo guiara.
 - C) buscara un lugar donde descansar a la sombra.
 - D) retrocediera por el camino hacia la mina.
 
-**11.** Según la lectura, en la época del año en que el caballo llega a la hondonada, esta
+**11.** Según la lectura, cuando el caballo llega a la hondonada, esta
 
 - A) estaba cubierta por una capa de agua.
-- B) tenía arbustos y yerba en abundancia.
-- C) retenía un poco de humedad en el fondo.
-- D) atraía a los animales sedientos de la región.
+- B) tenía arbustos y yerba abundantes.
+- C) retenía algo de humedad en el fondo.
+- D) atraía a los animales sedientos.
 
 ---
 
@@ -302,12 +304,12 @@ Nota al pie (llamada en “magma”, línea 7):
 
 **16.** Según la lectura, ¿qué peligros enfrentan quienes viven lejos de una erupción?
 
-- A) La expulsión de rocas y la caída de polvo
-- B) Los derrumbes de terreno y la caída de ceniza
-- C) Las oleadas de gases calientes y los tsunamis
-- D) Los deslizamientos de tierra y los gases tóxicos
+- A) Expulsión de rocas y caída de polvo
+- B) Derrumbes de terreno y caída de ceniza
+- C) Oleadas de gases calientes y tsunamis
+- D) Deslizamientos de tierra y gases tóxicos
 
-**17.** De la lectura se puede INFERIR que detectar desde el espacio el cambio en los árboles
+**17.** Se puede INFERIR que detectar desde el espacio el cambio en los árboles
 
 - A) daría a la gente tiempo para resguardarse.
 - B) permitiría fijar la fecha de una erupción.
@@ -317,9 +319,9 @@ Nota al pie (llamada en “magma”, línea 7):
 **18.** ¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?
 
 - A) Líneas 1-4 (“Los científicos... erupción”)
-- B) Líneas 7-10 (“A medida... verdes y frondosos”)
-- C) Líneas 18-21 (“Los pobladores... calientes y tóxicos”)
-- D) Líneas 24-27 (“No hay forma... seguridad pública”)
+- B) Líneas 7-10 (“A medida... frondosos”)
+- C) Líneas 18-19 (“Los pobladores... peligros”)
+- D) Líneas 24-27 (“No hay forma... pública”)
 
 ---
 
@@ -409,7 +411,7 @@ Nota al pie (llamada en “eucariotas”, línea 14):
 
 *Fuente: Equipo de redacción de Ciencia de la NASA, “Investigación financiada por la NASA descubre vida compleja que desafía un calor récord”, NASA Ciencia. Fragmento (párrafos 1-3), sin modificaciones, verificable en: https://ciencia.nasa.gov/ciencias-terrestres/investigacion-financiada-por-la-nasa-descubre-vida-compleja-que-desafia-un-calor-record/*
 
-**19.** Según la lectura, el calor extremo amenaza a las células de los organismos complejos porque
+**19.** Según la lectura, el calor extremo amenaza a las células complejas porque
 
 - A) puede deteriorar piezas vitales de su interior.
 - B) detiene su reproducción por división celular.
@@ -421,7 +423,7 @@ Nota al pie (llamada en “eucariotas”, línea 14):
 - A) provisional.
 - B) reciente.
 - C) anterior.
-- D) oficial.
+- D) teórico.
 
 **21.** En la lectura, la palabra “estableciendo” (línea 13) se puede sustituir por
 
@@ -432,10 +434,10 @@ Nota al pie (llamada en “eucariotas”, línea 14):
 
 **22.** ¿Cuál es el propósito principal de la lectura?
 
-- A) Explicar por qué el calor daña las células complejas.
-- B) Presentar un ser vivo complejo que soporta temperaturas inusuales.
+- A) Explicar cómo el calor daña las células complejas.
+- B) Presentar un organismo complejo que soporta temperaturas inusuales.
 - C) Contrastar la ameba de fuego con otros organismos resistentes.
-- D) Mostrar para qué sirve estudiar a los organismos extremófilos.
+- D) Mostrar para qué sirve estudiar a los extremófilos.
 
 **23.** Según la gráfica, ¿a partir de qué temperatura se considera termófilo a un organismo?
 
@@ -444,7 +446,7 @@ Nota al pie (llamada en “eucariotas”, línea 14):
 - C) 63 °C
 - D) 64 °C
 
-**24.** Según la lectura y la gráfica, ¿hasta cuántos grados por encima del límite previo para los eucariotas puede vivir la ameba de fuego?
+**24.** Según la lectura y la gráfica, ¿hasta cuántos grados por encima del límite de los demás eucariotas puede vivir la ameba de fuego?
 
 - A) 1 °C
 - B) 3 °C
@@ -528,17 +530,17 @@ Nota al pie (llamada en “eucariotas”, línea 14):
 
 **31.** ¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?
 
-- A) Versos 4-5 (“porque veo... propio destino”)
-- B) Versos 6-8 (“que si extraje... siempre rosas”)
-- C) Versos 9-10 (“Cierto... mayo fuese eterno”)
-- D) Versos 14-15 (“Amé... estamos en paz”)
+- A) Versos 4-5 (“porque veo... destino”)
+- B) Versos 6-8 (“que si extraje... rosas”)
+- C) Versos 9-10 (“Cierto... eterno”)
+- D) Versos 14-15 (“Amé... paz”)
 
-**32.** ¿De qué está compuesto el texto?
+**32.** ¿Cuántas estrofas tiene el texto y cuántos versos tiene la primera?
 
-- A) Cuatro estrofas; la primera, de ocho versos
-- B) Tres estrofas; la primera, de ocho versos
-- C) Cuatro estrofas; la primera, de cuatro versos
-- D) Cinco estrofas; la primera, de ocho versos
+- A) Cuatro y ocho
+- B) Tres y ocho
+- C) Cuatro y cuatro
+- D) Cinco y ocho
 
 ---
 
@@ -646,7 +648,7 @@ Nota al pie (llamada en “eucariotas”, línea 14):
 - C) incluirlas.
 - D) reprimirlas.
 
-**35.** De la lectura A se INFIERE que la enseñanza que necesita el campo debe
+**35.** De la lectura A se INFIERE que la enseñanza en el campo debe
 
 - A) estar a cargo de conversadores que respondan las dudas de los campesinos.
 - B) apoyarse en el conocimiento directo de las cosas y no en los libros.
@@ -655,45 +657,45 @@ Nota al pie (llamada en “eucariotas”, línea 14):
 
 **36.** ¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?
 
-- A) Líneas 1-4 (“Cursos dilatados... el ímpetu”)
-- B) Líneas 14-17 (“No enviaríamos... les presentasen”)
-- C) Líneas 18-21 (“y observando... de la demostración”)
-- D) Líneas 27-29 (“Y en campos... de la naturaleza”)
+- A) Líneas 1-4 (“Cursos... ímpetu”)
+- B) Líneas 14-17 (“No enviaríamos... presentasen”)
+- C) Líneas 18-21 (“y observando... demostración”)
+- D) Líneas 27-29 (“Y en campos... naturaleza”)
 
 **37.** ¿Cuál de las siguientes opciones resume MEJOR la lectura A?
 
 - A) La enseñanza literaria es menos valiosa que la científica.
-- B) Las escuelas normales deben preparar maestros prácticos para los campos.
-- C) Maestros itinerantes podrían llevar a los campesinos una instrucción práctica.
-- D) Los campesinos cometen errores de cultivo por falta de instrucción.
+- B) Las escuelas normales deben formar maestros para el campo.
+- C) Maestros itinerantes llevarían a los campesinos una instrucción práctica.
+- D) Los campesinos yerran al cultivar por falta de instrucción.
 
 **38.** ¿Cuál de las siguientes opciones NO aparece en la lectura B?
 
 - A) Un elogio de la educación como vía hacia la contemplación
 - B) El riesgo de reducir la cultura a un interés único
-- C) Una libertad interior posible aun bajo el peso del trabajo
+- C) El dominio de la utilidad material en la sociedad actual
 - D) La lejanía de los ideales para muchas personas cultas
 
-**39.** Según la lectura B, la meditación desinteresada permanece ignorada para muchas personas debido a
+**39.** Según la lectura B, muchas personas ignoran la meditación desinteresada debido a
 
-- A) la falta de tiempo libre que deja el trabajo.
-- B) la escasa instrucción que han tenido.
+- A) el poco tiempo que deja el trabajo.
+- B) la escasa instrucción que tienen.
 - C) la formación recibida o los hábitos adquiridos.
-- D) las pasiones que dominan su voluntad.
+- D) las pasiones que los dominan.
 
-**40.** Según la lectura B, se puede INFERIR que el autor considera que el trabajo
+**40.** Se puede INFERIR que, para el autor de la lectura B, el trabajo
 
-- A) ha de abandonarse en favor de la contemplación.
-- B) es la mayor amenaza para la libertad interior.
-- C) debe ocupar en parte el espíritu, sin absorberlo.
+- A) ha de abandonarse por la contemplación.
+- B) impide la libertad interior.
+- C) debe ocupar el espíritu sin absorberlo.
 - D) tiene valor cuando produce bienes materiales.
 
 **41.** ¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?
 
 - A) Líneas 39-41 (“Cuando el... presente”)
-- B) Líneas 49-53 (“Todo género... las cosas”)
+- B) Líneas 49-53 (“Todo género... cosas”)
 - C) Líneas 58-60 (“Y bien:... morales”)
-- D) Líneas 63-64 (“No entreguéis... de vosotros”)
+- D) Líneas 63-64 (“No entreguéis... vosotros”)
 
 **42.** En la lectura B, la palabra “tregua” (línea 50) se puede sustituir por
 
@@ -711,17 +713,17 @@ Nota al pie (llamada en “eucariotas”, línea 14):
 
 **44.** ¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?
 
-- A) Líneas 7-10 (“porque como... su interés”)
+- A) Líneas 7-10 (“porque como... interés”)
 - B) Líneas 35-37 (“Se pierde... vacíos”)
-- C) Líneas 49-53 (“Todo género... las cosas”)
-- D) Líneas 60-62 (“Yo os ruego... e interesado”)
+- C) Líneas 49-53 (“Todo género... cosas”)
+- D) Líneas 60-62 (“Yo os ruego... interesado”)
 
-**45.** En las lecturas A y B, se recoge la opinión de
+**45.** Los autores de las lecturas A y B
 
-- A) dos autores que valoran la enseñanza de lo útil.
-- B) dos autores que objetan una manera de formar personas.
-- C) dos autores que advierten contra la utilidad material.
-- D) dos autores que desconfían de la enseñanza científica.
+- A) valoran la enseñanza de lo útil.
+- B) objetan una manera de formar personas.
+- C) advierten contra la utilidad material.
+- D) desconfían de la enseñanza científica.
 
 ---
 
@@ -891,7 +893,7 @@ Cadena de la clave (1-45): `BCACBDCBCBCBACBBADACBBACBCACBCDABCBDCACCDCDAB`
 
 *Componente: Análisis, interpretación e inferencias (evidencia).*
 
-> En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que detectar los cambios daría a la gente tiempo para resguardarse, y lo prueba un solo pasaje: “No hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras señales de actividad volcánica sean cruciales para la seguridad pública”. La opción (A) es el distractor más fuerte, porque sostiene la idea de fijar una fecha con “indicar el momento”, pero no dice para qué sirve detectarlo. La (B) sostiene la idea de medir el magma, pero solo explica la causa del cambio. La (C) sostiene la idea de proteger a los cercanos, pero solo enumera peligros. La mejor opción es la (D).
+> En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que detectar los cambios daría a la gente tiempo para resguardarse, y lo prueba un solo pasaje: “No hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras señales de actividad volcánica sean cruciales para la seguridad pública”. La opción (A) es el distractor más fuerte, porque sostiene la idea de fijar una fecha con “indicar el momento”, pero no dice para qué sirve detectarlo. La (B) sostiene la idea de medir el magma, pero solo explica la causa del cambio. La (C) sostiene la idea de proteger a los cercanos, pero solo dice que ellos enfrentan peligros. La mejor opción es la (D).
 
 ### Ítem 19 (clave A)
 
@@ -903,7 +905,7 @@ Cadena de la clave (1-45): `BCACBDCBCBCBACBBADACBBACBCACBCDABCBDCACCDCDAB`
 
 *Componente: Vocabulario en contexto.*
 
-> Este ejercicio es de vocabulario en contexto, específicamente de sinonimia en contexto. El texto habla del “límite previo para los eucariotas, establecido en 60 grados”: el que regía antes del hallazgo de 63 grados, o sea, el anterior. La opción (A), provisional, es el distractor más fuerte, porque ese límite fue superado y parece temporal, pero “previo” dice cuándo regía, no cuánto duraba. La (B), reciente, se contagia de la novedad del descubrimiento, pero lo reciente es el límite de 63 grados. La (D), oficial, se apoya en “establecido”, pero indica quién reconoce el límite, no cuándo regía. Por eso, la respuesta correcta es la (C), anterior.
+> Este ejercicio es de vocabulario en contexto, específicamente de sinonimia en contexto. El texto habla del “límite previo para los eucariotas, establecido en 60 grados”: el que regía antes del hallazgo de 63 grados, o sea, el anterior. La opción (A), provisional, es el distractor más fuerte, porque ese límite fue superado y parece temporal, pero “previo” dice cuándo regía, no cuánto duraba. La (B), reciente, se contagia de la novedad del descubrimiento, pero lo reciente es el límite de 63 grados. La (D), teórico, se apoya en “establecido”, pero “previo” indica cuándo regía. Por eso, la respuesta correcta es la (C), anterior.
 
 ### Ítem 21 (clave B)
 
@@ -927,7 +929,7 @@ Cadena de la clave (1-45): `BCACBDCBCBCBACBBADACBBACBCACBCDABCBDCACCDCDAB`
 
 *Componente: Análisis de información cuantitativa o de gráficos.*
 
-> Este ejercicio es de análisis de información cuantitativa o de gráficos, específicamente de operación con los datos. El límite previo para los eucariotas estaba “establecido en 60 grados Celsius”. La ameba deja de reproducirse por encima de 63 grados, “pero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados”: vive hasta 64. La diferencia es 64 − 60 = 4. La opción (B), 3 °C, es el distractor más fuerte, porque el récord que destaca el texto es el de reproducción, a 63 grados, pero vivir incluye seguir activa. La (D), 19 °C, resta el umbral para considerar termófilo a un organismo, 45 °C. La (A), 1 °C, es la distancia entre las dos barras de la ameba. Por lo tanto, la respuesta correcta es la (C).
+> Este ejercicio es de análisis de información cuantitativa o de gráficos, específicamente de operación con los datos. El límite conocido para los demás eucariotas estaba “establecido en 60 grados Celsius”. La ameba deja de reproducirse por encima de 63 grados, “pero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados”: vive hasta 64. La diferencia es 64 − 60 = 4. La opción (B), 3 °C, es el distractor más fuerte, porque el récord que destaca el texto es el de reproducción, a 63 grados, pero vivir incluye seguir activa. La (D), 19 °C, resta el umbral para considerar termófilo a un organismo, 45 °C. La (A), 1 °C, es la distancia entre las dos barras de la ameba. Por lo tanto, la respuesta correcta es la (C).
 
 ### Ítem 25 (clave B)
 
@@ -1005,13 +1007,13 @@ Cadena de la clave (1-45): `BCACBDCBCBCBACBBADACBBACBCACBCDABCBDCACCDCDAB`
 
 *Componente: Ideas explícitas e implícitas.*
 
-> Este ejercicio es de ideas explícitas e implícitas, específicamente de resumen. El autor propone enviar a los campos, en lugar de “pedagogos”, a “gente instruida” que enseñe “cosas prácticas y provechosas”: una enseñanza itinerante y útil para el campesino. La opción (B) es el distractor más fuerte, porque las escuelas normales sí aparecen, pero solo como el sitio donde se formarían los maestros que luego se regarían “por valles, montes y rincones”: es un detalle de organización. La (A) toma la crítica a “la enseñanza elemental literaria”, parte del argumento y no su propuesta. La (D) parte de los “errores de cultivo”, que son una ocasión de enseñar, no el tema de la lectura. Entonces, la respuesta correcta es la (C).
+> Este ejercicio es de ideas explícitas e implícitas, específicamente de resumen. El autor propone enviar a los campos, en lugar de “pedagogos”, a “gente instruida” que enseñe “cosas prácticas y provechosas”: una enseñanza itinerante y útil para el campesino. La opción (B) es el distractor más fuerte, porque las escuelas normales sí aparecen, pero solo como el sitio donde se formarían los maestros que luego se regarían “por valles, montes y rincones”: es un detalle de organización. La (A) toma la crítica a “la enseñanza elemental literaria”, parte del argumento y no su propuesta. La (D) parte de los “errores de cultivo” que comete el campesino, que son una ocasión de enseñar, no el tema de la lectura. Entonces, la respuesta correcta es la (C).
 
 ### Ítem 38 (clave A)
 
 *Componente: Ideas explícitas e implícitas.*
 
-> Este ejercicio es de ideas explícitas e implícitas, específicamente de detalles de la lectura B. La lectura presenta a la educación como causa del problema: “la influencia de la educación o la costumbre reduce al automatismo de una actividad, en definitiva, material”. Nada la propone como camino hacia la contemplación. La opción (C) es el distractor más fuerte, porque el trabajo se nombra poco, pero sí aparece: “Aun dentro de la esclavitud material hay la posibilidad de salvar la libertad interior”. La (B) aparece en “la tiranía de un objetivo único e interesado”, y la (D), en “una remota y quizá no sospechada región, para una inmensa parte de los otros”. Como las tres figuran en el texto, la respuesta correcta es la (A).
+> Este ejercicio es de ideas explícitas e implícitas, específicamente de detalles de la lectura B. La lectura presenta a la educación como causa del problema: “la influencia de la educación o la costumbre reduce al automatismo de una actividad, en definitiva, material”. Nada la propone como camino hacia la contemplación. La opción (B) es el distractor más fuerte, porque el texto no dice “reducir la cultura”, pero lo expresa con otras palabras: “la cultura unilateral” y “la tiranía de un objetivo único e interesado”. La (C) aparece en “el sentido de la utilidad material y el bienestar domina en el carácter de las sociedades humanas”, y la (D), en “una remota y quizá no sospechada región, para una inmensa parte de los otros”. Como las tres figuran en el texto, la respuesta correcta es la (A).
 
 ### Ítem 39 (clave C)
 
@@ -1023,7 +1025,7 @@ Cadena de la clave (1-45): `BCACBDCBCBCBACBBADACBBACBCACBCDABCBDCACCDCDAB`
 
 *Componente: Análisis, interpretación e inferencias.*
 
-> Este ejercicio es de análisis, interpretación e inferencias, específicamente de inferencia. El autor pide: “No entreguéis nunca a la utilidad o a la pasión sino una parte de vosotros”, y advierte que no debe justificarse “por la absorción del trabajo” la esclavitud del espíritu; de ahí se infiere que acepta el trabajo, pero no que absorba el espíritu. La opción (A) es el distractor más fuerte, porque el autor valora la contemplación, aunque su “tregua” es pasajera y no pide dejar el trabajo. La (B) va más allá: el texto liga el trabajo con la esclavitud material, pero afirma que dentro de ella “hay la posibilidad de salvar la libertad interior”. La (D) es la actitud que el autor critica: “la tiranía de un objetivo único e interesado”. Por lo tanto, la respuesta correcta es la (C).
+> Este ejercicio es de análisis, interpretación e inferencias, específicamente de inferencia. El autor pide: “No entreguéis nunca a la utilidad o a la pasión sino una parte de vosotros”, y advierte que no debe justificarse “por la absorción del trabajo” la esclavitud del espíritu; de ahí se infiere que acepta el trabajo, pero no que absorba el espíritu. La opción (A) es el distractor más fuerte, porque el autor valora la contemplación, aunque su “tregua” es pasajera y no pide dejar el trabajo. La (B) va más allá, porque dice que la impide: el texto liga el trabajo con la esclavitud material, pero afirma que dentro de ella “hay la posibilidad de salvar la libertad interior”. La (D) es la actitud que el autor critica: “la tiranía de un objetivo único e interesado”. Por lo tanto, la respuesta correcta es la (C).
 
 ### Ítem 41 (clave D)
 
@@ -1111,10 +1113,10 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "componente": "Ideas explícitas e implícitas",
   "enunciado": "¿Cuál de las siguientes opciones resume MEJOR la lectura?",
   "opciones": {
-   "A": "Un caballo cegado por el sol busca una salida entre obstáculos.",
-   "B": "Unos buitres esperan que un caballo agonizante muera en la llanura.",
-   "C": "Un caballo maltrecho es sacado de la mina y abandonado.",
-   "D": "Un caballo enfermo es llevado a un lugar tranquilo para descansar."
+   "A": "Un caballo cegado busca una salida entre obstáculos.",
+   "B": "Unos buitres esperan que un caballo agonizante muera.",
+   "C": "Un caballo maltrecho es abandonado fuera de la mina.",
+   "D": "Un caballo enfermo es llevado a descansar."
   },
   "clave": "C",
   "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente de resumen. El fragmento muestra al caballo ciego y desorientado en la plataforma, luego a un caballerizo que lo lleva por la carretera hasta una hondonada, y por último cómo “impartió una fuerte palmada en el anca” y “se marchó por donde había venido”, dejando solo a un animal cojo y enfermo. La opción (A) es el distractor más fuerte, porque resume bien el comienzo (“iba y venía entre las pilas de madera”), pero es una parte, no el todo: omite el traslado y el abandono. La (B) toma un detalle secundario, el de los buitres que “acechaban ya aquella presa”, y lo eleva a tema. La (D) es lo que se esperaría de un animal viejo, pero el texto lo llama “prisionero” y no menciona cuidado ni descanso. Por eso, la respuesta correcta es la (C)."
@@ -1123,9 +1125,9 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 5,
   "lectura": "L1",
   "componente": "Análisis, interpretación e inferencias",
-  "enunciado": "Según la lectura, se puede INFERIR que la luz del sol cegaba al caballo porque",
+  "enunciado": "Se puede INFERIR que la luz del sol cegaba al caballo porque",
   "opciones": {
-   "A": "una enfermedad le había dañado la vista hacía tiempo.",
+   "A": "una enfermedad antigua le había dañado la vista.",
    "B": "sus ojos solo toleraban la penumbra de las galerías.",
    "C": "el calor de la llanura le irritaba los ojos.",
    "D": "su vista estaba muy debilitada por la vejez."
@@ -1137,7 +1139,7 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 6,
   "lectura": "L1",
   "componente": "Análisis, interpretación e inferencias",
-  "enunciado": "De la lectura se puede INFERIR que, ya en la superficie, el caballo",
+  "enunciado": "Se puede INFERIR que, ya en la superficie, el caballo",
   "opciones": {
    "A": "se guiaba por el olfato y el oído.",
    "B": "seguía a su guía porque lo reconocía.",
@@ -1153,10 +1155,10 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "componente": "Análisis, interpretación e inferencias (evidencia)",
   "enunciado": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
   "opciones": {
-   "A": "Líneas 12-14 (“Pero aquel resplandor... cada vez más”)",
-   "B": "Líneas 16-18 (“Pareció sorprendido... de inquietud”)",
-   "C": "Líneas 22-24 (“Al andar... de arrastre”)",
-   "D": "Líneas 33-36 (“Su estadía... del ronzal”)"
+   "A": "Líneas 12-14 (“Pero aquel... más”)",
+   "B": "Líneas 16-18 (“Pareció... inquietud”)",
+   "C": "Líneas 22-24 (“Al andar... arrastre”)",
+   "D": "Líneas 33-36 (“Su estadía... ronzal”)"
   },
   "clave": "C",
   "retroalimentacion": "En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que el caballo conserva en la superficie el modo de andar de la mina, y lo prueba un solo pasaje: “levantaba los cascos doblando los jarretes como si caminase aún entre las traviesas de la vía de un túnel de arrastre”. La opción (B) es el distractor más fuerte, porque “enderezando las orejas olfateó el muro” sostiene la idea de guiarse por el olfato y el oído, pero muestra su reacción ante un obstáculo, no un hábito de la mina. La (D) contiene “lo ató por el cuello y, tirando del ronzal”, que sostiene la idea de dejarse llevar, pero describe al caballerizo, no el andar del caballo. La (A) describe la luz que lo ciega. Por lo tanto, la respuesta correcta es la (C)."
@@ -1179,7 +1181,7 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 9,
   "lectura": "L1",
   "componente": "Análisis, interpretación e inferencias",
-  "enunciado": "En la lectura, la expresión “aquel andrajo de carne palpitante” (líneas 43-44) se refiere a que el caballo",
+  "enunciado": "La expresión “aquel andrajo de carne palpitante” (líneas 43-44) significa que el caballo",
   "opciones": {
    "A": "tenía el cuerpo cubierto de llagas y heridas.",
    "B": "temblaba de miedo ante los buitres.",
@@ -1193,7 +1195,7 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 10,
   "lectura": "L1",
   "componente": "Ideas explícitas e implícitas",
-  "enunciado": "Según la lectura, el conductor le dio una palmada al caballo en el anca para que",
+  "enunciado": "La palmada en el anca buscaba que el caballo",
   "opciones": {
    "A": "se dirigiera a las charcas de la hondonada.",
    "B": "avanzara por su cuenta, sin quien lo guiara.",
@@ -1207,12 +1209,12 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 11,
   "lectura": "L1",
   "componente": "Ideas explícitas e implícitas",
-  "enunciado": "Según la lectura, en la época del año en que el caballo llega a la hondonada, esta",
+  "enunciado": "Según la lectura, cuando el caballo llega a la hondonada, esta",
   "opciones": {
    "A": "estaba cubierta por una capa de agua.",
-   "B": "tenía arbustos y yerba en abundancia.",
-   "C": "retenía un poco de humedad en el fondo.",
-   "D": "atraía a los animales sedientos de la región."
+   "B": "tenía arbustos y yerba abundantes.",
+   "C": "retenía algo de humedad en el fondo.",
+   "D": "atraía a los animales sedientos."
   },
   "clave": "C",
   "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente de datos y detalles. Primero hay que ubicar la época: el caballo cruza “la abrasada llanura” bajo “los rayos del sol”, es decir, en pleno estío. Para esa época el texto dice que “En las partes bajas conservábase algún resto de humedad”. La opción (A) es el distractor más fuerte, porque el texto sí afirma que la hondonada “era cubierta por una capa de agua”, pero solo “en la época de las lluvias”, y el estío la evapora. La (B) exagera: hay “uno que otro manojo de yerba reseca”. La (D) es lo que cabría esperar, pero las charcas son “inaccesibles para cualquier animal”. Así, la respuesta correcta es la (C)."
@@ -1279,10 +1281,10 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "componente": "Ideas explícitas e implícitas",
   "enunciado": "Según la lectura, ¿qué peligros enfrentan quienes viven lejos de una erupción?",
   "opciones": {
-   "A": "La expulsión de rocas y la caída de polvo",
-   "B": "Los derrumbes de terreno y la caída de ceniza",
-   "C": "Las oleadas de gases calientes y los tsunamis",
-   "D": "Los deslizamientos de tierra y los gases tóxicos"
+   "A": "Expulsión de rocas y caída de polvo",
+   "B": "Derrumbes de terreno y caída de ceniza",
+   "C": "Oleadas de gases calientes y tsunamis",
+   "D": "Deslizamientos de tierra y gases tóxicos"
   },
   "clave": "B",
   "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente de datos y detalles. El texto separa dos grupos: a quienes viven “a pocos kilómetros de una erupción” los amenazan la expulsión de rocas y polvo y las oleadas de gases, y a quienes están “A mayor distancia”, los “deslizamientos de tierra, lluvia de cenizas y tsunamis”. La opción (D) es el distractor más fuerte, porque su primer elemento sí corresponde a la distancia, pero los gases tóxicos son del grupo cercano. La (C) es igual, porque acierta con los tsunamis, pero las oleadas de gases también son de la cercanía. La (A) invierte los grupos: son peligros de quienes viven cerca. La respuesta correcta es la (B), la única cuyos dos elementos corresponden a la mayor distancia."
@@ -1291,7 +1293,7 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 17,
   "lectura": "L2",
   "componente": "Análisis, interpretación e inferencias",
-  "enunciado": "De la lectura se puede INFERIR que detectar desde el espacio el cambio en los árboles",
+  "enunciado": "Se puede INFERIR que detectar desde el espacio el cambio en los árboles",
   "opciones": {
    "A": "daría a la gente tiempo para resguardarse.",
    "B": "permitiría fijar la fecha de una erupción.",
@@ -1308,18 +1310,18 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "enunciado": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
   "opciones": {
    "A": "Líneas 1-4 (“Los científicos... erupción”)",
-   "B": "Líneas 7-10 (“A medida... verdes y frondosos”)",
-   "C": "Líneas 18-21 (“Los pobladores... calientes y tóxicos”)",
-   "D": "Líneas 24-27 (“No hay forma... seguridad pública”)"
+   "B": "Líneas 7-10 (“A medida... frondosos”)",
+   "C": "Líneas 18-19 (“Los pobladores... peligros”)",
+   "D": "Líneas 24-27 (“No hay forma... pública”)"
   },
   "clave": "D",
-  "retroalimentacion": "En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que detectar los cambios daría a la gente tiempo para resguardarse, y lo prueba un solo pasaje: “No hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras señales de actividad volcánica sean cruciales para la seguridad pública”. La opción (A) es el distractor más fuerte, porque sostiene la idea de fijar una fecha con “indicar el momento”, pero no dice para qué sirve detectarlo. La (B) sostiene la idea de medir el magma, pero solo explica la causa del cambio. La (C) sostiene la idea de proteger a los cercanos, pero solo enumera peligros. La mejor opción es la (D)."
+  "retroalimentacion": "En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que detectar los cambios daría a la gente tiempo para resguardarse, y lo prueba un solo pasaje: “No hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras señales de actividad volcánica sean cruciales para la seguridad pública”. La opción (A) es el distractor más fuerte, porque sostiene la idea de fijar una fecha con “indicar el momento”, pero no dice para qué sirve detectarlo. La (B) sostiene la idea de medir el magma, pero solo explica la causa del cambio. La (C) sostiene la idea de proteger a los cercanos, pero solo dice que ellos enfrentan peligros. La mejor opción es la (D)."
  },
  {
   "n": 19,
   "lectura": "L3",
   "componente": "Ideas explícitas e implícitas",
-  "enunciado": "Según la lectura, el calor extremo amenaza a las células de los organismos complejos porque",
+  "enunciado": "Según la lectura, el calor extremo amenaza a las células complejas porque",
   "opciones": {
    "A": "puede deteriorar piezas vitales de su interior.",
    "B": "detiene su reproducción por división celular.",
@@ -1338,10 +1340,10 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
    "A": "provisional.",
    "B": "reciente.",
    "C": "anterior.",
-   "D": "oficial."
+   "D": "teórico."
   },
   "clave": "C",
-  "retroalimentacion": "Este ejercicio es de vocabulario en contexto, específicamente de sinonimia en contexto. El texto habla del “límite previo para los eucariotas, establecido en 60 grados”: el que regía antes del hallazgo de 63 grados, o sea, el anterior. La opción (A), provisional, es el distractor más fuerte, porque ese límite fue superado y parece temporal, pero “previo” dice cuándo regía, no cuánto duraba. La (B), reciente, se contagia de la novedad del descubrimiento, pero lo reciente es el límite de 63 grados. La (D), oficial, se apoya en “establecido”, pero indica quién reconoce el límite, no cuándo regía. Por eso, la respuesta correcta es la (C), anterior."
+  "retroalimentacion": "Este ejercicio es de vocabulario en contexto, específicamente de sinonimia en contexto. El texto habla del “límite previo para los eucariotas, establecido en 60 grados”: el que regía antes del hallazgo de 63 grados, o sea, el anterior. La opción (A), provisional, es el distractor más fuerte, porque ese límite fue superado y parece temporal, pero “previo” dice cuándo regía, no cuánto duraba. La (B), reciente, se contagia de la novedad del descubrimiento, pero lo reciente es el límite de 63 grados. La (D), teórico, se apoya en “establecido”, pero “previo” indica cuándo regía. Por eso, la respuesta correcta es la (C), anterior."
  },
  {
   "n": 21,
@@ -1363,10 +1365,10 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "componente": "Ideas explícitas e implícitas",
   "enunciado": "¿Cuál es el propósito principal de la lectura?",
   "opciones": {
-   "A": "Explicar por qué el calor daña las células complejas.",
-   "B": "Presentar un ser vivo complejo que soporta temperaturas inusuales.",
+   "A": "Explicar cómo el calor daña las células complejas.",
+   "B": "Presentar un organismo complejo que soporta temperaturas inusuales.",
    "C": "Contrastar la ameba de fuego con otros organismos resistentes.",
-   "D": "Mostrar para qué sirve estudiar a los organismos extremófilos."
+   "D": "Mostrar para qué sirve estudiar a los extremófilos."
   },
   "clave": "B",
   "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente del propósito del texto. La lectura presenta el hallazgo de una ameba que se reproduce a 63 grados, una temperatura que antes se consideraba imposible para la vida compleja, y luego explica por qué interesa estudiar organismos así. La opción (A) es el distractor más fuerte, porque el primer párrafo explica que el calor puede causar “la destrucción de componentes celulares esenciales”, pero es el planteamiento del problema, no lo que hace el texto de principio a fin. La (D) toma el último párrafo, que explica para qué se estudian los extremófilos, pero eso es el cierre y no el centro de la lectura. La (C) reduce el texto a un contraste: los hongos y las algas rojas aparecen solo como el límite anterior. Así, la respuesta correcta es la (B)."
@@ -1389,7 +1391,7 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 24,
   "lectura": "L3",
   "componente": "Análisis de información cuantitativa o de gráficos",
-  "enunciado": "Según la lectura y la gráfica, ¿hasta cuántos grados por encima del límite previo para los eucariotas puede vivir la ameba de fuego?",
+  "enunciado": "Según la lectura y la gráfica, ¿hasta cuántos grados por encima del límite de los demás eucariotas puede vivir la ameba de fuego?",
   "opciones": {
    "A": "1 °C",
    "B": "3 °C",
@@ -1397,7 +1399,7 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
    "D": "19 °C"
   },
   "clave": "C",
-  "retroalimentacion": "Este ejercicio es de análisis de información cuantitativa o de gráficos, específicamente de operación con los datos. El límite previo para los eucariotas estaba “establecido en 60 grados Celsius”. La ameba deja de reproducirse por encima de 63 grados, “pero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados”: vive hasta 64. La diferencia es 64 − 60 = 4. La opción (B), 3 °C, es el distractor más fuerte, porque el récord que destaca el texto es el de reproducción, a 63 grados, pero vivir incluye seguir activa. La (D), 19 °C, resta el umbral para considerar termófilo a un organismo, 45 °C. La (A), 1 °C, es la distancia entre las dos barras de la ameba. Por lo tanto, la respuesta correcta es la (C)."
+  "retroalimentacion": "Este ejercicio es de análisis de información cuantitativa o de gráficos, específicamente de operación con los datos. El límite conocido para los demás eucariotas estaba “establecido en 60 grados Celsius”. La ameba deja de reproducirse por encima de 63 grados, “pero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados”: vive hasta 64. La diferencia es 64 − 60 = 4. La opción (B), 3 °C, es el distractor más fuerte, porque el récord que destaca el texto es el de reproducción, a 63 grados, pero vivir incluye seguir activa. La (D), 19 °C, resta el umbral para considerar termófilo a un organismo, 45 °C. La (A), 1 °C, es la distancia entre las dos barras de la ameba. Por lo tanto, la respuesta correcta es la (C)."
  },
  {
   "n": 25,
@@ -1489,10 +1491,10 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "componente": "Análisis, interpretación e inferencias (evidencia)",
   "enunciado": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
   "opciones": {
-   "A": "Versos 4-5 (“porque veo... propio destino”)",
-   "B": "Versos 6-8 (“que si extraje... siempre rosas”)",
-   "C": "Versos 9-10 (“Cierto... mayo fuese eterno”)",
-   "D": "Versos 14-15 (“Amé... estamos en paz”)"
+   "A": "Versos 4-5 (“porque veo... destino”)",
+   "B": "Versos 6-8 (“que si extraje... rosas”)",
+   "C": "Versos 9-10 (“Cierto... eterno”)",
+   "D": "Versos 14-15 (“Amé... paz”)"
   },
   "clave": "D",
   "retroalimentacion": "En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que el tema es la aceptación serena de lo vivido, y lo prueba el cierre: “¡Vida, nada me debes! ¡Vida, estamos en paz!”, donde el hablante termina su balance sin deudas. La opción (A) es el distractor más fuerte, porque “yo fui el arquitecto de mi propio destino” sostiene la opción (B) del ejercicio anterior, el orgullo por los logros, pero solo muestra que se hace cargo de su vida. La (B), “cuando planté rosales coseché siempre rosas”, refuerza esa misma opción. La (C), “a mis lozanías va a seguir el invierno”, sostiene la opción (A) del ejercicio anterior, pero solo anuncia la vejez. La mejor opción es la (D)."
@@ -1501,12 +1503,12 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 32,
   "lectura": "L4",
   "componente": "Análisis literario",
-  "enunciado": "¿De qué está compuesto el texto?",
+  "enunciado": "¿Cuántas estrofas tiene el texto y cuántos versos tiene la primera?",
   "opciones": {
-   "A": "Cuatro estrofas; la primera, de ocho versos",
-   "B": "Tres estrofas; la primera, de ocho versos",
-   "C": "Cuatro estrofas; la primera, de cuatro versos",
-   "D": "Cinco estrofas; la primera, de ocho versos"
+   "A": "Cuatro y ocho",
+   "B": "Tres y ocho",
+   "C": "Cuatro y cuatro",
+   "D": "Cinco y ocho"
   },
   "clave": "A",
   "retroalimentacion": "Este ejercicio es de análisis literario, específicamente de la composición del poema. Una estrofa es un grupo de versos separado de los demás por un espacio en blanco, y un verso es cada una de las líneas del poema. El texto tiene cuatro estrofas: la primera va de “Muy cerca de mi ocaso” a “coseché siempre rosas” y tiene ocho versos; las otras tres tienen dos, tres y dos versos. La opción (D) es el distractor más fuerte, porque acierta con la primera estrofa de ocho versos, pero cuenta una estrofa de más. La (C) acierta con el número de estrofas, pero toma como estrofa los cuatro primeros versos, aunque después de “mi rudo camino” no hay un espacio en blanco. La (B), tres estrofas, deja fuera una de las estrofas breves del poema. Por lo tanto, la respuesta correcta es la (A)."
@@ -1543,7 +1545,7 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 35,
   "lectura": "L5A",
   "componente": "Análisis, interpretación e inferencias",
-  "enunciado": "De la lectura A se INFIERE que la enseñanza que necesita el campo debe",
+  "enunciado": "De la lectura A se INFIERE que la enseñanza en el campo debe",
   "opciones": {
    "A": "estar a cargo de conversadores que respondan las dudas de los campesinos.",
    "B": "apoyarse en el conocimiento directo de las cosas y no en los libros.",
@@ -1559,10 +1561,10 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "componente": "Análisis, interpretación e inferencias (evidencia)",
   "enunciado": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
   "opciones": {
-   "A": "Líneas 1-4 (“Cursos dilatados... el ímpetu”)",
-   "B": "Líneas 14-17 (“No enviaríamos... les presentasen”)",
-   "C": "Líneas 18-21 (“y observando... de la demostración”)",
-   "D": "Líneas 27-29 (“Y en campos... de la naturaleza”)"
+   "A": "Líneas 1-4 (“Cursos... ímpetu”)",
+   "B": "Líneas 14-17 (“No enviaríamos... presentasen”)",
+   "C": "Líneas 18-21 (“y observando... demostración”)",
+   "D": "Líneas 27-29 (“Y en campos... naturaleza”)"
   },
   "clave": "D",
   "retroalimentacion": "En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que la enseñanza debe apoyarse en el conocimiento directo, y la prueba está en las líneas 27-29: “urge sustituir al conocimiento indirecto y estéril de los libros, el conocimiento directo y fecundo de la naturaleza”. La opción (B) es el distractor más fuerte, porque prueba la opción (A) del ejercicio anterior, los conversadores que responden “a las dudas”, pero esa es una medida concreta. La (C), sobre los “errores de cultivo”, prueba la opción (C), y la (A), sobre las “ideas gérmenes”, prueba la opción (D): los dos son ejemplos. Por eso, la mejor opción es la (D)."
@@ -1574,12 +1576,12 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "enunciado": "¿Cuál de las siguientes opciones resume MEJOR la lectura A?",
   "opciones": {
    "A": "La enseñanza literaria es menos valiosa que la científica.",
-   "B": "Las escuelas normales deben preparar maestros prácticos para los campos.",
-   "C": "Maestros itinerantes podrían llevar a los campesinos una instrucción práctica.",
-   "D": "Los campesinos cometen errores de cultivo por falta de instrucción."
+   "B": "Las escuelas normales deben formar maestros para el campo.",
+   "C": "Maestros itinerantes llevarían a los campesinos una instrucción práctica.",
+   "D": "Los campesinos yerran al cultivar por falta de instrucción."
   },
   "clave": "C",
-  "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente de resumen. El autor propone enviar a los campos, en lugar de “pedagogos”, a “gente instruida” que enseñe “cosas prácticas y provechosas”: una enseñanza itinerante y útil para el campesino. La opción (B) es el distractor más fuerte, porque las escuelas normales sí aparecen, pero solo como el sitio donde se formarían los maestros que luego se regarían “por valles, montes y rincones”: es un detalle de organización. La (A) toma la crítica a “la enseñanza elemental literaria”, parte del argumento y no su propuesta. La (D) parte de los “errores de cultivo”, que son una ocasión de enseñar, no el tema de la lectura. Entonces, la respuesta correcta es la (C)."
+  "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente de resumen. El autor propone enviar a los campos, en lugar de “pedagogos”, a “gente instruida” que enseñe “cosas prácticas y provechosas”: una enseñanza itinerante y útil para el campesino. La opción (B) es el distractor más fuerte, porque las escuelas normales sí aparecen, pero solo como el sitio donde se formarían los maestros que luego se regarían “por valles, montes y rincones”: es un detalle de organización. La (A) toma la crítica a “la enseñanza elemental literaria”, parte del argumento y no su propuesta. La (D) parte de los “errores de cultivo” que comete el campesino, que son una ocasión de enseñar, no el tema de la lectura. Entonces, la respuesta correcta es la (C)."
  },
  {
   "n": 38,
@@ -1589,22 +1591,22 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "opciones": {
    "A": "Un elogio de la educación como vía hacia la contemplación",
    "B": "El riesgo de reducir la cultura a un interés único",
-   "C": "Una libertad interior posible aun bajo el peso del trabajo",
+   "C": "El dominio de la utilidad material en la sociedad actual",
    "D": "La lejanía de los ideales para muchas personas cultas"
   },
   "clave": "A",
-  "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente de detalles de la lectura B. La lectura presenta a la educación como causa del problema: “la influencia de la educación o la costumbre reduce al automatismo de una actividad, en definitiva, material”. Nada la propone como camino hacia la contemplación. La opción (C) es el distractor más fuerte, porque el trabajo se nombra poco, pero sí aparece: “Aun dentro de la esclavitud material hay la posibilidad de salvar la libertad interior”. La (B) aparece en “la tiranía de un objetivo único e interesado”, y la (D), en “una remota y quizá no sospechada región, para una inmensa parte de los otros”. Como las tres figuran en el texto, la respuesta correcta es la (A)."
+  "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente de detalles de la lectura B. La lectura presenta a la educación como causa del problema: “la influencia de la educación o la costumbre reduce al automatismo de una actividad, en definitiva, material”. Nada la propone como camino hacia la contemplación. La opción (B) es el distractor más fuerte, porque el texto no dice “reducir la cultura”, pero lo expresa con otras palabras: “la cultura unilateral” y “la tiranía de un objetivo único e interesado”. La (C) aparece en “el sentido de la utilidad material y el bienestar domina en el carácter de las sociedades humanas”, y la (D), en “una remota y quizá no sospechada región, para una inmensa parte de los otros”. Como las tres figuran en el texto, la respuesta correcta es la (A)."
  },
  {
   "n": 39,
   "lectura": "L5B",
   "componente": "Ideas explícitas e implícitas",
-  "enunciado": "Según la lectura B, la meditación desinteresada permanece ignorada para muchas personas debido a",
+  "enunciado": "Según la lectura B, muchas personas ignoran la meditación desinteresada debido a",
   "opciones": {
-   "A": "la falta de tiempo libre que deja el trabajo.",
-   "B": "la escasa instrucción que han tenido.",
+   "A": "el poco tiempo que deja el trabajo.",
+   "B": "la escasa instrucción que tienen.",
    "C": "la formación recibida o los hábitos adquiridos.",
-   "D": "las pasiones que dominan su voluntad."
+   "D": "las pasiones que los dominan."
   },
   "clave": "C",
   "retroalimentacion": "Este ejercicio es de ideas explícitas e implícitas, específicamente de causa y efecto. El autor dice que la meditación desinteresada permanece ignorada para millones de almas “a quienes la influencia de la educación o la costumbre reduce al automatismo”: la causa es la formación que reciben y los hábitos que adquieren. La opción (A) es el distractor más fuerte, porque es lo esperable y el texto menciona “la absorción del trabajo”, pero lo hace para advertir que no debe usarse como justificación, y nada dice de tiempo libre. La (B) también es lo esperable, pero el texto la niega al hablar de “almas civilizadas y cultas”. La (D) no tiene apoyo: las pasiones aparecen solo en la exhortación a no entregarles más que “una parte de vosotros”. Por eso, la respuesta correcta es la (C)."
@@ -1613,15 +1615,15 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 40,
   "lectura": "L5B",
   "componente": "Análisis, interpretación e inferencias",
-  "enunciado": "Según la lectura B, se puede INFERIR que el autor considera que el trabajo",
+  "enunciado": "Se puede INFERIR que, para el autor de la lectura B, el trabajo",
   "opciones": {
-   "A": "ha de abandonarse en favor de la contemplación.",
-   "B": "es la mayor amenaza para la libertad interior.",
-   "C": "debe ocupar en parte el espíritu, sin absorberlo.",
+   "A": "ha de abandonarse por la contemplación.",
+   "B": "impide la libertad interior.",
+   "C": "debe ocupar el espíritu sin absorberlo.",
    "D": "tiene valor cuando produce bienes materiales."
   },
   "clave": "C",
-  "retroalimentacion": "Este ejercicio es de análisis, interpretación e inferencias, específicamente de inferencia. El autor pide: “No entreguéis nunca a la utilidad o a la pasión sino una parte de vosotros”, y advierte que no debe justificarse “por la absorción del trabajo” la esclavitud del espíritu; de ahí se infiere que acepta el trabajo, pero no que absorba el espíritu. La opción (A) es el distractor más fuerte, porque el autor valora la contemplación, aunque su “tregua” es pasajera y no pide dejar el trabajo. La (B) va más allá: el texto liga el trabajo con la esclavitud material, pero afirma que dentro de ella “hay la posibilidad de salvar la libertad interior”. La (D) es la actitud que el autor critica: “la tiranía de un objetivo único e interesado”. Por lo tanto, la respuesta correcta es la (C)."
+  "retroalimentacion": "Este ejercicio es de análisis, interpretación e inferencias, específicamente de inferencia. El autor pide: “No entreguéis nunca a la utilidad o a la pasión sino una parte de vosotros”, y advierte que no debe justificarse “por la absorción del trabajo” la esclavitud del espíritu; de ahí se infiere que acepta el trabajo, pero no que absorba el espíritu. La opción (A) es el distractor más fuerte, porque el autor valora la contemplación, aunque su “tregua” es pasajera y no pide dejar el trabajo. La (B) va más allá, porque dice que la impide: el texto liga el trabajo con la esclavitud material, pero afirma que dentro de ella “hay la posibilidad de salvar la libertad interior”. La (D) es la actitud que el autor critica: “la tiranía de un objetivo único e interesado”. Por lo tanto, la respuesta correcta es la (C)."
  },
  {
   "n": 41,
@@ -1630,9 +1632,9 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "enunciado": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
   "opciones": {
    "A": "Líneas 39-41 (“Cuando el... presente”)",
-   "B": "Líneas 49-53 (“Todo género... las cosas”)",
+   "B": "Líneas 49-53 (“Todo género... cosas”)",
    "C": "Líneas 58-60 (“Y bien:... morales”)",
-   "D": "Líneas 63-64 (“No entreguéis... de vosotros”)"
+   "D": "Líneas 63-64 (“No entreguéis... vosotros”)"
   },
   "clave": "D",
   "retroalimentacion": "En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que el trabajo debe ocupar solo una parte del espíritu, y la prueba está en las líneas 63-64: “No entreguéis nunca a la utilidad o a la pasión sino una parte de vosotros”. La opción (B) es el distractor más fuerte, porque prueba la opción (A) del ejercicio anterior: el autor valora la “meditación desinteresada”, pero esa tregua es pasajera y no pide dejar el trabajo. La (C), “la más triste y oprobiosa de todas las condenaciones morales”, prueba la opción (B), y la (A), “el sentido de la utilidad material”, prueba la (D), que es la actitud que el autor critica. Por eso, la mejor opción es la (D)."
@@ -1671,10 +1673,10 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "componente": "Análisis, interpretación e inferencias (evidencia)",
   "enunciado": "¿Qué opción evidencia MEJOR la respuesta del ejercicio anterior?",
   "opciones": {
-   "A": "Líneas 7-10 (“porque como... su interés”)",
+   "A": "Líneas 7-10 (“porque como... interés”)",
    "B": "Líneas 35-37 (“Se pierde... vacíos”)",
-   "C": "Líneas 49-53 (“Todo género... las cosas”)",
-   "D": "Líneas 60-62 (“Yo os ruego... e interesado”)"
+   "C": "Líneas 49-53 (“Todo género... cosas”)",
+   "D": "Líneas 60-62 (“Yo os ruego... interesado”)"
   },
   "clave": "A",
   "retroalimentacion": "En este ejercicio de análisis, interpretación e inferencias se evalúa la identificación de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que la lectura A apela al provecho propio para educar, y lo prueban las líneas 7-10: el maestro enseñaría “cosas prácticas y provechosas”, con una ciencia que “comienza por halagar y servir su interés”. La opción (C) es el distractor más fuerte, porque prueba la opción (A) del ejercicio anterior, la “meditación desinteresada”, pero ese tramo es de la lectura B. La (D) también es de B y habla de “la tiranía de un objetivo único e interesado”, no de la ciencia. La (B) prueba una crítica a la educación que comparten las dos lecturas. Por eso, la mejor opción es la (A)."
@@ -1683,12 +1685,12 @@ Estos son los mismos ítems de las secciones 2 a 4, en formato estructurado para
   "n": 45,
   "lectura": "L5",
   "componente": "Análisis, interpretación e inferencias",
-  "enunciado": "En las lecturas A y B, se recoge la opinión de",
+  "enunciado": "Los autores de las lecturas A y B",
   "opciones": {
-   "A": "dos autores que valoran la enseñanza de lo útil.",
-   "B": "dos autores que objetan una manera de formar personas.",
-   "C": "dos autores que advierten contra la utilidad material.",
-   "D": "dos autores que desconfían de la enseñanza científica."
+   "A": "valoran la enseñanza de lo útil.",
+   "B": "objetan una manera de formar personas.",
+   "C": "advierten contra la utilidad material.",
+   "D": "desconfían de la enseñanza científica."
   },
   "clave": "B",
   "retroalimentacion": "Este ejercicio es de análisis, interpretación e inferencias, específicamente de comparación y contraste. Cada autor cuestiona una manera de formar: el de la lectura A, el “conocimiento indirecto y estéril de los libros” y la enseñanza literaria, y el de la B, la educación o la costumbre que reducen al automatismo. La opción (C) es el distractor más fuerte, porque la B sí advierte contra “la tiranía de un objetivo único e interesado”, pero es cierto solo de ella: la lectura A parte de lo útil. La (A) es cierta solo de la lectura A, que ofrece “cosas prácticas y provechosas”; la B limita la utilidad a “una parte de vosotros”. La (D) contradice a A, que defiende “la enseñanza elemental científica”. Por tanto, la respuesta correcta es la (B)."

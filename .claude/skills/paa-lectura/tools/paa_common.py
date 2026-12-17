@@ -221,3 +221,8 @@ def grafica_eje(g):
 
 def sha16_parrafos(proj, r):
     return [hashlib.sha256(p.encode()).hexdigest()[:16] for p in proj.paras(r)]
+
+
+# Descargo en el cuadernillo (decisión de Soham, 17/12/2026; como hace el College Board)
+DESCARGO_TEXTOS = 'Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos.'
+DESCARGO_MARCA = 'PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.'

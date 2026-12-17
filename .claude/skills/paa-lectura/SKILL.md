@@ -7,7 +7,7 @@ description: Genera pruebas o lecturas de Lectura con el formato y la dificultad
 
 Genera ítems de comprensión lectora idénticos en formato, voz y dificultad a la PAA (Prueba de Aptitud Académica) del College Board, para KEY INSTITUTE (El Salvador). Cada entrega lleva textos reales verificados, ítems, clave, retroalimentación estilo Guía, PDF para el estudiante y un md completo para publicar en la web.
 
-**Versión 7 (15/12/2026).** Incorpora el análisis de proceso (`Lectura/investigacion/lectura-proceso.md` v4 y su anexo): orden de los tipos de pregunta ítem por ítem (sección 1.1), ficha de proceso por ítem, «cómo se construye la clave», códigos de distractor con estado y juez calibrado solo con la oficial (sección 11). La profundidad es la misma que la de Redacción y Matemáticas: un ítem con la forma correcta cuyo distractor fuerte está contradicho por una línea no mide lo que mide el oficial. **Lectura no se calibra a su medida:** todo umbral sale de la prueba oficial corrida en el mismo ensayo, y nunca es más laxo que ella.
+**Versión 8 (16/12/2026):** reglas del análisis complementario en la sección 11.7 (tiempo simétrico, independencia contada con el oficial en la misma pasada). **Versión 7 (15/12/2026).** Incorpora el análisis de proceso (`Lectura/investigacion/lectura-proceso.md` v4 y su anexo): orden de los tipos de pregunta ítem por ítem (sección 1.1), ficha de proceso por ítem, «cómo se construye la clave», códigos de distractor con estado y juez calibrado solo con la oficial (sección 11). La profundidad es la misma que la de Redacción y Matemáticas: un ítem con la forma correcta cuyo distractor fuerte está contradicho por una línea no mide lo que mide el oficial. **Lectura no se calibra a su medida:** todo umbral sale de la prueba oficial corrida en el mismo ensayo, y nunca es más laxo que ella.
 
 Orden de autoridad cuando algo choque: 1) Guía de estudio PAA, 2) Prueba de práctica PAA, 3) pruebas de Aprendo Libre (solo para variedad de plantillas), 4) este skill.
 
@@ -440,3 +440,33 @@ Abre con la fórmula fija (sección 7), explica por qué la clave es correcta co
   - corre la oficial en el mismo ensayo;
   - si la nuestra queda por debajo de la ventana, dilo en `decisiones.md` y no iteres más de una ronda.
 - La validación que falta es con alumnos (10.4.5).
+
+### 11.7 Reglas del análisis complementario (versión 8, 16/12/2026)
+
+Del análisis `Lectura/investigacion/lectura-analisis-complementario.md` (sección 8: auditoría Opus). Umbral siempre igual al oficial, nunca más laxo. Lo que no llegue tras una ronda se registra en `decisiones.md`.
+
+- **Tiempo (script, `capa_v2.py`):**
+  - palabras de las lecturas ≤ 1 718;
+  - palabras de enunciados y opciones ≤ 1 342;
+  - tiempo modelado ≤ 1 396 s. El modelo es simétrico y no usa tramos: 0,4 s por palabra de lectura, 0,3 s por palabra de ítem y 5, 8 u 11 s de decisión según los datos. No midas tramos distintos para el oficial y para la nuestra.
+  - Ítems de evidencia: ≤ 34,5 palabras de media. Las citas llevan una o dos palabras por extremo.
+  - Ningún ítem pasa de 82 palabras, y no hay más de 6 ítems con 50 palabras o más.
+- **Orden:**
+  - el Spearman medio de datos por posición dentro de cada lectura es mayor o igual que el oficial (0,26);
+  - los dos primeros ítems de cada lectura son de un solo dato.
+- **Independencia:**
+  - ninguna clave tiene 3 palabras de contenido seguidas del enunciado de otro ítem (máximo 1, como el oficial).
+  - Juez, en la misma pasada para el oficial y para la nuestra: «¿El enunciado, una opción o una cita de otro ítem de la misma lectura permite descartar o confirmar una opción de este sin releer, y no es su par de evidencia?».
+  - La nuestra tiene que dar ≤ pares que el oficial en esa corrida, y ≤ pares de ayuda clara. «Ayuda clara» quiere decir que confirma la clave o descarta dos opciones o más.
+  - Las citas de evidencia no deben arrastrar palabras que deciden otro ítem (caso 18→16 de la PC1).
+- **Equidad:**
+  - todo término técnico que decide una clave lleva nota al pie, y la nota no copia la clave;
+- **Deuda:** la dificultad real (al menos un fallo legítimo por lectura, y ≥ 40 % de respuestas con seguridad media o baja) se mide con al menos dos corridas de Haiku sobre la prueba y la oficial en el mismo ensayo.
+
+
+## Descargo en el cuadernillo (decisión de Soham, 17/12/2026)
+
+Como hace el College Board, el cuadernillo que ve el estudiante lleva un descargo, al principio del cuadernillo y al pie de la última página. Lo pone el generador (`paa_common.py`: `DESCARGO_TEXTOS` y `DESCARGO_MARCA`; los usan `lay.py`, `build_pdf.py` y `build_md.py`), así que sobrevive a cada regeneración: no lo escribas a mano ni lo quites.
+- Sobre los textos: «Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos.»
+- Sobre la marca: «PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.»
+- Nada de lo que ve el estudiante dice «oficial» (ni «prueba oficial», ni una opción con esa palabra). La comparación con la prueba de práctica del College Board va solo en `decisiones.md` y en la ficha técnica para el docente.
