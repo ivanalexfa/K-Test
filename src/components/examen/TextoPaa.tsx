@@ -2,7 +2,7 @@ import React from 'react';
 import katex from 'katex';
 
 /**
- * Muestra el texto de la Prueba de práctica tal como viene en la transcripción (Markdown simple):
+ * Muestra el texto de las pruebas tal como viene en el .md (Markdown simple):
  * párrafos, listas, **negritas**, *cursivas*, `código` y fórmulas $…$ y $$…$$ (con «\$» para dinero).
  *
  * - `marcadores="lineas"`: los «(5)» de las lecturas son números de línea; se ven como en el

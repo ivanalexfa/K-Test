@@ -34,5 +34,5 @@ Para repetir la revisión: `npm ls --omit=dev --all` y el campo `license` de cad
 
 ## Textos que hay que poder sostener
 
-- «Para aprobar 1100» y «Para tener beca 1300» (preguntas frecuentes): confirmar con Admisiones.
+- «Para ser admitido 1000» y «Para aplicar a beca 1100» (preguntas frecuentes): los dio Soham el 17/12/2026; confirmar con Admisiones.
 - «Modelo diseñado junto al Tec de Monterrey» (¿Por qué estudiar en Key?): confirmar que Key autoriza decirlo así.

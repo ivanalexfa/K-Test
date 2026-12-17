@@ -1,6 +1,6 @@
 # 0003 · Simulacro con la Prueba de práctica de la PAA y sprints de 15 minutos
 
-- **Estado:** Aceptada. Lectura, Redacción y sus sprints cambiaron con la ADR 0006; Matemáticas sigue aquí.
+- **Estado:** Aceptada. Lectura, Redacción y sus sprints cambiaron con la ADR 0006, y Matemáticas y sus sprints con la ADR 0007: el simulacro ya no usa la Prueba de práctica. Su importador y sus figuras se quitaron del repo el 17/12/2026.
 - **Fecha:** 2026-11-15
 - **Módulo:** examen
 - **Autores:** Soham, con Claude Code

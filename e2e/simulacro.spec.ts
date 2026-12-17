@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { test, expect, empezarParte, terminarAhora } from './ayudantes';
 
-/** Simulacro con la Prueba de práctica de la PAA (ADR examen/0003 y 0004). */
+/** Simulacro con las pruebas de Key (ADR examen/0003, 0004 y 0007). */
 async function entrarComoEstudiante(page: Page) {
   await page.addInitScript(() => window.sessionStorage.setItem('ktest_usuario', 'stu-1'));
 }
@@ -60,16 +60,16 @@ test.describe('Simulacro de la PAA', () => {
     await page.goto('/examen/sprint-m2');
     await page.getByRole('button', { name: /^Empezar (simulacro|sprint)$/ }).click();
     await empezarParte(page);
-    // La pregunta 48 (dos dados que suman 5) es la novena del sprint de datos y probabilidad.
+    // La pregunta 48 (par o múltiplo de 3, del 1 al 12) es del sprint de datos y probabilidad.
     await page.getByRole('button', { name: /Mapa de preguntas/ }).click();
     await page.getByRole('button', { name: /^48/ }).click();
     const campo = page.getByLabel('Tu respuesta a la pregunta 48');
-    await campo.fill('1/9');
-    await expect(campo).toHaveValue('1/9');
+    await campo.fill('2/3');
+    await expect(campo).toHaveValue('2/3');
     await terminarAhora(page);
 
     await expect(page).toHaveURL(/\/resultados\//);
-    await expect(page.getByText('Correcta (1/9)')).toBeVisible();
+    await expect(page.getByText('Correcta (2/3)')).toBeVisible();
     await expect(page.getByText('Nivel estimado del tema')).toBeVisible();
   });
 
@@ -106,25 +106,25 @@ test.describe('Menos clics al responder (ADR examen/0005)', () => {
 
   test('al responder pasa sola a la siguiente; al cambiar una respuesta se queda', async ({ page }) => {
     await page.getByRole('radio').nth(1).click();
-    await expect.poll(() => numero(page)).toBe('matematicas-2');
+    await expect.poll(() => numero(page)).toBe('matematicas-key2-2');
 
     await page.getByRole('button', { name: /Anterior/ }).click();
-    await expect.poll(() => numero(page)).toBe('matematicas-1');
+    await expect.poll(() => numero(page)).toBe('matematicas-key2-1');
     await expect(page.getByRole('radio').nth(1)).toHaveAttribute('aria-checked', 'true');
     await page.getByRole('radio').nth(2).click();
     await page.waitForTimeout(600);
-    expect(await numero(page)).toBe('matematicas-1');
+    expect(await numero(page)).toBe('matematicas-key2-1');
   });
 
   test('con el teclado: A–D responde y las flechas cambian de pregunta', async ({ page, isMobile }) => {
     test.skip(isMobile, 'El teclado se prueba en escritorio');
     await page.keyboard.press('c');
-    await expect.poll(() => numero(page)).toBe('matematicas-2');
+    await expect.poll(() => numero(page)).toBe('matematicas-key2-2');
     await page.keyboard.press('ArrowLeft');
-    await expect.poll(() => numero(page)).toBe('matematicas-1');
+    await expect.poll(() => numero(page)).toBe('matematicas-key2-1');
     await expect(page.getByRole('radio').nth(2)).toHaveAttribute('aria-checked', 'true');
     await page.keyboard.press('ArrowRight');
-    await expect.poll(() => numero(page)).toBe('matematicas-2');
+    await expect.poll(() => numero(page)).toBe('matematicas-key2-2');
   });
 
   test('el avance automático se puede apagar desde el mapa', async ({ page }) => {
@@ -137,6 +137,6 @@ test.describe('Menos clics al responder (ADR examen/0005)', () => {
 
     await page.getByRole('radio').first().click();
     await page.waitForTimeout(600);
-    expect(await numero(page)).toBe('matematicas-1');
+    expect(await numero(page)).toBe('matematicas-key2-1');
   });
 });

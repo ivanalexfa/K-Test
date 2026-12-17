@@ -1,7 +1,30 @@
 """Utilidades compartidas por las herramientas de paa-lectura (formato de proyecto único)."""
 import json, os, re, sys, math, hashlib
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 
-FONT_DIR = '/usr/share/fonts/truetype/liberation/'
+# Resolución de fuentes: PAA_FONT_DIR, Liberation en Linux, o Windows (mismo nombre / equivalente métrico).
+_WIN_EQUIV = {
+    'LiberationSerif-Regular.ttf': 'times.ttf', 'LiberationSerif-Italic.ttf': 'timesi.ttf',
+    'LiberationSerif-Bold.ttf': 'timesbd.ttf', 'LiberationSerif-BoldItalic.ttf': 'timesbi.ttf',
+    'LiberationSans-Regular.ttf': 'arial.ttf', 'LiberationSans-Bold.ttf': 'arialbd.ttf',
+    'LiberationSans-Italic.ttf': 'ariali.ttf', 'LiberationSans-BoldItalic.ttf': 'arialbi.ttf',
+}
+def font_path(name):
+    dirs = []
+    if os.environ.get('PAA_FONT_DIR'): dirs.append(os.environ['PAA_FONT_DIR'])
+    dirs.append('/usr/share/fonts/truetype/liberation/')
+    dirs.append('C:/Windows/Fonts')
+    if os.environ.get('LOCALAPPDATA'): dirs.append(os.path.join(os.environ['LOCALAPPDATA'], 'Microsoft', 'Windows', 'Fonts'))
+    for n in (name, _WIN_EQUIV.get(name)):
+        if not n: continue
+        for dd in dirs:
+            f = os.path.join(dd, n)
+            if os.path.isfile(f): return f.replace('\\', '/')
+    die(f'no se encontró la fuente {name}. Defina PAA_FONT_DIR con una carpeta que la contenga, instale '
+        f'Liberation en /usr/share/fonts/truetype/liberation/, o en Windows use {_WIN_EQUIV.get(name)} en C:/Windows/Fonts.')
 COL_W = 232.5
 INDENT_PT = 18
 TIPOS = ('prosa', 'poema', 'doble_A', 'doble_B')
@@ -140,9 +163,7 @@ _FONTS = {}
 def font(name):
     import pymupdf
     if name not in _FONTS:
-        f = FONT_DIR + name
-        if not os.path.isfile(f): die(f'falta la fuente {f}')
-        _FONTS[name] = pymupdf.Font(fontfile=f)
+        _FONTS[name] = pymupdf.Font(fontfile=font_path(name))
     return _FONTS[name]
 
 def layout(proj, r):
@@ -200,3 +221,8 @@ def grafica_eje(g):
 
 def sha16_parrafos(proj, r):
     return [hashlib.sha256(p.encode()).hexdigest()[:16] for p in proj.paras(r)]
+
+
+# Descargo en el cuadernillo (decisión de Soham, 17/12/2026; como hace el College Board)
+DESCARGO_TEXTOS = 'Las ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos.'
+DESCARGO_MARCA = 'PAA es una marca del College Board, que no está afiliado a KEY INSTITUTE ni respalda este material.'

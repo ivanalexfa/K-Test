@@ -1,0 +1,12 @@
+{
+  "_nota": "Texto alternativo de las figuras de matematicas-prueba-1.md (ADR examen/0007). El .md solo trae «Figura del ejercicio N» y items.json guarda los datos de la figura, no una descripción: estas se escribieron mirando cada PNG. Van en texto plano, sin LaTeX, porque son el texto alternativo que leen los lectores de pantalla.",
+  "referencia": "Triángulo ABC con el vértice C arriba y la base AB horizontal. La altura CD, punteada, baja desde C y forma un ángulo recto con AB en el punto D.",
+  "formulario": "Fórmulas ilustradas: círculo de radio r (A = πr², C = 2πr); rectángulo de largo l y ancho a (A = la); triángulo de base b y altura h (A = ½bh); prisma rectangular (V = lah); cilindro circular recto (V = πr²h); triángulo rectángulo de catetos a, b e hipotenusa c (c² = a² + b²); triángulo de 30°, 60° y 90° con lados x, √3x y 2x; triángulo de 45°, 45° y 90° con lados s, s y √2s.",
+  "15": "Gráfica de barras titulada «Estudiantes que no llegan en bus». Eje horizontal: medio de transporte. Eje vertical: cantidad de estudiantes, de 0 a 5. A pie, 3; bicicleta, 4; carro, 3.",
+  "17": "Diagrama de puntos sobre una recta rotulada «Número de hermanos», con una cruz por estudiante: 0 hermanos, 3 cruces; 1 hermano, 2 cruces; 2 hermanos, 5 cruces.",
+  "19": "Gráfica de barras titulada «Deporte favorito de los estudiantes». Eje horizontal: deporte. Eje vertical: cantidad de estudiantes, de 0 a 9. Fútbol, 8; béisbol, 5; atletismo, 4; voleibol, 3.",
+  "24": "Plano cartesiano con cuadrícula, ejes x e y de −5 a 5. Hay cuatro puntos: (0, 1), (1, 2), (2, 3) y (3, 4).",
+  "28": "Recta numérica con marcas en los enteros de −5 a 3. Hay un círculo abierto (sin rellenar) en −2 y, desde él, una flecha gruesa que va hacia la izquierda.",
+  "36": "Dos rectas verticales paralelas cortadas por una transversal que sube hacia la derecha. En la recta de la izquierda, el ángulo 4x está arriba de la transversal, del lado derecho. En la recta de la derecha, el ángulo 5x está arriba de la transversal, del lado izquierdo.",
+  "41": "Cuadrado con marcas que muestran que cada lado está partido en dos partes iguales. Los puntos medios son E (abajo), F (derecha), G (arriba) y H (izquierda); el cuadrilátero EFGH, unido por esos puntos, está sombreado."
+}

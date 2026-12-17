@@ -42,10 +42,10 @@ test.describe('Detalle de las filas en escritorio', () => {
 
   test('pasar el cursor sube el bloque y muestra la descripción sin cambiar el tamaño de la tarjeta', async ({ page }) => {
     await page.goto('/inicio');
-    const fila = filaSprint(page, /Números y operaciones/);
+    const fila = filaSprint(page, /Aritmética/);
     const lista = fila.locator('xpath=..');
-    const boton = fila.getByRole('button', { name: /Números y operaciones/ });
-    const descripcion = boton.locator('span[aria-hidden="true"]').filter({ hasText: 'Recta numérica' });
+    const boton = fila.getByRole('button', { name: /Aritmética/ });
+    const descripcion = boton.locator('span[aria-hidden="true"]').filter({ hasText: 'Operaciones con números reales' });
     const bloque = boton.locator(':scope > span').first();
     await page.waitForTimeout(900); // termina la entrada escalonada de la lista
     await expect(descripcion).toHaveCSS('opacity', '0');
@@ -79,8 +79,8 @@ test.describe('Detalle de las filas en escritorio', () => {
 
   test('el foco del teclado despliega el detalle y «Ver detalle» abre la vista previa', async ({ page }) => {
     await page.goto('/inicio');
-    const fila = filaSprint(page, /Números y operaciones/);
-    const boton = fila.getByRole('button', { name: /Números y operaciones/ });
+    const fila = filaSprint(page, /Aritmética/);
+    const boton = fila.getByRole('button', { name: /Aritmética/ });
     await page.keyboard.press('Tab'); // pone el teclado como último dispositivo
     await boton.focus();
     await expect(fila).toHaveAttribute('data-abierto', 'true');
@@ -90,7 +90,7 @@ test.describe('Detalle de las filas en escritorio', () => {
     const ver = fila.getByRole('button', { name: 'Ver detalle' });
     await expect(ver).toBeFocused();
     await page.keyboard.press('Enter');
-    const dialogo = page.getByRole('dialog', { name: /Números y operaciones/ });
+    const dialogo = page.getByRole('dialog', { name: /Aritmética/ });
     await expect(dialogo).toBeVisible();
     await expect(dialogo).toBeFocused();
     await expect(dialogo.getByRole('button', { name: 'Empezar' })).toBeVisible();
@@ -106,7 +106,7 @@ test.describe('Detalle de las filas en escritorio', () => {
 
   test('el detalle sigue en la descripción accesible de cada lista', async ({ page }) => {
     await page.goto('/inicio/pruebas');
-    const boton = page.getByRole('button', { name: /Números y operaciones/ });
+    const boton = page.getByRole('button', { name: /Aritmética/ });
     await expect(boton).toHaveAccessibleDescription(/Matemáticas · 15 min · \d+ preguntas/);
     await page.goto('/inicio/material');
     const material = page.getByRole('list', { name: 'Materiales' }).getByRole('button').first();
@@ -122,17 +122,17 @@ test.describe('Detalle de las filas en celular', () => {
 
   test('un toque normal sigue haciendo la acción', async ({ page }) => {
     await page.goto('/inicio');
-    await page.getByRole('button', { name: /Números y operaciones/ }).tap();
+    await page.getByRole('button', { name: /Aritmética/ }).tap();
     await expect(page).toHaveURL(/\/examen\/sprint-m1$/);
   });
 
   test('mantener presionado abre la vista previa; Escape la cierra y el foco vuelve', async ({ page }) => {
     await page.goto('/inicio');
-    const fila = filaSprint(page, /Números y operaciones/);
-    const boton = fila.getByRole('button', { name: /Números y operaciones/ });
+    const fila = filaSprint(page, /Aritmética/);
+    const boton = fila.getByRole('button', { name: /Aritmética/ });
     await mantener(page, boton);
 
-    const dialogo = page.getByRole('dialog', { name: /Números y operaciones/ });
+    const dialogo = page.getByRole('dialog', { name: /Aritmética/ });
     await expect(dialogo).toBeVisible();
     await expect(dialogo).toContainText('15 min');
     await expect(dialogo.getByRole('button', { name: 'Empezar' })).toBeVisible();
@@ -147,8 +147,8 @@ test.describe('Detalle de las filas en celular', () => {
 
   test('tocar afuera y deslizar hacia abajo cierran; «Empezar» de la vista previa empieza', async ({ page }) => {
     await page.goto('/inicio');
-    const boton = page.getByRole('button', { name: /Números y operaciones/ });
-    const dialogo = page.getByRole('dialog', { name: /Números y operaciones/ });
+    const boton = page.getByRole('button', { name: /Aritmética/ });
+    const dialogo = page.getByRole('dialog', { name: /Aritmética/ });
 
     await mantener(page, boton);
     await expect(dialogo).toBeVisible();
@@ -174,8 +174,8 @@ test.describe('Detalle de las filas en celular', () => {
 
   test('un arrastre corto devuelve la vista previa a su sitio', async ({ page }) => {
     await page.goto('/inicio');
-    const boton = page.getByRole('button', { name: /Números y operaciones/ });
-    const dialogo = page.getByRole('dialog', { name: /Números y operaciones/ });
+    const boton = page.getByRole('button', { name: /Aritmética/ });
+    const dialogo = page.getByRole('dialog', { name: /Aritmética/ });
     const cdp = await mantener(page, boton);
     await expect(dialogo).toBeVisible();
     await page.waitForTimeout(700);
@@ -205,16 +205,16 @@ test.describe('Movimiento reducido', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await entrarComoEstudiante(page);
     await page.goto('/inicio');
-    const fila = filaSprint(page, /Números y operaciones/);
-    const dialogo = page.getByRole('dialog', { name: /Números y operaciones/ });
+    const fila = filaSprint(page, /Aritmética/);
+    const dialogo = page.getByRole('dialog', { name: /Aritmética/ });
     if (isMobile) {
-      await mantener(page, fila.getByRole('button', { name: /Números y operaciones/ }));
+      await mantener(page, fila.getByRole('button', { name: /Aritmética/ }));
     } else {
       await fila.hover();
-      const descripcion = fila.locator('span[aria-hidden="true"]').filter({ hasText: 'Recta numérica' });
+      const descripcion = fila.locator('span[aria-hidden="true"]').filter({ hasText: 'Operaciones con números reales' });
       await expect(descripcion).toHaveCSS('opacity', '1');
       // Con «reducir movimiento» el bloque no sube: solo se funde la descripción.
-      const bloque = fila.getByRole('button', { name: /Números y operaciones/ }).locator(':scope > span').first();
+      const bloque = fila.getByRole('button', { name: /Aritmética/ }).locator(':scope > span').first();
       expect(await bloque.evaluate((el) => getComputedStyle(el).transform)).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
       await page.keyboard.press('Tab');
       await fila.getByRole('button', { name: 'Ver detalle' }).focus();

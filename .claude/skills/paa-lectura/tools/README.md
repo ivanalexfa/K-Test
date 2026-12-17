@@ -1,6 +1,6 @@
 # tools: herramientas genéricas de paa-lectura
 
-Uso: `bash run_all.sh <proyecto> [--legacy-nombres]` (corre `lay.py`, `check_items.py`, `check_fb.py`, `build_pdf.py`, `build_md.py` en ese orden y resume). Cada script acepta solo la carpeta del proyecto. Requiere `pymupdf` y las fuentes Liberation en `/usr/share/fonts/truetype/liberation/`. Ejemplos listos en `ejemplos/`.
+Uso: `bash run_all.sh <proyecto> [--legacy-nombres]` (corre `lay.py`, `check_items.py`, `check_fb.py`, `build_pdf.py`, `build_md.py` en ese orden y resume). Cada script acepta solo la carpeta del proyecto. Requiere `pymupdf` y las fuentes Liberation (se buscan en `$PAA_FONT_DIR`, `/usr/share/fonts/truetype/liberation/`, `C:/Windows/Fonts`; en Windows se usan Times New Roman/Arial, métricamente equivalentes). Variable opcional `PYTHON` para elegir el intérprete. Ejemplos listos en `ejemplos/`.
 
 ## Formato de proyecto (una carpeta)
 
@@ -27,3 +27,21 @@ Lectura doble: `doble_A` seguida de `doble_B`, mismo `items`; opcional `par` (po
 - Componentes (`check_fb`, la frase tras "Este ejercicio es de"): vocabulario en contexto; ideas explícitas e implícitas; análisis, interpretación e inferencias (también para Evid, que abre con la fórmula literal); análisis de información cuantitativa; análisis literario. `--legacy-nombres` acepta además "ideas principales y secundarias", "razonamiento cuantitativo" y "lenguaje literario" (nombres de prueba-completa-1).
 - Con menos de 8 ítems, letras ausentes en la clave y "clave única más larga" solo avisan; con 9 o más ítems comparables, más de 1/3 es FALLA.
 - `lines.json` se recalcula siempre con `lay.py`; los demás scripts se niegan a correr si está desactualizado.
+
+## check_proceso.py (versión 7 de la skill)
+
+Juez de proceso calibrado con la prueba oficial (SKILL sección 11.4; `Lectura/investigacion/lectura-proceso.md` 10.5). Exige en cada ítem una ficha `proceso` con un código, un estado (`sostenido|no sostenido|contradicho`), `atrae_porque` y `falla_porque` para cada distractor, y el campo `fuerte`.
+
+Comprueba:
+- el orden de tipos por ítem frente al oficial (±1 posición dentro del bloque);
+- el vocabulario con un distractor ligado sostenido;
+- un E-par por cada evidencia;
+- que la clave no copie 4 palabras del texto ni la nota;
+- que la clave no comparta palabras en exclusiva con el enunciado (solo aviso).
+
+Totales con 45 ítems:
+- distractor fuerte sostenido en ≥ 38 ítems;
+- sin ningún sostenido en ≤ 2;
+- X-mun ≥ 1;
+- clave con limitador ≥ 2;
+- V-frec ≥ 3.

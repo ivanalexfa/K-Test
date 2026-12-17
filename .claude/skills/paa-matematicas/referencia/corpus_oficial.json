@@ -1,0 +1,4238 @@
+{
+ "_doc": "Corpus oficial de Matemáticas PAA (100 ítems): P = prueba de práctica, Parte 3 (55); GE = Guía, ejemplos explicados (20, págs. impresas 37-53); GP = Guía, ejercicios de práctica (25, págs. 54-59, clave pág. 75). Campos: fmt SM|SR; area (bloque por posición) y area2 (conexión); tema y cap = códigos de medir.py (palabras exactas de la Guía, págs. impresas 34-36); hab = habilidades de la pág. 34 (H1 no rutinario, H2 relaciones, H3 representaciones, H4 sentido espacial), la primera es la principal; estr = estrategias de la lista de la Guía (la primera es la esperada); cadena = pasos en orden; ops = operaciones a mano (las mide medir.py); opts = opciones (expresión evaluable cuando es numérica); dist = {letra: [código de error, fórmula que reproduce el valor o null]}; nr = no rutinario; fig = tipo de figura.",
+ "items": [
+  {
+   "id": "P1",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t1",
+   "cap": "AR.c5",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "FD",
+    "PN"
+   ],
+   "fig": "recta numérica",
+   "nr": false,
+   "t": "En la figura anterior, ¿cuál es el número que está representado por el punto A ?",
+   "cadena": [
+    "leer que A está en el punto medio entre 1 y 2",
+    "expresar 1.5 como fracción impropia"
+   ],
+   "ops": [
+    "(1+2)/2"
+   ],
+   "opts": [
+    "1/2",
+    "1.2",
+    "2-3/4",
+    "3/2"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "PAR",
+     "3/2-1"
+    ],
+    "B": [
+     "REP",
+     null
+    ],
+    "C": [
+     "REP",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P2",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t2",
+   "cap": "AR.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "PN",
+    "MO"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Un boleto de la lotería costó $10 y fue premiado con $27,000. Al pagar el boleto, Juan aportó $2, Andrés $3 y Pedro $5. El premio se dividió proporcionalmente a lo aportado. ¿Cuánto recibió Pedro?",
+   "cadena": [
+    "sumar los aportes",
+    "fracción de Pedro = 5/10",
+    "multiplicar por el premio"
+   ],
+   "ops": [
+    "2+3+5",
+    "27000/10",
+    "2700*5"
+   ],
+   "opts": [
+    "18000",
+    "13500",
+    "8100",
+    "5400"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "C": [
+     "OTRO",
+     "27000*3/10"
+    ],
+    "D": [
+     "OTRO",
+     "27000*2/10"
+    ]
+   }
+  },
+  {
+   "id": "P3",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t4",
+   "cap": "AR.c6",
+   "hab": [
+    "H1",
+    "H2"
+   ],
+   "estr": [
+    "LT",
+    "PA",
+    "PN"
+   ],
+   "fig": null,
+   "nr": true,
+   "t": "Rosa distribuye la promoción de un producto B a cada segunda persona en la fila para entrar a un concierto. Pablo distribuye la promoción de un producto C en la misma fila a cada tercera persona. ¿Qué número ocupará en la fila la segunda persona que recibirá la promoción de ambos productos?",
+   "cadena": [
+    "reconocer múltiplos comunes de 2 y 3",
+    "mcm = 6",
+    "segundo múltiplo común = 12"
+   ],
+   "ops": [
+    "2*3",
+    "6*2"
+   ],
+   "opts": [
+    "5",
+    "8",
+    "10",
+    "12"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "INV",
+     "2+3"
+    ],
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P4",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t4",
+   "cap": "AR.c6",
+   "hab": [
+    "H1",
+    "H2"
+   ],
+   "estr": [
+    "PS",
+    "PN",
+    "LT"
+   ],
+   "fig": null,
+   "nr": true,
+   "t": "Si p es un número primo, p > 2, ¿cuántos factores positivos tiene 4p ?",
+   "cadena": [
+    "probar con un primo (p = 3, 4p = 12) o factorizar 2·2·p",
+    "listar 1, 2, 4, p, 2p, 4p",
+    "contar 6"
+   ],
+   "ops": [
+    "4*3"
+   ],
+   "opts": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "PAR",
+     null
+    ],
+    "B": [
+     "CONT",
+     null
+    ],
+    "C": [
+     "CONT",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P5",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t1",
+   "cap": "AR.c1",
+   "hab": [
+    "H1"
+   ],
+   "estr": [
+    "TE",
+    "PN",
+    "AT"
+   ],
+   "fig": "multiplicación con dígitos",
+   "nr": true,
+   "t": "En la multiplicación anterior p y q representan dígitos diferentes a 0. ¿Cuál es el valor de q ?",
+   "cadena": [
+    "p·p termina en 1, luego p = 9 (p = 1 no da tres cifras)",
+    "99 × 9 = 891",
+    "q = 8"
+   ],
+   "ops": [
+    "9*9",
+    "99*9"
+   ],
+   "opts": [
+    "1",
+    "2",
+    "8",
+    "9"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "DATO",
+     null
+    ],
+    "B": [
+     "REL",
+     null
+    ],
+    "D": [
+     "OTRO",
+     "9"
+    ]
+   }
+  },
+  {
+   "id": "P6",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t4",
+   "cap": "AR.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Si 1,200 = 2^4 × 3 × 5^2, ¿cuál de los siguientes es un múltiplo de 1,200 ?",
+   "cadena": [
+    "un múltiplo contiene todos los factores primos con exponente igual o mayor",
+    "comparar exponente por exponente"
+   ],
+   "ops": [],
+   "opts": [
+    "2^5 × 3^2 × 5^2",
+    "2^2 × 3^2 × 5^3",
+    "2^3 × 3^2 × 5^2",
+    "2 × 3 × 5"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "PAR",
+     null
+    ],
+    "C": [
+     "PAR",
+     null
+    ],
+    "D": [
+     "CONC",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P7",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t2",
+   "cap": "AR.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PS",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Un artículo tiene un 50% de descuento de su precio original. Además, tiene un 10% de descuento adicional sobre su precio especial. ¿Cuál es el porcentaje de descuento real que tiene el artículo?",
+   "cadena": [
+    "precio tras el 50%: 50 (de 100)",
+    "10% de 50 = 5, queda 45",
+    "descuento real 100 − 45 = 55"
+   ],
+   "ops": [
+    "100/2",
+    "50/10",
+    "50-5",
+    "100-45"
+   ],
+   "opts": [
+    "45",
+    "53",
+    "55",
+    "60"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "PCT",
+     "45"
+    ],
+    "B": [
+     "REL",
+     null
+    ],
+    "D": [
+     "PCT",
+     "50+10"
+    ]
+   }
+  },
+  {
+   "id": "P8",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t1",
+   "cap": "AR.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "FD"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Carmen compró 5 metros de alambre y utilizó 3/4 partes. ¿Cuántos metros de alambre le sobraron?",
+   "cadena": [
+    "sobra 1/4 del alambre",
+    "1/4 de 5 = 5/4 = 1 1/4"
+   ],
+   "ops": [
+    "1-3/4",
+    "5/4"
+   ],
+   "opts": [
+    "1/4",
+    "1+1/4",
+    "1+3/4",
+    "3+3/4"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "PAR",
+     "1-3/4"
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "OTRO",
+     "5*3/4"
+    ]
+   }
+  },
+  {
+   "id": "P9",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t1",
+   "cap": "AR.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "El valor de 2 – 3(5 + 2)(5 – 8) es",
+   "cadena": [
+    "paréntesis: 7 y −3",
+    "producto 3·7·(−3) = −63",
+    "2 − (−63) = 65"
+   ],
+   "ops": [
+    "5+2",
+    "5-8",
+    "3*7",
+    "21*(-3)",
+    "2-(-63)"
+   ],
+   "opts": [
+    "-110",
+    "-61",
+    "21",
+    "65"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "B": [
+     "SIG",
+     "2-63"
+    ],
+    "C": [
+     "JER",
+     "(2-3)*7*(-3)"
+    ]
+   }
+  },
+  {
+   "id": "P10",
+   "fmt": "SM",
+   "area": "AR",
+   "area2": "AL",
+   "tema": "AL.t4",
+   "cap": "AR.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "¿Cuál es la simplificación de la expresión √50 + √72 − √2 ?",
+   "cadena": [
+    "50 = 25·2, 72 = 36·2",
+    "5√2 + 6√2 − √2",
+    "10√2"
+   ],
+   "ops": [
+    "25*2",
+    "36*2",
+    "5+6-1"
+   ],
+   "opts": [
+    "2√30",
+    "7√8",
+    "10√2",
+    "11√2"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "RAD",
+     "sqrt(50+72-2)"
+    ],
+    "B": [
+     "REL",
+     null
+    ],
+    "D": [
+     "PAR",
+     "5*sqrt(2)+6*sqrt(2)"
+    ]
+   }
+  },
+  {
+   "id": "P11",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t1",
+   "cap": "AR.c7",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Al simplificar la expresión (2^3 + 3^0)/(3^3 − 3) se obtiene",
+   "cadena": [
+    "2^3 = 8, 3^0 = 1",
+    "3^3 = 27",
+    "9/24 = 3/8"
+   ],
+   "ops": [
+    "2**3",
+    "3**3",
+    "8+1",
+    "27-3",
+    "9/24"
+   ],
+   "opts": [
+    "7/24",
+    "3/8",
+    "11/24",
+    "8/9"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "EXP",
+     "(6+1)/24"
+    ],
+    "C": [
+     "EXP",
+     "(8+3)/24"
+    ],
+    "D": [
+     "EXP",
+     "(2**3+0)/(3**2)"
+    ]
+   }
+  },
+  {
+   "id": "P12",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t5",
+   "cap": "DP.c5",
+   "hab": [
+    "H2",
+    "H3"
+   ],
+   "estr": [
+    "FD",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "En una universidad, 35% de los estudiantes de primer año toma el curso de español, 20% toma el curso de inglés y 10% toma ambos cursos. Si se selecciona al azar a uno de los estudiantes de primer año, ¿cuál es la probabilidad de que NO tome el curso de español ni el de inglés?",
+   "cadena": [
+    "unión = 35 + 20 − 10 = 45%",
+    "complemento 100 − 45 = 55%",
+    "0.55"
+   ],
+   "ops": [
+    "35+20-10",
+    "100-45"
+   ],
+   "opts": [
+    "0.15",
+    "0.35",
+    "0.55",
+    "0.65"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "B": [
+     "INC",
+     "1-(0.35+0.20+0.10)"
+    ],
+    "D": [
+     "PAR",
+     "1-0.35"
+    ]
+   }
+  },
+  {
+   "id": "P13",
+   "fmt": "SM",
+   "area": "DP",
+   "area2": "AR",
+   "tema": "DP.t4",
+   "cap": "AR.c1",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PA",
+    "LT",
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "En la biblioteca de una escuela, tres estudiantes descubrieron que podían colocar tres libros uno al lado de otro de 6 formas diferentes. ¿De cuántas formas diferentes, en total, se podrían acomodar 4 libros, uno al lado del otro?",
+   "cadena": [
+    "reconocer 3! = 6",
+    "4! = 4·6 = 24"
+   ],
+   "ops": [
+    "4*6"
+   ],
+   "opts": [
+    "8",
+    "10",
+    "16",
+    "24"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "INV",
+     "6+2"
+    ],
+    "B": [
+     "INV",
+     "6+4"
+    ],
+    "C": [
+     "CONT",
+     "4*4"
+    ]
+   }
+  },
+  {
+   "id": "P14",
+   "fmt": "SM",
+   "area": "DP",
+   "area2": "AR",
+   "tema": "DP.t1",
+   "cap": "DP.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "¿Cuál es el promedio de los factores primos de 105 ?",
+   "cadena": [
+    "105 = 3·5·7",
+    "promedio (3 + 5 + 7)/3 = 5"
+   ],
+   "ops": [
+    "105/5",
+    "21/3",
+    "3+5+7",
+    "15/3"
+   ],
+   "opts": [
+    "3",
+    "5",
+    "7",
+    "15"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "CONC",
+     "3"
+    ],
+    "C": [
+     "CONC",
+     "7"
+    ],
+    "D": [
+     "PAR",
+     "3+5+7"
+    ]
+   }
+  },
+  {
+   "id": "P15",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t3",
+   "cap": "DP.c5",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "FD",
+    "LT"
+   ],
+   "fig": "diagrama de puntos",
+   "nr": false,
+   "t": "La gráfica anterior representa la distribución de un conjunto de fichas de distintos colores. Si se escoge una de ellas al azar, ¿cuál es la probabilidad de que esta sea amarilla?",
+   "cadena": [
+    "contar: 3 + 4 + 2 + 6 = 15",
+    "6/15 = 2/5 = 0.4"
+   ],
+   "ops": [
+    "3+4+2+6",
+    "6/15"
+   ],
+   "opts": [
+    "0.3",
+    "0.4",
+    "0.6",
+    "0.8"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "C": [
+     "GRAF",
+     "6/10"
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P16",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t1",
+   "cap": "DP.c4",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "FD"
+   ],
+   "fig": "barras (compartida 16-17)",
+   "nr": false,
+   "t": "En la gráfica anterior, ¿cuál es la moda de la cantidad de visitas realizadas al club deportivo?",
+   "cadena": [
+    "la barra más alta corresponde a 2 visitas"
+   ],
+   "ops": [],
+   "opts": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "C": [
+     "GRAF",
+     "3"
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P17",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t1",
+   "cap": "DP.c4",
+   "hab": [
+    "H3",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "LT"
+   ],
+   "fig": "barras (compartida 16-17)",
+   "nr": false,
+   "t": "En la gráfica anterior, ¿cuál es la mediana de la cantidad de visitas realizadas al club deportivo?",
+   "cadena": [
+    "total 3 + 5 + 3 + 1 + 2 = 14 personas",
+    "posiciones 7 y 8",
+    "acumulado: 1→3, 2→8, ambas son 2"
+   ],
+   "ops": [
+    "3+5+3+1+2",
+    "14/2",
+    "3+5"
+   ],
+   "opts": [
+    "2",
+    "2.5",
+    "3",
+    "3.5"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "GRAF",
+     "(2+3)/2"
+    ],
+    "C": [
+     "GRAF",
+     null
+    ],
+    "D": [
+     "GRAF",
+     "(1+6)/2"
+    ]
+   }
+  },
+  {
+   "id": "P18",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t6",
+   "cap": "DP.c1",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "MO"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Una compañía de seguros quiere saber la proporción de habitantes de cierta ciudad que tienen sus residencias aseguradas contra accidentes. Para ello, selecciona al azar 100 habitantes de la ciudad y busca la proporción deseada. ¿Cuál es la población del estudio?",
+   "cadena": [
+    "la población es el conjunto sobre el que se pregunta: los habitantes de la ciudad con residencia"
+   ],
+   "ops": [],
+   "opts": [
+    "país",
+    "100 seleccionados",
+    "ciudad con residencia",
+    "con residencias aseguradas"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "CONC",
+     null
+    ],
+    "B": [
+     "CONC",
+     null
+    ],
+    "D": [
+     "CONC",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P19",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t2",
+   "cap": "DP.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "FD"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "En un examen de matemática la media aritmética fue 74 con una desviación estándar de 6. Si la puntuación de un estudiante está a 2 desviaciones estándar sobre la media aritmética, ¿qué puntuación obtuvo este estudiante?",
+   "cadena": [
+    "2 × 6 = 12",
+    "74 + 12 = 86"
+   ],
+   "ops": [
+    "2*6",
+    "74+12"
+   ],
+   "opts": [
+    "86",
+    "76",
+    "74",
+    "62"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "PAR",
+     "74+2"
+    ],
+    "C": [
+     "DATO",
+     "74"
+    ],
+    "D": [
+     "SIG",
+     "74-12"
+    ]
+   }
+  },
+  {
+   "id": "P20",
+   "fmt": "SM",
+   "area": "DP",
+   "area2": "AR",
+   "tema": "DP.t3",
+   "cap": "DP.c3",
+   "hab": [
+    "H3",
+    "H2"
+   ],
+   "estr": [
+    "LT",
+    "EF"
+   ],
+   "fig": "tallo y hoja",
+   "nr": false,
+   "t": "En la figura anterior se muestra un diagrama de tallo y hoja de las puntuaciones de una prueba de un máximo de 60 puntos para cualificar para un trabajo. ¿Cuántos tienen la oportunidad de ser seleccionados si se requiere aprobar un 70% de la prueba?",
+   "cadena": [
+    "70% de 60 = 42",
+    "contar hojas ≥ 42: 6 en la fila 4 y 5 en la fila 5",
+    "11"
+   ],
+   "ops": [
+    "60*7/10",
+    "6+5"
+   ],
+   "opts": [
+    "5",
+    "8",
+    "11",
+    "13"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "PAR",
+     "5"
+    ],
+    "B": [
+     "PAR",
+     "8"
+    ],
+    "D": [
+     "UMB",
+     "8+5"
+    ]
+   }
+  },
+  {
+   "id": "P21",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t6",
+   "cap": "AL.c5",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE",
+    "AT"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "¿Cuál de las siguientes opciones es una solución de la ecuación 4x^2 – 8 = 56 ?",
+   "cadena": [
+    "4x² = 64",
+    "x² = 16",
+    "x = 4"
+   ],
+   "ops": [
+    "56+8",
+    "64/4",
+    "sqrt(16)"
+   ],
+   "opts": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "PAR",
+     "sqrt(64)"
+    ],
+    "C": [
+     "PAR",
+     "64/4"
+    ],
+    "D": [
+     "RAD",
+     "64/2"
+    ]
+   }
+  },
+  {
+   "id": "P22",
+   "fmt": "SM",
+   "area": "AL",
+   "area2": "GE",
+   "tema": "GE.t1",
+   "cap": "GE.c4",
+   "hab": [
+    "H4",
+    "H3"
+   ],
+   "estr": [
+    "CO",
+    "FD"
+   ],
+   "fig": "plano cartesiano",
+   "nr": false,
+   "t": "Mateo comienza una caminata en la estación A, cuya localización se muestra en la figura anterior. Luego se mueve a la estación B que está 3 kilómetros al norte. Para completar su caminata se mueve 5 kilómetros al oeste donde está la estación C. ¿Cuáles son las coordenadas de Mateo al finalizar la caminata?",
+   "cadena": [
+    "A = (2, −1)",
+    "norte suma a y: (2, 2)",
+    "oeste resta a x: (−3, 2)"
+   ],
+   "ops": [
+    "-1+3",
+    "2-5"
+   ],
+   "opts": [
+    "(2, 2)",
+    "(3, 2)",
+    "(–3, 2)",
+    "(3, –2)"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "PAR",
+     null
+    ],
+    "B": [
+     "SIG",
+     null
+    ],
+    "D": [
+     "SIG",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P23",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t1",
+   "cap": "AL.c2",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "La frase “cinco menos que el doble de un número p” se traduce algebraicamente como",
+   "cadena": [
+    "el doble de p = 2p",
+    "cinco menos que eso: 2p − 5"
+   ],
+   "ops": [],
+   "opts": [
+    "5 – p^2",
+    "2p – 5",
+    "p^2 – 5",
+    "5 – 2p"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "TRAD",
+     null
+    ],
+    "C": [
+     "TRAD",
+     null
+    ],
+    "D": [
+     "TRAD",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P24",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t10",
+   "cap": "AL.c7",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "El dominio de la función f (x) = 2 + √(x − 1) es",
+   "cadena": [
+    "el radicando no puede ser negativo",
+    "x − 1 ≥ 0, x ≥ 1"
+   ],
+   "ops": [],
+   "opts": [
+    "[0, ∞)",
+    "[–1, ∞)",
+    "[1, ∞)",
+    "[2, ∞)"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "CONC",
+     null
+    ],
+    "B": [
+     "SIG",
+     null
+    ],
+    "D": [
+     "CONC",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P25",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t10",
+   "cap": "AL.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Si f (x) = 3x^2 + 2x – 4, ¿cuánto es f (3) ?",
+   "cadena": [
+    "3·9 = 27",
+    "2·3 = 6",
+    "27 + 6 − 4 = 29"
+   ],
+   "ops": [
+    "3*9",
+    "2*3",
+    "27+6-4"
+   ],
+   "opts": [
+    "16",
+    "20",
+    "25",
+    "29"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "B": [
+     "EXP",
+     "3*6+6-4"
+    ],
+    "C": [
+     "PAR",
+     "27+2-4"
+    ]
+   }
+  },
+  {
+   "id": "P26",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t3",
+   "cap": "AL.c4",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "FD",
+    "TE"
+   ],
+   "fig": "recta numérica",
+   "nr": false,
+   "t": "La figura anterior muestra la solución gráfica de",
+   "cadena": [
+    "círculo abierto en 2 y rayo a la derecha: x > 2",
+    "x − 2 > 0"
+   ],
+   "ops": [],
+   "opts": [
+    "x + 2 > 0",
+    "x + 2 < 0",
+    "x – 2 < 0",
+    "x – 2 > 0"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "SIG",
+     null
+    ],
+    "B": [
+     "SIG",
+     null
+    ],
+    "C": [
+     "SIG",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P27",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t8",
+   "cap": "AL.c9",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PA",
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Norma lee un libro de la siguiente manera: el primer día lee las primeras 5 páginas y en cada uno de los siguientes días lee 3 páginas solamente. ¿Cuántos días se requieren para que Norma lea un libro que contiene 100 páginas?",
+   "cadena": [
+    "faltan 95 páginas tras el día 1",
+    "95/3 = 31 y sobran 2: hacen falta 32 días más",
+    "1 + 32 = 33"
+   ],
+   "ops": [
+    "100-5",
+    "95/3",
+    "1+32"
+   ],
+   "opts": [
+    "34",
+    "33",
+    "32",
+    "31"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "CONT",
+     "100//3+1"
+    ],
+    "C": [
+     "PAR",
+     "95//3+1"
+    ],
+    "D": [
+     "CONT",
+     "95//3"
+    ]
+   }
+  },
+  {
+   "id": "P28",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t2",
+   "cap": "AL.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PE",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Si 4x = (5/6) y, entonces 5y =",
+   "cadena": [
+    "multiplicar ambos lados por 6",
+    "24x = 5y"
+   ],
+   "ops": [
+    "4*6"
+   ],
+   "opts": [
+    "(1/2)x",
+    "(4/6)x",
+    "20x",
+    "24x"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "B": [
+     "FRAC",
+     null
+    ],
+    "C": [
+     "PAR",
+     "4*5"
+    ]
+   }
+  },
+  {
+   "id": "P29",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t7",
+   "cap": "AL.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "PN",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Suponga que x y w varían inversamente, esto es, el producto entre x y w es constante. Además, cuando w = 6, entonces x = 4. ¿Cuál es el valor de w cuando x = 8 ?",
+   "cadena": [
+    "constante xw = 24",
+    "w = 24/8 = 3"
+   ],
+   "ops": [
+    "6*4",
+    "24/8"
+   ],
+   "opts": [
+    "1/3",
+    "3/4",
+    "3",
+    "24"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "INV",
+     "8/24"
+    ],
+    "B": [
+     "INV",
+     "6/8"
+    ],
+    "D": [
+     "PAR",
+     "24"
+    ]
+   }
+  },
+  {
+   "id": "P30",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t14",
+   "cap": "AL.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "PS",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "En una elección votaron 1.5 millones de electores por dos candidatos. El Candidato II recibió 15,000 votos más que el Candidato I. ¿Cuántos votos recibió el Candidato I?",
+   "cadena": [
+    "x + (x + 15,000) = 1,500,000",
+    "2x = 1,485,000",
+    "x = 742,500"
+   ],
+   "ops": [
+    "1500000-15000",
+    "1485000/2"
+   ],
+   "opts": [
+    "1515000",
+    "1485000",
+    "757500",
+    "742500"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "INV",
+     "1500000+15000"
+    ],
+    "B": [
+     "PAR",
+     "1500000-15000"
+    ],
+    "C": [
+     "OTRO",
+     "742500+15000"
+    ]
+   }
+  },
+  {
+   "id": "P31",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t13",
+   "cap": "AL.c7",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PS",
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Si f (x) = 2x + 3 y x aumenta 5 unidades, ¿cuántas unidades aumenta f (x) ?",
+   "cadena": [
+    "la pendiente 2 es el cambio de f por unidad de x",
+    "2 × 5 = 10"
+   ],
+   "ops": [
+    "2*5"
+   ],
+   "opts": [
+    "5",
+    "8",
+    "10",
+    "13"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "DATO",
+     "5"
+    ],
+    "B": [
+     "INV",
+     "5+3"
+    ],
+    "D": [
+     "CONC",
+     "2*5+3"
+    ]
+   }
+  },
+  {
+   "id": "P32",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t6",
+   "cap": "AL.c2",
+   "hab": [
+    "H1"
+   ],
+   "estr": [
+    "PE",
+    "SM",
+    "EF"
+   ],
+   "fig": null,
+   "nr": true,
+   "t": "¿Cuál es el valor para b de manera que la ecuación 3 + 2((x + 4)/(x − 1)) = b tenga la misma solución que (x + 4)/(x − 1) = 6 ?",
+   "cadena": [
+    "sustituir la expresión entera por 6 (sin despejar x)",
+    "3 + 2·6 = 15"
+   ],
+   "ops": [
+    "2*6",
+    "3+12"
+   ],
+   "opts": [
+    "6",
+    "7",
+    "15",
+    "30"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "DATO",
+     "6"
+    ],
+    "B": [
+     "OTRO",
+     "3+2*2"
+    ],
+    "D": [
+     "JER",
+     "(3+2)*6"
+    ]
+   }
+  },
+  {
+   "id": "P33",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t6",
+   "cap": "AL.c5",
+   "hab": [
+    "H1"
+   ],
+   "estr": [
+    "SM",
+    "AT",
+    "TE"
+   ],
+   "fig": null,
+   "nr": true,
+   "t": "Si para cierto valor de a la solución de la ecuación √x + a√(x + 3) = 3 es x = 1, entonces para ese mismo valor de a, ¿cuál es la solución de a√(x − 3) = 1 ?",
+   "cadena": [
+    "sustituir x = 1: 1 + 2a = 3, a = 1",
+    "√(x − 3) = 1",
+    "x − 3 = 1, x = 4"
+   ],
+   "ops": [
+    "3-1",
+    "2/2",
+    "1+3"
+   ],
+   "opts": [
+    "-2",
+    "-1",
+    "2",
+    "4"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "SIG",
+     "1-3"
+    ],
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "SIG",
+     "3-1"
+    ]
+   },
+   "nota_nr": "H1 por datos ocultos: antes de resolver hay que deducir a de la solución dada (x = 1); la vía directa (resolver en x) no funciona sin a. La condición x − 3 ≥ 0 descarta −2, −1 y 2 sin calcular a (TE)."
+  },
+  {
+   "id": "P34",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t6",
+   "cap": "GE.c5",
+   "hab": [
+    "H2",
+    "H4"
+   ],
+   "estr": [
+    "EF",
+    "FD"
+   ],
+   "fig": "triángulo 45-45-90",
+   "nr": false,
+   "t": "Halle la medida del lado x del triángulo que se muestra en la figura anterior.",
+   "cadena": [
+    "el triángulo es rectángulo isósceles: catetos 9 y 9",
+    "x² = 81 + 81 = 162",
+    "x = 9√2"
+   ],
+   "ops": [
+    "9*9",
+    "81+81",
+    "sqrt(162)"
+   ],
+   "opts": [
+    "9√2",
+    "9√3",
+    "3√2",
+    "2√3"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "CONC",
+     null
+    ],
+    "C": [
+     "RAD",
+     "sqrt(9*2)"
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P35",
+   "fmt": "SM",
+   "area": "GE",
+   "area2": "AL",
+   "tema": "GE.t8",
+   "cap": "GE.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "FD",
+    "TE"
+   ],
+   "fig": "círculo con cuerdas",
+   "nr": false,
+   "t": "En la figura anterior, AB ≅ CD. ¿Cuál es la medida del arco AB ?",
+   "cadena": [
+    "cuerdas congruentes, arcos congruentes",
+    "6x − 20 = 2x, x = 5",
+    "arco AB = 2·5 = 10"
+   ],
+   "ops": [
+    "20/4",
+    "6*5-20"
+   ],
+   "opts": [
+    "54",
+    "30",
+    "27",
+    "10"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "B": [
+     "PAR",
+     "6*5"
+    ],
+    "C": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P36",
+   "fmt": "SM",
+   "area": "GE",
+   "area2": "AL",
+   "tema": "GE.t4",
+   "cap": "GE.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Si dos ángulos son complementarios y sus medidas son x y x – 20, ¿cuál es el valor de x, en grados?",
+   "cadena": [
+    "x + x − 20 = 90",
+    "2x = 110",
+    "x = 55"
+   ],
+   "ops": [
+    "90+20",
+    "110/2"
+   ],
+   "opts": [
+    "50",
+    "55",
+    "100",
+    "110"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "C": [
+     "CONC",
+     "(180+20)/2"
+    ],
+    "D": [
+     "PAR",
+     "90+20"
+    ]
+   }
+  },
+  {
+   "id": "P37",
+   "fmt": "SM",
+   "area": "GE",
+   "area2": "AL",
+   "tema": "GE.t4",
+   "cap": "GE.c6",
+   "hab": [
+    "H1",
+    "H4"
+   ],
+   "estr": [
+    "FD",
+    "SM",
+    "EF",
+    "TE"
+   ],
+   "fig": "paralelas y transversales",
+   "nr": true,
+   "t": "En la figura anterior, las tres rectas verticales son paralelas. ¿Cuál es el valor de x ?",
+   "cadena": [
+    "ángulos correspondientes: 5x + 10y = 70 y 25x + 4y = 120",
+    "resolver el sistema",
+    "x = 4 (y = 5)"
+   ],
+   "ops": [
+    "70/5",
+    "25*14",
+    "350-120",
+    "230/46",
+    "14-10"
+   ],
+   "opts": [
+    "4",
+    "5",
+    "9",
+    "18"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "OTRO",
+     "5"
+    ],
+    "C": [
+     "OTRO",
+     "4+5"
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   },
+   "nota_nr": "H1 porque la figura no da la relación: hay que ver qué ángulos son correspondientes y plantear dos ecuaciones; la vía directa (una sola ecuación) no existe. Probar x = 4 en 5x + 10y = 70 da y = 5 y se comprueba 25·4 + 4·5 = 120 (TE)."
+  },
+  {
+   "id": "P38",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t9",
+   "cap": "GE.c8",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Un tanque de agua, con forma de prisma rectangular, mide 25 metros de largo por 10 metros de ancho por 5 metros de alto. ¿Cuál es el volumen de este tanque, en metros cúbicos?",
+   "cadena": [
+    "V = 25·10·5 = 1250"
+   ],
+   "ops": [
+    "25*10",
+    "250*5"
+   ],
+   "opts": [
+    "1250",
+    "1100",
+    "940",
+    "860"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P39",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t8",
+   "cap": "GE.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PS",
+    "EF"
+   ],
+   "fig": "círculo con radio",
+   "nr": false,
+   "t": "Si se duplica el radio del círculo anterior, el número de veces que aumenta el área del círculo es",
+   "cadena": [
+    "área con r = 2: 4π; con r = 4: 16π",
+    "16π / 4π = 4"
+   ],
+   "ops": [
+    "2*2",
+    "4*4",
+    "16/4"
+   ],
+   "opts": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "ESC",
+     "2"
+    ],
+    "C": [
+     "ESC",
+     "2**3"
+    ],
+    "D": [
+     "PAR",
+     "4*4"
+    ]
+   }
+  },
+  {
+   "id": "P40",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t9",
+   "cap": "GE.c2",
+   "hab": [
+    "H2",
+    "H4"
+   ],
+   "estr": [
+    "EF",
+    "SM"
+   ],
+   "fig": "dos conos",
+   "nr": false,
+   "t": "La figura anterior muestra dos conos circulares. Si el volumen de un cono circular está dado por V = (π/3) r^2 h donde r es el radio y h es la altura del cono, ¿cuál es la razón del volumen del cono pequeño al volumen del cono mayor?",
+   "cadena": [
+    "radios 2 y 1 (la figura da diámetros)",
+    "V mayor = (π/3)·4·6 = 8π; V menor = (π/3)·1·3 = π",
+    "razón 1/8"
+   ],
+   "ops": [
+    "4/2",
+    "4*6/3",
+    "1*3/3"
+   ],
+   "opts": [
+    "1/8",
+    "π/24",
+    "π/8",
+    "1/2"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "FORM",
+     null
+    ],
+    "C": [
+     "FORM",
+     null
+    ],
+    "D": [
+     "ESC",
+     "1/2"
+    ]
+   }
+  },
+  {
+   "id": "P41",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t8",
+   "cap": "GE.c6",
+   "hab": [
+    "H1",
+    "H4"
+   ],
+   "estr": [
+    "SI",
+    "FD",
+    "SM"
+   ],
+   "fig": "círculo inscrito en cuadrado",
+   "nr": true,
+   "t": "En la figura anterior hay un círculo inscrito en un cuadrado. ¿Cuántas unidades cuadradas mide la parte sombreada?",
+   "cadena": [
+    "la esquina sombreada completa el cuarto de círculo hasta un cuadradito de 3 × 3",
+    "área = 3·3 = 9"
+   ],
+   "ops": [
+    "3*3"
+   ],
+   "opts": [
+    "3",
+    "3π",
+    "9",
+    "9π"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "DATO",
+     "3"
+    ],
+    "B": [
+     "REL",
+     null
+    ],
+    "D": [
+     "FORM",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P42",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t8",
+   "cap": "GE.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PS",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "El diámetro de un círculo es el triple del de otro círculo más pequeño. ¿Cuál es la razón del área del círculo más grande al área del círculo más pequeño?",
+   "cadena": [
+    "razón de áreas = (razón de diámetros)²",
+    "3² = 9"
+   ],
+   "ops": [
+    "3*3"
+   ],
+   "opts": [
+    "9/4",
+    "3/2",
+    "6",
+    "9"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "RD",
+     "(3/2)**2"
+    ],
+    "B": [
+     "RD",
+     "3/2"
+    ],
+    "C": [
+     "ESC",
+     "2*3"
+    ]
+   }
+  },
+  {
+   "id": "P43",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t8",
+   "cap": "GE.c6",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Se instala una verja a 7 pies a la redonda del borde de una piscina circular de 10 pies de diámetro. ¿Cuál de las siguientes opciones expresa la longitud, en pies, de la verja?",
+   "cadena": [
+    "radio de la piscina 5",
+    "radio de la verja 5 + 7 = 12",
+    "longitud 2π·12 = 24π"
+   ],
+   "ops": [
+    "10/2",
+    "5+7",
+    "2*12"
+   ],
+   "opts": [
+    "12π",
+    "14π",
+    "17π",
+    "24π"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "FORM",
+     "12"
+    ],
+    "B": [
+     "PAR",
+     "2*7"
+    ],
+    "C": [
+     "RD",
+     "10+7"
+    ]
+   }
+  },
+  {
+   "id": "P44",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t9",
+   "cap": "GE.c8",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "La altura de un cilindro es 12 metros y su base tiene un diámetro de 10 metros. ¿Cuántos metros cúbicos mide el volumen de este cilindro?",
+   "cadena": [
+    "r = 5",
+    "V = π·25·12 = 300π"
+   ],
+   "ops": [
+    "10/2",
+    "5*5",
+    "25*12"
+   ],
+   "opts": [
+    "60π",
+    "120π",
+    "300π",
+    "360π"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "FORM",
+     "5*12"
+    ],
+    "B": [
+     "FORM",
+     "10*12"
+    ],
+    "D": [
+     "RD",
+     "6*6*10"
+    ]
+   }
+  },
+  {
+   "id": "P45",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t4",
+   "cap": "GE.c6",
+   "hab": [
+    "H2",
+    "H4"
+   ],
+   "estr": [
+    "FD",
+    "PN"
+   ],
+   "fig": "triángulo con ángulo exterior",
+   "nr": false,
+   "t": "En la figura anterior, m∠x =",
+   "cadena": [
+    "el ángulo exterior es igual a la suma de los interiores no adyacentes",
+    "x = a + b"
+   ],
+   "ops": [],
+   "opts": [
+    "180 – a",
+    "180 – b",
+    "a + b",
+    "180(a – b)"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "CONC",
+     null
+    ],
+    "B": [
+     "CONC",
+     null
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "P46",
+   "fmt": "SR",
+   "area": "AR",
+   "tema": "AR.t2",
+   "cap": "AR.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "AT",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "En una tienda se le aplicó un descuento de 40% al precio P de un artículo. En otra tienda se le aplicó un 50% de descuento al precio Q del mismo artículo. En ambas tiendas el precio final luego de aplicar el descuento fue de $18. ¿Cuál es la diferencia, en dólares, entre los precios P y Q ?",
+   "cadena": [
+    "0.6P = 18, P = 30",
+    "0.5Q = 18, Q = 36",
+    "36 − 30 = 6"
+   ],
+   "ops": [
+    "18/6*10",
+    "18*2",
+    "36-30"
+   ],
+   "key": "6"
+  },
+  {
+   "id": "P47",
+   "fmt": "SR",
+   "area": "AR",
+   "tema": "AR.t4",
+   "cap": "AR.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "El número de cinco dígitos 14K75 es divisible por 3. ¿Cuál es un posible valor de K ?",
+   "cadena": [
+    "suma de dígitos 17 + K múltiplo de 3",
+    "K = 1, 4 o 7"
+   ],
+   "ops": [
+    "1+4+7+5",
+    "17+1"
+   ],
+   "key": "1,4,7"
+  },
+  {
+   "id": "P48",
+   "fmt": "SR",
+   "area": "DP",
+   "tema": "DP.t5",
+   "cap": "DP.c5",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "LT",
+    "FD"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Al lanzar 2 dados, ¿cuál es la probabilidad de que sus 2 caras sumen 5 puntos?",
+   "cadena": [
+    "36 resultados",
+    "favorables (1,4), (2,3), (3,2), (4,1)",
+    "4/36 = 1/9"
+   ],
+   "ops": [
+    "6*6",
+    "4/36"
+   ],
+   "key": "1/9"
+  },
+  {
+   "id": "P49",
+   "fmt": "SR",
+   "area": "DP",
+   "tema": "DP.t1",
+   "cap": "DP.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "LT"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Determine la moda del conjunto de datos {0, 3, 10, –3, 1, 3}.",
+   "cadena": [
+    "el 3 aparece dos veces"
+   ],
+   "ops": [],
+   "key": "3"
+  },
+  {
+   "id": "P50",
+   "fmt": "SR",
+   "area": "AL",
+   "tema": "AL.t14",
+   "cap": "AL.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "PE"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Cuatro pedazos de pizza y dos refrescos cuestan $7.90. Dos refrescos cuestan 15 centavos más que un pedazo de pizza. ¿Cuánto cuesta, en dólares, un pedazo de pizza?",
+   "cadena": [
+    "sustituir 2r = p + 0.15",
+    "4p + p + 0.15 = 7.90",
+    "5p = 7.75, p = 1.55"
+   ],
+   "ops": [
+    "7.90-0.15",
+    "7.75/5"
+   ],
+   "key": "1.55"
+  },
+  {
+   "id": "P51",
+   "fmt": "SR",
+   "area": "AL",
+   "tema": "AL.t9",
+   "cap": "AL.c7",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "La pendiente de la recta con ecuación 9x – 3y = 12 es",
+   "cadena": [
+    "despejar y = 3x − 4",
+    "pendiente 3"
+   ],
+   "ops": [
+    "9/3",
+    "12/3"
+   ],
+   "key": "3"
+  },
+  {
+   "id": "P52",
+   "fmt": "SR",
+   "area": "AL",
+   "tema": "AL.t4",
+   "cap": "AR.c7",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "t": "Si 4^n × 8^n = 2^10, entonces n =",
+   "cadena": [
+    "4^n = 2^2n, 8^n = 2^3n",
+    "2^5n = 2^10",
+    "n = 2"
+   ],
+   "ops": [
+    "2+3",
+    "10/5"
+   ],
+   "key": "2"
+  },
+  {
+   "id": "P53",
+   "fmt": "SR",
+   "area": "GE",
+   "tema": "GE.t4",
+   "cap": "GE.c6",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "PN"
+   ],
+   "fig": "triángulo isósceles con transversal",
+   "nr": false,
+   "t": "En la figura anterior, AC = BC. ¿Cuál es la medida del ángulo x, en grados?",
+   "cadena": [
+    "ángulo ABC = 70 (opuesto por el vértice)",
+    "AC = BC: ángulo A = ángulo B",
+    "x = 70"
+   ],
+   "ops": [],
+   "key": "70"
+  },
+  {
+   "id": "P54",
+   "fmt": "SR",
+   "area": "GE",
+   "tema": "GE.t7",
+   "cap": "GE.c6",
+   "hab": [
+    "H1",
+    "H4"
+   ],
+   "estr": [
+    "SI",
+    "PS",
+    "FD"
+   ],
+   "fig": "cuadrado y paralelogramo",
+   "nr": true,
+   "t": "En la figura anterior se muestran un cuadrado y un paralelogramo. Los vértices del paralelogramo son: el centro del cuadrado, los puntos medios de dos de los lados del cuadrado y un vértice de este. Si el área del paralelogramo es 5 centímetros cuadrados, ¿cuál es el área del cuadrado, en centímetros cuadrados?",
+   "cadena": [
+    "base = lado/2 y altura = lado/2: el paralelogramo es 1/4 del cuadrado",
+    "4 × 5 = 20"
+   ],
+   "ops": [
+    "4*5"
+   ],
+   "key": "20"
+  },
+  {
+   "id": "P55",
+   "fmt": "SR",
+   "area": "GE",
+   "tema": "GE.t9",
+   "cap": "GE.c8",
+   "hab": [
+    "H4"
+   ],
+   "estr": [
+    "FD",
+    "EF"
+   ],
+   "fig": "prisma rectangular en perspectiva",
+   "nr": false,
+   "t": "En la figura anterior, BC = (1/3) CD. ¿Cuántos centímetros cúbicos mide el volumen de la figura?",
+   "cadena": [
+    "CD = 6, BC = 2",
+    "V = 8·6·2 = 96"
+   ],
+   "ops": [
+    "6/3",
+    "8*6",
+    "48*2"
+   ],
+   "key": "96"
+  },
+  {
+   "id": "GE1",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t2",
+   "cap": "AR.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "SM"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "0.8·48 = 38.40",
+    "0.9·38.40 = 34.56",
+    "38.40 − 34.56 = 3.84"
+   ],
+   "ops": [
+    "48*0.8",
+    "38.40*0.9",
+    "38.40-34.56"
+   ],
+   "opts": [
+    "38.40",
+    "34.56",
+    "33.60",
+    "3.84"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "PAR",
+     "48*0.8"
+    ],
+    "B": [
+     "PAR",
+     "48*0.8*0.9"
+    ],
+    "C": [
+     "PCT",
+     "48*0.7"
+    ]
+   }
+  },
+  {
+   "id": "GE2",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t3",
+   "cap": "AL.c5",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "−4 ≤ x + 2 ≤ 4",
+    "restar 2: −6 ≤ x ≤ 2"
+   ],
+   "ops": [
+    "-4-2",
+    "4-2"
+   ],
+   "opts": [
+    "–6 ≤ x ≤ 6",
+    "–6 ≤ x ≤ 2",
+    "x ≥ –6 o x ≤ 6",
+    "–4 ≤ x ≤ 4"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "SIG",
+     null
+    ],
+    "C": [
+     "CONC",
+     null
+    ],
+    "D": [
+     "PAR",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE3",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t1",
+   "cap": "AL.c2",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "EF",
+    "PE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "traducir: 6p + 3 = (2/3)p",
+    "factorizar 6p + 3 = 3(2p + 1)",
+    "reconocer la forma equivalente"
+   ],
+   "ops": [],
+   "opts": [
+    "texto",
+    "3(2p + 1) = (2/3)p",
+    "texto",
+    "texto"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "TRAD",
+     null
+    ],
+    "C": [
+     "TRAD",
+     null
+    ],
+    "D": [
+     "TRAD",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE4",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t14",
+   "cap": "AL.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "C + A = 126, A = 3 + 2C",
+    "A = 3 + 2(126 − A)",
+    "3A = 255, A = 85"
+   ],
+   "ops": [
+    "2*126",
+    "252+3",
+    "255/3"
+   ],
+   "opts": [
+    "44",
+    "63",
+    "82",
+    "85"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "B": [
+     "INV",
+     "126/2"
+    ],
+    "C": [
+     "PAR",
+     "2*41"
+    ]
+   }
+  },
+  {
+   "id": "GE5",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t10",
+   "cap": "AL.c7",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "FD"
+   ],
+   "fig": "cuatro gráficas en las opciones",
+   "nr": false,
+   "cadena": [
+    "creciente: y aumenta cuando x aumenta, en todo el dominio"
+   ],
+   "ops": [],
+   "opts": [
+    "g",
+    "g",
+    "g",
+    "g"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "PAR",
+     null
+    ],
+    "B": [
+     "CONC",
+     null
+    ],
+    "C": [
+     "PAR",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE6",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t14",
+   "cap": "AL.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "2p + 3q = 67, 3p + 2q = 78",
+    "eliminación: 5p = 100",
+    "p = 20"
+   ],
+   "ops": [
+    "67*2",
+    "78*3",
+    "234-134",
+    "100/5"
+   ],
+   "opts": [
+    "29",
+    "20",
+    "15",
+    "9"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "PAR",
+     "(67+78)/5"
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "OTRO",
+     "9"
+    ]
+   }
+  },
+  {
+   "id": "GE7",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t9",
+   "cap": "AL.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "CO"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "sustituir x = 0, y = p",
+    "p − 1 = −5",
+    "p = −4"
+   ],
+   "ops": [
+    "5*(0-1)",
+    "-5+1"
+   ],
+   "opts": [
+    "-4",
+    "-3",
+    "0",
+    "6"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "DATO",
+     "0"
+    ],
+    "D": [
+     "SIG",
+     "5+1"
+    ]
+   }
+  },
+  {
+   "id": "GE8",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t2",
+   "cap": "AL.c4",
+   "hab": [
+    "H3",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "d = vt para cada camión",
+    "40t + 60t = 300",
+    "t = 3"
+   ],
+   "ops": [
+    "40+60",
+    "300/100"
+   ],
+   "opts": [
+    "3",
+    "3.5",
+    "4",
+    "4.5"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE9",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t9",
+   "cap": "AL.c6",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "CO",
+    "TE"
+   ],
+   "fig": "región sombreada en el plano",
+   "nr": false,
+   "cadena": [
+    "probar un punto de la región, (0, 4)",
+    "solo y ≥ x + 1 lo cumple"
+   ],
+   "ops": [
+    "0+1"
+   ],
+   "opts": [
+    "y ≤ x + 1",
+    "y < x + 1",
+    "y = x + 1",
+    "y ≥ x + 1"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "SIG",
+     null
+    ],
+    "B": [
+     "SIG",
+     null
+    ],
+    "C": [
+     "PAR",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE10",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t6",
+   "cap": "GE.c5",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "dibujar el triángulo rectángulo 12-16",
+    "d² = 144 + 256 = 400",
+    "d = 20"
+   ],
+   "ops": [
+    "12*12",
+    "16*16",
+    "144+256",
+    "sqrt(400)"
+   ],
+   "opts": [
+    "20",
+    "24",
+    "25",
+    "26"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE11",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t7",
+   "cap": "GE.c6",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "SM"
+   ],
+   "fig": "tres cuadrados adyacentes",
+   "nr": false,
+   "cadena": [
+    "lados 3 y 7",
+    "lado de V = 3 + 7 = 10",
+    "perímetro 40"
+   ],
+   "ops": [
+    "12/4",
+    "28/4",
+    "3+7",
+    "4*10"
+   ],
+   "opts": [
+    "40",
+    "44",
+    "100",
+    "121"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "CONC",
+     "10*10"
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE12",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t6",
+   "cap": "GE.c5",
+   "hab": [
+    "H2",
+    "H4"
+   ],
+   "estr": [
+    "FD",
+    "SM",
+    "EF"
+   ],
+   "fig": "triángulo isósceles con dos alturas",
+   "nr": false,
+   "cadena": [
+    "la altura BD es mediana: AD = 15",
+    "AB² = 15² + 20² = 625",
+    "AB = 25"
+   ],
+   "ops": [
+    "30/2",
+    "15*15",
+    "20*20",
+    "225+400",
+    "sqrt(625)"
+   ],
+   "opts": [
+    "20",
+    "24",
+    "25",
+    "50"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "DATO",
+     "20"
+    ],
+    "B": [
+     "OTRO",
+     "30*20/25"
+    ],
+    "D": [
+     "INV",
+     "30+20"
+    ]
+   }
+  },
+  {
+   "id": "GE13",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t5",
+   "cap": "DP.c5",
+   "hab": [
+    "H3",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "EF"
+   ],
+   "fig": "dos ruletas",
+   "nr": false,
+   "cadena": [
+    "P(B) = 1/4, P(5) = 1/6",
+    "independientes: 1/4 · 1/6 = 1/24"
+   ],
+   "ops": [
+    "1/4*1/6"
+   ],
+   "opts": [
+    "1/10",
+    "1/24",
+    "5/24",
+    "10/24"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "FRAC",
+     "1/(4+6)"
+    ],
+    "C": [
+     "DATO",
+     "5/24"
+    ],
+    "D": [
+     "FRAC",
+     "(4+6)/24"
+    ]
+   }
+  },
+  {
+   "id": "GE14",
+   "fmt": "SM",
+   "area": "AR",
+   "area2": "DP",
+   "tema": "DP.t4",
+   "cap": "AR.c1",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "LT",
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "centenas: 1 a 4 (4 opciones)",
+    "decenas y unidades: 0 a 4 (5 cada una)",
+    "4·5·5 = 100"
+   ],
+   "ops": [
+    "4*5",
+    "20*5"
+   ],
+   "opts": [
+    "15",
+    "100",
+    "125",
+    "500"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "INV",
+     "5+5+5"
+    ],
+    "C": [
+     "CONT",
+     "5*5*5"
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE15",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t4",
+   "cap": "AR.c6",
+   "hab": [
+    "H3",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "PN"
+   ],
+   "fig": "diagrama de Venn",
+   "nr": false,
+   "cadena": [
+    "la intersección son los múltiplos de 2 y de 3",
+    "múltiplos de 6: el 12"
+   ],
+   "ops": [
+    "2*3"
+   ],
+   "opts": [
+    "5",
+    "8",
+    "12",
+    "21"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "B": [
+     "PAR",
+     null
+    ],
+    "D": [
+     "PAR",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GE16",
+   "fmt": "SR",
+   "area": "DP",
+   "tema": "DP.t1",
+   "cap": "DP.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "AT",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "suma de seis pruebas = 6·89 = 534",
+    "suma necesaria = 7·90 = 630",
+    "630 − 534 = 96"
+   ],
+   "ops": [
+    "6*89",
+    "7*90",
+    "630-534"
+   ],
+   "key": "96"
+  },
+  {
+   "id": "GE17",
+   "fmt": "SR",
+   "area": "AR",
+   "tema": "AR.t2",
+   "cap": "AR.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "LT"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "3 + 5 = 8 kg de compuesto",
+    "5/8 = x/12",
+    "x = 7.5"
+   ],
+   "ops": [
+    "3+5",
+    "12*5/8"
+   ],
+   "key": "7.5"
+  },
+  {
+   "id": "GE18",
+   "fmt": "SR",
+   "area": "AL",
+   "tema": "AL.t11",
+   "cap": "AL.c9",
+   "hab": [
+    "H3",
+    "H2"
+   ],
+   "estr": [
+    "PA",
+    "LT"
+   ],
+   "fig": "tabla x-y",
+   "nr": false,
+   "cadena": [
+    "descubrir y = 2x − 1",
+    "x = 2, y = 3"
+   ],
+   "ops": [
+    "2*2-1"
+   ],
+   "key": "3"
+  },
+  {
+   "id": "GE19",
+   "fmt": "SR",
+   "area": "AL",
+   "tema": "AL.t10",
+   "cap": "AL.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "sustituir x = −2",
+    "2(−8) + 4 + 6 + 6",
+    "0"
+   ],
+   "ops": [
+    "2*(-8)",
+    "(-2)*(-2)",
+    "-3*(-2)",
+    "-16+4+6+6"
+   ],
+   "key": "0"
+  },
+  {
+   "id": "GE20",
+   "fmt": "SR",
+   "area": "GE",
+   "tema": "GE.t4",
+   "cap": "GE.c6",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "PN"
+   ],
+   "fig": "trapecio rectángulo",
+   "nr": false,
+   "cadena": [
+    "AD ∥ BC y AB ⊥ AD, luego AB ⊥ BC",
+    "ABD + 35 = 90",
+    "55"
+   ],
+   "ops": [
+    "90-35"
+   ],
+   "key": "55"
+  },
+  {
+   "id": "GP1",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t2",
+   "cap": "AR.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "AT",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "115 + 85 = 200 es el 80%",
+    "total 250",
+    "faltan 50"
+   ],
+   "ops": [
+    "115+85",
+    "200/8*10",
+    "250-200"
+   ],
+   "opts": [
+    "20",
+    "50",
+    "160",
+    "200"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "PCT",
+     "20"
+    ],
+    "C": [
+     "PCT",
+     "200*0.8"
+    ],
+    "D": [
+     "PAR",
+     "115+85"
+    ]
+   }
+  },
+  {
+   "id": "GP2",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t2",
+   "cap": "AR.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "4 h 15 min = 4.25 h = 17/4 h",
+    "272 ÷ 17/4 = 272·4/17 = 64"
+   ],
+   "ops": [
+    "272/17",
+    "16*4"
+   ],
+   "opts": [
+    "61.8",
+    "64.0",
+    "65.0",
+    "65.5"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "UNID",
+     "272/4.15"
+    ]
+   }
+  },
+  {
+   "id": "GP3",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t1",
+   "cap": "AR.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "fracciones impropias 7/3 y −10/3",
+    "7/3 · (−3/10) = −7/10"
+   ],
+   "ops": [
+    "2*3+1",
+    "3*3+1",
+    "7/(-10)"
+   ],
+   "opts": [
+    "-2/3",
+    "-7/10",
+    "-6/7",
+    "-(7+7/9)"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "FRAC",
+     "2/(-3)"
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "INV",
+     "(7/3)*(-10/3)"
+    ]
+   }
+  },
+  {
+   "id": "GP4",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t2",
+   "cap": "AR.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "AT",
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "250 es 1/3 de lo retirado: retiró 750",
+    "750 es 1/4 de los ahorros: 3,000"
+   ],
+   "ops": [
+    "250*3",
+    "750*4"
+   ],
+   "opts": [
+    "2000",
+    "3000",
+    "4000",
+    "5000"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP5",
+   "fmt": "SM",
+   "area": "AR",
+   "tema": "AR.t1",
+   "cap": "AR.c2",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "2^3 = 8",
+    "8 ÷ 4 × 2 = 4 (izquierda a derecha)",
+    "18 + 4 = 22"
+   ],
+   "ops": [
+    "2*2*2",
+    "8/4",
+    "2*2",
+    "18+4"
+   ],
+   "opts": [
+    "12",
+    "17",
+    "22",
+    "52"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "REL",
+     null
+    ],
+    "B": [
+     "REL",
+     null
+    ],
+    "D": [
+     "JER",
+     "(18+8)*2"
+    ]
+   }
+  },
+  {
+   "id": "GP6",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t9",
+   "cap": "AL.c6",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "CO",
+    "TE"
+   ],
+   "fig": "cuatro gráficas en las opciones",
+   "nr": false,
+   "cadena": [
+    "recta y = 5 − x (cortes en 5 y 5)",
+    "probar (0, 0): 0 ≥ 5 es falso, se sombrea el otro lado"
+   ],
+   "ops": [],
+   "opts": [
+    "g",
+    "g",
+    "g",
+    "g"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "SIG",
+     null
+    ],
+    "C": [
+     "SIG",
+     null
+    ],
+    "D": [
+     "SIG",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP7",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t3",
+   "cap": "AL.c4",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": "cuatro rectas numéricas en las opciones",
+   "nr": false,
+   "cadena": [
+    "2x < −9",
+    "x < −4.5",
+    "círculo abierto en −4.5, rayo a la izquierda"
+   ],
+   "ops": [
+    "-4-5",
+    "-9/2"
+   ],
+   "opts": [
+    "g",
+    "g",
+    "g",
+    "g"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "SIG",
+     null
+    ],
+    "B": [
+     "SIG",
+     null
+    ],
+    "C": [
+     "SIG",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP8",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t9",
+   "cap": "AL.c7",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "m = (−10 − (−4))/(8 − 5)",
+    "−6/3 = −2"
+   ],
+   "ops": [
+    "-10+4",
+    "8-5",
+    "-6/3"
+   ],
+   "opts": [
+    "2",
+    "-3/6",
+    "-2",
+    "-14/3"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "SIG",
+     "2"
+    ],
+    "B": [
+     "INV",
+     "-3/6"
+    ],
+    "D": [
+     "SIG",
+     "(-10-4)/3"
+    ]
+   }
+  },
+  {
+   "id": "GP9",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t6",
+   "cap": "AL.c5",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "factorizar (3x + 5)(x + 2)",
+    "x = −5/3, x = −2"
+   ],
+   "ops": [
+    "3*10",
+    "5+6"
+   ],
+   "opts": [
+    "t",
+    "t",
+    "t",
+    "t"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "FRAC",
+     null
+    ],
+    "C": [
+     "SIG",
+     null
+    ],
+    "D": [
+     "SIG",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP10",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t1",
+   "cap": "GE.c5",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "CO",
+    "FD",
+    "EF"
+   ],
+   "fig": "triángulo en el plano",
+   "nr": false,
+   "cadena": [
+    "altura QS = 6, PQ = 10",
+    "PS = 8 (terna 6-8-10)",
+    "Q = (8, 6)"
+   ],
+   "ops": [
+    "10*10-6*6",
+    "sqrt(64)"
+   ],
+   "opts": [
+    "(8, 6)",
+    "(8, 10)",
+    "(10, 8)",
+    "(6, 10)"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "DATO",
+     null
+    ],
+    "C": [
+     "DIR",
+     null
+    ],
+    "D": [
+     "DATO",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP11",
+   "fmt": "SM",
+   "area": "AL",
+   "tema": "AL.t4",
+   "cap": "AR.c7",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN",
+    "PS"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "(5^m)^n = 5^mn",
+    "dividir: restar exponentes, 5^(mn − m)"
+   ],
+   "ops": [],
+   "opts": [
+    "1^n",
+    "5^n",
+    "5^(mn-m)",
+    "5^(mn-1)"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "EXP",
+     null
+    ],
+    "B": [
+     "EXP",
+     null
+    ],
+    "D": [
+     "EXP",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP12",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t8",
+   "cap": "GE.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "C = 2π·5 = 10π"
+   ],
+   "ops": [
+    "2*5"
+   ],
+   "opts": [
+    "25π",
+    "10π",
+    "6π",
+    "5π"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "CONC",
+     "5*5"
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "FORM",
+     "5"
+    ]
+   }
+  },
+  {
+   "id": "GP13",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t7",
+   "cap": "GE.c6",
+   "hab": [
+    "H2",
+    "H4"
+   ],
+   "estr": [
+    "EF",
+    "FD"
+   ],
+   "fig": "trapecio rectángulo",
+   "nr": false,
+   "cadena": [
+    "A = (8 + 12)/2 · 2",
+    "20"
+   ],
+   "ops": [
+    "8+12",
+    "20/2*2"
+   ],
+   "opts": [
+    "20",
+    "22",
+    "24",
+    "32"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "FORM",
+     "12*2"
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP14",
+   "fmt": "SM",
+   "area": "GE",
+   "area2": "AL",
+   "tema": "GE.t7",
+   "cap": "GE.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE"
+   ],
+   "fig": "rectángulo con lados algebraicos",
+   "nr": false,
+   "cadena": [
+    "2(x + 3) + 2x = 62",
+    "4x = 56, x = 14",
+    "largo x + 3 = 17"
+   ],
+   "ops": [
+    "62-6",
+    "56/4",
+    "14+3"
+   ],
+   "opts": [
+    "28",
+    "20",
+    "17",
+    "11"
+   ],
+   "key": "C",
+   "dist": {
+    "A": [
+     "PAR",
+     "2*14"
+    ],
+    "B": [
+     "REL",
+     null
+    ],
+    "D": [
+     "SIG",
+     "14-3"
+    ]
+   }
+  },
+  {
+   "id": "GP15",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t4",
+   "cap": "GE.c6",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "SM"
+   ],
+   "fig": "paralelas y triángulo",
+   "nr": false,
+   "cadena": [
+    "ángulo ABC = 40 (alternos internos)",
+    "180 − 110 − 40 = 30"
+   ],
+   "ops": [
+    "180-110",
+    "70-40"
+   ],
+   "opts": [
+    "30",
+    "40",
+    "70",
+    "110"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "PAR",
+     "40"
+    ],
+    "C": [
+     "PAR",
+     "180-110"
+    ],
+    "D": [
+     "DATO",
+     "110"
+    ]
+   }
+  },
+  {
+   "id": "GP16",
+   "fmt": "SM",
+   "area": "GE",
+   "tema": "GE.t3",
+   "cap": "GE.c7",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "CO",
+    "EF",
+    "FD"
+   ],
+   "fig": "plano cartesiano",
+   "nr": false,
+   "cadena": [
+    "Δx = 8, Δy = 6",
+    "d = 10 (terna 6-8-10)"
+   ],
+   "ops": [
+    "3-(-5)",
+    "4-(-2)",
+    "sqrt(64+36)"
+   ],
+   "opts": [
+    "2",
+    "2√2",
+    "7√2",
+    "10"
+   ],
+   "key": "D",
+   "dist": {
+    "A": [
+     "SIG",
+     null
+    ],
+    "B": [
+     "SIG",
+     "sqrt((3-5)**2+(-2+4)**2)"
+    ],
+    "C": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP17",
+   "fmt": "SM",
+   "area": "GE",
+   "area2": "AL",
+   "tema": "GE.t7",
+   "cap": "GE.c6",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "(x + 5) + (x + 5) + x = 31",
+    "3x = 21, x = 7",
+    "RQ = 12"
+   ],
+   "ops": [
+    "31-10",
+    "21/3",
+    "7+5"
+   ],
+   "opts": [
+    "12",
+    "13",
+    "21",
+    "26"
+   ],
+   "key": "A",
+   "dist": {
+    "B": [
+     "REL",
+     null
+    ],
+    "C": [
+     "PAR",
+     "21"
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP18",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t3",
+   "cap": "DP.c3",
+   "hab": [
+    "H3"
+   ],
+   "estr": [
+    "FD"
+   ],
+   "fig": "barras",
+   "nr": false,
+   "cadena": [
+    "superior 8, intermedio 10",
+    "8 a 10 = 4 a 5"
+   ],
+   "ops": [
+    "8/2",
+    "10/2"
+   ],
+   "opts": [
+    "5 a 4",
+    "4 a 5",
+    "2 a 1",
+    "1 a 2"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "INV",
+     null
+    ],
+    "C": [
+     "OTRO",
+     null
+    ],
+    "D": [
+     "INV",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP19",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t4",
+   "cap": "AR.c1",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "LT",
+    "PN"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "4·3·2·1 = 24"
+   ],
+   "ops": [
+    "4*3",
+    "12*2"
+   ],
+   "opts": [
+    "4",
+    "24",
+    "26",
+    "30"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "DATO",
+     "4"
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "REL",
+     null
+    ]
+   }
+  },
+  {
+   "id": "GP20",
+   "fmt": "SM",
+   "area": "DP",
+   "tema": "DP.t1",
+   "cap": "DP.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN",
+    "EF",
+    "TE"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "la media de consecutivos es el del medio: 10",
+    "8, 9, 10, 11, 12",
+    "mayor 12"
+   ],
+   "ops": [
+    "10+2"
+   ],
+   "opts": [
+    "11",
+    "12",
+    "25",
+    "50"
+   ],
+   "key": "B",
+   "dist": {
+    "A": [
+     "CONT",
+     "10+1"
+    ],
+    "C": [
+     "REL",
+     null
+    ],
+    "D": [
+     "PAR",
+     "5*10"
+    ]
+   }
+  },
+  {
+   "id": "GP21",
+   "fmt": "SR",
+   "area": "AL",
+   "tema": "AL.t5",
+   "cap": "AL.c3",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PN",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "el residuo es el valor en x = −1",
+    "4 − 6 + k = 2",
+    "k = 4"
+   ],
+   "ops": [
+    "4-6",
+    "2+2"
+   ],
+   "key": "4"
+  },
+  {
+   "id": "GP22",
+   "fmt": "SR",
+   "area": "GE",
+   "tema": "GE.t4",
+   "cap": "GE.c6",
+   "hab": [
+    "H4",
+    "H2"
+   ],
+   "estr": [
+    "FD",
+    "SM"
+   ],
+   "fig": "paralelas y triángulo",
+   "nr": false,
+   "cadena": [
+    "ángulo en L = 180 − 80 = 100 (o 80 correspondiente)",
+    "B = 180 − 40 − 100 = 40"
+   ],
+   "ops": [
+    "180-80",
+    "180-40-100"
+   ],
+   "key": "40"
+  },
+  {
+   "id": "GP23",
+   "fmt": "SR",
+   "area": "AL",
+   "tema": "AL.t2",
+   "cap": "AL.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "PE",
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "tratar 5x como una sola cantidad",
+    "3/(5x) = 9 → 5x = 3/9 = 1/3"
+   ],
+   "ops": [
+    "3/9"
+   ],
+   "key": "1/3"
+  },
+  {
+   "id": "GP24",
+   "fmt": "SR",
+   "area": "DP",
+   "tema": "DP.t1",
+   "cap": "DP.c4",
+   "hab": [
+    "H2"
+   ],
+   "estr": [
+    "EF"
+   ],
+   "fig": null,
+   "nr": false,
+   "cadena": [
+    "suma 9/9 = 1",
+    "1 ÷ 4 = 1/4"
+   ],
+   "ops": [
+    "1+1+2+5",
+    "9/9/4"
+   ],
+   "key": "1/4"
+  },
+  {
+   "id": "GP25",
+   "fmt": "SR",
+   "area": "DP",
+   "tema": "DP.t1",
+   "cap": "DP.c4",
+   "hab": [
+    "H1",
+    "H2"
+   ],
+   "estr": [
+    "LT",
+    "PS"
+   ],
+   "fig": null,
+   "nr": true,
+   "cadena": [
+    "ordenar: 2, 2, 3, 4, 5, 5, 5, 6, 7, 9",
+    "con 11 datos la mediana es el 6.º",
+    "sea x menor o mayor, el 6.º es 5"
+   ],
+   "ops": [],
+   "key": "5"
+  }
+ ]
+}

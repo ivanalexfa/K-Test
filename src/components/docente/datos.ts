@@ -76,7 +76,7 @@ const TEMA_POR_PREGUNTA = (() => {
 
 /**
  * Agrupa las preguntas respondidas en los intentos del estudiante por el sprint al que pertenecen:
- * tema en Matemáticas, lectura o segmento en Lectura y Redacción (ADR examen/0006).
+ * área en Matemáticas, lectura o segmento en Lectura y Redacción (ADR examen/0006 y 0007).
  */
 export function desglosarPorTema(intentos: TestAttemptRecord[]): DesgloseTema[] {
   const acumulado = new Map<string, { clave: string; tema: string; area: string; respondidas: number; correctas: number }>();

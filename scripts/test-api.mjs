@@ -709,7 +709,7 @@ async function runTests() {
         body: {
           userId: 'stu-2', // should be forced to stu-1 from session cookie
           mode: 'sprint_math',
-          modeTitle: 'Sprint M-01: Números y operaciones',
+          modeTitle: 'Sprint M-01: Aritmética',
           readingCorrect: 0,
           readingTotal: 0,
           mathCorrect: 14,
@@ -720,9 +720,9 @@ async function runTests() {
           scaledScore: 1600,
           durationSeconds: 90,
           answers: {
-            'matematicas-1': 'D',
-            'matematicas-2': 'A',
-            'matematicas-46': '6',
+            'matematicas-key2-1': 'C',
+            'matematicas-key2-2': 'A',
+            'matematicas-key2-46': '5',
           },
         },
       });
@@ -732,7 +732,7 @@ async function runTests() {
         resSpoofAttempt.statusCode !== 201 ||
         spoofSaved?.userId !== 'stu-1' ||
         spoofSaved?.totalCorrect !== 2 ||
-        spoofSaved?.scaledScore !== 286
+        spoofSaved?.scaledScore !== 292 // 2 de las 13 de M-01: 200 + 600 · 2/13
       ) {
         throw new Error('Server must override spoofed score/userId using authoritative grading and session');
       }

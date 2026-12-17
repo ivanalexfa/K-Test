@@ -392,7 +392,7 @@ function verifyTeacherPinConstantTime(candidatePin) {
 // src/data/simulacroPaa.json
 var simulacroPaa_default = {
   titulo: "Simulacro de la PAA",
-  fuente: "Lectura y Redacci\xF3n: pruebas de Key Institute con textos reales (skills paa-lectura y paa-redaccion) \xB7 Matem\xE1ticas: Prueba de pr\xE1ctica de la PAA, College Board Puerto Rico y Am\xE9rica Latina",
+  fuente: "Pruebas de Key Institute: Lectura y Redacci\xF3n con textos reales (skills paa-lectura y paa-redaccion) y Matem\xE1ticas con ejercicios gemelos de la prueba oficial (skill paa-matematicas)",
   partes: [
     {
       id: "lectura",
@@ -404,89 +404,91 @@ var simulacroPaa_default = {
       instrucciones: "**NOTA**\n\nLas lecturas para esta prueba se tomaron de material impreso que presenta planteamientos significativos para el an\xE1lisis o evaluaci\xF3n. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.\n\n**INSTRUCCIONES**\n\nLos ejercicios siguientes est\xE1n basados en el contenido de las lecturas. Despu\xE9s de leerlas, seleccione la mejor respuesta para cada ejercicio y oscurezca el espacio correspondiente en la hoja de respuestas. Conteste todos los ejercicios bas\xE1ndose en lo que las lecturas afirman o sugieren.",
       grupos: [
         {
-          id: "lectura-key1-g1",
+          id: "lectura-key2-g1",
           encabezado: "Los ejercicios del 1 al 11 se basan en la siguiente lectura:",
-          notas: [],
+          notas: [
+            "\xB9 *Traviesas: maderos atravesados en la v\xEDa, sobre los que se apoyan los rieles.*"
+          ],
           textos: [],
           preguntas: [
-            "lectura-key1-1",
-            "lectura-key1-2",
-            "lectura-key1-3",
-            "lectura-key1-4",
-            "lectura-key1-5",
-            "lectura-key1-6",
-            "lectura-key1-7",
-            "lectura-key1-8",
-            "lectura-key1-9",
-            "lectura-key1-10",
-            "lectura-key1-11"
+            "lectura-key2-1",
+            "lectura-key2-2",
+            "lectura-key2-3",
+            "lectura-key2-4",
+            "lectura-key2-5",
+            "lectura-key2-6",
+            "lectura-key2-7",
+            "lectura-key2-8",
+            "lectura-key2-9",
+            "lectura-key2-10",
+            "lectura-key2-11"
           ],
           introduccion: "La lectura trata sobre Diamante, un caballo de una mina.",
-          cuerpo: "El caballo permaneci\xF3 en el mismo sitio, inm\xF3vil, sin cambiar de postura. El acompasado y l\xE1nguido vaiv\xE9n de sus orejas y el movimiento de los p\xE1rpados eran los \xFAnicos signos de vida de aquel cuerpo lleno de lacras y (5) protuberancias asquerosas. Deslumbrado y ciego por la v\xEDvida claridad que la transparencia del aire hac\xEDa m\xE1s radiante e intensa, agach\xF3 la cabeza, buscando entre sus patas delanteras un refugio contra las luminosas saetas que her\xEDan sus pupilas de nict\xE1lope, incapaces de soportar (10) otra luz que la d\xE9bil y mortecina de las l\xE1mparas de seguridad.\n\nPero aquel resplandor estaba en todas partes y penetraba victorioso a trav\xE9s de sus ca\xEDdos p\xE1rpados, ceg\xE1ndolo cada vez m\xE1s; atontado dio algunos pasos (15) hacia adelante, y su cabeza choc\xF3 contra la valla de tablas que limitaba la plataforma. Pareci\xF3 sorprendido ante el obst\xE1culo y enderezando las orejas olfate\xF3 el muro, lanzando breves resoplidos de inquietud; retrocedi\xF3 buscando una salida, y nuevos obst\xE1culos se interpusieron (20) a su paso; iba y ven\xEDa entre las pilas de madera, las vagonetas y las vigas de la cabr\xEDa como un ciego que ha perdido su lazarillo. Al andar levantaba los cascos doblando los jarretes como si caminase a\xFAn entre las traviesas de la v\xEDa de un t\xFAnel de arrastre; y un enjambre (25) de moscas que zumbaban a su alrededor sin inquietarse de las bruscas contracciones de la piel y el febril volteo del desnudo rabo, acos\xE1balo encarnizadamente, multiplicando sus feroces ataques.\n\nPor su cerebro de bestia deb\xEDa cruzar la vaga idea de (30) que estaba en un rinc\xF3n de la mina que a\xFAn no conoc\xEDa y donde un impenetrable velo rojo le ocultaba los objetos que le eran familiares.\n\nSu estad\xEDa all\xED termin\xF3 bien pronto: un caballerizo se present\xF3 con un rollo de cuerdas debajo del brazo y (35) yendo en derechura hacia \xE9l, lo at\xF3 por el cuello y, tirando del ronzal, tom\xF3 seguido del caballo la carretera cuya negra cinta iba a perderse en la abrasada llanura que dilataba por todas partes su \xE1rida superficie hacia el l\xEDmite del horizonte.\n\n(40) Diamante cojeaba atrozmente y por su vieja y oscura piel corr\xEDa un estremecimiento doloroso producido por el contacto de los rayos del sol, que desde la comba azulada de los cielos parec\xEDa complacerse en alumbrar aquel andrajo de carne palpitante para que pudieran sin duda (45) distinguirlo los voraces buitres que, como puntos casi imperceptibles perdidos en el vac\xEDo, acechaban ya aquella presa que les deparaba su buena estrella.\n\nEl conductor se detuvo al borde de una depresi\xF3n del terreno. Deshizo el nudo que oprim\xEDa el fl\xE1ccido cuello (50) del prisionero, imparti\xF3 una fuerte palmada en el anca para obligarlo a continuar adelante, dio media vuelta y se march\xF3 por donde hab\xEDa venido.\n\nAquella hondonada era cubierta por una capa de agua en la \xE9poca de las lluvias, pero los calores del est\xEDo la (55) evaporaban r\xE1pidamente. En las partes bajas conserv\xE1base alg\xFAn resto de humedad donde crec\xEDan peque\xF1os arbustos espinosos y uno que otro manojo de yerba reseca y polvorienta. En sitios ocultos hab\xEDa diminutas charcas de agua cenagosa, pero inaccesibles (60) para cualquier animal por \xE1gil y vigoroso que fuese.",
+          cuerpo: "El caballo permaneci\xF3 en el mismo sitio, inm\xF3vil, sin cambiar de postura. El acompasado y l\xE1nguido vaiv\xE9n de sus orejas y el movimiento de los p\xE1rpados eran los \xFAnicos signos de vida de aquel cuerpo lleno de lacras y (5) protuberancias asquerosas. Deslumbrado y ciego por la v\xEDvida claridad que la transparencia del aire hac\xEDa m\xE1s radiante e intensa, agach\xF3 la cabeza, buscando entre sus patas delanteras un refugio contra las luminosas saetas que her\xEDan sus pupilas de nict\xE1lope, incapaces de soportar (10) otra luz que la d\xE9bil y mortecina de las l\xE1mparas de seguridad.\n\nPero aquel resplandor estaba en todas partes y penetraba victorioso a trav\xE9s de sus ca\xEDdos p\xE1rpados, ceg\xE1ndolo cada vez m\xE1s; atontado dio algunos pasos (15) hacia adelante, y su cabeza choc\xF3 contra la valla de tablas que limitaba la plataforma. Pareci\xF3 sorprendido ante el obst\xE1culo y enderezando las orejas olfate\xF3 el muro, lanzando breves resoplidos de inquietud; retrocedi\xF3 buscando una salida, y nuevos obst\xE1culos se interpusieron (20) a su paso; iba y ven\xEDa entre las pilas de madera, las vagonetas y las vigas de la cabr\xEDa como un ciego que ha perdido su lazarillo. Al andar levantaba los cascos doblando los jarretes como si caminase a\xFAn entre las traviesas\xB9 de la v\xEDa de un t\xFAnel de arrastre; y un enjambre (25) de moscas que zumbaban a su alrededor sin inquietarse de las bruscas contracciones de la piel y el febril volteo del desnudo rabo, acos\xE1balo encarnizadamente, multiplicando sus feroces ataques.\n\nPor su cerebro de bestia deb\xEDa cruzar la vaga idea de (30) que estaba en un rinc\xF3n de la mina que a\xFAn no conoc\xEDa y donde un impenetrable velo rojo le ocultaba los objetos que le eran familiares.\n\nSu estad\xEDa all\xED termin\xF3 bien pronto: un caballerizo se present\xF3 con un rollo de cuerdas debajo del brazo y (35) yendo en derechura hacia \xE9l, lo at\xF3 por el cuello y, tirando del ronzal, tom\xF3 seguido del caballo la carretera cuya negra cinta iba a perderse en la abrasada llanura que dilataba por todas partes su \xE1rida superficie hacia el l\xEDmite del horizonte.\n\n(40) Diamante cojeaba atrozmente y por su vieja y oscura piel corr\xEDa un estremecimiento doloroso producido por el contacto de los rayos del sol, que desde la comba azulada de los cielos parec\xEDa complacerse en alumbrar aquel andrajo de carne palpitante para que pudieran sin duda (45) distinguirlo los voraces buitres que, como puntos casi imperceptibles perdidos en el vac\xEDo, acechaban ya aquella presa que les deparaba su buena estrella.\n\nEl conductor se detuvo al borde de una depresi\xF3n del terreno. Deshizo el nudo que oprim\xEDa el fl\xE1ccido cuello (50) del prisionero, imparti\xF3 una fuerte palmada en el anca para obligarlo a continuar adelante, dio media vuelta y se march\xF3 por donde hab\xEDa venido.\n\nAquella hondonada era cubierta por una capa de agua en la \xE9poca de las lluvias, pero los calores del est\xEDo la (55) evaporaban r\xE1pidamente. En las partes bajas conserv\xE1base alg\xFAn resto de humedad donde crec\xEDan peque\xF1os arbustos espinosos y uno que otro manojo de yerba reseca y polvorienta. En sitios ocultos hab\xEDa diminutas charcas de agua cenagosa, pero inaccesibles (60) para cualquier animal por \xE1gil y vigoroso que fuese.",
           fuente: "Fuente: Baldomero Lillo, \u201CLos inv\xE1lidos\u201D. Fragmento (p\xE1rrafos 19-25 del cuento), sin modificaciones, verificable en: https://ciudadseva.com/texto/los-invalidos/"
         },
         {
-          id: "lectura-key1-g2",
+          id: "lectura-key2-g2",
           encabezado: "Los ejercicios del 12 al 18 se basan en la siguiente lectura:",
           notas: [
             "\xB9 *Magma: masa de roca fundida que se encuentra en el interior de la Tierra.*"
           ],
           textos: [],
           preguntas: [
-            "lectura-key1-12",
-            "lectura-key1-13",
-            "lectura-key1-14",
-            "lectura-key1-15",
-            "lectura-key1-16",
-            "lectura-key1-17",
-            "lectura-key1-18"
+            "lectura-key2-12",
+            "lectura-key2-13",
+            "lectura-key2-14",
+            "lectura-key2-15",
+            "lectura-key2-16",
+            "lectura-key2-17",
+            "lectura-key2-18"
           ],
           introduccion: "La lectura trata sobre una colaboraci\xF3n entre la NASA y el Instituto Smithsonian.",
           cuerpo: "Los cient\xEDficos saben que el cambio en las hojas de los \xE1rboles puede indicar el momento en que un volc\xE1n cercano se est\xE1 volviendo m\xE1s activo y podr\xEDa entrar en erupci\xF3n. En una nueva colaboraci\xF3n entre la NASA y el (5) Instituto Smithsonian, un grupo de cient\xEDficos ahora cree que es posible detectar estos cambios desde el espacio.\n\nA medida que el magma\xB9 volc\xE1nico asciende a trav\xE9s de la corteza terrestre, libera di\xF3xido de carbono y otros gases que suben a la superficie. Los \xE1rboles que absorben (10) el di\xF3xido de carbono se vuelven m\xE1s verdes y frondosos. Estos cambios son visibles en im\xE1genes de sat\xE9lites de la NASA como el Landsat 8, junto con instrumentos aerotransportados que forman parte del Experimento Unificado de Validaci\xF3n desde el Aire: de la Tierra al (15) Oc\xE9ano (AVUELO, por sus siglas en ingl\xE9s).\n\nEl diez por ciento de la poblaci\xF3n mundial vive en zonas susceptibles a riesgos ocasionados por los volcanes. Los pobladores que viven o trabajan a pocos kil\xF3metros de una erupci\xF3n se enfrentan a peligros que (20) incluyen la expulsi\xF3n de rocas y polvo y oleadas de gases calientes y t\xF3xicos. A mayor distancia, los residentes y las propiedades son vulnerables a deslizamientos de tierra, lluvia de cenizas y tsunamis que pueden ocurrir despu\xE9s de las explosiones volc\xE1nicas. No hay forma de prevenir (25) las erupciones de los volcanes, lo que hace que las primeras se\xF1ales de actividad volc\xE1nica sean cruciales para la seguridad p\xFAblica. Seg\xFAn el Servicio Geol\xF3gico de Estados Unidos, socio de la misi\xF3n Landsat de la NASA, Estados Unidos es uno de los pa\xEDses con mayor actividad (30) volc\xE1nica del mundo.",
           fuente: "Fuente: Equipo de redacci\xF3n de Ciencia de la NASA (James Riordon), \u201CIm\xE1genes satelitales de la NASA podr\xEDan proporcionar alertas tempranas de volcanes\u201D, NASA Ciencia. Fragmento (p\xE1rrafos 1-3), sin modificaciones, verificable en: https://ciencia.nasa.gov/ciencias-terrestres/imagenes-satelitales-de-la-nasa-podrian-proporcionar-alertas-tempranas-de-volcanes/"
         },
         {
-          id: "lectura-key1-g3",
+          id: "lectura-key2-g3",
           encabezado: "Los ejercicios del 19 al 25 se basan en la siguiente lectura:",
           notas: [
             "\xB9 *Eucariotas: organismos cuyas c\xE9lulas tienen en su interior un n\xFAcleo celular diferenciado.*"
           ],
           textos: [],
           preguntas: [
-            "lectura-key1-19",
-            "lectura-key1-20",
-            "lectura-key1-21",
-            "lectura-key1-22",
-            "lectura-key1-23",
-            "lectura-key1-24",
-            "lectura-key1-25"
+            "lectura-key2-19",
+            "lectura-key2-20",
+            "lectura-key2-21",
+            "lectura-key2-22",
+            "lectura-key2-23",
+            "lectura-key2-24",
+            "lectura-key2-25"
           ],
           introduccion: "La lectura trata sobre un descubrimiento cient\xEDfico en un parque nacional de California.",
           cuerpo: "Cient\xEDficos financiados por la NASA han descubierto un organismo que vive a temperaturas extremas, condiciones que antes se consideraban imposibles para las formas de vida complejas. Las altas temperaturas pueden causar la (5) destrucci\xF3n de componentes celulares esenciales, lo cual representa un gran problema para las c\xE9lulas que poseen estructuras complejas, como un n\xFAcleo que contiene informaci\xF3n gen\xE9tica delicada.\n\nEn las aguas c\xE1lidas del Parque Nacional Volc\xE1nico (10) Lassen, en California, un equipo de cient\xEDficos observ\xF3 una ameba capaz de reproducirse por divisi\xF3n a una sorprendente temperatura de 63 grados Celsius (145 grados Fahrenheit), estableciendo as\xED un r\xE9cord del l\xEDmite superior de temperatura para todos los eucariotas\xB9 (15) conocidos. La Incendiamoeba cascadensis, tambi\xE9n conocida como ameba de fuego, deja de reproducirse por encima de los 63 grados cent\xEDgrados, pero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados cent\xEDgrados (147 Fahrenheit). El l\xEDmite (20) previo para los eucariotas, establecido en 60 grados Celsius (140 Fahrenheit), correspond\xEDa a unas pocas especies de hongos y algas rojas. Los resultados fueron publicados el martes en la revista cient\xEDfica Cell.\n\nDesde hace mucho tiempo, los astrobi\xF3logos han (25) estudiado los l\xEDmites de la supervivencia de la vida en la Tierra para determinar c\xF3mo podr\xEDan vivir los organismos en otros mundos, como Marte, donde las condiciones son menos hospitalarias que en nuestro planeta natal. Los organismos que sobreviven en los l\xEDmites de la (30) habitabilidad \u2014soportando temperaturas y niveles de pH extremos, radiaci\xF3n y otras condiciones ambientales adversas\u2014 se conocen como extrem\xF3filos. Estudiarlos ayuda a los cient\xEDficos a comprender de qu\xE9 es capaz la vida tal como la conocemos. Adem\xE1s, los extrem\xF3filos (35) producen prote\xEDnas \xFAnicas que pueden tener aplicaciones prometedoras en biotecnolog\xEDa, abarcando desde usos industriales hasta la medicina.",
           fuente: "Fuente: Equipo de redacci\xF3n de Ciencia de la NASA, \u201CInvestigaci\xF3n financiada por la NASA descubre vida compleja que desaf\xEDa un calor r\xE9cord\u201D, NASA Ciencia. Fragmento (p\xE1rrafos 1-3), sin modificaciones, verificable en: https://ciencia.nasa.gov/ciencias-terrestres/investigacion-financiada-por-la-nasa-descubre-vida-compleja-que-desafia-un-calor-record/",
-          figura: "/simulacro/figuras/lectura-key1-g3.svg",
+          figura: "/simulacro/figuras/lectura-key2-g3.svg",
           descripcionFigura: "Temperaturas de referencia y l\xEDmites de la ameba de fuego. Gr\xE1fica de barras horizontales en \xB0C, con un eje de 0 a 70: Umbral para considerar term\xF3filo a un organismo, 45 \xB0C; R\xE9cord de hongos y algas rojas, 60 \xB0C; Ameba de fuego: se reproduce hasta, 63 \xB0C; Ameba de fuego: se mantiene activa hasta, 64 \xB0C. Datos tomados del mismo art\xEDculo de NASA Ciencia."
         },
         {
-          id: "lectura-key1-g4",
+          id: "lectura-key2-g4",
           encabezado: "Los ejercicios del 26 al 32 se basan en el siguiente texto:",
           notas: [],
           textos: [],
           preguntas: [
-            "lectura-key1-26",
-            "lectura-key1-27",
-            "lectura-key1-28",
-            "lectura-key1-29",
-            "lectura-key1-30",
-            "lectura-key1-31",
-            "lectura-key1-32"
+            "lectura-key2-26",
+            "lectura-key2-27",
+            "lectura-key2-28",
+            "lectura-key2-29",
+            "lectura-key2-30",
+            "lectura-key2-31",
+            "lectura-key2-32"
           ],
           introduccion: "La lectura es un poema en el que el hablante se dirige a la Vida.",
           cuerpo: "Muy cerca de mi ocaso, yo te bendigo, Vida,\nporque nunca me diste ni esperanza fallida,\nni trabajos injustos, ni pena inmerecida;\nporque veo al final de mi rudo camino\n(5) que yo fui el arquitecto de mi propio destino;\nque si extraje la miel o la hiel de las cosas,\nfue porque en ellas puse hiel o mieles sabrosas:\ncuando plant\xE9 rosales cosech\xE9 siempre rosas.\n\nCierto, a mis lozan\xEDas va a seguir el invierno:\n(10) \xA1mas t\xFA no me dijiste que mayo fuese eterno!\n\nHall\xE9 sin duda largas las noches de mis penas;\nmas no me prometiste tan s\xF3lo noches buenas;\ny en cambio tuve algunas santamente serenas\u2026\n\nAm\xE9, fui amado, el sol acarici\xF3 mi faz.\n(15) \xA1Vida, nada me debes! \xA1Vida, estamos en paz!",
           fuente: "Fuente: Amado Nervo, \u201CEn paz\u201D (poema completo (sin el ep\xEDgrafe)), sin modificaciones, verificable en: https://ciudadseva.com/texto/en-paz/"
         },
         {
-          id: "lectura-key1-g5",
+          id: "lectura-key2-g5",
           encabezado: "Los ejercicios del 33 al 45 se basan en las siguientes lecturas y la relaci\xF3n entre ellas:",
           notas: [],
           textos: [
@@ -504,19 +506,19 @@ var simulacroPaa_default = {
             }
           ],
           preguntas: [
-            "lectura-key1-33",
-            "lectura-key1-34",
-            "lectura-key1-35",
-            "lectura-key1-36",
-            "lectura-key1-37",
-            "lectura-key1-38",
-            "lectura-key1-39",
-            "lectura-key1-40",
-            "lectura-key1-41",
-            "lectura-key1-42",
-            "lectura-key1-43",
-            "lectura-key1-44",
-            "lectura-key1-45"
+            "lectura-key2-33",
+            "lectura-key2-34",
+            "lectura-key2-35",
+            "lectura-key2-36",
+            "lectura-key2-37",
+            "lectura-key2-38",
+            "lectura-key2-39",
+            "lectura-key2-40",
+            "lectura-key2-41",
+            "lectura-key2-42",
+            "lectura-key2-43",
+            "lectura-key2-44",
+            "lectura-key2-45"
           ]
         }
       ]
@@ -528,71 +530,71 @@ var simulacroPaa_default = {
       area: "reading",
       minutos: 30,
       ejercicios: 25,
-      instrucciones: "**NOTA**\n\nLos textos para esta prueba se tomaron de material impreso que presenta planteamientos para el an\xE1lisis o evaluaci\xF3n. Las ideas contenidas en las lecturas son responsabilidad exclusiva de sus autores.\n\n**INSTRUCCIONES**\n\nSeleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.",
+      instrucciones: "**NOTA**\n\nLas ideas y opiniones expresadas en los textos pertenecen a sus autores y no representan necesariamente las de KEY INSTITUTE. Los textos son propiedad de sus autores y se citan con fines educativos. PAA es una marca del College Board, que no est\xE1 afiliado a KEY INSTITUTE ni respalda este material.\n\n**INSTRUCCIONES**\n\nSeleccione la MEJOR respuesta para cada uno de los ejercicios; luego llene el espacio de la letra correspondiente en la hoja de respuestas. Lea cuidadosamente.",
       grupos: [
         {
-          id: "redaccion-key1-g1",
+          id: "redaccion-key2-g1",
           encabezado: "Utilice el siguiente texto (Segmento I) para contestar los ejercicios del 1 al 9.",
-          cuerpo: "(1) Desperez\xF3se la inmensa vega bajo el resplandor azulado del amanecer, ancha faja de luz que asomaba por la parte del Mediterr\xE1neo.\n\n(2) Los \xFAltimos ruise\xF1ores, cansados de animar con sus trinos aquella noche de oto\xF1o, que por lo tibio de su ambiente parec\xEDa de primavera, lanzaban el gorjeo final como si les hiriese la luz del alba con sus reflejos de acero. (3) De las techumbres de paja de las barracas sal\xEDan las bandadas de gorriones como un tropel de pilluelos perseguidos, (4) y las copas de los \xE1rboles empezaban \xE1 estremecerse bajo los primeros jugueteos de estos granujas del espacio, que todo lo alborotaban con el roce de sus blusas de plumas.\n\n(5) Apag\xE1banse lentamente los rumores que hab\xEDan poblado la noche: (6) el borboteo de las acequias, el murmullo de los ca\xF1averales, los ladridos de los mastines vigilantes.\n\n(7) Despertaba la huerta, y sus bostezos eran cada vez m\xE1s ruidosos. (8) Rodaba el canto del gallo de barraca en barraca. (9) Los campanarios de los pueblecitos devolv\xEDan con ruidoso badajeo el toque de misa primera que sonaba \xE1 lo lejos, en las torres de Valencia, esfumadas por la distancia. (10) De los corrales sal\xEDa un discordante concierto animal: (11) relinchos de caballos, mugidos de vacas, cloquear de gallinas, balidos de corderos, ronquidos de cerdos; (12) un despertar ruidoso de bestias que, al sentir la fresca caricia del alba cargada de acre perfume de vegetaci\xF3n, deseaban correr por los campos.\n\n(13) El espacio se empapaba de luz; (14) disolv\xEDanse las sombras, como tragadas por los abiertos surcos y las masas de follaje. (15) En la indecisa neblina del amanecer iban fijando sus contornos h\xFAmedos y brillantes las filas de moreras y frutales, las ondulantes l\xEDneas de ca\xF1as, los grandes cuadros de hortalizas, semejantes \xE1 enormes pa\xF1uelos verdes, y la tierra roja cuidadosamente labrada.",
-          fuente: "Fuente: Vicente Blasco Ib\xE1\xF1ez, La barraca (1898), cap. I, p\xE1rrafos 1-5. Valencia, Prometeo; Project Gutenberg #14944.",
+          cuerpo: "(1) Desperez\xF3se la inmensa vega bajo el resplandor azulado del amanecer, ancha faja de luz que asomaba por la parte del Mediterr\xE1neo.\n\n(2) Los \xFAltimos ruise\xF1ores, cansados de animar con sus trinos aquella noche de oto\xF1o, que por lo tibio de su ambiente parec\xEDa de primavera, lanzaban el gorjeo final como si les hiriese la luz del alba con sus reflejos de acero. (3) De las techumbres de paja de las barracas sal\xEDan las bandadas de gorriones como un tropel de pilluelos perseguidos, (4) y las copas de los \xE1rboles empezaban \xE1 estremecerse bajo los primeros jugueteos de estos granujas del espacio, que todo lo alborotaban con el roce de sus blusas de plumas.\n\n(5) Apag\xE1banse lentamente los rumores que hab\xEDan poblado la noche: (6) el borboteo de las acequias, el murmullo de los ca\xF1averales, los ladridos de los mastines vigilantes.\n\n(7) Despertaba la huerta, y sus bostezos eran cada vez m\xE1s ruidosos. (8) Rodaba el canto del gallo de barraca en barraca. (9) Los campanarios de los pueblecitos devolv\xEDan con ruidoso badajeo el toque de misa primera que sonaba \xE1 lo lejos, en las torres de Valencia, esfumadas por la distancia. (10) De los corrales sal\xEDa un discordante concierto animal: (11) relinchos de caballos, mugidos de vacas, cloquear de gallinas, balidos de corderos, ronquidos de cerdos; (12) un despertar ruidoso de bestias que, al sentir la fresca caricia del alba cargada de acre perfume de vegetaci\xF3n, deseaban correr por los campos.",
+          fuente: "Fuente: Vicente Blasco Ib\xE1\xF1ez, La barraca (1898), cap. I, p\xE1rrafos 1-4. Valencia, Prometeo; Project Gutenberg #14944. https://www.gutenberg.org/ebooks/14944",
           notas: [],
           textos: [],
           preguntas: [
-            "redaccion-key1-1",
-            "redaccion-key1-2",
-            "redaccion-key1-3",
-            "redaccion-key1-4",
-            "redaccion-key1-5",
-            "redaccion-key1-6",
-            "redaccion-key1-7",
-            "redaccion-key1-8",
-            "redaccion-key1-9"
+            "redaccion-key2-1",
+            "redaccion-key2-2",
+            "redaccion-key2-3",
+            "redaccion-key2-4",
+            "redaccion-key2-5",
+            "redaccion-key2-6",
+            "redaccion-key2-7",
+            "redaccion-key2-8",
+            "redaccion-key2-9"
           ]
         },
         {
-          id: "redaccion-key1-g2",
+          id: "redaccion-key2-g2",
           encabezado: "Utilice el siguiente texto (Segmento II) para contestar los ejercicios del 10 al 14.",
           cuerpo: "(1) Pas\xE1bamos el d\xEDa entero huroneando por la quinta bien que las higueras, demasiado tupidas al pie, nos inquietaran un poco. (2) El pozo tambi\xE9n suscitaba nuestras preocupaciones geogr\xE1ficas. (3) Era \xE9ste un viejo pozo inconcluso, cuyos trabajos se hab\xEDan detenido a los catorce metros sobre el fondo de piedra, y que desaparec\xEDa ahora entre los culantrillos y doradillas de sus paredes. (4) Era, sin embargo, menester explorarlo, (5) y por v\xEDa de avanzada logramos con infinitos esfuerzos llevar hasta su borde una gran piedra. (6) Como el pozo quedaba oculto tras un macizo de ca\xF1as, nos fu\xE9 permitida esta maniobra sin que mam\xE1 se enterase. (7) No obstante, Mar\xEDa, cuya inspiraci\xF3n po\xE9tica prim\xF3 siempre en nuestras empresas, obtuvo que aplaz\xE1ramos el fen\xF3meno hasta que una gran lluvia, llenando el pozo, nos proporcionara satisfacci\xF3n art\xEDstica, a la par que cient\xEDfica.\n\n(8) Pero lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal. (9) Tardamos dos semanas enteras en explorar como era debido aquel diluviano enredo de varas verdes, varas secas, varas verticales, varas dobladas, atravesadas, rotas hacia tierra. (10) Las hojas secas, detenidas en su ca\xEDda, entretej\xEDan el macizo, que llenaba el aire de polvo y briznas al menor contacto.\n\n(11) Aclaramos el secreto, sin embargo; (12) y sentados con mi hermana en la sombr\xEDa guarida de alg\xFAn rinc\xF3n, bien juntos y mudos en la semioscuridad, gozamos horas enteras el orgullo de no sentir miedo.",
-          fuente: 'Fuente: Horacio Quiroga, "Nuestro primer cigarro", en Cuentos de amor de locura y de muerte (1917). ed. de 1917; Project Gutenberg #13507.',
+          fuente: 'Fuente: Horacio Quiroga, "Nuestro primer cigarro", en Cuentos de amor de locura y de muerte (1917). ed. de 1917; Project Gutenberg #13507. https://www.gutenberg.org/ebooks/13507',
           notas: [],
           textos: [],
           preguntas: [
-            "redaccion-key1-10",
-            "redaccion-key1-11",
-            "redaccion-key1-12",
-            "redaccion-key1-13",
-            "redaccion-key1-14"
+            "redaccion-key2-10",
+            "redaccion-key2-11",
+            "redaccion-key2-12",
+            "redaccion-key2-13",
+            "redaccion-key2-14"
           ]
         },
         {
-          id: "redaccion-key1-g3",
+          id: "redaccion-key2-g3",
           encabezado: "Utilice el siguiente texto (Segmento III) para contestar los ejercicios del 15 al 20.",
-          cuerpo: "(1) El borique\xF1o, ayudado de las mujeres, trabajaba el venenoso tub\xE9rculo de la *yucub\xEDa* para obtener su alimenticia harina. (2) Lavada la *yuca* y raspada la pel\xEDcula externa con una conchita de almejas, llamada *caguar\xE1*, reduc\xEDanla \xE1 una grosera harina, la *catib\xEDa*, (3) rayando el tub\xE9rculo en las asperezas de una tabla cuadrilonga de palma de yagua, sembrada de piedrecitas sil\xEDceas, que llamaban *guayo*. (4) Recog\xEDan los borique\xF1os la harina de la yuca en un sitio \xF3 artesa, llamado *guarikit\xE9n*, seg\xFAn iban rallando los tub\xE9rculos. (5) Luego, echaban esta harinosa masa en un saquito hecho de empleita de palmera, llamado *sibuc\xE1n*, (6) el cual colgaban de un \xE1rbol, (7) y dos indios \xF3 indias, mediante un palo enganchado en el otro extremo de la manga, seg\xFAn refiere Las Casas, \xF3 ayudado del peso de grandes piedras, como dice Oviedo, esprim\xEDan el saquito, (8) para extraer de la yuca el jugo venenoso, llamado *naiboa*. (9) Retirado el mort\xEDfero zumo, tomaban el farin\xE1ceo producto y lo cern\xEDan en el *jibi*, una especie de cedazo hecho de ca\xF1itas muy finas de carrizo; (10) obteniendo as\xED muy buena harina, (11) la que extend\xEDan en panes redondos, del grueso de dos dedos, en una cazuela \xF3 plato llano de barro, llamado *bur\xE9n*, (12) que pon\xEDan al fuego sobre piedras, (13) dando vueltas \xE1 las tortas con una tablilla, llamada *k\xFCisa*, hasta que el pan *casab\xED* quedaba hecho. (14) Con la mejor flor de harina de yuca hac\xEDan un casabe selecto, muy blanco, que llamaban *xau-xau*. (15) Sab\xEDan tambi\xE9n extraer el almid\xF3n de la harina de yuca, cuyo producto llamaban *anaiboa* y la utilizaban en sus comidas. (16) Era toda una industria de panader\xEDa, tanto \xF3 m\xE1s complicada que la de nuestros d\xEDas con la harina de trigo, (17) cuyo origen se pierde tambi\xE9n en la noche de los tiempos prehist\xF3ricos.",
-          fuente: "Fuente: Cayetano Coll y Toste, Prehistoria de Puerto-Rico (1907), cap. VIII. San Juan, Tip. Bolet\xEDn Mercantil, 1907; Project Gutenberg #73089.",
+          cuerpo: "(1) De esto se puede hablar aqu\xED, porque donde hacen los jarros, hacen los cubiertos; (2) y el metal, lo mismo tienen que hervirlo, y mezclarlo, y enfriarlo, y aplastarlo en l\xE1minas para hacer un jarr\xF3n que para hacer una cuchara de t\xE9. (3) Es hermoso ver eso, y parece que est\xE1 uno en las entra\xF1as de la tierra, (4) all\xE1 donde est\xE1 el fuego como el mar, que rebosa a veces y quiere salir, que es cuando hay terremotos, y cuando echan humo y agua caliente y cenizas y lava los volcanes, como si se estuviera quemando por adentro el mundo. (5) Eso parece el taller de plater\xEDa cuando est\xE1n derritiendo el metal. (6) En un horno se cocinan las piedras, que dan humo y se van desmoronando, y parecen cera que se derrite, y como un agua turbia. (7) En una caldera hierven juntos el n\xEDquel, el cobre y el zinc, y luego enfr\xEDan la mezcla de los tres metales, y la cortan en barras antes que se acabe de enfriar. (8) No se sabe qu\xE9 es; (9) pero uno ve con respeto, y como con cari\xF1o, a aquellos hombres de delantal y cachucha que sacan con la pala larga de un horno a otro el metal hirviente; (10) tienen cara de gente buena, aquellos hombres de cachucha: (11) ya no es piedra el metal, como era cuando lo trajo el carret\xF3n, (12) sino que lo que era piedra se ha hecho barro y ceniza con el calor del horno, (13) y el metal est\xE1 en la caldera, hirviendo con un ruido que parece susurro, (14) como cuando se tiende la espuma por la playa, o sopla un aire de ma\xF1ana en las hojas del bosque. (15) Sin saber por qu\xE9, se calla uno, (16) y se siente como m\xE1s fuerte, en el taller de las calderas.",
+          fuente: "Fuente: Jos\xE9 Mart\xED, \xABHistoria de la cuchara y el tenedor\xBB, en La Edad de Oro (1889). Nueva York, 1889; Project Gutenberg #19898. https://www.gutenberg.org/ebooks/19898",
           notas: [],
           textos: [],
           preguntas: [
-            "redaccion-key1-15",
-            "redaccion-key1-16",
-            "redaccion-key1-17",
-            "redaccion-key1-18",
-            "redaccion-key1-19",
-            "redaccion-key1-20"
+            "redaccion-key2-15",
+            "redaccion-key2-16",
+            "redaccion-key2-17",
+            "redaccion-key2-18",
+            "redaccion-key2-19",
+            "redaccion-key2-20"
           ]
         },
         {
-          id: "redaccion-key1-g4",
+          id: "redaccion-key2-g4",
           encabezado: "Utilice el siguiente texto (Segmento IV) para contestar los ejercicios del 21 al 25.",
           cuerpo: "(1) Ning\xFAn fil\xF3sofo, estadista, sabio \xF3 poeta alcanza la genialidad mientras en su medio se siente ex\xF3tico \xF3 inoportuno; (2) necesita condiciones propicias de tiempo y de lugar para que su aptitud desempe\xF1e una funci\xF3n. (3) El ambiente constituye el \xABclima\xBB del genio y la oportunidad marca su \xABhora\xBB. (4) Sin ellos ning\xFAn cerebro excepcional puede elevarse \xE1 la genialidad; (5) pero el uno y la otra no bastan para creerla en un cerebro mediocre.\n\n(6) Nacen muchos ingenios excelentes en cada siglo. (7) Uno, entre cien, encuentra tal clima y tal hora que lo destina fatalmente \xE1 la culminaci\xF3n: (8) es como si la buena semilla cayera en terreno f\xE9rtil y en v\xEDsperas de lluvia. (9) \xC9se es el secreto de su gloria: coincidir con la oportunidad que necesita de \xE9l. (10) Se entreabre y crece, sintetizando un ideal impl\xEDcito en el porvenir inminente \xF3 remoto: presinti\xE9ndolo, instituy\xE9ndolo, ense\xF1\xE1ndolo, ilumin\xE1ndolo, imponi\xE9ndolo.\n\n(11) El genio no es un azar ni una enfermedad; ni es, tampoco, un capricho intercalado en el curso de la historia. (12) Es una convergencia de aptitudes personales y de circunstancias infinitas. (13) Cuando una raza, un arte, una ciencia \xF3 un credo preparan su advenimiento \xF3 atraviesan por una renovaci\xF3n fundamental, \xE9l aparece, extraordinario, personificando nuevas orientaciones de los pueblos \xF3 de las ideas. (14) Las anuncia como artista \xF3 profeta, las desentra\xF1a como inventor \xF3 fil\xF3sofo, las emprende como conquistador \xF3 estadista. (15) Sus obras le sobreviven y permiten reconocer su huella \xE1 trav\xE9s del tiempo. (16) Es rectil\xEDneo \xE9 incontrastable porque encuentra su clima y su hora: vuela y vuela, superior \xE1 todos los obst\xE1culos, hasta alcanzar la genialidad. (17) Llegando \xE1 deshoras vivir\xEDa inquieto, fluctuante, desorientado; ser\xEDa siempre intr\xEDnsecamente un ingenio, podr\xEDa llegar al talento si se acomodara \xE1 alguna de sus vocaciones adventicias, pero no ser\xEDa un genio. (18) No podr\xEDa serlo. Nunca.",
-          fuente: 'Fuente: Jos\xE9 Ingenieros, El hombre mediocre (1913), cap. VIII, "El clima del genio", p\xE1rrafos 3-5. Madrid, Renacimiento; Project Gutenberg #64974.',
+          fuente: 'Fuente: Jos\xE9 Ingenieros, El hombre mediocre (1913), cap. VIII, "El clima del genio", p\xE1rrafos 3-5. Madrid, Renacimiento; Project Gutenberg #64974. https://www.gutenberg.org/ebooks/64974',
           notas: [],
           textos: [],
           preguntas: [
-            "redaccion-key1-21",
-            "redaccion-key1-22",
-            "redaccion-key1-23",
-            "redaccion-key1-24",
-            "redaccion-key1-25"
+            "redaccion-key2-21",
+            "redaccion-key2-22",
+            "redaccion-key2-23",
+            "redaccion-key2-24",
+            "redaccion-key2-25"
           ]
         }
       ]
@@ -605,107 +607,105 @@ var simulacroPaa_default = {
       minutos: 60,
       ejercicios: 55,
       instrucciones: "**INSTRUCCIONES**\n\nResuelva cada problema de esta secci\xF3n. Use cualquier espacio disponible de la p\xE1gina para hacer c\xE1lculos y anotaciones. Indique luego la \xFAnica respuesta correcta en el espacio correspondiente de la hoja de respuestas. La siguiente informaci\xF3n es para su conveniencia al resolver algunos de los problemas.",
-      referencia: "* **C\xEDrculo:** En un c\xEDrculo de radio $r$, el \xE1rea es igual a $\\pi r^2$. La circunferencia es igual a $2\\pi r$. El n\xFAmero de grados en la curva total de la circunferencia es igual a $360$.\n* **Tri\xE1ngulo:** La suma de las medidas en grados de los \xE1ngulos de un tri\xE1ngulo es $180$.\n\n**Definici\xF3n de s\xEDmbolos:**\n* $\\le$ es menor que o igual a\n* $\\ge$ es mayor que o igual a\n* $m\\angle$ medida del \xE1ngulo\n* $\\parallel$ es paralelo a\n* $\\perp$ es perpendicular a\n* $<$ es menor que\n* $>$ es mayor que\n* $\\ne$ no es igual\n* $15^\\circ$ significa $15$ grados\n\n**Propiedades del tri\xE1ngulo rect\xE1ngulo con altura sobre la hipotenusa:**\n*(Figura de referencia: Tri\xE1ngulo* $ABC$ *con v\xE9rtice superior* $C$*, base horizontal* $AB$*, y altura* $CD$ *perpendicular a* $AB$ *en el punto* $D$*).*\nSi el $\\angle CDA$ es un \xE1ngulo recto, entonces:\n1. $(AC)^2 = (AD)^2 + (DC)^2$\n2. el \xE1rea del $\\triangle ABC = \\frac{AB \\times CD}{2}$\n\n**NOTAS**\n1. Las figuras que acompa\xF1an a los ejercicios de esta prueba proveen informaci\xF3n \xFAtil para resolverlos. Est\xE1n dibujadas tan exactamente como ha sido posible, EXCEPTO cuando se dice en un problema espec\xEDfico que la figura no ha sido dibujada a escala. Todas las figuras son planas a menos que se indique lo contrario.\n2. Todos los n\xFAmeros que se usan son n\xFAmeros reales.\n3. El dominio de cualquier funci\xF3n $f$, que aparezca en esta prueba, es el conjunto de todos los n\xFAmeros reales $x$ para los cuales $f(x)$ es un n\xFAmero real.\n\n**F\xF3rmulas geom\xE9tricas ilustradas en el encabezado:**\n1. **C\xEDrculo** (de radio $r$):\n   $$A = \\pi r^2$$\n   $$C = 2\\pi r$$\n2. **Rect\xE1ngulo** (de largo $l$ y ancho $a$):\n   $$A = la$$\n3. **Tri\xE1ngulo** (de base $b$ y altura $h$):\n   $$A = \\frac{1}{2}bh$$\n4. **Prisma rectangular** (de largo $l$, ancho $a$ y altura $h$):\n   $$V = lah$$\n5. **Cilindro circular recto** (de radio $r$ y altura $h$):\n   $$V = \\pi r^2h$$\n6. **Teorema de Pit\xE1goras** (tri\xE1ngulo rect\xE1ngulo de catetos $a$, $b$ e hipotenusa $c$):\n   $$c^2 = a^2 + b^2$$\n7. **Tri\xE1ngulos rect\xE1ngulos especiales:**\n   * **Tri\xE1ngulo $30^\\circ - 60^\\circ - 90^\\circ$:** El lado opuesto a $30^\\circ$ mide $x$, el lado opuesto a $60^\\circ$ mide $\\sqrt{3}x$, y la hipotenusa (opuesta a $90^\\circ$) mide $2x$.\n   * **Tri\xE1ngulo $45^\\circ - 45^\\circ - 90^\\circ$:** Los dos catetos (opuestos a los \xE1ngulos de $45^\\circ$) miden $s$, y la hipotenusa mide $\\sqrt{2}s$.",
-      figuraReferencia: "/simulacro/figuras/referencia-formulas.webp",
+      referencia: "**C\xEDrculo:** En un c\xEDrculo de radio *r*, el \xE1rea es igual a \u03C0*r*\xB2. La circunferencia es igual a 2\u03C0*r*. El n\xFAmero de grados en la curva total de la circunferencia es igual a 360.\n\n**Tri\xE1ngulo:** La suma de las medidas en grados de los \xE1ngulos de un tri\xE1ngulo es 180.\n\n**Definici\xF3n de s\xEDmbolos:**\n\n* \u2264 es menor que o igual a\n* < es menor que\n* \u2265 es mayor que o igual a\n* > es mayor que\n* m\u2220 medida del \xE1ngulo\n* \u2225 es paralelo a\n* \u2260 no es igual\n* \u22A5 es perpendicular a\n* 15\xB0 significa 15 grados\n\nSi el \u2220*CDA* es un \xE1ngulo recto, entonces:\n\n1. (*AC*)\xB2 = (*AD*)\xB2 + (*DC*)\xB2\n2. el \xE1rea del \u2206*ABC* = (*AB* \xD7 *CD*)/2\n\n**NOTAS**\n\n1. Las figuras que acompa\xF1an a los ejercicios de esta prueba proveen informaci\xF3n \xFAtil para resolverlos. Est\xE1n dibujadas tan exactamente como ha sido posible, EXCEPTO cuando se dice en un problema espec\xEDfico que la figura no ha sido dibujada a escala. Todas las figuras son planas a menos que se indique lo contrario.\n2. Todos los n\xFAmeros que se usan son n\xFAmeros reales.\n3. El dominio de cualquier funci\xF3n *f*, que aparezca en esta prueba, es el conjunto de todos los n\xFAmeros reales *x* para los cuales *f* (*x*) es un n\xFAmero real.\n\n<small>PAA es una marca del College Board, que no est\xE1 afiliado a KEY INSTITUTE ni respalda este material.</small>",
+      figuraReferencia: "/simulacro/figuras/formulario-key2.webp",
       grupos: [
         {
-          id: "matematicas-g1",
-          encabezado: "Ejercicios de selecci\xF3n m\xFAltiple (1 al 45)",
+          id: "matematicas-key2-g1",
           notas: [],
           textos: [],
           preguntas: [
-            "matematicas-1",
-            "matematicas-2",
-            "matematicas-3",
-            "matematicas-4",
-            "matematicas-5",
-            "matematicas-6",
-            "matematicas-7",
-            "matematicas-8",
-            "matematicas-9",
-            "matematicas-10",
-            "matematicas-11",
-            "matematicas-12",
-            "matematicas-13",
-            "matematicas-14",
-            "matematicas-15"
-          ]
+            "matematicas-key2-1",
+            "matematicas-key2-2",
+            "matematicas-key2-3",
+            "matematicas-key2-4",
+            "matematicas-key2-5",
+            "matematicas-key2-6",
+            "matematicas-key2-7",
+            "matematicas-key2-8",
+            "matematicas-key2-9",
+            "matematicas-key2-10",
+            "matematicas-key2-11",
+            "matematicas-key2-12",
+            "matematicas-key2-13",
+            "matematicas-key2-14",
+            "matematicas-key2-15",
+            "matematicas-key2-16",
+            "matematicas-key2-17",
+            "matematicas-key2-18",
+            "matematicas-key2-19",
+            "matematicas-key2-20",
+            "matematicas-key2-21",
+            "matematicas-key2-22",
+            "matematicas-key2-23",
+            "matematicas-key2-24",
+            "matematicas-key2-25",
+            "matematicas-key2-26",
+            "matematicas-key2-27",
+            "matematicas-key2-28",
+            "matematicas-key2-29",
+            "matematicas-key2-30",
+            "matematicas-key2-31",
+            "matematicas-key2-32",
+            "matematicas-key2-33",
+            "matematicas-key2-34",
+            "matematicas-key2-35",
+            "matematicas-key2-36",
+            "matematicas-key2-37",
+            "matematicas-key2-38",
+            "matematicas-key2-39",
+            "matematicas-key2-40",
+            "matematicas-key2-41",
+            "matematicas-key2-42",
+            "matematicas-key2-43",
+            "matematicas-key2-44",
+            "matematicas-key2-45"
+          ],
+          encabezado: "Ejercicios de selecci\xF3n m\xFAltiple (1 al 45)"
         },
         {
-          id: "matematicas-g2",
-          encabezado: "Utilice la siguiente gr\xE1fica para contestar los ejercicios 16 y 17.",
-          figura: "/simulacro/figuras/matematicas-g2.webp",
-          descripcionFigura: 'Gr\xE1fica de barras titulada "Cantidad de personas que visit\xF3 un club deportivo durante un a\xF1o". Eje vertical (Cantidad de personas): escala de $0$ a $6$ de uno en uno. Eje horizontal (Cantidad de visitas realizadas): categor\xEDas $1, 2, 3, 4, 5, 6$. Altura de cada barra: $1$ visita: $3$ personas $2$ visitas: $5$ personas $3$ visitas: $0$ personas (sin barra) $4$ visitas: $3$ personas $5$ visitas: $1$ persona $6$ visitas: $2$ personas *(Total de personas encuestadas =* $3 + 5 + 0 + 3 + 1 + 2 = 14$*).*',
+          id: "matematicas-key2-g2",
+          notas: [],
+          textos: [],
+          preguntas: []
+        },
+        {
+          id: "matematicas-key2-g3",
+          notas: [],
+          textos: [],
+          preguntas: []
+        },
+        {
+          id: "matematicas-key2-g4",
           notas: [],
           textos: [],
           preguntas: [
-            "matematicas-16",
-            "matematicas-17"
-          ]
-        },
-        {
-          id: "matematicas-g3",
-          notas: [],
-          textos: [],
-          preguntas: [
-            "matematicas-18",
-            "matematicas-19",
-            "matematicas-20",
-            "matematicas-21",
-            "matematicas-22",
-            "matematicas-23",
-            "matematicas-24",
-            "matematicas-25",
-            "matematicas-26",
-            "matematicas-27",
-            "matematicas-28",
-            "matematicas-29",
-            "matematicas-30",
-            "matematicas-31",
-            "matematicas-32",
-            "matematicas-33",
-            "matematicas-34",
-            "matematicas-35",
-            "matematicas-36",
-            "matematicas-37",
-            "matematicas-38",
-            "matematicas-39",
-            "matematicas-40",
-            "matematicas-41",
-            "matematicas-42",
-            "matematicas-43",
-            "matematicas-44",
-            "matematicas-45"
-          ]
-        },
-        {
-          id: "matematicas-g4",
+            "matematicas-key2-46",
+            "matematicas-key2-47",
+            "matematicas-key2-48",
+            "matematicas-key2-49",
+            "matematicas-key2-50",
+            "matematicas-key2-51",
+            "matematicas-key2-52",
+            "matematicas-key2-53",
+            "matematicas-key2-54",
+            "matematicas-key2-55"
+          ],
           encabezado: "Ejercicios de suplir la respuesta (46 al 55)",
-          instrucciones: "**NOTA**\n\nRecuerde que puede utilizar cualquier espacio del folleto para hacer c\xF3mputos o anotaciones.\n\n**INSTRUCCIONES**\n\nEn esta parte los ejercicios tienen un formato diferente. No se tienen opciones para escoger. Es necesario que usted resuelva el ejercicio y escriba su respuesta en los encasillados que se proveen en la hoja de respuestas. Luego, debe oscurecer en la columna correspondiente los c\xEDrculos con los n\xFAmeros y s\xEDmbolos que escribi\xF3 arriba. Escriba sus respuestas y oscurezca los espacios correspondientes a los n\xFAmeros y s\xEDmbolos en el encasillado que le pertenece a cada ejercicio.\n\nVea los siguientes ejemplos e ilustraciones. Es importante que siga las reglas.\n\n**Ejemplos de llenado en los encasillados de 4 columnas:**\n* **Respuesta: 2** $\\rightarrow$ Se escribe `2` en la \xFAltima columna de la derecha (o en cualquiera de las columnas) y se oscurece el c\xEDrculo `2` debajo.\n* **Respuesta: 23** $\\rightarrow$ Se escribe `2` y `3` en las dos \xFAltimas columnas y se oscurecen los c\xEDrculos correspondientes.\n* **Respuesta: 201** $\\rightarrow$ Se escribe `2`, `0`, `1` en tres columnas consecutivas y se oscurecen sus c\xEDrculos.\n* **Respuesta: 7/12** $\\rightarrow$ Se escribe `7`, `/`, `1`, `2` ocupando las cuatro columnas (el s\xEDmbolo `/` solo est\xE1 disponible en las columnas 2 y 3).\n* **Respuesta: 2.5** $\\rightarrow$ Se escribe `2`, `.`, `5` ocupando tres columnas (el punto decimal `.` est\xE1 disponible en las cuatro columnas).\n\nCuando registre las respuestas es necesario que siga las reglas y los ejemplos que se ilustran aqu\xED.\n* Las respuestas que son n\xFAmeros mixtos como $2\\frac{1}{2}$ deben registrarse como una expresi\xF3n decimal ($2.5$) o como una fracci\xF3n impropia ($\\frac{5}{2}$); de lo contrario la interpretaci\xF3n podr\xEDa resultar ambigua.\n* Si se oscurece m\xE1s de un c\xEDrculo en la misma columna se invalida la respuesta.\n* Solo se recibir\xE1 cr\xE9dito por las respuestas registradas correctamente en los c\xEDrculos de la hoja de respuestas. No se recibir\xE1 cr\xE9dito alguno por lo que se escriba en cualquier otra parte de la hoja de respuestas o del folleto de examen.\n* Debe registrarse una sola respuesta aunque haya otras (m\xE1s de una) respuestas correctas.\n* Registre las respuestas con precisi\xF3n decimal, si opta por usar esa notaci\xF3n. Por ejemplo, si la respuesta es $\\frac{2}{3}$, ser\xEDan aceptables las expresiones $.666$ y $.667$, pero $.66$ no ser\xEDa aceptable ni tampoco $.67$.\n\n**OBSERVACIONES**\n1. En el primer ejemplo, la respuesta $2$ se puede escribir tambi\xE9n en la primera columna o en la segunda o en la tercera. Todas estas formas de proveer la respuesta son correctas. De igual forma, en el segundo ejemplo, el $23$ se puede escribir utilizando las columnas 1 y 2 o 2 y 3.\n2. Los ejercicios no producen respuestas que consistan de n\xFAmeros con signos negativos, expresiones literales o radicales.\n3. Se excluyen tambi\xE9n los problemas que requieran m\xE1s de cuatro espacios para suplir la respuesta. Por ejemplo, $123.5$ y $12/19$ porque necesitan cinco espacios, ya que tienen cuatro d\xEDgitos, m\xE1s el punto decimal o el s\xEDmbolo de fracci\xF3n.",
-          notas: [],
-          textos: [],
-          preguntas: [
-            "matematicas-46",
-            "matematicas-47",
-            "matematicas-48",
-            "matematicas-49",
-            "matematicas-50",
-            "matematicas-51",
-            "matematicas-52",
-            "matematicas-53",
-            "matematicas-54",
-            "matematicas-55"
-          ]
+          instrucciones: "**INSTRUCCIONES**\n\nEn esta parte los ejercicios tienen un formato diferente. No se tienen opciones para escoger. Es necesario que usted resuelva el ejercicio y escriba su respuesta en los encasillados que se proveen en la hoja de respuestas. Luego, debe oscurecer en la columna correspondiente los c\xEDrculos con los n\xFAmeros y s\xEDmbolos que escribi\xF3 arriba.\n\n**OBSERVACIONES**\n\n- Los ejercicios no producen respuestas que consistan de n\xFAmeros con signos negativos, expresiones literales o radicales. Se excluyen tambi\xE9n los problemas que requieran m\xE1s de cuatro espacios para suplir la respuesta.\n- Las respuestas que son n\xFAmeros mixtos como 2\xBD deben registrarse como una expresi\xF3n decimal (2.5) o como una fracci\xF3n impropia (5/2); de lo contrario la interpretaci\xF3n podr\xEDa resultar ambigua.\n- Si se oscurece m\xE1s de un c\xEDrculo en la misma columna se invalida la respuesta.\n- Solo se recibir\xE1 cr\xE9dito por las respuestas registradas correctamente en los c\xEDrculos de la hoja de respuestas.\n- Debe registrarse una sola respuesta aunque haya otras (m\xE1s de una) respuestas correctas.\n- Registre las respuestas con precisi\xF3n decimal, si opta por usar esa notaci\xF3n. Por ejemplo, si la respuesta es 2/3, ser\xEDan aceptables las expresiones .666 y .667, pero .66 no ser\xEDa aceptable ni tampoco .67.\n\n**NOTA**\n\nRecuerde que puede utilizar cualquier espacio del folleto para hacer c\xF3mputos o anotaciones."
         }
-      ]
+      ],
+      descripcionFiguraReferencia: "F\xF3rmulas ilustradas: c\xEDrculo de radio r (A = \u03C0r\xB2, C = 2\u03C0r); rect\xE1ngulo de largo l y ancho a (A = la); tri\xE1ngulo de base b y altura h (A = \xBDbh); prisma rectangular (V = lah); cilindro circular recto (V = \u03C0r\xB2h); tri\xE1ngulo rect\xE1ngulo de catetos a, b e hipotenusa c (c\xB2 = a\xB2 + b\xB2); tri\xE1ngulo de 30\xB0, 60\xB0 y 90\xB0 con lados x, \u221A3x y 2x; tri\xE1ngulo de 45\xB0, 45\xB0 y 90\xB0 con lados s, s y \u221A2s.",
+      figuraTriangulo: "/simulacro/figuras/referencia-key2.webp",
+      descripcionFiguraTriangulo: "Tri\xE1ngulo ABC con el v\xE9rtice C arriba y la base AB horizontal. La altura CD, punteada, baja desde C y forma un \xE1ngulo recto con AB en el punto D."
     }
   ],
   preguntas: {
-    "lectura-key1-1": {
-      id: "lectura-key1-1",
+    "lectura-key2-1": {
+      id: "lectura-key2-1",
       parte: "lectura",
       numero: 1,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
       enunciado: "En la lectura, la palabra \u201Csaetas\u201D (l\xEDnea 8) se puede sustituir por",
       opciones: [
@@ -719,49 +719,49 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "chispas."
+          texto: "coplas."
         },
         {
           id: "D",
-          texto: "se\xF1ales."
+          texto: "chispas."
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. Una \u201Csaeta\u201D es, en primer lugar, una flecha; aqu\xED el narrador la usa en sentido figurado, porque habla de \u201Clas luminosas saetas que her\xEDan sus pupilas\u201D: lo que hiere los ojos del caballo es la luz del sol. La opci\xF3n (A), manecillas, es el distractor m\xE1s fuerte, ya que es otra acepci\xF3n real de \u201Csaeta\u201D (las agujas del reloj), pero no tiene relaci\xF3n con la luz. Las opciones (C), chispas, y (D), se\xF1ales, no se ajustan, porque en la escena no hay fuego ni avisos. Por lo tanto, la respuesta correcta es la (B), rayos."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El caballo busca \u201Cun refugio contra las luminosas saetas que her\xEDan sus pupilas\u201D: lo que lo hiere es la luz del sol, as\xED que \u201Csaetas\u201D equivale a rayos. La opci\xF3n (A), manecillas, es el distractor m\xE1s fuerte, porque es otra acepci\xF3n real de la palabra, pero aqu\xED no hay reloj, sino una claridad que lastima. La (C), coplas, es otra acepci\xF3n que no hiere los ojos. La (D), chispas, est\xE1 contagiada por las \u201Cl\xE1mparas de seguridad\u201D, pero el pasaje habla de luz solar, no de fuego. Por lo tanto, la respuesta correcta es la (B)."
     },
-    "lectura-key1-2": {
-      id: "lectura-key1-2",
+    "lectura-key2-2": {
+      id: "lectura-key2-2",
       parte: "lectura",
       numero: 2,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
       enunciado: "En la lectura, la palabra \u201Cronzal\u201D (l\xEDnea 36) se refiere a",
       opciones: [
         {
           id: "A",
-          texto: "l\xE1tigo."
+          texto: "un freno."
         },
         {
           id: "B",
-          texto: "freno."
+          texto: "un rollo."
         },
         {
           id: "C",
-          texto: "cuerda."
+          texto: "una cuerda."
         },
         {
           id: "D",
-          texto: "silla."
+          texto: "un nudo."
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El caballerizo llega \u201Ccon un rollo de cuerdas debajo del brazo\u201D, ata al caballo \u201Cpor el cuello\u201D y luego avanza \u201Ctirando del ronzal\u201D; el ronzal es, entonces, la cuerda con la que se lleva al animal. La opci\xF3n (B), freno, es el distractor m\xE1s fuerte, porque tambi\xE9n sirve para guiar un caballo, pero va en la boca y no se ata al cuello. Las opciones (A), l\xE1tigo, y (D), silla, no corresponden, ya que nadie azota ni monta al caballo. As\xED, la respuesta correcta es la (C), cuerda."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El caballerizo llega \u201Ccon un rollo de cuerdas\u201D, ata al caballo \u201Cpor el cuello\u201D y lo lleva \u201Ctirando del ronzal\u201D; el ronzal es la cuerda atada al animal. La opci\xF3n (B), un rollo, es el distractor m\xE1s fuerte, porque se menciona justo antes, pero es lo que el hombre carga, no lo que jala. La (A), un freno, tambi\xE9n gu\xEDa a un caballo, pero va en la boca, no \u201Cpor el cuello\u201D. La (D), un nudo, aparece despu\xE9s (\u201CDeshizo el nudo\u201D), pero es la atadura, no lo que se jala. As\xED, la respuesta correcta es la (C)."
     },
-    "lectura-key1-3": {
-      id: "lectura-key1-3",
+    "lectura-key2-3": {
+      id: "lectura-key2-3",
       parte: "lectura",
       numero: 3,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
       enunciado: "En la lectura, la palabra \u201Ccenagosa\u201D (l\xEDnea 59) se puede sustituir por",
       opciones: [
@@ -771,137 +771,137 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "salobre."
+          texto: "escasa."
         },
         {
           id: "C",
-          texto: "tibia."
+          texto: "estancada."
         },
         {
           id: "D",
-          texto: "escasa."
+          texto: "salobre."
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. \u201CCenagosa\u201D viene de \u201Ccieno\u201D, el lodo que se forma en el fondo del agua estancada; el texto habla de \u201Cdiminutas charcas de agua cenagosa\u201D en una hondonada que el est\xEDo seca, es decir, de agua revuelta con tierra. La opci\xF3n (D), escasa, es el distractor m\xE1s fuerte, porque las charcas son \u201Cdiminutas\u201D, pero ese dato lo da el adjetivo de \u201Ccharcas\u201D, no el de \u201Cagua\u201D. La (B), salobre, alude a un sabor del que el texto no dice nada, y la (C), tibia, describe una temperatura del agua que el texto no menciona. En consecuencia, la mejor opci\xF3n es la (A), fangosa."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El texto habla de \u201Cdiminutas charcas de agua cenagosa\u201D: es agua mezclada con cieno, es decir, fangosa. La opci\xF3n (B), escasa, es el distractor m\xE1s fuerte, porque el contexto sugiere poca agua (\u201Cdiminutas\u201D, \u201Calg\xFAn resto de humedad\u201D), pero \u201Cdiminutas\u201D califica a las charcas, no a la clase de agua. La (C), estancada, es un casi sin\xF3nimo atractivo, pues las charcas est\xE1n en \u201Csitios ocultos\u201D, pero dice que el agua no corre, no que tenga lodo. La (D), salobre, no tiene apoyo: el texto nunca menciona sal. En consecuencia, la mejor opci\xF3n es la (A)."
     },
-    "lectura-key1-4": {
-      id: "lectura-key1-4",
+    "lectura-key2-4": {
+      id: "lectura-key2-4",
       parte: "lectura",
       numero: 4,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de las siguientes opciones resume MEJOR la lectura?",
       opciones: [
         {
           id: "A",
-          texto: "La lucha de un caballo por adaptarse a la luz"
+          texto: "Un caballo cegado busca una salida entre obst\xE1culos."
         },
         {
           id: "B",
-          texto: "El trabajo de un caballo en las galer\xEDas de una mina"
+          texto: "Unos buitres esperan que un caballo agonizante muera."
         },
         {
           id: "C",
-          texto: "El abandono de un caballo viejo fuera de la mina"
+          texto: "Un caballo maltrecho es abandonado fuera de la mina."
         },
         {
           id: "D",
-          texto: "La b\xFAsqueda de agua de un caballo en la llanura"
+          texto: "Un caballo enfermo es llevado a descansar."
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de resumen. El fragmento empieza con el caballo deslumbrado en la superficie, sigue con el caballerizo que lo lleva a la llanura y se cierra con la hondonada sin agua accesible donde el conductor lo abandona. La opci\xF3n (A) es el distractor m\xE1s fuerte, pero solo resume los primeros p\xE1rrafos. La (B) se refiere a la vida anterior del caballo, que el fragmento solo evoca cuando recuerda \u201Clas l\xE1mparas de seguridad\u201D y los t\xFAneles. La (D) a\xF1ade una b\xFAsqueda que no aparece, pues las charcas son \u201Cinaccesibles\u201D y el caballo no llega a buscarlas. Por eso, la respuesta correcta es la (C), ya que todo el fragmento conduce a que un animal viejo y cojo, ya fuera de la mina, sea llevado a la llanura y abandonado."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de resumen. El fragmento muestra al caballo ciego y desorientado en la plataforma, luego a un caballerizo que lo lleva por la carretera hasta una hondonada, y por \xFAltimo c\xF3mo \u201Cimparti\xF3 una fuerte palmada en el anca\u201D y \u201Cse march\xF3 por donde hab\xEDa venido\u201D, dejando solo a un animal cojo y enfermo. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque resume bien el comienzo (\u201Ciba y ven\xEDa entre las pilas de madera\u201D), pero es una parte, no el todo: omite el traslado y el abandono. La (B) toma un detalle secundario, el de los buitres que \u201Cacechaban ya aquella presa\u201D, y lo eleva a tema. La (D) es lo que se esperar\xEDa de un animal viejo, pero el texto lo llama \u201Cprisionero\u201D y no menciona cuidado ni descanso. Por eso, la respuesta correcta es la (C)."
     },
-    "lectura-key1-5": {
-      id: "lectura-key1-5",
+    "lectura-key2-5": {
+      id: "lectura-key2-5",
       parte: "lectura",
       numero: 5,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, se puede INFERIR que la luz del sol cegaba al caballo porque",
+      enunciado: "Se puede INFERIR que la luz del sol cegaba al caballo porque",
       opciones: [
         {
           id: "A",
-          texto: "una enfermedad le hab\xEDa da\xF1ado la vista hac\xEDa tiempo."
+          texto: "una enfermedad antigua le hab\xEDa da\xF1ado la vista."
         },
         {
           id: "B",
-          texto: "hab\xEDa pasado mucho tiempo en la penumbra de la mina."
+          texto: "sus ojos solo toleraban la penumbra de las galer\xEDas."
         },
         {
           id: "C",
-          texto: "el humo de la mina enturbiaba el aire de la superficie."
+          texto: "el calor de la llanura le irritaba los ojos."
         },
         {
           id: "D",
-          texto: "las moscas que lo acosaban le imped\xEDan abrir los ojos."
+          texto: "su vista estaba muy debilitada por la vejez."
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El narrador llama a las pupilas del caballo \u201Cpupilas de nict\xE1lope\u201D, propias de quien ve mejor en la sombra, y a\xF1ade que eran \u201Cincapaces de soportar otra luz que la d\xE9bil y mortecina de las l\xE1mparas de seguridad\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el cuerpo del animal est\xE1 \u201Clleno de lacras\u201D, pero el texto no relaciona esas lacras con la vista. La (C) contradice el texto, que habla de \u201Cla transparencia del aire\u201D. La (D) confunde dos molestias: las moscas lo acosan, pero el texto atribuye la ceguera a la \u201Cv\xEDvida claridad\u201D del aire. Por lo tanto, la respuesta correcta es la (B): tras mucho tiempo en la penumbra de la mina, sus ojos ya no toleraban la luz."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de inferencia. El narrador habla de las \u201Cpupilas de nict\xE1lope\u201D del caballo, \u201Cincapaces de soportar otra luz que la d\xE9bil y mortecina de las l\xE1mparas de seguridad\u201D; si solo tolera esa luz, se infiere que ha vivido en la penumbra de la mina. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el cuerpo est\xE1 \u201Clleno de lacras\u201D, pero es una inferencia plausible que el texto no autoriza: nunca relaciona esas lacras con los ojos. La (C) toma el calor de la llanura, pero el texto atribuye la ceguera a la \u201Cv\xEDvida claridad\u201D, no a la temperatura. La (D) es lo que se esperar\xEDa de un animal de \u201Cvieja y oscura piel\u201D, pero ese dato describe la piel, no la vista. Por lo tanto, la respuesta correcta es la (B): sus ojos solo toleraban la penumbra de las galer\xEDas."
     },
-    "lectura-key1-6": {
-      id: "lectura-key1-6",
+    "lectura-key2-6": {
+      id: "lectura-key2-6",
       parte: "lectura",
       numero: 6,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "De la lectura se puede INFERIR que, ya en la superficie, el caballo",
+      enunciado: "Se puede INFERIR que, ya en la superficie, el caballo",
       opciones: [
         {
           id: "A",
-          texto: "se tranquilizaba al sentir por fin el aire libre."
+          texto: "se guiaba por el olfato y el o\xEDdo."
         },
         {
           id: "B",
-          texto: "reconoc\xEDa poco a poco los objetos que lo rodeaban."
+          texto: "segu\xEDa a su gu\xEDa porque lo reconoc\xEDa."
         },
         {
           id: "C",
-          texto: "se orientaba gracias al olfato entre los obst\xE1culos."
+          texto: "se sent\xEDa aliviado al dejar atr\xE1s la oscuridad."
         },
         {
           id: "D",
-          texto: "conservaba los h\xE1bitos que adquiri\xF3 en las galer\xEDas."
+          texto: "repet\xEDa al andar los movimientos propios del t\xFAnel."
         }
       ],
       clave: "D",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. Ya en la superficie, el caballo choca con la valla y retrocede, y \u201CAl andar levantaba los cascos doblando los jarretes como si caminase a\xFAn entre las traviesas de la v\xEDa\u201D: su cuerpo repite, en la superficie, los movimientos que aprendi\xF3 en los t\xFAneles. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el caballo se mueve entre objetos propios de la mina, como \u201Clas vagonetas y las vigas de la cabr\xEDa\u201D; sin embargo, el narrador supone que por su cerebro cruzaba \u201Cla vaga idea\u201D de estar donde \u201Cun impenetrable velo rojo le ocultaba los objetos que le eran familiares\u201D, es decir, no los reconoce. La (A) contradice los \u201Cbreves resoplidos de inquietud\u201D, y la (C) no se sostiene: aunque \u201Colfate\xF3 el muro\u201D, enseguida \u201Cnuevos obst\xE1culos se interpusieron a su paso\u201D. As\xED, la respuesta correcta es la (D)."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de inferencia. Ya en la superficie, el caballo anda as\xED: \u201CAl andar levantaba los cascos doblando los jarretes como si caminase a\xFAn entre las traviesas de la v\xEDa de un t\xFAnel de arrastre\u201D; su cuerpo repite el modo de moverse que aprendi\xF3 en los t\xFAneles. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque \u201Cenderezando las orejas olfate\xF3 el muro\u201D, pero es una inferencia plausible que el texto no autoriza: justo despu\xE9s \u201Cnuevos obst\xE1culos se interpusieron a su paso\u201D, as\xED que no se guiaba por esos sentidos. La (B) parte de que el caballerizo sale \u201Cseguido del caballo\u201D, pero el texto no dice que lo reconociera: lo lleva atado, \u201Ctirando del ronzal\u201D. La (C) es lo que se esperar\xEDa al salir de la oscuridad, pero el texto lo niega: lanzaba \u201Cbreves resoplidos de inquietud\u201D. As\xED, la respuesta correcta es la (D)."
     },
-    "lectura-key1-7": {
-      id: "lectura-key1-7",
+    "lectura-key2-7": {
+      id: "lectura-key2-7",
       parte: "lectura",
       numero: 7,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
       enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
       opciones: [
         {
           id: "A",
-          texto: "L\xEDneas 5-8 (\u201CDeslumbrado... delanteras\u201D)"
+          texto: "L\xEDneas 12-14 (\u201CPero aquel... m\xE1s\u201D)"
         },
         {
           id: "B",
-          texto: "L\xEDneas 16-18 (\u201CPareci\xF3 sorprendido... de inquietud\u201D)"
+          texto: "L\xEDneas 16-18 (\u201CPareci\xF3... inquietud\u201D)"
         },
         {
           id: "C",
-          texto: "L\xEDneas 22-24 (\u201CAl andar... de arrastre\u201D)"
+          texto: "L\xEDneas 22-24 (\u201CAl andar... arrastre\u201D)"
         },
         {
           id: "D",
-          texto: "L\xEDneas 33-36 (\u201CSu estad\xEDa... del ronzal\u201D)"
+          texto: "L\xEDneas 33-36 (\u201CSu estad\xEDa... ronzal\u201D)"
         }
       ],
       clave: "C",
-      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La opci\xF3n (A) muestra que la luz lo deslumbraba y que agachaba la cabeza, pero no relaciona su manera de moverse con la mina. La (B) es el distractor m\xE1s fuerte, porque describe c\xF3mo reacciona el caballo ante el obst\xE1culo, pero muestra su inquietud, no h\xE1bitos de la mina. La (D) describe al caballerizo que se lo lleva, no la conducta del animal. La mejor opci\xF3n es la (C), porque es el \xFAnico pasaje que compara su andar con el de la mina: levantaba los cascos \u201Ccomo si caminase a\xFAn entre las traviesas de la v\xEDa de un t\xFAnel de arrastre\u201D."
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que el caballo conserva en la superficie el modo de andar de la mina, y lo prueba un solo pasaje: \u201Clevantaba los cascos doblando los jarretes como si caminase a\xFAn entre las traviesas de la v\xEDa de un t\xFAnel de arrastre\u201D. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque \u201Cenderezando las orejas olfate\xF3 el muro\u201D sostiene la idea de guiarse por el olfato y el o\xEDdo, pero muestra su reacci\xF3n ante un obst\xE1culo, no un h\xE1bito de la mina. La (D) contiene \u201Clo at\xF3 por el cuello y, tirando del ronzal\u201D, que sostiene la idea de dejarse llevar, pero describe al caballerizo, no el andar del caballo. La (A) describe la luz que lo ciega. Por lo tanto, la respuesta correcta es la (C)."
     },
-    "lectura-key1-8": {
-      id: "lectura-key1-8",
+    "lectura-key2-8": {
+      id: "lectura-key2-8",
       parte: "lectura",
       numero: 8,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
       enunciado: "En la lectura, la expresi\xF3n \u201Ccomo un ciego que ha perdido su lazarillo\u201D (l\xEDneas 21-22) es un ejemplo de",
       opciones: [
@@ -923,181 +923,181 @@ var simulacroPaa_default = {
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de figuras ret\xF3ricas. La met\xE1fora identifica directamente un elemento con otro sin usar un nexo comparativo; la hip\xE9rbole exagera de forma intencional; la personificaci\xF3n atribuye cualidades humanas a seres o cosas que no las tienen. En la expresi\xF3n, el narrador compara al caballo, que \u201Ciba y ven\xEDa entre las pilas de madera, las vagonetas y las vigas\u201D, con \u201Cun ciego que ha perdido su lazarillo\u201D, y lo hace mediante el nexo \u201Ccomo\u201D. La opci\xF3n (A), met\xE1fora, es el distractor m\xE1s fuerte, porque tambi\xE9n hay una relaci\xF3n de semejanza, pero aqu\xED la comparaci\xF3n es expl\xEDcita. La (C) no corresponde, ya que la imagen describe con exactitud la desorientaci\xF3n del animal sin exagerarla, y la (D) tampoco, porque no se atribuyen al caballo acciones humanas: solo se le compara con un ser humano. Por lo tanto, la respuesta correcta es la (B), s\xEDmil, que compara dos elementos mediante un nexo como \u201Ccomo\u201D, \u201Ccual\u201D o \u201Csemejante a\u201D."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de figuras ret\xF3ricas. La met\xE1fora identifica un elemento con otro sin nexo; el s\xEDmil los compara mediante un nexo como \u201Ccomo\u201D o \u201Ccual\u201D; la hip\xE9rbole exagera de forma intencional; la personificaci\xF3n atribuye rasgos humanos a seres que no los tienen. En la expresi\xF3n, el narrador dice que el caballo \u201Ciba y ven\xEDa entre las pilas de madera, las vagonetas y las vigas de la cabr\xEDa como un ciego que ha perdido su lazarillo\u201D: compara dos elementos con el nexo \u201Ccomo\u201D. La opci\xF3n (A), met\xE1fora, es el distractor m\xE1s fuerte, porque tambi\xE9n hay una relaci\xF3n de semejanza entre el animal y el ciego, pero aqu\xED la comparaci\xF3n es expl\xEDcita, no una identificaci\xF3n directa. La (C), hip\xE9rbole, no corresponde, ya que la imagen no exagera, sino que describe con exactitud la desorientaci\xF3n del animal. La (D), personificaci\xF3n, tampoco, porque no se le atribuyen acciones humanas: solo se le compara con un ser humano. Por lo tanto, la respuesta correcta es la (B), s\xEDmil."
     },
-    "lectura-key1-9": {
-      id: "lectura-key1-9",
+    "lectura-key2-9": {
+      id: "lectura-key2-9",
       parte: "lectura",
       numero: 9,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "En la lectura, la expresi\xF3n \u201Caquella presa que les deparaba su buena estrella\u201D (l\xEDneas 46-47) se refiere a que los buitres",
+      enunciado: "La expresi\xF3n \u201Caquel andrajo de carne palpitante\u201D (l\xEDneas 43-44) significa que el caballo",
       opciones: [
         {
           id: "A",
-          texto: "ve\xEDan al caballo como un regalo de la suerte."
+          texto: "ten\xEDa el cuerpo cubierto de llagas y heridas."
         },
         {
           id: "B",
-          texto: "consideraban al caballo una presa dif\xEDcil de alcanzar."
+          texto: "temblaba de miedo ante los buitres."
         },
         {
           id: "C",
-          texto: "atacaban a los animales que ya hab\xEDan muerto."
+          texto: "estaba destrozado, aunque segu\xEDa con vida."
         },
         {
           id: "D",
-          texto: "tem\xEDan acercarse a un animal que segu\xEDa vivo."
+          texto: "llevaba encima unos arreos viejos y rotos."
         }
       ],
-      clave: "A",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. Tener \u201Cbuena estrella\u201D significa tener suerte; los buitres, que \u201Cacechaban ya aquella presa\u201D, ven en el caballo moribundo un alimento que les llega sin esfuerzo. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque los buitres aparecen \u201Ccomo puntos casi imperceptibles perdidos en el vac\xEDo\u201D, lejos del caballo; sin embargo, el animal \u201Ccojeaba atrozmente\u201D y no podr\xEDa escapar. La (C) es falsa: el caballo todav\xEDa est\xE1 vivo, es un \u201Candrajo de carne palpitante\u201D, y aun as\xED los buitres ya lo acechan. La (D) contradice el adjetivo \u201Cvoraces\u201D y el verbo \u201Cacechaban\u201D: los buitres esperan, no temen. Por lo tanto, la respuesta correcta es la (A): para los buitres, el caballo es un regalo de la suerte."
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de lenguaje figurado. Un andrajo es algo roto y deshecho, y el texto lo aplica al cuerpo del caballo, que \u201Ccojeaba atrozmente\u201D y ten\xEDa la piel \u201Cvieja y oscura\u201D; pero la carne es \u201Cpalpitante\u201D: todav\xEDa late. La expresi\xF3n junta las dos ideas, un animal destrozado que sigue vivo. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el cuerpo estaba \u201Clleno de lacras y protuberancias\u201D, pero solo recoge la mitad de la imagen y deja fuera \u201Cpalpitante\u201D. La (B) confunde el estremecimiento \u201Cproducido por el contacto de los rayos del sol\u201D con miedo a los buitres. La (D) es otra acepci\xF3n de \u201Candrajo\u201D, una prenda rota, pero aqu\xED el andrajo es \u201Cde carne\u201D. Por lo tanto, la respuesta correcta es la (C)."
     },
-    "lectura-key1-10": {
-      id: "lectura-key1-10",
+    "lectura-key2-10": {
+      id: "lectura-key2-10",
       parte: "lectura",
       numero: 10,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, el conductor le dio una palmada al caballo en el anca para que",
+      enunciado: "La palmada en el anca buscaba que el caballo",
       opciones: [
         {
           id: "A",
-          texto: "se detuviera al borde de la hondonada."
+          texto: "se dirigiera a las charcas de la hondonada."
         },
         {
           id: "B",
-          texto: "buscara el camino de regreso a la mina."
+          texto: "avanzara por su cuenta, sin quien lo guiara."
         },
         {
           id: "C",
-          texto: "bebiera el agua de la hondonada."
+          texto: "buscara un lugar donde descansar a la sombra."
         },
         {
           id: "D",
-          texto: "siguiera su camino sin el conductor."
+          texto: "retrocediera por el camino hacia la mina."
         }
       ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y finalidad. El texto dice que el conductor deshizo el nudo, imparti\xF3 la palmada \u201Cpara obligarlo a continuar adelante\u201D, dio media vuelta y regres\xF3 solo. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque alguien regresa, pero quien \u201Cse march\xF3 por donde hab\xEDa venido\u201D es el conductor, no el caballo. La (A) confunde al caballo con el conductor, que es quien \u201Cse detuvo al borde de una depresi\xF3n del terreno\u201D. La (C) no tiene apoyo: nada indica que el conductor quisiera que bebiera, y las charcas son \u201Cinaccesibles para cualquier animal\u201D. En consecuencia, la mejor opci\xF3n es la (D): la palmada busca que el caballo siga su camino mientras el conductor se va."
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y finalidad. El texto dice que el conductor \u201Cimparti\xF3 una fuerte palmada en el anca para obligarlo a continuar adelante, dio media vuelta y se march\xF3\u201D: el caballo debe seguir su camino sin quien lo gu\xEDe. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque la hondonada tiene \u201Calg\xFAn resto de humedad\u201D y charcas, pero el texto no dice que la palmada busque llevarlo all\xED, y las charcas son \u201Cinaccesibles para cualquier animal\u201D. La (D) confunde al caballo con el conductor: quien \u201Cse march\xF3 por donde hab\xEDa venido\u201D es el hombre, y la palmada es para continuar adelante. La (C) es lo esperable para un animal agotado, pero el texto no menciona sombra ni descanso: lo deja en una \u201Cabrasada llanura\u201D. En consecuencia, la mejor opci\xF3n es la (B)."
     },
-    "lectura-key1-11": {
-      id: "lectura-key1-11",
+    "lectura-key2-11": {
+      id: "lectura-key2-11",
       parte: "lectura",
       numero: 11,
-      grupo: "lectura-key1-g1",
+      grupo: "lectura-key2-g1",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, durante el est\xEDo la hondonada",
+      enunciado: "Seg\xFAn la lectura, cuando el caballo llega a la hondonada, esta",
       opciones: [
         {
           id: "A",
-          texto: "conservaba la capa de agua de las lluvias."
+          texto: "estaba cubierta por una capa de agua."
         },
         {
           id: "B",
-          texto: "ten\xEDa vegetaci\xF3n verde y abundante."
+          texto: "ten\xEDa arbustos y yerba abundantes."
         },
         {
           id: "C",
-          texto: "reten\xEDa un poco de humedad en el fondo."
+          texto: "reten\xEDa algo de humedad en el fondo."
         },
         {
           id: "D",
-          texto: "ofrec\xEDa charcas a los animales m\xE1s \xE1giles."
+          texto: "atra\xEDa a los animales sedientos."
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles. El \xFAltimo p\xE1rrafo explica que la hondonada se cubr\xEDa de agua en la \xE9poca de las lluvias, pero que \u201Clos calores del est\xEDo la evaporaban r\xE1pidamente\u201D, y a\xF1ade: \u201CEn las partes bajas conserv\xE1base alg\xFAn resto de humedad\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque en las lluvias la hondonada \u201Cera cubierta por una capa de agua\u201D; sin embargo, en el est\xEDo esa agua desaparec\xEDa. La (B) contradice que all\xED crecieran apenas \u201Cpeque\xF1os arbustos espinosos y uno que otro manojo de yerba reseca y polvorienta\u201D. La (D) es falsa, ya que las charcas son inaccesibles \u201Cpara cualquier animal por \xE1gil y vigoroso que fuese\u201D. Por eso, la respuesta correcta es la (C), que reformula ese dato."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de datos y detalles. Primero hay que ubicar la \xE9poca: el caballo cruza \u201Cla abrasada llanura\u201D bajo \u201Clos rayos del sol\u201D, es decir, en pleno est\xEDo. Para esa \xE9poca el texto dice que \u201CEn las partes bajas conserv\xE1base alg\xFAn resto de humedad\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el texto s\xED afirma que la hondonada \u201Cera cubierta por una capa de agua\u201D, pero solo \u201Cen la \xE9poca de las lluvias\u201D, y el est\xEDo la evapora. La (B) exagera: hay \u201Cuno que otro manojo de yerba reseca\u201D. La (D) es lo que cabr\xEDa esperar, pero las charcas son \u201Cinaccesibles para cualquier animal\u201D. As\xED, la respuesta correcta es la (C)."
     },
-    "lectura-key1-12": {
-      id: "lectura-key1-12",
+    "lectura-key2-12": {
+      id: "lectura-key2-12",
       parte: "lectura",
       numero: 12,
-      grupo: "lectura-key1-g2",
+      grupo: "lectura-key2-g2",
       tipo: "opcion",
-      enunciado: "De acuerdo con la lectura, el magma es",
+      enunciado: "En la lectura, la palabra \u201Clibera\u201D (l\xEDnea 8) se puede sustituir por",
       opciones: [
         {
           id: "A",
-          texto: "roca derretida del interior terrestre."
+          texto: "pone en libertad."
         },
         {
           id: "B",
-          texto: "gas que sube desde la corteza terrestre."
+          texto: "desprende de s\xED."
         },
         {
           id: "C",
-          texto: "ceniza que expulsan los volcanes activos."
+          texto: "exime de obligaciones."
         },
         {
           id: "D",
-          texto: "lava que se enfr\xEDa en la superficie."
+          texto: "aleja de la superficie."
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El magma \u201Clibera di\xF3xido de carbono y otros gases que suben a la superficie\u201D: los gases salen de \xE9l: \u201Clibera\u201D equivale a desprende de s\xED. La opci\xF3n (A), pone en libertad, es el distractor m\xE1s fuerte, porque es la acepci\xF3n m\xE1s com\xFAn del verbo, pero se dice de presos, no de gases. La (C), exime de obligaciones, es otra acepci\xF3n de la palabra, pero aqu\xED no hay obligaciones. La (D), aleja de la superficie, se contagia de \u201Csuperficie\u201D, pero el texto lo niega: los gases \u201Csuben\u201D. Por lo tanto, la respuesta correcta es la (B)."
+    },
+    "lectura-key2-13": {
+      id: "lectura-key2-13",
+      parte: "lectura",
+      numero: 13,
+      grupo: "lectura-key2-g2",
+      tipo: "opcion",
+      enunciado: "En la lectura, la palabra \u201Cfrondosos\u201D (l\xEDnea 10) significa",
+      opciones: [
+        {
+          id: "A",
+          texto: "cubiertos de follaje."
+        },
+        {
+          id: "B",
+          texto: "llenos de vigor."
+        },
+        {
+          id: "C",
+          texto: "de colores cambiantes."
+        },
+        {
+          id: "D",
+          texto: "con troncos gruesos."
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles presentados en una nota al pie. La nota define el magma como una \u201Cmasa de roca fundida que se encuentra en el interior de la Tierra\u201D. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el texto dice que el magma \u201Clibera di\xF3xido de carbono y otros gases que suben a la superficie\u201D; sin embargo, el gas es lo que el magma libera, no el magma mismo. La (C) confunde el magma con la ceniza que cae \u201CA mayor distancia\u201D tras una explosi\xF3n. La (D) confunde el magma con la lava, que es lo que sale y se enfr\xEDa fuera; la nota lo sit\xFAa \u201Cen el interior de la Tierra\u201D. Por lo tanto, la respuesta correcta es la (A), que reformula la nota: roca derretida del interior de la Tierra."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. Los \xE1rboles \u201Cse vuelven m\xE1s verdes y frondosos\u201D, y el cambio visible desde el espacio es \u201Cel cambio en las hojas\u201D; por eso \u201Cfrondosos\u201D significa cubiertos de follaje. La opci\xF3n (B), llenos de vigor, es el distractor m\xE1s fuerte, porque es un casi sin\xF3nimo que describe la salud, no la cantidad de hojas. La (C), de colores cambiantes, se contagia de \u201Cestos cambios\u201D, pero el cambio descrito es de m\xE1s verdor, no de colores que var\xEDen. La (D), con troncos gruesos, no tiene apoyo: el texto habla del follaje. As\xED, la respuesta correcta es la (A)."
     },
-    "lectura-key1-13": {
-      id: "lectura-key1-13",
-      parte: "lectura",
-      numero: 13,
-      grupo: "lectura-key1-g2",
-      tipo: "opcion",
-      enunciado: "En la lectura, la palabra \u201Cfrondosos\u201D (l\xEDnea 10) se refiere a",
-      opciones: [
-        {
-          id: "A",
-          texto: "muy altos."
-        },
-        {
-          id: "B",
-          texto: "cubiertos de flores."
-        },
-        {
-          id: "C",
-          texto: "abundantes en hojas."
-        },
-        {
-          id: "D",
-          texto: "de tronco grueso."
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El texto explica que los \xE1rboles que absorben el di\xF3xido de carbono \u201Cse vuelven m\xE1s verdes y frondosos\u201D, cambio visible desde los sat\xE9lites. \u201CFrondoso\u201D viene de \u201Cfronda\u201D, el conjunto de hojas de una planta. La opci\xF3n (A), muy altos, es el distractor m\xE1s fuerte, porque un \xE1rbol frondoso suele parecer grande, pero la palabra se refiere al follaje y no a la altura. La (B), cubiertos de flores, y la (D), de tronco grueso, no se relacionan con \u201Cel cambio en las hojas\u201D que el texto describe. As\xED, la respuesta correcta es la (C), abundantes en hojas."
-    },
-    "lectura-key1-14": {
-      id: "lectura-key1-14",
+    "lectura-key2-14": {
+      id: "lectura-key2-14",
       parte: "lectura",
       numero: 14,
-      grupo: "lectura-key1-g2",
+      grupo: "lectura-key2-g2",
       tipo: "opcion",
       enunciado: "En la lectura, la expresi\xF3n \u201Cinstrumentos aerotransportados\u201D (l\xEDneas 12-13) se refiere a",
       opciones: [
         {
           id: "A",
-          texto: "sat\xE9lites que giran alrededor de la Tierra."
+          texto: "sensores instalados en sat\xE9lites."
         },
         {
           id: "B",
-          texto: "aparatos de medici\xF3n que viajan en aeronaves."
+          texto: "equipos capaces de medir gases."
         },
         {
           id: "C",
-          texto: "sensores instalados en las laderas de los volcanes."
+          texto: "aparatos llevados en aeronaves."
         },
         {
           id: "D",
-          texto: "equipos que miden la calidad del aire."
+          texto: "dispositivos usados bajo el agua."
         }
       ],
-      clave: "B",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. La palabra \u201Caerotransportados\u201D une \u201Caero-\u201D, aire, y \u201Ctransportados\u201D, llevados: son instrumentos llevados por el aire en aeronaves. El texto los presenta \u201Cjunto con\u201D las im\xE1genes de sat\xE9lites como el Landsat 8, es decir, como un recurso distinto. Por eso, la opci\xF3n (A) es el distractor m\xE1s fuerte, pero confunde los dos medios que el texto separa. La (C) contradice el prefijo, porque un sensor fijo en una ladera no viaja por el aire, y la (D) toma \u201Caero-\u201D como si se refiriera a la calidad del aire. Por lo tanto, la respuesta correcta es la (B)."
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de expresi\xF3n. Los \u201Cinstrumentos aerotransportados\u201D forman parte de un experimento \u201Cdesde el Aire\u201D, y la palabra une \u201Caero-\u201D, aire, con \u201Ctransportados\u201D: son aparatos llevados en aeronaves. La opci\xF3n (A), sensores instalados en sat\xE9lites, es el distractor m\xE1s fuerte, porque se contagia de los \u201Csat\xE9lites de la NASA\u201D, pero \u201Caerotransportados\u201D remite al aire y no al espacio. La (B), equipos capaces de medir gases, se contagia de \u201Cgases\u201D, aunque el texto no dice que los midan. La (D), dispositivos usados bajo el agua, se contagia de \u201COc\xE9ano\u201D, pero el texto no lo afirma. Por eso, la mejor opci\xF3n es la (C)."
     },
-    "lectura-key1-15": {
-      id: "lectura-key1-15",
+    "lectura-key2-15": {
+      id: "lectura-key2-15",
       parte: "lectura",
       numero: 15,
-      grupo: "lectura-key1-g2",
+      grupo: "lectura-key2-g2",
       tipo: "opcion",
       enunciado: "En la lectura, la palabra \u201Csusceptibles\u201D (l\xEDnea 17) se puede sustituir por",
       opciones: [
@@ -1107,7 +1107,7 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "ajenas."
+          texto: "expuestas."
         },
         {
           id: "C",
@@ -1115,73 +1115,73 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "expuestas."
+          texto: "quisquillosas."
         }
       ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El texto afirma que el diez por ciento de la poblaci\xF3n vive en \u201Czonas susceptibles a riesgos ocasionados por los volcanes\u201D, y luego enumera esos peligros. La opci\xF3n (A), cercanas, es el distractor m\xE1s fuerte, porque el texto habla de quienes viven \u201Ca pocos kil\xF3metros de una erupci\xF3n\u201D, pero la palabra no indica distancia, sino estar a merced del peligro. La (B), ajenas, dice lo contrario, pues all\xED los pobladores enfrentan \u201Cpeligros\u201D, y la (C), habituadas, supone una costumbre que el texto no menciona. Por eso, la respuesta correcta es la (D), expuestas."
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El diez por ciento de la poblaci\xF3n vive en \u201Czonas susceptibles a riesgos ocasionados por los volcanes\u201D, y enseguida se enumeran esos peligros: son zonas expuestas a ellos. La opci\xF3n (D), quisquillosas, es el distractor m\xE1s fuerte, porque es la acepci\xF3n m\xE1s com\xFAn de \u201Csusceptible\u201D, la de quien se ofende con facilidad, pero una zona no se ofende. La (A), cercanas, se contagia de \u201Ca pocos kil\xF3metros\u201D, pero el texto a\xF1ade que \u201CA mayor distancia\u201D tambi\xE9n hay vulnerabilidad. La (C), habituadas, no tiene apoyo: no se habla de costumbre. En consecuencia, la respuesta correcta es la (B)."
     },
-    "lectura-key1-16": {
-      id: "lectura-key1-16",
+    "lectura-key2-16": {
+      id: "lectura-key2-16",
       parte: "lectura",
       numero: 16,
-      grupo: "lectura-key1-g2",
+      grupo: "lectura-key2-g2",
       tipo: "opcion",
       enunciado: "Seg\xFAn la lectura, \xBFqu\xE9 peligros enfrentan quienes viven lejos de una erupci\xF3n?",
       opciones: [
         {
           id: "A",
-          texto: "La expulsi\xF3n de rocas y la ca\xEDda de polvo"
+          texto: "Expulsi\xF3n de rocas y ca\xEDda de polvo"
         },
         {
           id: "B",
-          texto: "Las oleadas de gases calientes y los tsunamis"
+          texto: "Derrumbes de terreno y ca\xEDda de ceniza"
         },
         {
           id: "C",
-          texto: "Los derrumbes de terreno y la ca\xEDda de ceniza"
+          texto: "Oleadas de gases calientes y tsunamis"
         },
         {
           id: "D",
-          texto: "Los deslizamientos de tierra y los gases t\xF3xicos"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles. El texto separa dos grupos: quienes est\xE1n \u201Ca pocos kil\xF3metros de una erupci\xF3n\u201D enfrentan la expulsi\xF3n de rocas y polvo y oleadas de gases, mientras que, \u201CA mayor distancia\u201D, los riesgos son \u201Cdeslizamientos de tierra, lluvia de cenizas y tsunamis\u201D. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque su primer elemento es correcto, pero los gases t\xF3xicos pertenecen al grupo cercano. La (B) comete el mismo error a la inversa: acierta con los tsunamis y falla con los gases. La (A) describe solo los peligros de la cercan\xEDa. Por lo tanto, la respuesta correcta es la (C), la \xFAnica cuyos dos elementos, derrumbes y ceniza, corresponden a la distancia mayor."
-    },
-    "lectura-key1-17": {
-      id: "lectura-key1-17",
-      parte: "lectura",
-      numero: 17,
-      grupo: "lectura-key1-g2",
-      tipo: "opcion",
-      enunciado: "De la lectura se puede INFERIR que detectar desde el espacio el cambio en los \xE1rboles",
-      opciones: [
-        {
-          id: "A",
-          texto: "permitir\xEDa impedir que un volc\xE1n entre en erupci\xF3n."
-        },
-        {
-          id: "B",
-          texto: "servir\xEDa para alertar a tiempo a la poblaci\xF3n."
-        },
-        {
-          id: "C",
-          texto: "reemplazar\xEDa la vigilancia de los volcanes desde tierra."
-        },
-        {
-          id: "D",
-          texto: "revelar\xEDa la cantidad de magma de cada volc\xE1n."
+          texto: "Deslizamientos de tierra y gases t\xF3xicos"
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El texto afirma que el cambio en las hojas \u201Cpuede indicar el momento en que un volc\xE1n cercano se est\xE1 volviendo m\xE1s activo\u201D y que las primeras se\xF1ales son \u201Ccruciales para la seguridad p\xFAblica\u201D; si los sat\xE9lites detectan esas se\xF1ales, la poblaci\xF3n puede ser advertida antes. La opci\xF3n (C) es el distractor m\xE1s fuerte, porque los sat\xE9lites vigilan desde el espacio; sin embargo, el texto no menciona la vigilancia desde tierra ni propone sustituirla. La (A) contradice que \u201CNo hay forma de prevenir las erupciones de los volcanes\u201D. La (D) tampoco: el texto no dice que los sat\xE9lites midan el magma, sino sus efectos en los \xE1rboles. Por eso, la respuesta correcta es la (B), que une la detecci\xF3n temprana con la protecci\xF3n de las personas."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de datos y detalles. El texto separa dos grupos: a quienes viven \u201Ca pocos kil\xF3metros de una erupci\xF3n\u201D los amenazan la expulsi\xF3n de rocas y polvo y las oleadas de gases, y a quienes est\xE1n \u201CA mayor distancia\u201D, los \u201Cdeslizamientos de tierra, lluvia de cenizas y tsunamis\u201D. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque su primer elemento s\xED corresponde a la distancia, pero los gases t\xF3xicos son del grupo cercano. La (C) es igual, porque acierta con los tsunamis, pero las oleadas de gases tambi\xE9n son de la cercan\xEDa. La (A) invierte los grupos: son peligros de quienes viven cerca. La respuesta correcta es la (B), la \xFAnica cuyos dos elementos corresponden a la mayor distancia."
     },
-    "lectura-key1-18": {
-      id: "lectura-key1-18",
+    "lectura-key2-17": {
+      id: "lectura-key2-17",
+      parte: "lectura",
+      numero: 17,
+      grupo: "lectura-key2-g2",
+      tipo: "opcion",
+      enunciado: "Se puede INFERIR que detectar desde el espacio el cambio en los \xE1rboles",
+      opciones: [
+        {
+          id: "A",
+          texto: "dar\xEDa a la gente tiempo para resguardarse."
+        },
+        {
+          id: "B",
+          texto: "permitir\xEDa fijar la fecha de una erupci\xF3n."
+        },
+        {
+          id: "C",
+          texto: "revelar\xEDa cu\xE1nto magma hay bajo cada volc\xE1n."
+        },
+        {
+          id: "D",
+          texto: "proteger\xEDa principalmente a quienes viven junto al volc\xE1n."
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de inferencia. El texto dice que el cambio en las hojas \u201Cpuede indicar el momento en que un volc\xE1n cercano se est\xE1 volviendo m\xE1s activo\u201D y que, como \u201CNo hay forma de prevenir las erupciones\u201D, las primeras se\xF1ales son cruciales; si se detectan desde el espacio, la gente tendr\xEDa tiempo para resguardarse. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el cambio indica mayor actividad, pero es una inferencia plausible que el texto no autoriza: el volc\xE1n solo \u201Cpodr\xEDa entrar en erupci\xF3n\u201D, sin fecha. La (C) tampoco: el magma libera gases, pero no se habla de medirlo. La (D) es lo que se esperar\xEDa de un peligro mayor de cerca, pero \u201CA mayor distancia\u201D tambi\xE9n hay vulnerabilidad. Por eso, la respuesta correcta es la (A)."
+    },
+    "lectura-key2-18": {
+      id: "lectura-key2-18",
       parte: "lectura",
       numero: 18,
-      grupo: "lectura-key1-g2",
+      grupo: "lectura-key2-g2",
       tipo: "opcion",
       enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
       opciones: [
@@ -1191,53 +1191,53 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "L\xEDneas 9-10 (\u201CLos \xE1rboles... frondosos\u201D)"
+          texto: "L\xEDneas 7-10 (\u201CA medida... frondosos\u201D)"
         },
         {
           id: "C",
-          texto: "L\xEDneas 16-18 (\u201CEl diez por ciento... volcanes\u201D)"
+          texto: "L\xEDneas 18-19 (\u201CLos pobladores... peligros\u201D)"
         },
         {
           id: "D",
-          texto: "L\xEDneas 24-27 (\u201CNo hay forma... seguridad p\xFAblica\u201D)"
+          texto: "L\xEDneas 24-27 (\u201CNo hay forma... p\xFAblica\u201D)"
         }
       ],
       clave: "D",
-      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque explica que el cambio en las hojas puede anunciar una erupci\xF3n, pero solo repite la premisa del enunciado y no habla de proteger a las personas. La (B) describe c\xF3mo reaccionan los \xE1rboles al di\xF3xido de carbono, sin relaci\xF3n con la alerta. La (C) muestra cu\xE1ntas personas viven en zonas de riesgo, aunque no dice para qu\xE9 sirve detectar las se\xF1ales. La mejor opci\xF3n es la (D), porque une la imposibilidad de evitar las erupciones con la utilidad de anticiparlas: \u201CNo hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras se\xF1ales de actividad volc\xE1nica sean cruciales para la seguridad p\xFAblica\u201D."
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que detectar los cambios dar\xEDa a la gente tiempo para resguardarse, y lo prueba un solo pasaje: \u201CNo hay forma de prevenir las erupciones de los volcanes, lo que hace que las primeras se\xF1ales de actividad volc\xE1nica sean cruciales para la seguridad p\xFAblica\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque sostiene la idea de fijar una fecha con \u201Cindicar el momento\u201D, pero no dice para qu\xE9 sirve detectarlo. La (B) sostiene la idea de medir el magma, pero solo explica la causa del cambio. La (C) sostiene la idea de proteger a los cercanos, pero solo dice que ellos enfrentan peligros. La mejor opci\xF3n es la (D)."
     },
-    "lectura-key1-19": {
-      id: "lectura-key1-19",
+    "lectura-key2-19": {
+      id: "lectura-key2-19",
       parte: "lectura",
       numero: 19,
-      grupo: "lectura-key1-g3",
+      grupo: "lectura-key2-g3",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura, las altas temperaturas son un problema para las c\xE9lulas complejas porque",
+      enunciado: "Seg\xFAn la lectura, el calor extremo amenaza a las c\xE9lulas complejas porque",
       opciones: [
         {
           id: "A",
-          texto: "pueden da\xF1ar partes vitales de la c\xE9lula."
+          texto: "puede deteriorar piezas vitales de su interior."
         },
         {
           id: "B",
-          texto: "alteran el pH del agua en que viven."
+          texto: "detiene su reproducci\xF3n por divisi\xF3n celular."
         },
         {
           id: "C",
-          texto: "aceleran su reproducci\xF3n por divisi\xF3n."
+          texto: "apenas lo resisten hongos y algas."
         },
         {
           id: "D",
-          texto: "les impiden desplazarse en busca de alimento."
+          texto: "evapora el agua en la que habitan."
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y efecto. El primer p\xE1rrafo explica que las altas temperaturas \u201Cpueden causar la destrucci\xF3n de componentes celulares esenciales\u201D, lo cual es un problema para las c\xE9lulas con estructuras complejas, como un n\xFAcleo con informaci\xF3n gen\xE9tica delicada. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el texto menciona \u201Cniveles de pH extremos\u201D, pero como otra condici\xF3n extrema, no como efecto del calor. La (C) no tiene apoyo, ya que el texto no dice que el calor acelere la reproducci\xF3n, y la (D) tampoco: la ameba \u201Cse desplaza en busca de alimento\u201D aun a 64 grados. Por lo tanto, la respuesta correcta es la (A): el calor da\xF1a partes de la c\xE9lula sin las cuales esta no puede vivir."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y efecto. El texto explica que las altas temperaturas \u201Cpueden causar la destrucci\xF3n de componentes celulares esenciales\u201D, lo cual es un problema para c\xE9lulas con estructuras complejas, como un n\xFAcleo con informaci\xF3n gen\xE9tica delicada; la clave lo reformula como un deterioro de piezas vitales de la c\xE9lula. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque la ameba \u201Cdeja de reproducirse\u201D por encima de los 63 grados, pero ese es el l\xEDmite de un organismo concreto, no la raz\xF3n por la que el calor amenaza a las c\xE9lulas complejas. La (C) toma un dato cierto, el l\xEDmite de 60 grados de \u201Cunas pocas especies\u201D, y lo presenta como causa. La (D) es lo que se esperar\xEDa del calor, que seque el agua, pero el texto no lo menciona. Por lo tanto, la respuesta correcta es la (A)."
     },
-    "lectura-key1-20": {
-      id: "lectura-key1-20",
+    "lectura-key2-20": {
+      id: "lectura-key2-20",
       parte: "lectura",
       numero: 20,
-      grupo: "lectura-key1-g3",
+      grupo: "lectura-key2-g3",
       tipo: "opcion",
       enunciado: "En la lectura, la palabra \u201Cprevio\u201D (l\xEDnea 20) se puede sustituir por",
       opciones: [
@@ -1247,7 +1247,7 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "posterior."
+          texto: "reciente."
         },
         {
           id: "C",
@@ -1255,129 +1255,129 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "oficial."
+          texto: "te\xF3rico."
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El texto presenta un r\xE9cord nuevo, 63 grados, y luego menciona \u201CEl l\xEDmite previo para los eucariotas, establecido en 60 grados\u201D: es el l\xEDmite que exist\xEDa antes del descubrimiento. La opci\xF3n (A), provisional, es el distractor m\xE1s fuerte, porque el l\xEDmite de 60 grados fue superado; pero \u201Cprevio\u201D indica que exist\xEDa antes, no que fuera temporal. La (B), posterior, invierte la relaci\xF3n de tiempo, y la (D), oficial, indica qui\xE9n reconoce el l\xEDmite, no cu\xE1ndo reg\xEDa, que es lo que expresa \u201Cprevio\u201D. Por eso, la respuesta correcta es la (C), anterior."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El texto habla del \u201Cl\xEDmite previo para los eucariotas, establecido en 60 grados\u201D: el que reg\xEDa antes del hallazgo de 63 grados, o sea, el anterior. La opci\xF3n (A), provisional, es el distractor m\xE1s fuerte, porque ese l\xEDmite fue superado y parece temporal, pero \u201Cprevio\u201D dice cu\xE1ndo reg\xEDa, no cu\xE1nto duraba. La (B), reciente, se contagia de la novedad del descubrimiento, pero lo reciente es el l\xEDmite de 63 grados. La (D), te\xF3rico, se apoya en \u201Cestablecido\u201D, pero \u201Cprevio\u201D indica cu\xE1ndo reg\xEDa. Por eso, la respuesta correcta es la (C), anterior."
     },
-    "lectura-key1-21": {
-      id: "lectura-key1-21",
+    "lectura-key2-21": {
+      id: "lectura-key2-21",
       parte: "lectura",
       numero: 21,
-      grupo: "lectura-key1-g3",
+      grupo: "lectura-key2-g3",
       tipo: "opcion",
-      enunciado: "De acuerdo con la lectura, los eucariotas son organismos",
+      enunciado: "En la lectura, la palabra \u201Cestableciendo\u201D (l\xEDnea 13) se puede sustituir por",
       opciones: [
         {
           id: "A",
-          texto: "que resisten temperaturas muy altas sin morir."
+          texto: "fundando."
         },
         {
           id: "B",
-          texto: "con c\xE9lulas que poseen un n\xFAcleo bien definido."
+          texto: "marcando."
         },
         {
           id: "C",
-          texto: "que habitan en las aguas termales."
+          texto: "ordenando."
         },
         {
           id: "D",
-          texto: "cuya informaci\xF3n gen\xE9tica resiste el calor."
+          texto: "observando."
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles presentados en una nota al pie. La nota define a los eucariotas como organismos cuyas c\xE9lulas tienen \u201Cen su interior un n\xFAcleo celular diferenciado\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque la lectura trata de un eucariota que resiste el calor, pero esa es una propiedad de la ameba de fuego y no de todo el grupo; de hecho, el calor es un problema para estas c\xE9lulas. La (C) a\xF1ade una restricci\xF3n de h\xE1bitat que la nota no contiene, y la (D) contradice el primer p\xE1rrafo: el calor puede causar \u201Cla destrucci\xF3n de componentes celulares esenciales\u201D en c\xE9lulas cuyo n\xFAcleo guarda informaci\xF3n gen\xE9tica \u201Cdelicada\u201D. Por lo tanto, la respuesta correcta es la (B), que reformula la definici\xF3n de la nota."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. La ameba se reproduce a 63 grados, \u201Cestableciendo as\xED un r\xE9cord\u201D: un r\xE9cord es una marca que se fija, as\xED que \u201Cestableciendo\u201D equivale a marcando. La opci\xF3n (A), fundando, es el distractor m\xE1s fuerte, porque es la acepci\xF3n m\xE1s frecuente de establecer (fundar una empresa), pero un r\xE9cord no se funda. La (C), ordenando, es otra acepci\xF3n real del verbo, pero en la oraci\xF3n nadie manda nada. La (D), observando, se contagia de \u201Cobserv\xF3 una ameba\u201D (l\xEDnea 10), pero la oraci\xF3n habla de fijar una marca, no de mirar. En consecuencia, la mejor opci\xF3n es la (B)."
     },
-    "lectura-key1-22": {
-      id: "lectura-key1-22",
+    "lectura-key2-22": {
+      id: "lectura-key2-22",
       parte: "lectura",
       numero: 22,
-      grupo: "lectura-key1-g3",
+      grupo: "lectura-key2-g3",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l es el prop\xF3sito principal de la lectura?",
       opciones: [
         {
           id: "A",
-          texto: "Explicar por qu\xE9 el calor destruye las c\xE9lulas complejas"
+          texto: "Explicar c\xF3mo el calor da\xF1a las c\xE9lulas complejas."
         },
         {
           id: "B",
-          texto: "Describir c\xF3mo se estudia la vida en otros planetas"
+          texto: "Presentar un organismo complejo que soporta temperaturas inusuales."
         },
         {
           id: "C",
-          texto: "Comparar la ameba de fuego con hongos y algas rojas"
+          texto: "Contrastar la ameba de fuego con otros organismos resistentes."
         },
         {
           id: "D",
-          texto: "Informar sobre un organismo complejo resistente al calor"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente del prop\xF3sito del texto. La lectura da a conocer el hallazgo de la Incendiamoeba cascadensis, un eucariota que se reproduce a 63 grados, y explica para qu\xE9 sirve estudiar organismos como este. La opci\xF3n (A) es el distractor m\xE1s fuerte, pero el da\xF1o que el calor causa a las c\xE9lulas es solo el punto de partida del primer p\xE1rrafo. La (B) toma el tema del tercer p\xE1rrafo, que explica para qu\xE9 sirve estudiar organismos extrem\xF3filos, no de qu\xE9 trata la lectura. La (C) reduce el texto a un dato: los hongos y las algas rojas aparecen solo como referencia del r\xE9cord anterior. Por eso, la respuesta correcta es la (D), porque recoge el n\xFAcleo de la lectura: el hallazgo de un eucariota que resiste un calor r\xE9cord."
-    },
-    "lectura-key1-23": {
-      id: "lectura-key1-23",
-      parte: "lectura",
-      numero: 23,
-      grupo: "lectura-key1-g3",
-      tipo: "opcion",
-      enunciado: "Seg\xFAn la gr\xE1fica, \xBFqu\xE9 afirmaci\xF3n sobre los l\xEDmites de la ameba de fuego es correcta?",
-      opciones: [
-        {
-          id: "A",
-          texto: "El de reproducci\xF3n est\xE1 18 grados sobre el umbral term\xF3filo"
-        },
-        {
-          id: "B",
-          texto: "El de actividad est\xE1 1 grado bajo el r\xE9cord de los hongos"
-        },
-        {
-          id: "C",
-          texto: "El de actividad est\xE1 2 grados sobre el de reproducci\xF3n"
-        },
-        {
-          id: "D",
-          texto: "El de reproducci\xF3n est\xE1 19 grados sobre el umbral term\xF3filo"
-        }
-      ],
-      clave: "A",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis de informaci\xF3n cuantitativa o de gr\xE1ficos, espec\xEDficamente de interpretaci\xF3n de gr\xE1ficas. La gr\xE1fica muestra que la ameba de fuego se reproduce hasta 63 \xB0C y que el umbral para considerar term\xF3filo a un organismo es de 45 \xB0C, un dato que no aparece en el texto; la diferencia es de 18 grados. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque 19 grados resulta de tomar la temperatura a la que la ameba permanece activa, 64 \xB0C, y no la de reproducci\xF3n. La (B) yerra el sentido y la cifra: el l\xEDmite de actividad, 64 \xB0C, est\xE1 4 grados por encima de los 60 \xB0C del r\xE9cord. La (C) yerra la diferencia: entre las dos barras de la ameba hay solo 1 grado (64 \u2212 63). Por lo tanto, la respuesta correcta es la (A), que se obtiene al restar 45 de 63."
-    },
-    "lectura-key1-24": {
-      id: "lectura-key1-24",
-      parte: "lectura",
-      numero: 24,
-      grupo: "lectura-key1-g3",
-      tipo: "opcion",
-      enunciado: "Seg\xFAn la gr\xE1fica, \xBFcu\xE1ntos grados por encima del r\xE9cord de hongos y algas rojas est\xE1 el l\xEDmite de reproducci\xF3n de la ameba de fuego?",
-      opciones: [
-        {
-          id: "A",
-          texto: "1 grado"
-        },
-        {
-          id: "B",
-          texto: "3 grados"
-        },
-        {
-          id: "C",
-          texto: "4 grados"
-        },
-        {
-          id: "D",
-          texto: "15 grados"
+          texto: "Mostrar para qu\xE9 sirve estudiar a los extrem\xF3filos."
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis de informaci\xF3n cuantitativa o de gr\xE1ficos, espec\xEDficamente de c\xE1lculo a partir de una gr\xE1fica. Las barras que pide comparar el enunciado son el l\xEDmite de reproducci\xF3n de la ameba, 63 \xB0C, y el r\xE9cord de hongos y algas rojas, 60 \xB0C; la resta da 3 grados. La opci\xF3n (C), 4 grados, es el distractor m\xE1s fuerte, porque resulta de tomar la temperatura m\xE1xima a la que la ameba permanece activa, 64 \xB0C, y no la de reproducci\xF3n. La (A), 1 grado, compara las dos barras de la ameba entre s\xED, y la (D), 15 grados, compara el r\xE9cord de hongos y algas rojas con el umbral term\xF3filo de 45 \xB0C. La mejor opci\xF3n es la (B), 3 grados."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente del prop\xF3sito del texto. La lectura presenta el hallazgo de una ameba que se reproduce a 63 grados, una temperatura que antes se consideraba imposible para la vida compleja, y luego explica por qu\xE9 interesa estudiar organismos as\xED. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el primer p\xE1rrafo explica que el calor puede causar \u201Cla destrucci\xF3n de componentes celulares esenciales\u201D, pero es el planteamiento del problema, no lo que hace el texto de principio a fin. La (D) toma el \xFAltimo p\xE1rrafo, que explica para qu\xE9 se estudian los extrem\xF3filos, pero eso es el cierre y no el centro de la lectura. La (C) reduce el texto a un contraste: los hongos y las algas rojas aparecen solo como el l\xEDmite anterior. As\xED, la respuesta correcta es la (B)."
     },
-    "lectura-key1-25": {
-      id: "lectura-key1-25",
+    "lectura-key2-23": {
+      id: "lectura-key2-23",
+      parte: "lectura",
+      numero: 23,
+      grupo: "lectura-key2-g3",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la gr\xE1fica, \xBFa partir de qu\xE9 temperatura se considera term\xF3filo a un organismo?",
+      opciones: [
+        {
+          id: "A",
+          texto: "45 \xB0C"
+        },
+        {
+          id: "B",
+          texto: "60 \xB0C"
+        },
+        {
+          id: "C",
+          texto: "63 \xB0C"
+        },
+        {
+          id: "D",
+          texto: "64 \xB0C"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis de informaci\xF3n cuantitativa o de gr\xE1ficos, espec\xEDficamente de lectura de la gr\xE1fica. La barra del umbral para considerar term\xF3filo a un organismo llega a 45 \xB0C, un dato que el texto no menciona y que solo se obtiene de la gr\xE1fica. La opci\xF3n (B), 60 \xB0C, es el distractor m\xE1s fuerte, porque es el r\xE9cord de hongos y algas rojas, el l\xEDmite previo para los eucariotas que el texto s\xED destaca, pero esa barra es de otra categor\xEDa. La (C), 63 \xB0C, es el l\xEDmite hasta el que la ameba se reproduce, y la (D), 64 \xB0C, el l\xEDmite hasta el que se mantiene activa: son barras de la ameba, no el umbral term\xF3filo. As\xED, la mejor opci\xF3n es la (A), 45 \xB0C."
+    },
+    "lectura-key2-24": {
+      id: "lectura-key2-24",
+      parte: "lectura",
+      numero: 24,
+      grupo: "lectura-key2-g3",
+      tipo: "opcion",
+      enunciado: "Seg\xFAn la lectura y la gr\xE1fica, \xBFhasta cu\xE1ntos grados por encima del l\xEDmite de los dem\xE1s eucariotas puede vivir la ameba de fuego?",
+      opciones: [
+        {
+          id: "A",
+          texto: "1 \xB0C"
+        },
+        {
+          id: "B",
+          texto: "3 \xB0C"
+        },
+        {
+          id: "C",
+          texto: "4 \xB0C"
+        },
+        {
+          id: "D",
+          texto: "19 \xB0C"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis de informaci\xF3n cuantitativa o de gr\xE1ficos, espec\xEDficamente de operaci\xF3n con los datos. El l\xEDmite conocido para los dem\xE1s eucariotas estaba \u201Cestablecido en 60 grados Celsius\u201D. La ameba deja de reproducirse por encima de 63 grados, \u201Cpero permanece activa y se desplaza en busca de alimento a temperaturas de hasta 64 grados\u201D: vive hasta 64. La diferencia es 64 \u2212 60 = 4. La opci\xF3n (B), 3 \xB0C, es el distractor m\xE1s fuerte, porque el r\xE9cord que destaca el texto es el de reproducci\xF3n, a 63 grados, pero vivir incluye seguir activa. La (D), 19 \xB0C, resta el umbral para considerar term\xF3filo a un organismo, 45 \xB0C. La (A), 1 \xB0C, es la distancia entre las dos barras de la ameba. Por lo tanto, la respuesta correcta es la (C)."
+    },
+    "lectura-key2-25": {
+      id: "lectura-key2-25",
       parte: "lectura",
       numero: 25,
-      grupo: "lectura-key1-g3",
+      grupo: "lectura-key2-g3",
       tipo: "opcion",
       enunciado: "En la lectura predomina un discurso",
       opciones: [
@@ -1391,21 +1391,21 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "argumentativo."
+          texto: "descriptivo."
         },
         {
           id: "D",
-          texto: "descriptivo."
+          texto: "argumentativo."
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de tipos de discurso. La lectura presenta informaci\xF3n cient\xEDfica de forma objetiva: define los extrem\xF3filos, da datos precisos de temperatura y explica para qu\xE9 se estudian. La opci\xF3n (A), narrativo, es el distractor m\xE1s fuerte, porque el texto relata que un equipo \u201Cobserv\xF3 una ameba\u201D y que los resultados \u201Cfueron publicados el martes\u201D, pero esos hechos solo enmarcan la informaci\xF3n. La (C) no corresponde, ya que el autor no defiende una opini\xF3n, y la (D) tampoco, porque no se detiene a describir c\xF3mo es la ameba ni el parque. Por eso, la respuesta correcta es la (B), expositivo."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de tipos de discurso. La lectura informa de forma objetiva sobre un hallazgo cient\xEDfico: da datos precisos de temperatura y explica para qu\xE9 se estudian los extrem\xF3filos. La opci\xF3n (C), descriptivo, es el distractor m\xE1s fuerte, porque el texto detalla d\xF3nde vive la ameba y hasta qu\xE9 temperatura se reproduce y se mantiene activa, pero son datos que se exponen, no el modo en que se organiza el texto. La (A), narrativo, se apoya en que un equipo \u201Cobserv\xF3 una ameba\u201D y en que los resultados \u201Cfueron publicados el martes\u201D, pero esos hechos enmarcan la informaci\xF3n y no hay una secuencia de acciones que se relate. La (D), argumentativo, no corresponde, ya que el autor no sostiene una tesis ni busca convencer: el hallazgo desaf\xEDa condiciones que \u201Cantes se consideraban imposibles\u201D, pero el texto lo informa sin tomar partido. Por eso, la respuesta correcta es la (B), expositivo."
     },
-    "lectura-key1-26": {
-      id: "lectura-key1-26",
+    "lectura-key2-26": {
+      id: "lectura-key2-26",
       parte: "lectura",
       numero: 26,
-      grupo: "lectura-key1-g4",
+      grupo: "lectura-key2-g4",
       tipo: "opcion",
       enunciado: "En el texto, la expresi\xF3n \u201Cyo fui el arquitecto de mi propio destino\u201D (verso 5) es un ejemplo de",
       opciones: [
@@ -1427,181 +1427,181 @@ var simulacroPaa_default = {
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de figuras ret\xF3ricas. El s\xEDmil compara dos elementos mediante un nexo como \u201Ccomo\u201D o \u201Ccual\u201D; la hip\xE9rbole exagera de forma intencional; la paradoja une ideas que parecen contradictorias. En el verso, el hablante no dice que fue como un arquitecto, sino que lo fue: identifica directamente su manera de vivir con el trabajo de quien dise\xF1a y construye un edificio, y as\xED expresa que su destino fue obra de sus propias decisiones. La opci\xF3n (A), s\xEDmil, es el distractor m\xE1s fuerte, porque hay una semejanza, pero no aparece ning\xFAn nexo comparativo. La (B) no corresponde, ya que la idea no se exagera, y la (D) tampoco, porque no hay ninguna contradicci\xF3n aparente. Por lo tanto, la respuesta correcta es la (C), met\xE1fora, que identifica un elemento con otro sin usar un nexo comparativo."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de figuras ret\xF3ricas. La met\xE1fora identifica un elemento con otro sin usar un nexo; el s\xEDmil los compara mediante un nexo como \u201Ccomo\u201D; la hip\xE9rbole exagera de forma intencional; la paradoja une ideas que parecen contradictorias. En el verso, el hablante no dice que fue como un arquitecto, sino que lo fue: identifica su manera de vivir con el oficio de quien proyecta y construye, y as\xED expresa que su destino fue obra de sus propias decisiones. La opci\xF3n (A), s\xEDmil, es el distractor m\xE1s fuerte, porque s\xED hay una semejanza entre el hablante y el arquitecto, pero es impl\xEDcita: en \u201Cyo fui el arquitecto\u201D no aparece ning\xFAn nexo comparativo. La (B), hip\xE9rbole, no corresponde, ya que la afirmaci\xF3n no exagera, sino que resume el balance de su vida. La (D), paradoja, tampoco, porque en el verso no hay ninguna contradicci\xF3n aparente. Por lo tanto, la respuesta correcta es la (C)."
     },
-    "lectura-key1-27": {
-      id: "lectura-key1-27",
+    "lectura-key2-27": {
+      id: "lectura-key2-27",
       parte: "lectura",
       numero: 27,
-      grupo: "lectura-key1-g4",
+      grupo: "lectura-key2-g4",
       tipo: "opcion",
-      enunciado: "En el texto, la palabra \u201Cfallida\u201D (verso 2) se puede sustituir por",
+      enunciado: "En el texto, la palabra \u201Ctrabajos\u201D (verso 3) se refiere a",
       opciones: [
         {
           id: "A",
-          texto: "frustrada."
+          texto: "sufrimientos."
         },
         {
           id: "B",
-          texto: "ingenua."
+          texto: "empleos."
         },
         {
           id: "C",
-          texto: "lejana."
+          texto: "obras."
         },
         {
           id: "D",
-          texto: "breve."
+          texto: "cosechas."
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El hablante agradece a la Vida porque nunca le dio \u201Cesperanza fallida\u201D, es decir, que no lleg\xF3 a cumplirse; la expresi\xF3n forma, con el verso 3, una serie con \u201Ctrabajos injustos\u201D y \u201Cpena inmerecida\u201D, todas desgracias que el hablante no padeci\xF3. La opci\xF3n (B), ingenua, es el distractor m\xE1s fuerte, porque puede parecer poco realista, pero \u201Cingenua\u201D describe c\xF3mo es la esperanza, no si se cumpli\xF3, que es lo que indica \u201Cfallida\u201D. Las opciones (C), lejana, y (D), breve, no tienen relaci\xF3n con el fracaso que expresa la palabra. Por eso, la respuesta correcta es la (A), frustrada."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El hablante agradece a la Vida porque nunca le dio \u201Cesperanza fallida\u201D, \u201Ctrabajos injustos\u201D ni \u201Cpena inmerecida\u201D: la serie nombra males que no padeci\xF3, as\xED que \u201Ctrabajos\u201D equivale a sufrimientos. La opci\xF3n (B), empleos, es el distractor m\xE1s fuerte, porque es el sentido m\xE1s frecuente y el poema usa im\xE1genes de oficio (\u201Carquitecto\u201D), pero aqu\xED no hay ocupaciones, sino desgracias. La (C), obras, es otra acepci\xF3n, pero no es un mal que la Vida pudiera dar. La (D), cosechas, sale del verso 8 (\u201Ccosech\xE9\u201D) y tampoco es una desgracia. As\xED, la respuesta correcta es la (A)."
     },
-    "lectura-key1-28": {
-      id: "lectura-key1-28",
+    "lectura-key2-28": {
+      id: "lectura-key2-28",
       parte: "lectura",
       numero: 28,
-      grupo: "lectura-key1-g4",
+      grupo: "lectura-key2-g4",
       tipo: "opcion",
-      enunciado: "En el texto, la expresi\xF3n \u201Ccuando plant\xE9 rosales cosech\xE9 siempre rosas\u201D (verso 8) se refiere a que el hablante",
+      enunciado: "Seg\xFAn el texto, la expresi\xF3n \u201Cel sol acarici\xF3 mi faz\u201D (verso 14) se conoce como",
       opciones: [
         {
           id: "A",
-          texto: "se dedic\xF3 al cultivo de flores durante a\xF1os."
+          texto: "met\xE1fora."
         },
         {
           id: "B",
-          texto: "recibi\xF3 de la vida lo mismo que \xE9l dio."
+          texto: "s\xEDmil."
         },
         {
           id: "C",
-          texto: "obtuvo m\xE1s de lo que hab\xEDa esperado."
+          texto: "personificaci\xF3n."
         },
         {
           id: "D",
-          texto: "fue premiado aunque no lo mereciera."
+          texto: "hip\xE9rbole."
         }
       ],
-      clave: "B",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El verso cierra una idea que comienza antes: si el hablante extrajo \u201Cla miel o la hiel de las cosas\u201D, fue porque \xE9l mismo hab\xEDa puesto en ellas \u201Chiel o mieles sabrosas\u201D. Plantar rosales y cosechar rosas expresa lo mismo: la vida le devolvi\xF3 lo que \xE9l sembr\xF3. La opci\xF3n (C) es el distractor m\xE1s fuerte, porque cosechar rosas parece una recompensa generosa, pero el verso habla de correspondencia y no de recibir de m\xE1s. La (A) toma la imagen en sentido literal, y la (D) contradice los versos 6-7, donde lo recibido depende de lo dado: \u201Cfue porque en ellas puse hiel o mieles sabrosas\u201D. Por lo tanto, la respuesta correcta es la (B)."
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de figuras ret\xF3ricas. La personificaci\xF3n atribuye rasgos o acciones humanas a seres que no los tienen; la met\xE1fora identifica un elemento con otro sin nexo; el s\xEDmil compara con un nexo como \u201Ccomo\u201D; la hip\xE9rbole exagera de forma intencional. En el verso, el sol, un astro, \u201Cacarici\xF3\u201D el rostro del hablante: realiza una acci\xF3n propia de una persona, y as\xED el calor suave se presenta como un gesto de cari\xF1o. La opci\xF3n (A), met\xE1fora, es el distractor m\xE1s fuerte, porque la caricia es una imagen figurada del calor, pero no identifica el sol con otra cosa: le atribuye una acci\xF3n humana. La (B), s\xEDmil, no corresponde, ya que en \u201Cel sol acarici\xF3 mi faz\u201D no aparece ning\xFAn nexo comparativo. La (D), hip\xE9rbole, tampoco, porque la imagen no exagera la fuerza del sol, sino que sugiere una luz suave. En consecuencia, la mejor opci\xF3n es la (C), personificaci\xF3n."
     },
-    "lectura-key1-29": {
-      id: "lectura-key1-29",
+    "lectura-key2-29": {
+      id: "lectura-key2-29",
       parte: "lectura",
       numero: 29,
-      grupo: "lectura-key1-g4",
+      grupo: "lectura-key2-g4",
       tipo: "opcion",
       enunciado: "En el texto, la palabra \u201Clozan\xEDas\u201D (verso 9) se refiere a",
       opciones: [
         {
           id: "A",
-          texto: "alegr\xEDa."
+          texto: "la cosecha."
         },
         {
           id: "B",
-          texto: "ilusi\xF3n."
+          texto: "la juventud."
         },
         {
           id: "C",
-          texto: "cosecha."
+          texto: "la altivez."
         },
         {
           id: "D",
-          texto: "juventud."
+          texto: "el follaje."
         }
       ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. La \u201Clozan\xEDa\u201D es el verdor de las plantas y, en las personas, el vigor; aqu\xED, a las lozan\xEDas del hablante \u201Cva a seguir el invierno\u201D, la vejez, y el verso 10 las asocia con \u201Cmayo\u201D, la juventud. La opci\xF3n (B), ilusi\xF3n, es el distractor m\xE1s fuerte, porque el invierno puede leerse como desenga\xF1o, pero aqu\xED designa una etapa de la vida. La (C), cosecha, toma la imagen del verso 8, y la (A), alegr\xEDa, nombra un estado de \xE1nimo, no la etapa de vigor que el verso 10 asocia con \u201Cmayo\u201D. Por lo tanto, la respuesta correcta es la (D), juventud."
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El hablante dice que \u201Ca mis lozan\xEDas va a seguir el invierno\u201D y que \u201Cmayo\u201D no ser\xEDa eterno: las lozan\xEDas son la etapa de vigor, la juventud. La opci\xF3n (A), la cosecha, es el distractor m\xE1s fuerte, porque el verso 8 habla de lo que \u201Ccosech\xE9\u201D y tras la cosecha llega el invierno, pero eso es lo recibido, no una etapa. La (C), la altivez, es otra acepci\xF3n de la palabra, pero no hay orgullo en esos versos. La (D), el follaje, sale de los \u201Crosales\u201D, no de su vida. Por eso, la respuesta correcta es la (B)."
     },
-    "lectura-key1-30": {
-      id: "lectura-key1-30",
+    "lectura-key2-30": {
+      id: "lectura-key2-30",
       parte: "lectura",
       numero: 30,
-      grupo: "lectura-key1-g4",
+      grupo: "lectura-key2-g4",
       tipo: "opcion",
       enunciado: "El tema principal del texto es",
       opciones: [
         {
           id: "A",
-          texto: "el miedo del hablante a la llegada de la vejez."
+          texto: "la llegada inevitable de la vejez."
         },
         {
           id: "B",
-          texto: "el reclamo a la Vida por las penas sufridas."
+          texto: "el orgullo por los logros obtenidos."
         },
         {
           id: "C",
-          texto: "la aceptaci\xF3n serena del hablante ante su vida."
+          texto: "la aceptaci\xF3n serena de lo vivido."
         },
         {
           id: "D",
-          texto: "la nostalgia por un amor perdido en la juventud."
+          texto: "la dicha de haber amado y sido amado."
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente del tema. Cerca de su \u201Cocaso\u201D, el hablante bendice a la Vida, reconoce que nunca tuvo \u201Cpena inmerecida\u201D, acepta que la vejez llegue y cierra con \u201C\xA1Vida, estamos en paz!\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el poema menciona el invierno, pero lo acepta sin temor: \u201C\xA1mas t\xFA no me dijiste que mayo fuese eterno!\u201D. La (B) contradice el texto, ya que el hablante dice que la Vida no le debe nada. La (D) no se sostiene, pues el verso 14 afirma \u201CAm\xE9, fui amado\u201D sin hablar de p\xE9rdida. Por eso, la respuesta correcta es la (C): el hablante acepta con serenidad lo que ha vivido."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de tema. El poema es un balance: el hablante reconoce que recibi\xF3 lo que sembr\xF3 (\u201Csi extraje la miel o la hiel de las cosas\u201D, fue porque las puso en ellas), acepta la vejez y las penas, y cierra sin reproches: \u201C\xA1Vida, nada me debes! \xA1Vida, estamos en paz!\u201D. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque el \xFAltimo verso empieza con \u201CAm\xE9, fui amado\u201D, pero ese es un dato del cierre y no lo que une el poema, que tambi\xE9n recuerda \u201Clas noches de mis penas\u201D. La (B) se apoya en \u201Cyo fui el arquitecto de mi propio destino\u201D, pero el hablante no presume: admite tambi\xE9n la hiel. La (A) toma \u201Ca mis lozan\xEDas va a seguir el invierno\u201D, que es solo una parte del balance. Por lo tanto, la respuesta correcta es la (C)."
     },
-    "lectura-key1-31": {
-      id: "lectura-key1-31",
+    "lectura-key2-31": {
+      id: "lectura-key2-31",
       parte: "lectura",
       numero: 31,
-      grupo: "lectura-key1-g4",
+      grupo: "lectura-key2-g4",
       tipo: "opcion",
       enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
       opciones: [
         {
           id: "A",
-          texto: "Versos 4-5 (\u201Cporque veo... propio destino\u201D)"
+          texto: "Versos 4-5 (\u201Cporque veo... destino\u201D)"
         },
         {
           id: "B",
-          texto: "Versos 6-7 (\u201Cque si extraje... mieles sabrosas\u201D)"
+          texto: "Versos 6-8 (\u201Cque si extraje... rosas\u201D)"
         },
         {
           id: "C",
-          texto: "Verso 9 (\u201CCierto... invierno\u201D)"
+          texto: "Versos 9-10 (\u201CCierto... eterno\u201D)"
         },
         {
           id: "D",
-          texto: "Versos 14-15 (\u201CAm\xE9... en paz!\u201D)"
+          texto: "Versos 14-15 (\u201CAm\xE9... paz\u201D)"
         }
       ],
       clave: "D",
-      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque muestra que el hablante se hace responsable de su vida, pero no expresa todav\xEDa su aceptaci\xF3n serena. La (B) explica que lo recibido correspondi\xF3 a lo dado, una idea que prepara la conclusi\xF3n sin formularla. La (C) solo anuncia la llegada de la vejez, y por s\xED sola podr\xEDa sugerir pesar en lugar de serenidad. La mejor opci\xF3n es la (D), porque re\xFAne el balance de una vida plena y la declaraci\xF3n final: \u201C\xA1Vida, nada me debes! \xA1Vida, estamos en paz!\u201D."
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que el tema es la aceptaci\xF3n serena de lo vivido, y lo prueba el cierre: \u201C\xA1Vida, nada me debes! \xA1Vida, estamos en paz!\u201D, donde el hablante termina su balance sin deudas. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque \u201Cyo fui el arquitecto de mi propio destino\u201D sostiene la opci\xF3n (B) del ejercicio anterior, el orgullo por los logros, pero solo muestra que se hace cargo de su vida. La (B), \u201Ccuando plant\xE9 rosales cosech\xE9 siempre rosas\u201D, refuerza esa misma opci\xF3n. La (C), \u201Ca mis lozan\xEDas va a seguir el invierno\u201D, sostiene la opci\xF3n (A) del ejercicio anterior, pero solo anuncia la vejez. La mejor opci\xF3n es la (D)."
     },
-    "lectura-key1-32": {
-      id: "lectura-key1-32",
+    "lectura-key2-32": {
+      id: "lectura-key2-32",
       parte: "lectura",
       numero: 32,
-      grupo: "lectura-key1-g4",
+      grupo: "lectura-key2-g4",
       tipo: "opcion",
-      enunciado: "\xBFDe qu\xE9 est\xE1 compuesto el texto?",
+      enunciado: "\xBFCu\xE1ntas estrofas tiene el texto y cu\xE1ntos versos tiene la primera?",
       opciones: [
         {
           id: "A",
-          texto: "Cuatro estrofas de versos alejandrinos"
+          texto: "Cuatro y ocho"
         },
         {
           id: "B",
-          texto: "Tres estrofas de versos endecas\xEDlabos"
+          texto: "Tres y ocho"
         },
         {
           id: "C",
-          texto: "Cuatro estrofas de versos octos\xEDlabos"
+          texto: "Cuatro y cuatro"
         },
         {
           id: "D",
-          texto: "Cinco estrofas de versos alejandrinos"
+          texto: "Cinco y ocho"
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de la composici\xF3n del poema. Una estrofa es un grupo de versos separado de los dem\xE1s por un espacio en blanco; el poema tiene cuatro: la primera de ocho versos, la segunda de dos, la tercera de tres y la \xFAltima de dos. Para medir los versos se cuentan sus s\xEDlabas m\xE9tricas, uniendo en una sola las vocales que se tocan entre palabras (sinalefa). As\xED, \u201CMuy cerca de mi ocaso, yo te bendigo, Vida\u201D tiene catorce s\xEDlabas, y lo mismo ocurre en el resto del poema, por lo que sus versos son alejandrinos, divididos en dos mitades de siete; cuando un hemistiquio termina en palabra aguda, como \u201Cfinal\u201D en el verso 4, \u201Csol\u201D y \u201Cfaz\u201D en el 14 o \u201Cpaz\u201D en el 15, se suma una s\xEDlaba a esa mitad. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque acierta con el tipo de verso, pero cuenta cinco estrofas. La (B) propone versos de once s\xEDlabas y la (C), de ocho, ambos m\xE1s cortos que los del poema; adem\xE1s, la (B) cuenta solo tres estrofas. Por lo tanto, la respuesta correcta es la (A)."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis literario, espec\xEDficamente de la composici\xF3n del poema. Una estrofa es un grupo de versos separado de los dem\xE1s por un espacio en blanco, y un verso es cada una de las l\xEDneas del poema. El texto tiene cuatro estrofas: la primera va de \u201CMuy cerca de mi ocaso\u201D a \u201Ccosech\xE9 siempre rosas\u201D y tiene ocho versos; las otras tres tienen dos, tres y dos versos. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque acierta con la primera estrofa de ocho versos, pero cuenta una estrofa de m\xE1s. La (C) acierta con el n\xFAmero de estrofas, pero toma como estrofa los cuatro primeros versos, aunque despu\xE9s de \u201Cmi rudo camino\u201D no hay un espacio en blanco. La (B), tres estrofas, deja fuera una de las estrofas breves del poema. Por lo tanto, la respuesta correcta es la (A)."
     },
-    "lectura-key1-33": {
-      id: "lectura-key1-33",
+    "lectura-key2-33": {
+      id: "lectura-key2-33",
       parte: "lectura",
       numero: 33,
-      grupo: "lectura-key1-g5",
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
       enunciado: "En la lectura A, la palabra \u201Cdilatados\u201D (l\xEDnea 1) se puede sustituir por",
       opciones: [
@@ -1623,195 +1623,195 @@ var simulacroPaa_default = {
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El autor dice que \u201CCursos dilatados\u201D no se podr\xEDan hacer, pero que s\xED podr\xEDan esparcirse \u201Clas ideas g\xE9rmenes\u201D: opone una ense\xF1anza larga y completa a unas pocas ideas que crezcan despu\xE9s. \u201CDilatado\u201D significa extendido. La opci\xF3n (A), aplazados, es el distractor m\xE1s fuerte, porque \u201Cdilatar\u201D tambi\xE9n quiere decir retrasar, pero el autor no dice que los cursos se pospongan: contrapone los cursos largos a la siembra de \u201Clas ideas g\xE9rmenes\u201D. Las opciones (C), costosos, y (D), dif\xEDciles, no se relacionan con la oposici\xF3n entre lo largo y lo breve. Por lo tanto, la respuesta correcta es la (B), extensos."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El autor dice que \u201CCursos dilatados, claro es que no se podr\xEDan hacer\u201D y los contrapone a unas pocas \u201Cideas g\xE9rmenes\u201D: lo que no cabe son cursos largos y completos, es decir, extensos. La opci\xF3n (A), aplazados, es el distractor m\xE1s fuerte, porque \u201Cdilatar\u201D tambi\xE9n significa retrasar, pero es otra acepci\xF3n de la palabra: el autor no habla de posponer cursos, sino de su amplitud. La (C), costosos, y la (D), dif\xEDciles, se contagian de \u201Cno se podr\xEDan hacer\u201D, aunque el texto no menciona costo ni dificultad. Por lo tanto, la respuesta correcta es la (B)."
     },
-    "lectura-key1-34": {
-      id: "lectura-key1-34",
+    "lectura-key2-34": {
+      id: "lectura-key2-34",
       parte: "lectura",
       numero: 34,
-      grupo: "lectura-key1-g5",
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
-      enunciado: "En la lectura A, la palabra \u201CD\xF3mines\u201D (l\xEDnea 15) se refiere a",
+      enunciado: "En la lectura A, la palabra \u201Ccontarlas\u201D (l\xEDnea 12) se puede sustituir por",
       opciones: [
         {
           id: "A",
-          texto: "maestros pedantes."
+          texto: "relatarlas."
         },
         {
           id: "B",
-          texto: "sacerdotes rurales."
+          texto: "numerarlas."
         },
         {
           id: "C",
-          texto: "conversadores instruidos."
+          texto: "incluirlas."
         },
         {
           id: "D",
-          texto: "inspectores escolares."
-        }
-      ],
-      clave: "A",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. La oraci\xF3n \u201CD\xF3mines no enviar\xEDamos, sino gente instruida\u201D repite la estructura de la anterior: \u201CNo enviar\xEDamos pedagogos por los campos, sino conversadores\u201D. \u201CD\xF3mine\u201D es el antiguo maestro de gram\xE1tica latina y, en sentido despectivo, quien adopta sin m\xE9rito el tono de maestro. La opci\xF3n (B), sacerdotes rurales, es el distractor m\xE1s fuerte, porque la palabra suena a lat\xEDn eclesi\xE1stico, pero aqu\xED equivale a \u201Cpedagogos\u201D y se opone a \u201Cgente instruida\u201D. La (C) designa a quienes el autor s\xED quiere enviar, y la (D) nombra un cargo ausente del texto. As\xED, la respuesta correcta es la (A), maestros pedantes."
-    },
-    "lectura-key1-35": {
-      id: "lectura-key1-35",
-      parte: "lectura",
-      numero: 35,
-      grupo: "lectura-key1-g5",
-      tipo: "opcion",
-      enunciado: "De la lectura A se puede INFERIR que los maestros que propone el autor deb\xEDan",
-      opciones: [
-        {
-          id: "A",
-          texto: "impartir cursos largos de gram\xE1tica y literatura."
-        },
-        {
-          id: "B",
-          texto: "ense\xF1ar primero a leer y escribir a los campesinos."
-        },
-        {
-          id: "C",
-          texto: "animar a los campesinos a aprender lo \xFAtil."
-        },
-        {
-          id: "D",
-          texto: "corregir primero las malas pasiones de los campesinos."
+          texto: "reprimirlas."
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El autor propone que el maestro ense\xF1e \u201Ccosas pr\xE1cticas y provechosas\u201D y que la ciencia comience \u201Cpor halagar y servir su inter\xE9s\u201D; adem\xE1s, debe observar errores de cultivo y riquezas no aprovechadas. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque el texto menciona \u201Csus malas pasiones\u201D, pero dice que no hay que obrar contra ellas, \u201Csino con ellas\u201D. La (A) contradice la afirmaci\xF3n inicial de que los cursos dilatados no se podr\xEDan hacer. La (B) no tiene apoyo: el autor no habla de alfabetizar primero, y lo que critica es la \u201Cense\xF1anza elemental literaria\u201D. Por eso, la respuesta correcta es la (C): el maestro deb\xEDa empezar por lo que sirve a \u201Csu inter\xE9s\u201D, es decir, por lo \xFAtil para los campesinos."
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El autor afirma que quien quiera mejorar al hombre \u201Cno ha de prescindir de sus malas pasiones, sino contarlas como factor important\xEDsimo\u201D: opone prescindir a contarlas, as\xED que el verbo equivale a incluirlas. La opci\xF3n (A), relatarlas, es el distractor m\xE1s fuerte, porque narrar es la acepci\xF3n m\xE1s frecuente de \u201Ccontar\u201D, pero aqu\xED nadie narra nada. La (B), numerarlas, es otra acepci\xF3n real, la de enumerar, que no cabe con \u201Cfactor important\xEDsimo\u201D. La (D), reprimirlas, se contagia de \u201Cmalas pasiones\u201D, pero el texto pide \u201Cno obrar contra ellas\u201D. As\xED, la respuesta correcta es la (C)."
     },
-    "lectura-key1-36": {
-      id: "lectura-key1-36",
+    "lectura-key2-35": {
+      id: "lectura-key2-35",
+      parte: "lectura",
+      numero: 35,
+      grupo: "lectura-key2-g5",
+      tipo: "opcion",
+      enunciado: "De la lectura A se INFIERE que la ense\xF1anza en el campo debe",
+      opciones: [
+        {
+          id: "A",
+          texto: "estar a cargo de conversadores que respondan las dudas de los campesinos."
+        },
+        {
+          id: "B",
+          texto: "apoyarse en el conocimiento directo de las cosas y no en los libros."
+        },
+        {
+          id: "C",
+          texto: "corregir los errores de cultivo con el remedio a la vista."
+        },
+        {
+          id: "D",
+          texto: "comenzar por unas pocas ideas que despierten el apetito de saber."
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de relaci\xF3n entre lo general y lo espec\xEDfico. El autor propone varias medidas: ideas g\xE9rmenes, conversadores, maestros pr\xE1cticos por \u201Cvalles, montes y rincones\u201D y ense\xF1anza cient\xEDfica en lugar de literaria. Todas comparten una idea, que el texto formula as\xED: \u201Curge sustituir al conocimiento indirecto y est\xE9ril de los libros, el conocimiento directo y fecundo de la naturaleza\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque los conversadores son la medida que m\xE1s se desarrolla, pero son un ejemplo de esa idea, no la idea misma. La (C), corregir \u201Cerrores de cultivo\u201D, es una tarea de esos conversadores, y la (D), las \u201Cideas g\xE9rmenes\u201D, es solo el modo de empezar. Por lo tanto, la respuesta correcta es la (B)."
+    },
+    "lectura-key2-36": {
+      id: "lectura-key2-36",
       parte: "lectura",
       numero: 36,
-      grupo: "lectura-key1-g5",
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
       enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
       opciones: [
         {
           id: "A",
-          texto: "L\xEDneas 1-3 (\u201CCursos dilatados... ideas g\xE9rmenes\u201D)"
+          texto: "L\xEDneas 1-4 (\u201CCursos... \xEDmpetu\u201D)"
         },
         {
           id: "B",
-          texto: "L\xEDneas 7-10 (\u201Cporque como el maestro... su inter\xE9s\u201D)"
+          texto: "L\xEDneas 14-17 (\u201CNo enviar\xEDamos... presentasen\u201D)"
         },
         {
           id: "C",
-          texto: "L\xEDneas 22-24 (\u201CEn suma... maestros misioneros\u201D)"
+          texto: "L\xEDneas 18-21 (\u201Cy observando... demostraci\xF3n\u201D)"
         },
         {
           id: "D",
-          texto: "L\xEDneas 35-37 (\u201CSe pierde... vac\xEDos\u201D)"
+          texto: "L\xEDneas 27-29 (\u201CY en campos... naturaleza\u201D)"
         }
       ],
-      clave: "B",
-      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La opci\xF3n (A) habla de esparcir \u201Clas ideas g\xE9rmenes\u201D, pero no las vincula con los intereses de los campesinos. La (C) es el distractor m\xE1s fuerte, porque resume la propuesta como \u201Cuna campa\xF1a de ternura y de ciencia\u201D, aunque no explica c\xF3mo deb\xEDa ense\xF1arse. La (D) critica la ense\xF1anza literaria sin decir qu\xE9 hacer en su lugar. La mejor opci\xF3n es la (B), porque es la \xFAnica opci\xF3n que liga la ense\xF1anza a los intereses de los campesinos: el maestro ense\xF1ar\xEDa \u201Ccosas pr\xE1cticas y provechosas\u201D mediante una ciencia que comienza \u201Cpor halagar y servir su inter\xE9s\u201D."
+      clave: "D",
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que la ense\xF1anza debe apoyarse en el conocimiento directo, y la prueba est\xE1 en las l\xEDneas 27-29: \u201Curge sustituir al conocimiento indirecto y est\xE9ril de los libros, el conocimiento directo y fecundo de la naturaleza\u201D. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque prueba la opci\xF3n (A) del ejercicio anterior, los conversadores que responden \u201Ca las dudas\u201D, pero esa es una medida concreta. La (C), sobre los \u201Cerrores de cultivo\u201D, prueba la opci\xF3n (C), y la (A), sobre las \u201Cideas g\xE9rmenes\u201D, prueba la opci\xF3n (D): los dos son ejemplos. Por eso, la mejor opci\xF3n es la (D)."
     },
-    "lectura-key1-37": {
-      id: "lectura-key1-37",
+    "lectura-key2-37": {
+      id: "lectura-key2-37",
       parte: "lectura",
       numero: 37,
-      grupo: "lectura-key1-g5",
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de las siguientes opciones resume MEJOR la lectura A?",
       opciones: [
         {
           id: "A",
-          texto: "Una defensa de la ense\xF1anza cient\xEDfica a trav\xE9s de los libros"
+          texto: "La ense\xF1anza literaria es menos valiosa que la cient\xEDfica."
         },
         {
           id: "B",
-          texto: "Una cr\xEDtica a los campesinos por su ignorancia y sus pasiones"
+          texto: "Las escuelas normales deben formar maestros para el campo."
         },
         {
           id: "C",
-          texto: "Un plan para abrir escuelas normales en las ciudades"
+          texto: "Maestros itinerantes llevar\xEDan a los campesinos una instrucci\xF3n pr\xE1ctica."
         },
         {
           id: "D",
-          texto: "Una propuesta de educaci\xF3n pr\xE1ctica y cercana para el campo"
+          texto: "Los campesinos yerran al cultivar por falta de instrucci\xF3n."
         }
       ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de resumen. La lectura A propone escuelas ambulantes, con maestros que conversen con los campesinos, respondan sus dudas y les ense\xF1en ciencia \xFAtil para sus cultivos. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el autor defiende la ense\xF1anza cient\xEDfica, pero pide sustituir el \u201Cconocimiento indirecto y est\xE9ril de los libros\u201D por el de la naturaleza. La (B) contradice el texto, ya que el autor propone una \u201Ccampa\xF1a de ternura\u201D y no un reproche. La (C) a\xF1ade un dato que el texto no da, el lugar de las escuelas normales, y reduce la propuesta a un detalle: lo que se reparte \u201Cpor valles, montes y rincones\u201D son los maestros que esas escuelas formar\xEDan. Por lo tanto, la respuesta correcta es la (D), porque re\xFAne la utilidad de la ense\xF1anza y su cercan\xEDa con el campesino."
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de resumen. El autor propone enviar a los campos, en lugar de \u201Cpedagogos\u201D, a \u201Cgente instruida\u201D que ense\xF1e \u201Ccosas pr\xE1cticas y provechosas\u201D: una ense\xF1anza itinerante y \xFAtil para el campesino. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque las escuelas normales s\xED aparecen, pero solo como el sitio donde se formar\xEDan los maestros que luego se regar\xEDan \u201Cpor valles, montes y rincones\u201D: es un detalle de organizaci\xF3n. La (A) toma la cr\xEDtica a \u201Cla ense\xF1anza elemental literaria\u201D, parte del argumento y no su propuesta. La (D) parte de los \u201Cerrores de cultivo\u201D que comete el campesino, que son una ocasi\xF3n de ense\xF1ar, no el tema de la lectura. Entonces, la respuesta correcta es la (C)."
     },
-    "lectura-key1-38": {
-      id: "lectura-key1-38",
+    "lectura-key2-38": {
+      id: "lectura-key2-38",
       parte: "lectura",
       numero: 38,
-      grupo: "lectura-key1-g5",
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de las siguientes opciones NO aparece en la lectura B?",
       opciones: [
         {
           id: "A",
-          texto: "El predominio de la utilidad en la sociedad actual"
+          texto: "Un elogio de la educaci\xF3n como v\xEDa hacia la contemplaci\xF3n"
         },
         {
           id: "B",
-          texto: "Una exhortaci\xF3n a conservar la libertad interior"
+          texto: "El riesgo de reducir la cultura a un inter\xE9s \xFAnico"
         },
         {
           id: "C",
-          texto: "Una cr\xEDtica a la vida dominada por lo material"
+          texto: "El dominio de la utilidad material en la sociedad actual"
         },
         {
           id: "D",
-          texto: "Una propuesta para llevar maestros al campo"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles de la lectura B. La opci\xF3n (A) aparece: el sentido de la utilidad domina \u201Ccon la energ\xEDa que tiene en lo presente\u201D. La (B) tambi\xE9n aparece: \u201CAun dentro de la esclavitud material hay la posibilidad de salvar la libertad interior\u201D. La (C) es el distractor m\xE1s fuerte, porque la cr\xEDtica no se formula con esas palabras; sin embargo, el autor critica el \u201Cautomatismo de una actividad, en definitiva, material\u201D. En consecuencia, la respuesta correcta es la (D): la propuesta de crear \u201Cmaestros misioneros\u201D pertenece solo a la lectura A."
-    },
-    "lectura-key1-39": {
-      id: "lectura-key1-39",
-      parte: "lectura",
-      numero: 39,
-      grupo: "lectura-key1-g5",
-      tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura B, la meditaci\xF3n desinteresada permanece ignorada para muchas personas debido a",
-      opciones: [
-        {
-          id: "A",
-          texto: "la formaci\xF3n recibida o los h\xE1bitos adquiridos."
-        },
-        {
-          id: "B",
-          texto: "la falta de tiempo libre por el trabajo."
-        },
-        {
-          id: "C",
-          texto: "el desinter\xE9s de quienes cultivan los ideales."
-        },
-        {
-          id: "D",
-          texto: "la pobreza material en que viven."
+          texto: "La lejan\xEDa de los ideales para muchas personas cultas"
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y efecto. El autor dice que la meditaci\xF3n desinteresada permanece ignorada para millones de personas \u201Ca quienes la influencia de la educaci\xF3n o la costumbre reduce al automatismo\u201D: la causa es la formaci\xF3n que reciben o los h\xE1bitos que adquieren. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el texto menciona \u201Cla absorci\xF3n del trabajo\u201D; sin embargo, lo hace solo para advertir que no debe usarse para \u201Cjustificar\u201D la esclavitud del esp\xEDritu, y no habla de falta de tiempo libre. La (C) confunde a quienes cultivan los ideales con la causa de que otros los ignoren, y la (D) no tiene apoyo, ya que el texto no menciona la pobreza. Por lo tanto, la respuesta correcta es la (A)."
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de detalles de la lectura B. La lectura presenta a la educaci\xF3n como causa del problema: \u201Cla influencia de la educaci\xF3n o la costumbre reduce al automatismo de una actividad, en definitiva, material\u201D. Nada la propone como camino hacia la contemplaci\xF3n. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el texto no dice \u201Creducir la cultura\u201D, pero lo expresa con otras palabras: \u201Cla cultura unilateral\u201D y \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. La (C) aparece en \u201Cel sentido de la utilidad material y el bienestar domina en el car\xE1cter de las sociedades humanas\u201D, y la (D), en \u201Cuna remota y quiz\xE1 no sospechada regi\xF3n, para una inmensa parte de los otros\u201D. Como las tres figuran en el texto, la respuesta correcta es la (A)."
     },
-    "lectura-key1-40": {
-      id: "lectura-key1-40",
+    "lectura-key2-39": {
+      id: "lectura-key2-39",
       parte: "lectura",
-      numero: 40,
-      grupo: "lectura-key1-g5",
+      numero: 39,
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
-      enunciado: "Seg\xFAn la lectura B, se puede INFERIR que el autor considera que el trabajo",
+      enunciado: "Seg\xFAn la lectura B, muchas personas ignoran la meditaci\xF3n desinteresada debido a",
       opciones: [
         {
           id: "A",
-          texto: "es la principal fuente de la libertad interior."
+          texto: "el poco tiempo que deja el trabajo."
         },
         {
           id: "B",
-          texto: "debe abandonarse para dedicarse a la contemplaci\xF3n."
+          texto: "la escasa instrucci\xF3n que tienen."
         },
         {
           id: "C",
-          texto: "ha de ocupar una parte limitada del esp\xEDritu."
+          texto: "la formaci\xF3n recibida o los h\xE1bitos adquiridos."
+        },
+        {
+          id: "D",
+          texto: "las pasiones que los dominan."
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de ideas expl\xEDcitas e impl\xEDcitas, espec\xEDficamente de causa y efecto. El autor dice que la meditaci\xF3n desinteresada permanece ignorada para millones de almas \u201Ca quienes la influencia de la educaci\xF3n o la costumbre reduce al automatismo\u201D: la causa es la formaci\xF3n que reciben y los h\xE1bitos que adquieren. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque es lo esperable y el texto menciona \u201Cla absorci\xF3n del trabajo\u201D, pero lo hace para advertir que no debe usarse como justificaci\xF3n, y nada dice de tiempo libre. La (B) tambi\xE9n es lo esperable, pero el texto la niega al hablar de \u201Calmas civilizadas y cultas\u201D. La (D) no tiene apoyo: las pasiones aparecen solo en la exhortaci\xF3n a no entregarles m\xE1s que \u201Cuna parte de vosotros\u201D. Por eso, la respuesta correcta es la (C)."
+    },
+    "lectura-key2-40": {
+      id: "lectura-key2-40",
+      parte: "lectura",
+      numero: 40,
+      grupo: "lectura-key2-g5",
+      tipo: "opcion",
+      enunciado: "Se puede INFERIR que, para el autor de la lectura B, el trabajo",
+      opciones: [
+        {
+          id: "A",
+          texto: "ha de abandonarse por la contemplaci\xF3n."
+        },
+        {
+          id: "B",
+          texto: "impide la libertad interior."
+        },
+        {
+          id: "C",
+          texto: "debe ocupar el esp\xEDritu sin absorberlo."
         },
         {
           id: "D",
@@ -1819,153 +1819,153 @@ var simulacroPaa_default = {
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias. El autor pide: \u201CNo entregu\xE9is nunca a la utilidad o a la pasi\xF3n sino una parte de vosotros\u201D, y advierte que no debe justificarse \u201Cpor la absorci\xF3n del trabajo\u201D la esclavitud del esp\xEDritu. Es decir, acepta el trabajo, pero rechaza que ocupe a la persona entera. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque el autor valora la contemplaci\xF3n, pero no pide abandonar el trabajo: incluso dentro de la esclavitud material es posible salvar la libertad interior. La (A) invierte la idea, ya que esa libertad est\xE1 en la raz\xF3n y el sentimiento. La (D) es la actitud que el autor critica: \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. Por eso, la respuesta correcta es la (C)."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de inferencia. El autor pide: \u201CNo entregu\xE9is nunca a la utilidad o a la pasi\xF3n sino una parte de vosotros\u201D, y advierte que no debe justificarse \u201Cpor la absorci\xF3n del trabajo\u201D la esclavitud del esp\xEDritu; de ah\xED se infiere que acepta el trabajo, pero no que absorba el esp\xEDritu. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque el autor valora la contemplaci\xF3n, aunque su \u201Ctregua\u201D es pasajera y no pide dejar el trabajo. La (B) va m\xE1s all\xE1, porque dice que la impide: el texto liga el trabajo con la esclavitud material, pero afirma que dentro de ella \u201Chay la posibilidad de salvar la libertad interior\u201D. La (D) es la actitud que el autor critica: \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. Por lo tanto, la respuesta correcta es la (C)."
     },
-    "lectura-key1-41": {
-      id: "lectura-key1-41",
+    "lectura-key2-41": {
+      id: "lectura-key2-41",
       parte: "lectura",
       numero: 41,
-      grupo: "lectura-key1-g5",
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
-      enunciado: "En la lectura B, la palabra \u201Cfunestos\u201D (l\xEDnea 43) se puede sustituir por",
+      enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
       opciones: [
         {
           id: "A",
-          texto: "previos."
+          texto: "L\xEDneas 39-41 (\u201CCuando el... presente\u201D)"
         },
         {
           id: "B",
-          texto: "da\xF1inos."
+          texto: "L\xEDneas 49-53 (\u201CTodo g\xE9nero... cosas\u201D)"
         },
         {
           id: "C",
-          texto: "lejanos."
+          texto: "L\xEDneas 58-60 (\u201CY bien:... morales\u201D)"
         },
         {
           id: "D",
-          texto: "indiferentes."
-        }
-      ],
-      clave: "B",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto. El autor afirma que los resultados del esp\xEDritu estrecho y la cultura unilateral son \u201Cparticularmente funestos a la difusi\xF3n\u201D de las preocupaciones ideales, es decir, que perjudican su difusi\xF3n hasta convertirlas en una regi\xF3n remota para muchos. La opci\xF3n (C), lejanos, es el distractor m\xE1s fuerte, porque la oraci\xF3n termina hablando de \u201Cuna remota y quiz\xE1 no sospechada regi\xF3n\u201D, pero esa lejan\xEDa es la consecuencia del da\xF1o. La (A), previos, indica tiempo, y la (D), indiferentes, niega todo efecto, cuando el autor describe un da\xF1o. Por lo tanto, la respuesta correcta es la (B), da\xF1inos."
-    },
-    "lectura-key1-42": {
-      id: "lectura-key1-42",
-      parte: "lectura",
-      numero: 42,
-      grupo: "lectura-key1-g5",
-      tipo: "opcion",
-      enunciado: "En la lectura B, \xBFcu\xE1l de las siguientes opciones NO tiene el mismo significado que el de la palabra \u201Coprobiosa\u201D (l\xEDnea 59)?",
-      opciones: [
-        {
-          id: "A",
-          texto: "vergonzosa."
-        },
-        {
-          id: "B",
-          texto: "deshonrosa."
-        },
-        {
-          id: "C",
-          texto: "humillante."
-        },
-        {
-          id: "D",
-          texto: "dolorosa."
+          texto: "L\xEDneas 63-64 (\u201CNo entregu\xE9is... vosotros\u201D)"
         }
       ],
       clave: "D",
-      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sin\xF3nimos. El autor llama a la servidumbre del esp\xEDritu \u201Cla m\xE1s triste y oprobiosa de todas las condenaciones morales\u201D; \u201Coprobio\u201D significa deshonra o verg\xFCenza p\xFAblica. Las opciones (A), vergonzosa, (B), deshonrosa, y (C), humillante, tienen el mismo significado que \u201Coprobiosa\u201D. La (C) es el distractor m\xE1s fuerte, porque \u201Chumillante\u201D parece m\xE1s personal, pero tambi\xE9n expresa el rebajamiento y la deshonra que implica el oprobio. La opci\xF3n (D), dolorosa, alude al sufrimiento, que el texto expresa con \u201Ctriste\u201D, y no a la deshonra. Por eso, la respuesta correcta es la (D)."
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que el trabajo debe ocupar solo una parte del esp\xEDritu, y la prueba est\xE1 en las l\xEDneas 63-64: \u201CNo entregu\xE9is nunca a la utilidad o a la pasi\xF3n sino una parte de vosotros\u201D. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque prueba la opci\xF3n (A) del ejercicio anterior: el autor valora la \u201Cmeditaci\xF3n desinteresada\u201D, pero esa tregua es pasajera y no pide dejar el trabajo. La (C), \u201Cla m\xE1s triste y oprobiosa de todas las condenaciones morales\u201D, prueba la opci\xF3n (B), y la (A), \u201Cel sentido de la utilidad material\u201D, prueba la (D), que es la actitud que el autor critica. Por eso, la mejor opci\xF3n es la (D)."
     },
-    "lectura-key1-43": {
-      id: "lectura-key1-43",
+    "lectura-key2-42": {
+      id: "lectura-key2-42",
+      parte: "lectura",
+      numero: 42,
+      grupo: "lectura-key2-g5",
+      tipo: "opcion",
+      enunciado: "En la lectura B, la palabra \u201Ctregua\u201D (l\xEDnea 50) se puede sustituir por",
+      opciones: [
+        {
+          id: "A",
+          texto: "renuncia."
+        },
+        {
+          id: "B",
+          texto: "rendici\xF3n."
+        },
+        {
+          id: "C",
+          texto: "pausa."
+        },
+        {
+          id: "D",
+          texto: "ensue\xF1o."
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de vocabulario en contexto, espec\xEDficamente de sinonimia en contexto. El autor habla de una \u201Ctregua \xEDntima\u201D en la que los afanes diarios ceden \u201Ctransitoriamente su imperio\u201D: un descanso breve, una pausa. La opci\xF3n (B), rendici\xF3n, es el distractor m\xE1s fuerte, porque el texto habla de \u201Cla milicia de la vida\u201D y sugiere un combate, pero en una tregua nadie se rinde. La (A), renuncia, falla por \u201Ctransitoriamente\u201D. La (D), ensue\xF1o, se contagia de \u201Ccontemplaci\xF3n ideal\u201D, pero el texto describe \u201Cuna mirada noble y serena\u201D. Por lo tanto, la respuesta correcta es la (C)."
+    },
+    "lectura-key2-43": {
+      id: "lectura-key2-43",
       parte: "lectura",
       numero: 43,
-      grupo: "lectura-key1-g5",
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
       enunciado: "A diferencia de la lectura B, la lectura A",
       opciones: [
         {
           id: "A",
-          texto: "propone medidas concretas para reformar la ense\xF1anza."
+          texto: "valora la contemplaci\xF3n desinteresada de las ideas."
         },
         {
           id: "B",
-          texto: "rechaza la ense\xF1anza de la ciencia en el campo."
+          texto: "denuncia los efectos de una educaci\xF3n deficiente."
         },
         {
           id: "C",
-          texto: "prefiere los libros a la naturaleza para ense\xF1ar."
+          texto: "ve en la ciencia una amenaza para el esp\xEDritu."
         },
         {
           id: "D",
-          texto: "defiende la contemplaci\xF3n desinteresada frente al trabajo."
+          texto: "apela, principalmente, al provecho propio para educar."
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de comparaci\xF3n y contraste. La lectura A apela al inter\xE9s del campesino: la ciencia \u201Ccomienza por halagar y servir su inter\xE9s\u201D, y se obra \u201Ccon ellas\u201D, con las pasiones. La lectura B pide, en cambio, no entregar a la utilidad o a la pasi\xF3n \u201Csino una parte de vosotros\u201D. La opci\xF3n (A) es el distractor m\xE1s fuerte, porque es cierta de la lectura B, que valora la \u201Cmeditaci\xF3n desinteresada\u201D, pero la A no habla de contemplaci\xF3n. La (B) vale para las dos lecturas, pues A critica la \u201Cense\xF1anza elemental literaria\u201D y B, la \u201Cinfluencia de la educaci\xF3n\u201D; por eso no marca una diferencia. La (C) no aparece en ninguna: A reclama la \u201Cense\xF1anza elemental cient\xEDfica\u201D. As\xED, la respuesta correcta es la (D)."
+    },
+    "lectura-key2-44": {
+      id: "lectura-key2-44",
+      parte: "lectura",
+      numero: 44,
+      grupo: "lectura-key2-g5",
+      tipo: "opcion",
+      enunciado: "\xBFQu\xE9 opci\xF3n evidencia MEJOR la respuesta del ejercicio anterior?",
+      opciones: [
+        {
+          id: "A",
+          texto: "L\xEDneas 7-10 (\u201Cporque como... inter\xE9s\u201D)"
+        },
+        {
+          id: "B",
+          texto: "L\xEDneas 35-37 (\u201CSe pierde... vac\xEDos\u201D)"
+        },
+        {
+          id: "C",
+          texto: "L\xEDneas 49-53 (\u201CTodo g\xE9nero... cosas\u201D)"
+        },
+        {
+          id: "D",
+          texto: "L\xEDneas 60-62 (\u201CYo os ruego... interesado\u201D)"
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de comparaci\xF3n entre textos. El autor de la lectura A plantea acciones precisas: \u201Ccrear para ella un cuerpo, que no existe, de maestros misioneros\u201D y \u201Cabrir escuelas normales de maestros pr\xE1cticos\u201D. El de la lectura B, en cambio, se dirige a los j\xF3venes con una exhortaci\xF3n: \u201CYo os ruego que os defend\xE1is\u201D. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque se acerca a la postura de la lectura B, que presenta la contemplaci\xF3n como una tregua de \u201Clos diarios afanes por la utilidad\u201D; en cualquier caso, no es la postura de A. La (B) contradice la lectura A, que pide ense\xF1anza cient\xEDfica, y la (C) invierte su propuesta, ya que el autor pide sustituir los libros por \u201Cel conocimiento directo y fecundo de la naturaleza\u201D. Por lo tanto, la respuesta correcta es la (A)."
+      retroalimentacion: "En este ejercicio de an\xE1lisis, interpretaci\xF3n e inferencias se eval\xFAa la identificaci\xF3n de evidencias en el texto para validar las inferencias. La respuesta anterior sostiene que la lectura A apela al provecho propio para educar, y lo prueban las l\xEDneas 7-10: el maestro ense\xF1ar\xEDa \u201Ccosas pr\xE1cticas y provechosas\u201D, con una ciencia que \u201Ccomienza por halagar y servir su inter\xE9s\u201D. La opci\xF3n (C) es el distractor m\xE1s fuerte, porque prueba la opci\xF3n (A) del ejercicio anterior, la \u201Cmeditaci\xF3n desinteresada\u201D, pero ese tramo es de la lectura B. La (D) tambi\xE9n es de B y habla de \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D, no de la ciencia. La (B) prueba una cr\xEDtica a la educaci\xF3n que comparten las dos lecturas. Por eso, la mejor opci\xF3n es la (A)."
     },
-    "lectura-key1-44": {
-      id: "lectura-key1-44",
-      parte: "lectura",
-      numero: 44,
-      grupo: "lectura-key1-g5",
-      tipo: "opcion",
-      enunciado: "En las lecturas A y B, se expresa que la educaci\xF3n",
-      opciones: [
-        {
-          id: "A",
-          texto: "ha de basarse en el contacto con la naturaleza."
-        },
-        {
-          id: "B",
-          texto: "puede encerrar a las personas en una actividad material."
-        },
-        {
-          id: "C",
-          texto: "influye en la manera en que viven las personas."
-        },
-        {
-          id: "D",
-          texto: "determina el valor econ\xF3mico de un pueblo."
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de comparaci\xF3n entre textos. El autor de la lectura A afirma que con la ense\xF1anza literaria \u201Cse crean pueblos de aspiradores perniciosos y vac\xEDos\u201D, y el de la lectura B, que \u201Cla influencia de la educaci\xF3n o la costumbre\u201D reduce a millones de personas \u201Cal automatismo\u201D: en ambas, la educaci\xF3n contribuye a moldear la vida de la gente. La opci\xF3n (B) es el distractor m\xE1s fuerte, porque la lectura B habla del \u201Cautomatismo de una actividad, en definitiva, material\u201D; pero la lectura A no lo plantea. La (A) solo corresponde a la lectura A, que pide \u201Cel conocimiento directo y fecundo de la naturaleza\u201D, y la (D) no aparece: ninguno mide la educaci\xF3n por su valor econ\xF3mico, y la lectura B critica \u201Cel sentido de la utilidad material\u201D. Por eso, la respuesta correcta es la (C)."
-    },
-    "lectura-key1-45": {
-      id: "lectura-key1-45",
+    "lectura-key2-45": {
+      id: "lectura-key2-45",
       parte: "lectura",
       numero: 45,
-      grupo: "lectura-key1-g5",
+      grupo: "lectura-key2-g5",
       tipo: "opcion",
-      enunciado: "En las lecturas A y B, se recoge la opini\xF3n de",
+      enunciado: "Los autores de las lecturas A y B",
       opciones: [
         {
           id: "A",
-          texto: "dos autores que defienden la vida del campo."
+          texto: "valoran la ense\xF1anza de lo \xFAtil."
         },
         {
           id: "B",
-          texto: "dos autores que critican una tendencia de su \xE9poca."
+          texto: "objetan una manera de formar personas."
         },
         {
           id: "C",
-          texto: "dos autores que proponen dejar el trabajo manual."
+          texto: "advierten contra la utilidad material."
         },
         {
           id: "D",
-          texto: "dos autores que rechazan la ense\xF1anza de lo \xFAtil."
+          texto: "desconf\xEDan de la ense\xF1anza cient\xEDfica."
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de comparaci\xF3n entre textos. Los dos autores critican algo de su tiempo: el de la lectura A, que \u201CSe pierde el tiempo en la ense\xF1anza elemental literaria\u201D y el \u201Cconocimiento indirecto y est\xE9ril de los libros\u201D; el de la lectura B, \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D. La opci\xF3n (D) es el distractor m\xE1s fuerte, porque se acerca a la lectura B, pero esta solo pide no entregar a la utilidad m\xE1s que \u201Cuna parte de vosotros\u201D, y la lectura A la valora. La (A) confunde el escenario de A con una defensa de la vida campesina, y la (C) no aparece en ninguna: el autor de B acepta el trabajo siempre que no absorba todo el esp\xEDritu. Por lo tanto, la respuesta correcta es la (B)."
+      retroalimentacion: "Este ejercicio es de an\xE1lisis, interpretaci\xF3n e inferencias, espec\xEDficamente de comparaci\xF3n y contraste. Cada autor cuestiona una manera de formar: el de la lectura A, el \u201Cconocimiento indirecto y est\xE9ril de los libros\u201D y la ense\xF1anza literaria, y el de la B, la educaci\xF3n o la costumbre que reducen al automatismo. La opci\xF3n (C) es el distractor m\xE1s fuerte, porque la B s\xED advierte contra \u201Cla tiran\xEDa de un objetivo \xFAnico e interesado\u201D, pero es cierto solo de ella: la lectura A parte de lo \xFAtil. La (A) es cierta solo de la lectura A, que ofrece \u201Ccosas pr\xE1cticas y provechosas\u201D; la B limita la utilidad a \u201Cuna parte de vosotros\u201D. La (D) contradice a A, que defiende \u201Cla ense\xF1anza elemental cient\xEDfica\u201D. Por tanto, la respuesta correcta es la (B)."
     },
-    "redaccion-key1-1": {
-      id: "redaccion-key1-1",
+    "redaccion-key2-1": {
+      id: "redaccion-key2-1",
       parte: "redaccion",
       numero: 1,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
       enunciado: "Los enunciados del 1 al 6 del Segmento I describen un paisaje rural. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
@@ -1989,11 +1989,11 @@ var simulacroPaa_default = {
       clave: "A",
       retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *Desperez\xF3se la inmensa vega* anuncia lo que todo el tramo desarrolla: el campo despierta con el amanecer. Lo dem\xE1s son se\xF1ales de ese despertar: los ruise\xF1ores que callan, los gorriones que salen de las barracas y los ruidos nocturnos que se apagan. La opci\xF3n (B) es la m\xE1s tentadora porque *Los \xFAltimos ruise\xF1ores* marca el fin de la noche, pero solo se refiere a esos p\xE1jaros. Las opciones (C) y (D) son detalles: los gorriones y el agua de las acequias."
     },
-    "redaccion-key1-2": {
-      id: "redaccion-key1-2",
+    "redaccion-key2-2": {
+      id: "redaccion-key2-2",
       parte: "redaccion",
       numero: 2,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
       enunciado: "Los enunciados del 1 al 6 del Segmento I describen un paisaje rural. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
@@ -2011,23 +2011,23 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "... con el roce de sus blusas de plumas. (4)"
+          texto: "... lentamente... (5)"
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *del alba* repite lo que el enunciado 1 ya dej\xF3 claro con *del amanecer*: la luz que hiere a los ruise\xF1ores es la de esa hora; sin el fragmento, la oraci\xF3n queda *como si les hiriese la luz con sus reflejos de acero*, completa. La opci\xF3n (B) es la m\xE1s tentadora porque parece un inciso, pero *por lo tibio de su ambiente* explica por qu\xE9 la noche de oto\xF1o parec\xEDa de primavera. Las opciones (A) y (D) son necesarias: por qu\xE9 callan los ruise\xF1ores y c\xF3mo alborotaban los gorriones las copas de los \xE1rboles."
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *del alba* repite lo que el enunciado 1 ya dej\xF3 claro con *del amanecer*: la luz que hiere a los ruise\xF1ores es la de esa hora; sin el fragmento, la oraci\xF3n queda *como si les hiriese la luz con sus reflejos de acero*, completa. La opci\xF3n (B) es la m\xE1s tentadora porque parece un inciso, pero *por lo tibio de su ambiente* explica por qu\xE9 la noche de oto\xF1o parec\xEDa de primavera. Las opciones (A) y (D) son necesarias: una dice por qu\xE9 callan los ruise\xF1ores y la otra dice c\xF3mo se apagaban los rumores de la noche."
     },
-    "redaccion-key1-3": {
-      id: "redaccion-key1-3",
+    "redaccion-key2-3": {
+      id: "redaccion-key2-3",
       parte: "redaccion",
       numero: 3,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 1 al 6 del Segmento I sin negar lo que en ellos se expresa?",
       opciones: [
         {
           id: "A",
-          texto: "... aquella noche de oto\xF1o,... (2)"
+          texto: "... ancha faja de luz... (1)"
         },
         {
           id: "B",
@@ -2035,7 +2035,7 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "De las techumbres de paja de las barracas... (3)"
+          texto: "... las copas de los \xE1rboles empezaban \xE1 estremecerse... (4)"
         },
         {
           id: "D",
@@ -2043,13 +2043,13 @@ var simulacroPaa_default = {
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (B) porque *como un tropel de pilluelos perseguidos* es un s\xEDmil: compara las bandadas de gorriones con ni\xF1os traviesos que huyen en desorden, y as\xED enriquece la escena. La opci\xF3n (C) es la m\xE1s tentadora porque es larga y descriptiva, pero *De las techumbres de paja de las barracas* solo dice de d\xF3nde salen los p\xE1jaros. Las opciones (A) y (D) tambi\xE9n son literales: nombran la estaci\xF3n y un sonido de la noche."
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (B) porque *como un tropel de pilluelos perseguidos* es un s\xEDmil vivo: compara las bandadas de gorriones con ni\xF1os traviesos que huyen en desorden, y as\xED enriquece la escena. La opci\xF3n (A) es la m\xE1s tentadora porque *ancha faja de luz* suena figurada, pero *faja* ya significa en el diccionario \xABfranja larga\xBB: es una met\xE1fora gastada, casi literal. Las opciones (C) y (D) son literales: los \xE1rboles que tiemblan y el ladrido de los perros."
     },
-    "redaccion-key1-4": {
-      id: "redaccion-key1-4",
+    "redaccion-key2-4": {
+      id: "redaccion-key2-4",
       parte: "redaccion",
       numero: 4,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 6 del Segmento I?",
       opciones: [
@@ -2059,35 +2059,35 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "El final de la noche"
-        },
-        {
-          id: "C",
           texto: "Los rumores nocturnos"
         },
         {
-          id: "D",
+          id: "C",
           texto: "La luz del Mediterr\xE1neo"
+        },
+        {
+          id: "D",
+          texto: "El final de la noche"
         }
       ],
-      clave: "B",
-      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *El final de la noche* cubre los tres p\xE1rrafos: el resplandor del amanecer sobre la vega, el \xFAltimo canto de los ruise\xF1ores y los rumores nocturnos que se apagan. La opci\xF3n (C) es la m\xE1s tentadora porque nombra lo que dice el tercer p\xE1rrafo, pero deja fuera la luz y los p\xE1jaros. Las opciones (A) y (D) cubren solo una parte: los p\xE1jaros del segundo p\xE1rrafo y la luz que asoma por el mar en el primero."
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (D) porque *El final de la noche* cubre los tres p\xE1rrafos: el resplandor del amanecer sobre la vega, el \xFAltimo canto de los ruise\xF1ores y los rumores nocturnos que se apagan. La opci\xF3n (B) es la m\xE1s tentadora porque nombra lo que dice el tercer p\xE1rrafo, pero deja fuera la luz y los p\xE1jaros. Las opciones (A) y (C) cubren solo una parte: los p\xE1jaros del segundo p\xE1rrafo y la luz que asoma por el mar en el primero."
     },
-    "redaccion-key1-5": {
-      id: "redaccion-key1-5",
+    "redaccion-key2-5": {
+      id: "redaccion-key2-5",
       parte: "redaccion",
       numero: 5,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
-      enunciado: "Los enunciados del 7 al 12 del Segmento I describen la actividad de la ma\xF1ana. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
+      enunciado: "Los enunciados del 5 al 12 del Segmento I describen los sonidos del campo al amanecer. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "Despertaba la huerta,... (7)"
+          texto: "Apag\xE1banse lentamente los rumores que hab\xEDan poblado la noche:... (5)"
         },
         {
           id: "B",
-          texto: "Rodaba el canto del gallo de barraca en barraca. (8)"
+          texto: "Despertaba la huerta, y sus bostezos eran cada vez m\xE1s ruidosos. (7)"
         },
         {
           id: "C",
@@ -2098,76 +2098,76 @@ var simulacroPaa_default = {
           texto: "... mugidos de vacas,... (11)"
         }
       ],
-      clave: "A",
-      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *Despertaba la huerta* anuncia lo que desarrollan los enunciados siguientes: el canto de los gallos, las campanas de los pueblos y el ruido de los corrales son las se\xF1ales de ese despertar. La opci\xF3n (C) es la m\xE1s tentadora porque *devolv\xEDan con ruidoso badajeo* tambi\xE9n habla del ruido de la ma\xF1ana, pero se refiere solo a las campanas. Las opciones (B) y (D) son detalles: el canto del gallo y uno de los sonidos de los corrales."
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *Despertaba la huerta, y sus bostezos eran cada vez m\xE1s ruidosos* anuncia lo que desarrollan los enunciados siguientes: el canto del gallo, las campanas y el ruido de los corrales son ese despertar cada vez m\xE1s sonoro. La opci\xF3n (A) es la m\xE1s tentadora porque tambi\xE9n es general, pero solo abarca los ruidos de la noche que se apagan (enunciados 5 y 6). Las opciones (C) y (D) son detalles: las campanas y uno de los animales."
     },
-    "redaccion-key1-6": {
-      id: "redaccion-key1-6",
+    "redaccion-key2-6": {
+      id: "redaccion-key2-6",
       parte: "redaccion",
       numero: 6,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
-      enunciado: "Los enunciados del 7 al 12 del Segmento I describen la actividad de la ma\xF1ana. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 7 al 12 del Segmento I tratan sobre la ma\xF1ana en el campo. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... de misa primera... (9)"
+          texto: "... de barraca en barraca. (8)"
         },
         {
           id: "B",
-          texto: "... por la distancia. (9)"
+          texto: "... de misa primera... (9)"
         },
         {
           id: "C",
-          texto: "... relinchos de caballos,... (11)"
+          texto: "... por la distancia. (9)"
         },
         {
           id: "D",
           texto: "... cargada de acre perfume de vegetaci\xF3n,... (12)"
         }
       ],
-      clave: "B",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (B) porque *por la distancia* repite lo que el mismo enunciado ya dijo con *\xE1 lo lejos*: las torres de Valencia est\xE1n lejos, y por eso se ven *esfumadas*; sin el fragmento, la oraci\xF3n queda *en las torres de Valencia, esfumadas*, y el lector ya sabe a qu\xE9 se debe. La opci\xF3n (A) es la m\xE1s tentadora porque parece un dato menor, pero *de misa primera* dice qu\xE9 toque devolv\xEDan las campanas. Las opciones (C) y (D) son necesarias: uno de los animales que despiertan y el olor del alba."
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *por la distancia* repite lo que el mismo enunciado 9 ya dijo con *\xE1 lo lejos*: las torres de Valencia est\xE1n lejos y por eso se ven *esfumadas*. Sin el fragmento, la oraci\xF3n queda completa. La opci\xF3n (B) es la m\xE1s tentadora porque parece un dato menor, pero *de misa primera* dice qu\xE9 toque devolv\xEDan las campanas. Las opciones (A) y (D) aportan informaci\xF3n nueva: c\xF3mo se extend\xEDa el canto del gallo y a qu\xE9 ol\xEDa el alba."
     },
-    "redaccion-key1-7": {
-      id: "redaccion-key1-7",
+    "redaccion-key2-7": {
+      id: "redaccion-key2-7",
       parte: "redaccion",
       numero: 7,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 7 al 15 del Segmento I sin negar lo que en ellos se expresa?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 7 al 12 del Segmento I sin negar lo que en ellos se expresa?",
       opciones: [
         {
           id: "A",
-          texto: "Los campanarios de los pueblecitos... (9)"
+          texto: "Rodaba el canto del gallo... (8)"
         },
         {
           id: "B",
-          texto: "... balidos de corderos, ronquidos de cerdos;... (11)"
+          texto: "... en las torres de Valencia, esfumadas... (9)"
         },
         {
           id: "C",
-          texto: "... la fresca caricia del alba... (12)"
+          texto: "... relinchos de caballos, mugidos de vacas,... (11)"
         },
         {
           id: "D",
-          texto: "... las ondulantes l\xEDneas de ca\xF1as,... (15)"
+          texto: "... la fresca caricia del alba... (12)"
         }
       ],
-      clave: "C",
-      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (C) porque *la fresca caricia del alba* es una personificaci\xF3n: presenta el amanecer como alguien que acaricia a las bestias, y as\xED enriquece la escena. La opci\xF3n (D) es la m\xE1s tentadora porque *ondulantes* parece un adjetivo po\xE9tico, pero describe de forma literal c\xF3mo se ven las ca\xF1as. Las opciones (A) y (B) tambi\xE9n son literales: nombran los campanarios de los pueblos y dos sonidos de los corrales."
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (D) porque *la fresca caricia del alba* es una personificaci\xF3n viva: el amanecer acaricia a los animales como lo har\xEDa una mano, y as\xED enriquece la imagen del despertar del campo. La opci\xF3n (B) es la m\xE1s tentadora porque *esfumadas* parece una imagen, pero el diccionario ya registra *esfumarse* como \xABdisiparse, desvanecerse\xBB: es una figura gastada. La opci\xF3n (A) tambi\xE9n usa un verbo de movimiento ya habitual para el sonido, y la (C) nombra de forma literal las voces de los animales."
     },
-    "redaccion-key1-8": {
-      id: "redaccion-key1-8",
+    "redaccion-key2-8": {
+      id: "redaccion-key2-8",
       parte: "redaccion",
       numero: 8,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 7 al 12 del Segmento I expresa INDIRECTAMENTE MEJOR el bullicio de los corrales?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 7 al 12 del Segmento I expresa INDIRECTAMENTE MEJOR lo que se o\xEDa en los corrales?",
       opciones: [
         {
           id: "A",
-          texto: "... que sonaba \xE1 lo lejos,... (9)"
+          texto: "... el toque de misa primera... (9)"
         },
         {
           id: "B",
@@ -2175,23 +2175,23 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "... un despertar ruidoso de bestias... (12)"
+          texto: "... balidos de corderos, ronquidos de cerdos;... (11)"
         },
         {
           id: "D",
-          texto: "... deseaban correr por los campos. (12)"
+          texto: "... un despertar ruidoso de bestias... (12)"
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *sal\xEDa un discordante concierto animal* expresa el bullicio de los corrales sin nombrarlo: llama *concierto* a la mezcla de voces de los animales y lo califica de *discordante*. La opci\xF3n (C) es la m\xE1s tentadora, pero *un despertar ruidoso de bestias* dice el ruido de forma directa. La opci\xF3n (A) habla del toque de misa que suena lejos, y la (D), de las ganas de los animales de salir al campo: ninguna expresa el bullicio."
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *sal\xEDa un discordante concierto animal* expresa lo que se o\xEDa en los corrales sin nombrarlo: llama *concierto* a la mezcla de voces de los animales y lo califica de *discordante*. La opci\xF3n (D) es la m\xE1s tentadora, pero *un despertar ruidoso de bestias* dice el ruido de forma directa. La opci\xF3n (C) tambi\xE9n es directa: nombra los balidos y los ronquidos. La (A) habla de las campanas de los pueblos, no de lo que se o\xEDa en los corrales."
     },
-    "redaccion-key1-9": {
-      id: "redaccion-key1-9",
+    "redaccion-key2-9": {
+      id: "redaccion-key2-9",
       parte: "redaccion",
       numero: 9,
-      grupo: "redaccion-key1-g1",
+      grupo: "redaccion-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 15 del Segmento I?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 12 del Segmento I?",
       opciones: [
         {
           id: "A",
@@ -2207,47 +2207,47 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "Las faenas de los labradores"
+          texto: "Una noche de oto\xF1o en la huerta"
         }
       ],
       clave: "C",
-      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *La llegada del d\xEDa al campo* cubre todo el texto: el fin de la noche, el despertar ruidoso de la huerta y la luz que descubre los campos. La opci\xF3n (A) es la m\xE1s tentadora, pero *La luz sobre los campos* recoge solo la luz del primer y del \xFAltimo p\xE1rrafo, y deja fuera los p\xE1jaros, los rumores y los corrales. La (B) se limita a los enunciados 10 a 12, y la (D) habla de trabajos que el texto no describe."
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *La llegada del d\xEDa al campo* cubre todo el texto: el fin de la noche con la primera luz y el despertar ruidoso de la huerta. La opci\xF3n (A) es la m\xE1s tentadora, pero *La luz sobre los campos* recoge solo el amanecer del primer enunciado. La (B) se limita a los enunciados 10 a 12. La (D) pone el foco en el escenario, la noche de oto\xF1o que se acaba, y no en lo que el texto cuenta: la llegada del d\xEDa."
     },
-    "redaccion-key1-10": {
-      id: "redaccion-key1-10",
+    "redaccion-key2-10": {
+      id: "redaccion-key2-10",
       parte: "redaccion",
       numero: 10,
-      grupo: "redaccion-key1-g2",
+      grupo: "redaccion-key2-g2",
       tipo: "opcion",
-      enunciado: "Los enunciados del 8 al 12 del Segmento II tratan sobre un rinc\xF3n de la quinta. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
+      enunciado: "Los enunciados del 1 al 12 del Segmento II tratan sobre los juegos de unos ni\xF1os. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "... lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal. (8)"
+          texto: "Pas\xE1bamos el d\xEDa entero huroneando por la quinta... (1)"
         },
         {
           id: "B",
-          texto: "... varas secas, varas verticales,... (9)"
+          texto: "El pozo tambi\xE9n suscitaba nuestras preocupaciones geogr\xE1ficas. (2)"
         },
         {
           id: "C",
-          texto: "Las hojas secas, detenidas en su ca\xEDda,... (10)"
+          texto: "Era \xE9ste un viejo pozo inconcluso,... (3)"
         },
         {
           id: "D",
-          texto: "... gozamos horas enteras el orgullo de no sentir miedo. (12)"
+          texto: "... lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal. (8)"
         }
       ],
       clave: "A",
-      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *lo que sobre todo atrajo nuestros asaltos diarios fu\xE9 el ca\xF1averal* presenta el lugar del que tratan los enunciados siguientes: cu\xE1nto tardaron en recorrerlo, c\xF3mo eran las hojas y el polvo, y el escondite donde se sentaban. La opci\xF3n (D) es la m\xE1s tentadora porque cierra el tramo con una idea importante, el orgullo de no sentir miedo, pero se refiere solo al rato en el escondite. Las opciones (B) y (C) son detalles del ca\xF1averal: c\xF3mo eran las varas y las hojas."
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *Pas\xE1bamos el d\xEDa entero huroneando por la quinta* anuncia lo que el resto del segmento desarrolla: las dos exploraciones de los ni\xF1os, la del pozo y la del ca\xF1averal. La opci\xF3n (D) es la m\xE1s tentadora porque tambi\xE9n presenta un tema, pero solo el de la segunda parte, el ca\xF1averal. La opci\xF3n (B) hace lo mismo con la primera parte, el pozo, y la (C) es un detalle: c\xF3mo era ese pozo."
     },
-    "redaccion-key1-11": {
-      id: "redaccion-key1-11",
+    "redaccion-key2-11": {
+      id: "redaccion-key2-11",
       parte: "redaccion",
       numero: 11,
-      grupo: "redaccion-key1-g2",
+      grupo: "redaccion-key2-g2",
       tipo: "opcion",
-      enunciado: "Los enunciados del 8 al 12 del Segmento II tratan sobre un rinc\xF3n de la quinta. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 1 al 12 del Segmento II tratan sobre los juegos de unos ni\xF1os. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
@@ -2255,7 +2255,7 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "... al menor contacto. (10)"
+          texto: "... sin embargo;... (11)"
         },
         {
           id: "C",
@@ -2267,69 +2267,69 @@ var simulacroPaa_default = {
         }
       ],
       clave: "D",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *en la semioscuridad* repite lo que ya dijo *la sombr\xEDa guarida* del mismo enunciado; si se omite, la oraci\xF3n queda completa y se sabe igual que el rinc\xF3n era oscuro. La opci\xF3n (C) es la m\xE1s tentadora porque est\xE1 junto a la clave y parece un detalle menor, pero *bien juntos y mudos* dice c\xF3mo estaban los ni\xF1os en el escondite, algo que no aparece en otra parte. Las opciones (A) y (B) aportan informaci\xF3n necesaria: cu\xE1nto tiempo les llev\xF3 recorrer el ca\xF1averal y cu\xE1ndo se levantaba el polvo."
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *en la semioscuridad* repite lo que ya dijo *la sombr\xEDa guarida* del mismo enunciado 12; si se omite, la oraci\xF3n queda completa y se sabe igual que el rinc\xF3n era oscuro. La opci\xF3n (B) es la m\xE1s tentadora porque parece una muletilla, pero *sin embargo* marca el contraste entre lo dif\xEDcil del ca\xF1averal y el secreto aclarado: sin ella se pierde esa relaci\xF3n. Las opciones (A) y (C) aportan informaci\xF3n: cu\xE1nto dur\xF3 la exploraci\xF3n y c\xF3mo estaban los ni\xF1os."
     },
-    "redaccion-key1-12": {
-      id: "redaccion-key1-12",
+    "redaccion-key2-12": {
+      id: "redaccion-key2-12",
       parte: "redaccion",
       numero: 12,
-      grupo: "redaccion-key1-g2",
+      grupo: "redaccion-key2-g2",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 1 al 12 del Segmento II sin negar lo que en ellos se expresa?",
       opciones: [
         {
           id: "A",
+          texto: "... huroneando por la quinta... (1)"
+        },
+        {
+          id: "B",
           texto: "... a los catorce metros sobre el fondo de piedra,... (3)"
         },
         {
-          id: "B",
-          texto: "... entre los culantrillos y doradillas de sus paredes. (3)"
-        },
-        {
           id: "C",
-          texto: "... sin que mam\xE1 se enterase. (6)"
+          texto: "... atrajo nuestros asaltos diarios... (8)"
         },
         {
           id: "D",
-          texto: "... aquel diluviano enredo de varas verdes,... (9)"
+          texto: "... entretej\xEDan el macizo,... (10)"
         }
       ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (D) porque *aquel diluviano enredo de varas verdes* es una hip\xE9rbole: exagera la mara\xF1a del ca\xF1averal hasta lo desmesurado, como cosa del diluvio, y as\xED enriquece la escena. La opci\xF3n (B) es la m\xE1s tentadora porque nombra plantas de nombre llamativo, pero dice de forma literal qu\xE9 cubr\xEDa las paredes del pozo. Las opciones (A) y (C) tambi\xE9n son literales: la profundidad del pozo y que la madre no se enteraba."
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (C) porque *atrajo nuestros asaltos diarios* es una met\xE1fora viva: presenta el juego de los ni\xF1os como el ataque a una fortaleza, y as\xED enriquece el relato. La opci\xF3n (A) es la m\xE1s tentadora porque *huroneando* parece figurado, pero el diccionario ya registra *huronear* como \xABescudri\xF1ar\xBB: es una met\xE1fora gastada. La opci\xF3n (D) tambi\xE9n usa un verbo con sentido figurado ya registrado, *entretejer* (\xABtrabar y enlazar una cosa con otra\xBB), y la (B) es literal: da la profundidad del pozo."
     },
-    "redaccion-key1-13": {
-      id: "redaccion-key1-13",
+    "redaccion-key2-13": {
+      id: "redaccion-key2-13",
       parte: "redaccion",
       numero: 13,
-      grupo: "redaccion-key1-g2",
+      grupo: "redaccion-key2-g2",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 2 al 7 del Segmento II expresa INDIRECTAMENTE MEJOR el tama\xF1o de la carga que acarrearon los ni\xF1os?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 2 al 8 del Segmento II expresa INDIRECTAMENTE MEJOR el tama\xF1o de la carga que acarrearon los ni\xF1os?",
       opciones: [
         {
           id: "A",
-          texto: "... por v\xEDa de avanzada... (5)"
-        },
-        {
-          id: "B",
           texto: "... logramos con infinitos esfuerzos... (5)"
         },
         {
-          id: "C",
+          id: "B",
           texto: "... llevar hasta su borde una gran piedra. (5)"
         },
         {
+          id: "C",
+          texto: "... hasta que una gran lluvia,... (7)"
+        },
+        {
           id: "D",
-          texto: "... nos fu\xE9 permitida esta maniobra... (6)"
+          texto: "... fu\xE9 el ca\xF1averal. (8)"
         }
       ],
-      clave: "B",
-      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *logramos con infinitos esfuerzos* da a entender, por el trabajo que cost\xF3 moverla, que la piedra era enorme: es el efecto que revela la causa. La opci\xF3n (C) es la m\xE1s tentadora porque trata del mismo objeto, pero lo dice de forma directa: *una gran piedra*. Las opciones (A) y (D) hablan de la misma maniobra, pero no de la carga: una dice con qu\xE9 fin se hizo y la otra que nadie la impidi\xF3."
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *logramos con infinitos esfuerzos* da a entender, por el trabajo que cost\xF3 moverla, que la piedra era enorme: es el efecto que revela la causa. La opci\xF3n (B) es la m\xE1s tentadora porque trata del mismo objeto, pero lo dice de forma directa: *una gran piedra*. Las opciones (C) y (D) no hablan de la carga: una dice qu\xE9 esperaban para soltar la piedra y la otra, qu\xE9 atra\xEDa sobre todo a los ni\xF1os."
     },
-    "redaccion-key1-14": {
-      id: "redaccion-key1-14",
+    "redaccion-key2-14": {
+      id: "redaccion-key2-14",
       parte: "redaccion",
       numero: 14,
-      grupo: "redaccion-key1-g2",
+      grupo: "redaccion-key2-g2",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 12 del Segmento II?",
       opciones: [
@@ -2339,7 +2339,7 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "Un escondite entre las ca\xF1as"
+          texto: "Recuerdos de la infancia"
         },
         {
           id: "C",
@@ -2347,191 +2347,191 @@ var simulacroPaa_default = {
         },
         {
           id: "D",
-          texto: "Peque\xF1os exploradores en la quinta"
+          texto: "Dos peque\xF1os exploradores"
         }
       ],
       clave: "D",
-      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (D) porque *Peque\xF1os exploradores en la quinta* recoge las dos partes del segmento: la exploraci\xF3n del pozo (enunciados 1 al 7) y la del ca\xF1averal (8 al 12). La opci\xF3n (C) es la m\xE1s tentadora, pero *Los secretos del ca\xF1averal* solo cubre la segunda parte. La (A) se limita a los enunciados 2 al 7, y la (B), al \xFAltimo."
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (D) porque *Dos peque\xF1os exploradores* recoge las dos partes del segmento, la exploraci\xF3n del pozo (enunciados 1 al 7) y la del ca\xF1averal (8 al 12), y adem\xE1s el tono del narrador, que cuenta sus juegos como expediciones. La opci\xF3n (B) es la m\xE1s tentadora porque el narrador recuerda su ni\xF1ez, pero es demasiado amplia: el texto no repasa la infancia en general, sino dos exploraciones concretas en la quinta. La (C) solo cubre la segunda parte y la (A), la primera."
     },
-    "redaccion-key1-15": {
-      id: "redaccion-key1-15",
+    "redaccion-key2-15": {
+      id: "redaccion-key2-15",
       parte: "redaccion",
       numero: 15,
-      grupo: "redaccion-key1-g3",
+      grupo: "redaccion-key2-g3",
       tipo: "opcion",
-      enunciado: "Los enunciados del 1 al 8 del Segmento III describen el tratamiento de una ra\xEDz. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
+      enunciado: "Los enunciados del 1 al 7 del Segmento III describen c\xF3mo se trabaja un material. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "... trabajaba el venenoso tub\xE9rculo de la *yucub\xEDa* para obtener su alimenticia harina. (1)"
+          texto: "... donde hacen los jarros, hacen los cubiertos;... (1)"
         },
         {
           id: "B",
-          texto: "... reduc\xEDanla \xE1 una grosera harina,... (2)"
+          texto: "... lo mismo tienen que hervirlo, y mezclarlo, y enfriarlo, y aplastarlo en l\xE1minas... (2)"
         },
         {
           id: "C",
-          texto: "... echaban esta harinosa masa en un saquito hecho de empleita de palmera,... (5)"
+          texto: "... parece que est\xE1 uno en las entra\xF1as de la tierra,... (3)"
         },
         {
           id: "D",
-          texto: "... esprim\xEDan el saquito,... (7)"
-        }
-      ],
-      clave: "A",
-      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *trabajaba el venenoso tub\xE9rculo de la yucub\xEDa para obtener su alimenticia harina* anuncia el proceso que el resto del tramo detalla paso a paso: raspar, rallar, recoger y exprimir la yuca. La opci\xF3n (B) es la m\xE1s tentadora porque tambi\xE9n habla de la harina, pero *reduc\xEDanla \xE1 una grosera harina* es solo uno de esos pasos. Las opciones (C) y (D) son otros pasos del mismo proceso."
-    },
-    "redaccion-key1-16": {
-      id: "redaccion-key1-16",
-      parte: "redaccion",
-      numero: 16,
-      grupo: "redaccion-key1-g3",
-      tipo: "opcion",
-      enunciado: "Los enunciados del 1 al 5 del Segmento III describen los primeros pasos del proceso. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
-      opciones: [
-        {
-          id: "A",
-          texto: "... ayudado de las mujeres,... (1)"
-        },
-        {
-          id: "B",
-          texto: "... sembrada de piedrecitas sil\xEDceas,... (3)"
-        },
-        {
-          id: "C",
-          texto: "... de palma de yagua,... (3)"
-        },
-        {
-          id: "D",
-          texto: "... los borique\xF1os... (4)"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *los borique\xF1os* repite el sujeto que ya present\xF3 el enunciado 1, *El borique\xF1o*, y que siguen los verbos de los enunciados 2 y 3; sin \xE9l, la oraci\xF3n conserva su sentido. La opci\xF3n (A) es la m\xE1s tentadora porque parece un inciso, pero *ayudado de las mujeres* dice qui\xE9nes participaban en el trabajo. Las opciones (B) y (C) son necesarias: describen c\xF3mo era el rallador y de qu\xE9 estaba hecho."
-    },
-    "redaccion-key1-17": {
-      id: "redaccion-key1-17",
-      parte: "redaccion",
-      numero: 17,
-      grupo: "redaccion-key1-g3",
-      tipo: "opcion",
-      enunciado: "Los enunciados del 5 al 11 del Segmento III describen la preparaci\xF3n de la harina. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
-      opciones: [
-        {
-          id: "A",
-          texto: "... el cual colgaban de un \xE1rbol,... (6)"
-        },
-        {
-          id: "B",
-          texto: "... mediante un palo enganchado en el otro extremo de la manga,... (7)"
-        },
-        {
-          id: "C",
-          texto: "Retirado el mort\xEDfero zumo,... (9)"
-        },
-        {
-          id: "D",
-          texto: "... del grueso de dos dedos,... (11)"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *Retirado el mort\xEDfero zumo* repite lo que el enunciado 8 acaba de decir: el saquito se exprim\xEDa *para extraer de la yuca el jugo venenoso*; sin el fragmento, la oraci\xF3n empieza en *tomaban el farin\xE1ceo producto* y no pierde nada. La opci\xF3n (B) es la m\xE1s tentadora porque parece un detalle t\xE9cnico, pero dice c\xF3mo se exprim\xEDa el saquito. Las opciones (A) y (D) son necesarias: d\xF3nde se colgaba el saco y qu\xE9 grosor ten\xEDan los panes."
-    },
-    "redaccion-key1-18": {
-      id: "redaccion-key1-18",
-      parte: "redaccion",
-      numero: 18,
-      grupo: "redaccion-key1-g3",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 9 al 17 del Segmento III sin negar lo que en ellos se expresa?",
-      opciones: [
-        {
-          id: "A",
-          texto: "... hecho de ca\xF1itas muy finas de carrizo;... (9)"
-        },
-        {
-          id: "B",
-          texto: "... que pon\xEDan al fuego sobre piedras,... (12)"
-        },
-        {
-          id: "C",
-          texto: "... dando vueltas \xE1 las tortas con una tablilla,... (13)"
-        },
-        {
-          id: "D",
-          texto: "... en la noche de los tiempos prehist\xF3ricos. (17)"
-        }
-      ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (D) porque *en la noche de los tiempos prehist\xF3ricos* es una met\xE1fora: presenta el pasado remoto como una noche en la que no se ve nada, y as\xED enriquece la idea de que el origen del pan es muy antiguo. La opci\xF3n (A) es la m\xE1s tentadora porque describe con detalle el cedazo, pero lo hace de forma literal. Las opciones (B) y (C) tambi\xE9n son literales: c\xF3mo se pon\xEDa el plato al fuego y c\xF3mo se volteaban las tortas."
-    },
-    "redaccion-key1-19": {
-      id: "redaccion-key1-19",
-      parte: "redaccion",
-      numero: 19,
-      grupo: "redaccion-key1-g3",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 10 al 17 del Segmento III expresa INDIRECTAMENTE MEJOR lo complejo de aquel oficio?",
-      opciones: [
-        {
-          id: "A",
-          texto: "... la que extend\xEDan en panes redondos,... (11)"
-        },
-        {
-          id: "B",
-          texto: "... hac\xEDan un casabe selecto,... (14)"
-        },
-        {
-          id: "C",
-          texto: "Era toda una industria de panader\xEDa,... (16)"
-        },
-        {
-          id: "D",
-          texto: "... tanto \xF3 m\xE1s complicada que la de nuestros d\xEDas... (16)"
-        }
-      ],
-      clave: "C",
-      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *Era toda una industria de panader\xEDa* da a entender lo complejo del oficio sin decirlo: llamar *industria* al trabajo de los indios supone muchos pasos, herramientas y personas. La opci\xF3n (D) es la m\xE1s tentadora, pero *tanto \xF3 m\xE1s complicada que la de nuestros d\xEDas* dice esa complejidad de forma directa. Las opciones (A) y (B) no tratan el rasgo: una describe la forma de los panes y la otra, el pan m\xE1s fino que hac\xEDan."
-    },
-    "redaccion-key1-20": {
-      id: "redaccion-key1-20",
-      parte: "redaccion",
-      numero: 20,
-      grupo: "redaccion-key1-g3",
-      tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 17 del Segmento III?",
-      opciones: [
-        {
-          id: "A",
-          texto: "La yuca rallada y exprimida"
-        },
-        {
-          id: "B",
-          texto: "La elaboraci\xF3n del casabe"
-        },
-        {
-          id: "C",
-          texto: "El rallado de la yuca"
-        },
-        {
-          id: "D",
-          texto: "La agricultura de los borique\xF1os"
+          texto: "En una caldera hierven juntos el n\xEDquel, el cobre y el zinc,... (7)"
         }
       ],
       clave: "B",
-      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *La elaboraci\xF3n del casabe* cubre todo el texto: c\xF3mo se le quitaba el veneno a la yuca, c\xF3mo se cern\xEDa la harina, c\xF3mo se coc\xEDa el pan y qu\xE9 variedades y derivados se obten\xEDan. La opci\xF3n (A) es la m\xE1s tentadora, pero *La yuca rallada y exprimida* cubre solo la primera mitad, hasta que se exprime el jugo venenoso (enunciados 1 a 8), y deja fuera la harina, el pan y sus variedades. La (C) se queda en el primer paso, rallar la ra\xEDz (enunciados 2 a 4), y la (D) es demasiado amplia: el texto no habla del cultivo."
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *lo mismo tienen que hervirlo, y mezclarlo, y enfriarlo, y aplastarlo en l\xE1minas* resume el trabajo que los enunciados siguientes muestran: el metal que se derrite, las piedras que se cuecen en el horno y la mezcla que hierve, se enfr\xEDa y se corta. La opci\xF3n (C) es la m\xE1s tentadora porque es amplia, pero solo dice la impresi\xF3n que causa el taller. La (A) dice d\xF3nde se hacen los objetos, y la (D) es uno de los pasos."
     },
-    "redaccion-key1-21": {
-      id: "redaccion-key1-21",
+    "redaccion-key2-16": {
+      id: "redaccion-key2-16",
       parte: "redaccion",
-      numero: 21,
-      grupo: "redaccion-key1-g4",
+      numero: 16,
+      grupo: "redaccion-key2-g3",
       tipo: "opcion",
-      enunciado: "Los enunciados del 13 al 16 del Segmento IV tratan de la aparici\xF3n del genio. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      enunciado: "Los enunciados del 3 al 9 del Segmento III tratan del trabajo con el metal. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... \xF3 atraviesan por una renovaci\xF3n fundamental,... (13)"
+          texto: "Es hermoso ver eso,... (3)"
+        },
+        {
+          id: "B",
+          texto: "... y se van desmoronando,... (6)"
+        },
+        {
+          id: "C",
+          texto: "... de los tres metales,... (7)"
+        },
+        {
+          id: "D",
+          texto: "... con la pala larga... (9)"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *de los tres metales* repite lo que el mismo enunciado 7 acaba de decir: en la caldera hierven *el n\xEDquel, el cobre y el zinc*. Sin el fragmento queda *enfr\xEDan la mezcla*, y se sabe de qu\xE9. La opci\xF3n (B) es la m\xE1s tentadora porque parece un detalle de paso, pero *y se van desmoronando* dice qu\xE9 les pasa a las piedras en el horno. Las opciones (A) y (D) tambi\xE9n dan informaci\xF3n nueva: lo que siente el narrador al mirar el taller y con qu\xE9 sacan los hombres el metal hirviente."
+    },
+    "redaccion-key2-17": {
+      id: "redaccion-key2-17",
+      parte: "redaccion",
+      numero: 17,
+      grupo: "redaccion-key2-g3",
+      tipo: "opcion",
+      enunciado: "Los enunciados del 8 al 16 del Segmento III tratan de lo que ocurre en el taller. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      opciones: [
+        {
+          id: "A",
+          texto: "... pero... (9)"
+        },
+        {
+          id: "B",
+          texto: "... aquellos hombres de cachucha:... (10)"
+        },
+        {
+          id: "C",
+          texto: "... con el calor del horno,... (12)"
+        },
+        {
+          id: "D",
+          texto: "... hirviendo con un ruido que parece susurro,... (13)"
+        }
+      ],
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (B) porque *aquellos hombres de cachucha* repite el sujeto que el enunciado 9 acaba de presentar, *aquellos hombres de delantal y cachucha*. Sin \xE9l queda *tienen cara de gente buena*, y se entiende de qui\xE9n se habla. La opci\xF3n (A) es la m\xE1s tentadora porque parece una palabra de relleno, pero *pero* marca el contraste entre no saber qu\xE9 es el metal y mirar con respeto a quienes lo trabajan: sin ella se pierde esa relaci\xF3n. La (C) dice por qu\xE9 la piedra se volvi\xF3 barro y ceniza, y la (D), c\xF3mo suena el metal en la caldera."
+    },
+    "redaccion-key2-18": {
+      id: "redaccion-key2-18",
+      parte: "redaccion",
+      numero: 18,
+      grupo: "redaccion-key2-g3",
+      tipo: "opcion",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados le a\xF1ade informaci\xF3n y enriquece ESTIL\xCDSTICAMENTE la secuencia de los enunciados del 1 al 16 del Segmento III sin negar lo que en ellos se expresa?",
+      opciones: [
+        {
+          id: "A",
+          texto: "... el metal hirviente;... (9)"
+        },
+        {
+          id: "B",
+          texto: "... tienen cara de gente buena,... (10)"
+        },
+        {
+          id: "C",
+          texto: "... como cuando se tiende la espuma por la playa,... (14)"
+        },
+        {
+          id: "D",
+          texto: "... en el taller de las calderas. (16)"
+        }
+      ],
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de adici\xF3n. La respuesta correcta es la opci\xF3n (C) porque *como cuando se tiende la espuma por la playa* es un s\xEDmil: compara el ruido suave del metal que hierve con el de la espuma que se extiende en la arena, y as\xED enriquece la escena. La opci\xF3n (A) es la m\xE1s tentadora porque *hirviente* es una palabra intensa, pero describe de forma literal el metal caliente. Las opciones (B) y (D) tambi\xE9n son literales: el aspecto de los trabajadores y el nombre del lugar."
+    },
+    "redaccion-key2-19": {
+      id: "redaccion-key2-19",
+      parte: "redaccion",
+      numero: 19,
+      grupo: "redaccion-key2-g3",
+      tipo: "opcion",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 9 al 16 del Segmento III expresa INDIRECTAMENTE MEJOR el respeto que inspira el trabajo en el taller?",
+      opciones: [
+        {
+          id: "A",
+          texto: "... pero uno ve con respeto,... (9)"
+        },
+        {
+          id: "B",
+          texto: "... ya no es piedra el metal,... (11)"
+        },
+        {
+          id: "C",
+          texto: "... y el metal est\xE1 en la caldera,... (13)"
+        },
+        {
+          id: "D",
+          texto: "Sin saber por qu\xE9, se calla uno,... (15)"
+        }
+      ],
+      clave: "D",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (D) porque *Sin saber por qu\xE9, se calla uno* expresa el respeto sin nombrarlo, por su efecto: quien mira el trabajo de la fundici\xF3n guarda silencio, como en un lugar solemne. La opci\xF3n (A) es la m\xE1s tentadora, pero *pero uno ve con respeto* dice ese sentimiento de forma directa. Las opciones (B) y (C) no tratan el rasgo: dicen c\xF3mo cambia la piedra y d\xF3nde est\xE1 el metal."
+    },
+    "redaccion-key2-20": {
+      id: "redaccion-key2-20",
+      parte: "redaccion",
+      numero: 20,
+      grupo: "redaccion-key2-g3",
+      tipo: "opcion",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 16 del Segmento III?",
+      opciones: [
+        {
+          id: "A",
+          texto: "Asombro ante la fundici\xF3n del metal"
+        },
+        {
+          id: "B",
+          texto: "Del horno a la caldera"
+        },
+        {
+          id: "C",
+          texto: "Los volcanes y los terremotos"
+        },
+        {
+          id: "D",
+          texto: "Los hombres de cachucha"
+        }
+      ],
+      clave: "A",
+      retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (A) porque *Asombro ante la fundici\xF3n del metal* cubre todo el texto: c\xF3mo se trabaja el metal, el taller que parece el fuego de la tierra, los pasos de la fundici\xF3n y la emoci\xF3n de quien lo mira. La opci\xF3n (B) es la m\xE1s tentadora porque nombra el proceso, pero deja fuera la emoci\xF3n del narrador, que recorre todo el texto. La (C) toma por tema la comparaci\xF3n de los enunciados 3 y 4, y la (D) se limita a los trabajadores."
+    },
+    "redaccion-key2-21": {
+      id: "redaccion-key2-21",
+      parte: "redaccion",
+      numero: 21,
+      grupo: "redaccion-key2-g4",
+      tipo: "opcion",
+      enunciado: "Los enunciados del 11 al 17 del Segmento IV tratan sobre el destino del genio. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
+      opciones: [
+        {
+          id: "A",
+          texto: "... ni una enfermedad;... (11)"
         },
         {
           id: "B",
@@ -2539,27 +2539,27 @@ var simulacroPaa_default = {
         },
         {
           id: "C",
-          texto: "... como inventor \xF3 fil\xF3sofo,... (14)"
+          texto: "... superior \xE1 todos los obst\xE1culos,... (16)"
         },
         {
           id: "D",
-          texto: "... superior \xE1 todos los obst\xE1culos,... (16)"
+          texto: "... si se acomodara \xE1 alguna de sus vocaciones adventicias,... (17)"
         }
       ],
-      clave: "D",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *superior \xE1 todos los obst\xE1culos* repite lo que la oraci\xF3n ya dijo con *rectil\xEDneo \xE9 incontrastable*: que el genio sigue derecho y nada lo detiene. Sin el fragmento queda *vuela y vuela, hasta alcanzar la genialidad*, completa. La opci\xF3n (A) es la m\xE1s tentadora porque parece un a\xF1adido, pero dice la segunda situaci\xF3n en que aparece el genio: cuando algo cambia a fondo. Las opciones (B) y (C) son necesarias: nombran dos de los papeles del genio."
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (C) porque *superior \xE1 todos los obst\xE1culos* repite lo que el mismo enunciado 16 ya dijo con *rectil\xEDneo \xE9 incontrastable*: que nada detiene al genio. Sin el fragmento queda *vuela y vuela, hasta alcanzar la genialidad*, completa. La opci\xF3n (D) es la m\xE1s tentadora porque parece un a\xF1adido, pero es una condici\xF3n: sin ella, el texto afirmar\xEDa que el ingenio llega al talento sin m\xE1s. La (A) descarta otra idea falsa sobre el genio, y la (B) nombra uno de sus papeles."
     },
-    "redaccion-key1-22": {
-      id: "redaccion-key1-22",
+    "redaccion-key2-22": {
+      id: "redaccion-key2-22",
       parte: "redaccion",
       numero: 22,
-      grupo: "redaccion-key1-g4",
+      grupo: "redaccion-key2-g4",
       tipo: "opcion",
       enunciado: "Los enunciados del 11 al 18 del Segmento IV tratan sobre el hombre de excepci\xF3n. \xBFCu\xE1l de ellos puede omitirse sin perder informaci\xF3n necesaria?",
       opciones: [
         {
           id: "A",
-          texto: "... ni una enfermedad;... (11)"
+          texto: "... tampoco,... (11)"
         },
         {
           id: "B",
@@ -2575,15 +2575,15 @@ var simulacroPaa_default = {
         }
       ],
       clave: "D",
-      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *No podr\xEDa serlo. Nunca.* repite lo que el enunciado 17 acaba de afirmar: *pero no ser\xEDa un genio*; sin esas palabras, el texto no pierde ninguna idea, solo \xE9nfasis. La opci\xF3n (B) es la m\xE1s tentadora porque parece un inciso, pero *personificando nuevas orientaciones de los pueblos \xF3 de las ideas* dice qu\xE9 representa el genio cuando aparece. Las opciones (A) y (C) son necesarias: una niega que el genio sea una enfermedad y la otra completa la lista de sus papeles."
+      retroalimentacion: "Este ejercicio es de elisi\xF3n. La respuesta correcta es la opci\xF3n (D) porque *No podr\xEDa serlo. Nunca.* repite lo que el enunciado 17 acaba de afirmar: *pero no ser\xEDa un genio*; sin esas palabras, el texto no pierde ninguna idea, solo \xE9nfasis. La opci\xF3n (A) es la m\xE1s tentadora porque parece una palabra de relleno, pero *tampoco* suma esta negaci\xF3n a las anteriores y la marca como una m\xE1s de la serie. La (B) dice qu\xE9 representa el genio cuando aparece, y la (C) completa la lista de sus papeles."
     },
-    "redaccion-key1-23": {
-      id: "redaccion-key1-23",
+    "redaccion-key2-23": {
+      id: "redaccion-key2-23",
       parte: "redaccion",
       numero: 23,
-      grupo: "redaccion-key1-g4",
+      grupo: "redaccion-key2-g4",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 6 al 10 del Segmento IV expresa INDIRECTAMENTE MEJOR la condici\xF3n del \xE9xito de un ingenio?",
+      enunciado: "\xBFCu\xE1l de los siguientes enunciados del 6 al 12 del Segmento IV expresa INDIRECTAMENTE MEJOR la condici\xF3n del \xE9xito de un ingenio?",
       opciones: [
         {
           id: "A",
@@ -2591,53 +2591,53 @@ var simulacroPaa_default = {
         },
         {
           id: "B",
-          texto: "Uno, entre cien,... (7)"
-        },
-        {
-          id: "C",
           texto: "... es como si la buena semilla cayera en terreno f\xE9rtil... (8)"
         },
         {
-          id: "D",
+          id: "C",
           texto: "... coincidir con la oportunidad que necesita de \xE9l. (9)"
+        },
+        {
+          id: "D",
+          texto: "... sintetizando un ideal impl\xEDcito en el porvenir inminente \xF3 remoto:... (10)"
         }
       ],
-      clave: "C",
-      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *es como si la buena semilla cayera en terreno f\xE9rtil* expresa la condici\xF3n del \xE9xito sin nombrarla: la presenta como una semilla que cae en buena tierra y a buen tiempo. La opci\xF3n (D) es la m\xE1s tentadora, pero *coincidir con la oportunidad que necesita de \xE9l* dice esa condici\xF3n de forma directa. Las opciones (A) y (B) no tratan esa condici\xF3n: dicen cu\xE1ntos ingenios nacen y qu\xE9 proporci\xF3n llega a la cumbre."
+      clave: "B",
+      retroalimentacion: "Este ejercicio es de particularizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *es como si la buena semilla cayera en terreno f\xE9rtil* expresa la condici\xF3n del \xE9xito sin nombrarla, por medio de una analog\xEDa: el ingenio triunfa como la semilla que cae en buena tierra y a buen tiempo. La opci\xF3n (C) es la m\xE1s tentadora, pero *coincidir con la oportunidad que necesita de \xE9l* dice esa condici\xF3n de forma directa. Las opciones (A) y (D) no la tratan: una dice cu\xE1ntos ingenios nacen en cada siglo y la otra, qu\xE9 hace el genio cuando aparece."
     },
-    "redaccion-key1-24": {
-      id: "redaccion-key1-24",
+    "redaccion-key2-24": {
+      id: "redaccion-key2-24",
       parte: "redaccion",
       numero: 24,
-      grupo: "redaccion-key1-g4",
+      grupo: "redaccion-key2-g4",
       tipo: "opcion",
       enunciado: "Los enunciados del 11 al 18 del Segmento IV tratan sobre el hombre de excepci\xF3n. \xBFCu\xE1l de ellos recoge MEJOR su contenido general?",
       opciones: [
         {
           id: "A",
-          texto: "... ni es, tampoco, un capricho... (11)"
+          texto: "El genio no es un azar ni una enfermedad;... (11)"
         },
         {
           id: "B",
-          texto: "Es una convergencia de aptitudes personales y de circunstancias infinitas. (12)"
+          texto: "... ni es, tampoco, un capricho intercalado en el curso de la historia. (11)"
         },
         {
           id: "C",
-          texto: "Sus obras le sobreviven y permiten reconocer su huella \xE1 trav\xE9s del tiempo. (15)"
+          texto: "Es una convergencia de aptitudes personales y de circunstancias infinitas. (12)"
         },
         {
           id: "D",
-          texto: "Es rectil\xEDneo \xE9 incontrastable... (16)"
+          texto: "Llegando \xE1 deshoras vivir\xEDa inquieto, fluctuante, desorientado;... (17)"
         }
       ],
-      clave: "B",
-      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (B) porque *Es una convergencia de aptitudes personales y de circunstancias infinitas* define al genio, y el resto del tramo lo desarrolla: cu\xE1ndo aparece, qu\xE9 papeles cumple, qu\xE9 deja y qu\xE9 le pasa si llega a deshoras. La opci\xF3n (C) es la m\xE1s tentadora porque es larga y valora al genio, pero solo trata de la permanencia de su obra. La (A) solo niega una de las ideas falsas sobre el genio, y la (D) describe su firmeza."
+      clave: "C",
+      retroalimentacion: "Este ejercicio es de generalizaci\xF3n. La respuesta correcta es la opci\xF3n (C) porque *Es una convergencia de aptitudes personales y de circunstancias infinitas* define al genio, y el resto del tramo lo desarrolla: cu\xE1ndo aparece, qu\xE9 papeles cumple, qu\xE9 deja y qu\xE9 le pasa si llega a deshoras. La opci\xF3n (A) es la m\xE1s tentadora porque tambi\xE9n habla del genio en general, pero solo descarta dos ideas falsas sobre \xE9l. La (B) descarta otra idea falsa, y la (D) trata solo de lo que le pasar\xEDa si llegara a deshoras."
     },
-    "redaccion-key1-25": {
-      id: "redaccion-key1-25",
+    "redaccion-key2-25": {
+      id: "redaccion-key2-25",
       parte: "redaccion",
       numero: 25,
-      grupo: "redaccion-key1-g4",
+      grupo: "redaccion-key2-g4",
       tipo: "opcion",
       enunciado: "\xBFCu\xE1l de los siguientes enunciados combina o integra MEJOR la secuencia de los enunciados del 1 al 18 del Segmento IV?",
       opciones: [
@@ -2661,1390 +2661,1428 @@ var simulacroPaa_default = {
       clave: "D",
       retroalimentacion: "Este ejercicio es de integraci\xF3n. La respuesta correcta es la opci\xF3n (D) porque *El genio y su momento propicio* recoge la idea que recorre los tres p\xE1rrafos: el genio necesita un medio y una oportunidad favorables, y sin ellos no llega a serlo. La opci\xF3n (C) es la m\xE1s tentadora, pero *El triunfo de pocos ingenios* resume solo el segundo p\xE1rrafo. La (A) se limita a la permanencia de la obra (enunciado 15), y la (B) contradice el texto, que dice que el genio no es un azar."
     },
-    "matematicas-1": {
-      id: "matematicas-1",
+    "matematicas-key2-1": {
+      id: "matematicas-key2-1",
       parte: "matematicas",
       numero: 1,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la figura anterior, \xBFcu\xE1l es el n\xFAmero que est\xE1 representado por el punto $A$?",
+      enunciado: "En un sal\xF3n, por cada 5 ni\xF1as hay 8 ni\xF1os. Si hay 9 ni\xF1os m\xE1s que ni\xF1as, \xBFcu\xE1ntas ni\xF1as hay?",
       opciones: [
         {
           id: "A",
-          texto: "$\\frac{1}{2}$"
+          texto: "39"
         },
         {
           id: "B",
-          texto: "$1.2$"
+          texto: "24"
         },
         {
           id: "C",
-          texto: "$2 - \\frac{3}{4}$"
+          texto: "15"
         },
         {
           id: "D",
-          texto: "$\\frac{3}{2}$"
+          texto: "3"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-1.webp",
-      descripcionFigura: "Se muestra una recta num\xE9rica horizontal con marcas principales en los enteros $-3, -2, -1, 0, 1, 2, 3$. Entre cada par de enteros consecutivos hay una marca intermedia que divide el intervalo en mitades. El punto $A$ es un punto s\xF3lido ubicado exactamente en la marca intermedia entre $1$ y $2$ (es decir, en $1.5$ o $\\frac{3}{2}$).",
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Por cada 5 ni\xF1as hay 8 ni\xF1os: las ni\xF1as son 5 partes iguales y los ni\xF1os son 8 partes iguales.\nPaso 2. La diferencia entre ni\xF1os y ni\xF1as es 8 \u2013 5 = 3 partes, y el enunciado dice que esa diferencia es de 9 ni\xF1os. Entonces una parte vale 9 \xF7 3 = 3.\nPaso 3. Las ni\xF1as son 5 partes: 5 \xD7 3 = 15.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con grupos: cada grupo de 5 ni\xF1as y 8 ni\xF1os tiene 3 ni\xF1os m\xE1s que ni\xF1as. Para tener 9 ni\xF1os m\xE1s hacen falta 3 grupos, es decir, 3 \xD7 5 = 15 ni\xF1as y 3 \xD7 8 = 24 ni\xF1os.\n\n**Otro camino.** Probar la clave: con 15 ni\xF1as, los ni\xF1os ser\xEDan 15 \xD7 8 \xF7 5 = 24, y 24 \u2013 15 = 9, como dice el enunciado.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 39: sum\xF3 las ni\xF1as y los ni\xF1os (15 + 24) y respondi\xF3 el total del sal\xF3n en vez de las ni\xF1as.\n- (B) 24: hall\xF3 bien el valor de una parte, pero multiplic\xF3 por las 8 partes de los ni\xF1os; respondi\xF3 cu\xE1ntos ni\xF1os hay y no cu\xE1ntas ni\xF1as.\n- (D) 3: se detuvo en el valor de una parte (9 \xF7 3) sin multiplicarlo por las 5 partes de las ni\xF1as."
     },
-    "matematicas-2": {
-      id: "matematicas-2",
+    "matematicas-key2-2": {
+      id: "matematicas-key2-2",
       parte: "matematicas",
       numero: 2,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Un boleto de la loter\xEDa cost\xF3 $\\$10$ y fue premiado con $\\$27,000$. Al pagar el boleto, Juan aport\xF3 $\\$2$, Andr\xE9s $\\$3$ y Pedro $\\$5$. El premio se dividi\xF3 proporcionalmente a lo aportado. \xBFCu\xE1nto recibi\xF3 Pedro?",
+      enunciado: "Rosa, Mauricio y Carmen son socios de una panader\xEDa y se reparten las ganancias del mes en raz\xF3n 3 : 4 : 5, respectivamente. Si Carmen recibi\xF3 \\$350, \xBFcu\xE1nto gan\xF3 la panader\xEDa en total?",
       opciones: [
         {
           id: "A",
-          texto: "$\\$18,000$"
+          texto: "\\$1,050"
         },
         {
           id: "B",
-          texto: "$\\$13,500$"
+          texto: "\\$840"
         },
         {
           id: "C",
-          texto: "$\\$8,100$"
+          texto: "\\$490"
         },
         {
           id: "D",
-          texto: "$\\$5,400$"
+          texto: "\\$70"
         }
       ],
-      clave: "B"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Las partes de los tres socios est\xE1n en raz\xF3n 3 : 4 : 5, as\xED que la ganancia se reparte en 3 + 4 + 5 = 12 partes iguales.\nCarmen recibe 5 de esas partes y le tocaron 350 d\xF3lares, de modo que cada parte vale 350 \xF7 5 = 70 d\xF3lares.\nLa ganancia total es de 12 partes: 70 \xD7 12 = 840 d\xF3lares.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con fracciones: Carmen recibe 5/12 de la ganancia. Si 5/12 de la ganancia son 350 d\xF3lares, la ganancia es 350 \xD7 12/5 = 840.\n\n**Otro camino.** Comprobar la clave: con una ganancia de 840 d\xF3lares cada parte vale 840 \xF7 12 = 70, y Carmen recibe 5 \xD7 70 = 350, como dice el enunciado.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) \\$1,050: tom\xF3 los 350 d\xF3lares como las 4 partes de Mauricio en vez de las 5 de Carmen (350 \xF7 4 y luego por 12); respondi\xF3 con la persona equivocada.\n- (C) \\$490: al sumar las partes dej\xF3 fuera la de Carmen (3 + 4 = 7) y multiplic\xF3 70 \xD7 7.\n- (D) \\$70: calcul\xF3 lo que vale una sola parte, 350 \xF7 5, y se detuvo ah\xED sin multiplicar por las 12 partes."
     },
-    "matematicas-3": {
-      id: "matematicas-3",
+    "matematicas-key2-3": {
+      id: "matematicas-key2-3",
       parte: "matematicas",
       numero: 3,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Rosa distribuye la promoci\xF3n de un producto B a cada segunda persona en la fila para entrar a un concierto. Pablo distribuye la promoci\xF3n de un producto C en la misma fila a cada tercera persona. \xBFQu\xE9 n\xFAmero ocupar\xE1 en la fila la segunda persona que recibir\xE1 la promoci\xF3n de ambos productos?",
+      enunciado: "Una luz se enciende cada 4 segundos y otra cada 6. Si se encienden juntas al inicio, \xBFcu\xE1ntas veces m\xE1s se encienden juntas en los siguientes 96 segundos?",
       opciones: [
         {
           id: "A",
-          texto: "$5$"
+          texto: "24"
         },
         {
           id: "B",
-          texto: "$8$"
+          texto: "16"
         },
         {
           id: "C",
-          texto: "$10$"
+          texto: "8"
         },
         {
           id: "D",
-          texto: "$12$"
+          texto: "4"
         }
       ],
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. La primera luz se enciende en los segundos 4, 8, 12, 16,\u2026 (m\xFAltiplos de 4) y la segunda en los segundos 6, 12, 18,\u2026 (m\xFAltiplos de 6).\nPaso 2. Se encienden juntas en los segundos que est\xE1n en las dos listas. El primero es el 12, y despu\xE9s siguen 24, 36,\u2026: los m\xFAltiplos de 12.\nPaso 3. En los siguientes 96 segundos hay 96 \xF7 12 = 8 m\xFAltiplos de 12 (12, 24, 36, 48, 60, 72, 84 y 96), as\xED que se encienden juntas 8 veces m\xE1s.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con un caso m\xE1s simple: en los primeros 24 segundos solo coinciden el 12 y el 24. Cada 24 segundos hay 2 coincidencias, y 96 segundos son 4 veces 24, as\xED que hay 4 \xD7 2 = 8.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 24: cont\xF3 cu\xE1ntas veces se enciende solo la primera luz (96 \xF7 4 = 24); no pidi\xF3 que la otra tambi\xE9n est\xE9 encendida.\n- (B) 16: cont\xF3 cu\xE1ntas veces se enciende solo la segunda luz (96 \xF7 6 = 16).\n- (D) 4: us\xF3 4 \xD7 6 = 24 como cada cu\xE1ntos segundos coinciden, pero coinciden antes, en el segundo 12, que es el menor m\xFAltiplo com\xFAn de 4 y 6."
     },
-    "matematicas-4": {
-      id: "matematicas-4",
+    "matematicas-key2-4": {
+      id: "matematicas-key2-4",
       parte: "matematicas",
       numero: 4,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si $p$ es un n\xFAmero primo, $p > 2$, \xBFcu\xE1ntos factores positivos tiene $4p$?",
+      enunciado: "\xBFCu\xE1ntos n\xFAmeros del 1 al 120 dejan residuo 2 entre 3 y residuo 3 entre 4 ?",
       opciones: [
         {
           id: "A",
-          texto: "$3$"
+          texto: "9"
         },
         {
           id: "B",
-          texto: "$4$"
+          texto: "10"
         },
         {
           id: "C",
-          texto: "$5$"
+          texto: "11"
         },
         {
           id: "D",
-          texto: "$6$"
+          texto: "12"
         }
       ],
-      clave: "D"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. Si un n\xFAmero deja residuo 2 al dividirlo entre 3, le falta 1 para ser m\xFAltiplo de 3. Si deja residuo 3 al dividirlo entre 4, tambi\xE9n le falta 1 para ser m\xFAltiplo de 4. Entonces, al sumarle 1, queda m\xFAltiplo de 3 y de 4 a la vez.\nPaso 2. Los m\xFAltiplos de 3 y de 4 a la vez son los m\xFAltiplos de 12. Los n\xFAmeros buscados son 12 \u2013 1, 24 \u2013 1, 36 \u2013 1,\u2026: 11, 23, 35,\u2026.\nPaso 3. Hasta 120 hay 120 \xF7 12 = 10 m\xFAltiplos de 12, as\xED que hay 10 n\xFAmeros buscados (el \xFAltimo es 119).\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Tantear: los n\xFAmeros que dejan residuo 2 entre 3 son 2, 5, 8, 11, 14,\u2026; entre ellos, el primero que deja residuo 3 entre 4 es el 11, y despu\xE9s aparecen cada 12 unidades: 11, 23, 35, 47, 59, 71, 83, 95, 107 y 119. Son 10.\n\n**Otro camino.** Comprobar el \xFAltimo: 119 \xF7 3 = 39 y sobran 2; 119 \xF7 4 = 29 y sobran 3.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 9: rest\xF3 1 a la cantidad de m\xFAltiplos de 12 (10 \u2013 1), cuando el 1 que se resta es a cada n\xFAmero y no al conteo.\n- (C) 11: se detuvo en el primer n\xFAmero que cumple las dos condiciones, el 11, y no cont\xF3 los dem\xE1s.\n- (D) 12: tom\xF3 el 12, el menor m\xFAltiplo com\xFAn de 3 y 4, como si fuera la cantidad pedida."
     },
-    "matematicas-5": {
-      id: "matematicas-5",
+    "matematicas-key2-5": {
+      id: "matematicas-key2-5",
       parte: "matematicas",
       numero: 5,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "$$\n\\begin{array}{r} p p \\\\ \\times \\quad p \\\\ \\hline q p 1 \\end{array}\n$$\n\nEn la multiplicaci\xF3n anterior $p$ y $q$ representan d\xEDgitos diferentes a $0$. \xBFCu\xE1l es el valor de $q$?",
+      enunciado: "Una libra de masa alcanza para hacer 4 pupusas grandes. Una pupusa peque\xF1a lleva la mitad de la masa de una grande. Con la masa que compr\xF3, Ana hizo 24 pupusas grandes y 16 peque\xF1as, sin que le sobrara nada. \xBFCu\xE1ntas libras de masa compr\xF3?",
       opciones: [
         {
           id: "A",
-          texto: "$1$"
+          texto: "14"
         },
         {
           id: "B",
-          texto: "$2$"
+          texto: "10"
         },
         {
           id: "C",
-          texto: "$8$"
+          texto: "8"
         },
         {
           id: "D",
-          texto: "$9$"
+          texto: "6"
         }
       ],
-      clave: "C"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Una pupusa peque\xF1a lleva la mitad de la masa de una grande, as\xED que dos peque\xF1as gastan lo mismo que una grande. Las 16 peque\xF1as equivalen a 16 \xF7 2 = 8 pupusas grandes.\nEn total, Ana us\xF3 masa para 24 + 8 = 32 pupusas grandes.\nComo cada libra alcanza para 4 grandes, compr\xF3 32 \xF7 4 = 8 libras.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Pasar a libras por separado: las 24 grandes usan 24 \xF7 4 = 6 libras. Una peque\xF1a usa 1/8 de libra, as\xED que las 16 peque\xF1as usan 16 \xF7 8 = 2 libras. En total, 6 + 2 = 8 libras.\n\n**Otro camino.** Probar la clave: con 8 libras se hacen 32 pupusas grandes; si 24 son grandes, quedan masa para 8 m\xE1s, y esas 8 grandes de masa dan justo 16 peque\xF1as.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 14: multiplic\xF3 las 16 peque\xF1as por 2 en vez de tomar su mitad (24 + 32 = 56) y dividi\xF3 56 \xF7 4.\n- (B) 10: sum\xF3 las grandes y las peque\xF1as como si todas gastaran lo mismo (24 + 16 = 40) y dividi\xF3 40 \xF7 4, sin usar que las peque\xF1as llevan la mitad de masa.\n- (D) 6: solo cont\xF3 la masa de las 24 grandes (24 \xF7 4) y se olvid\xF3 de la masa de las peque\xF1as."
     },
-    "matematicas-6": {
-      id: "matematicas-6",
+    "matematicas-key2-6": {
+      id: "matematicas-key2-6",
       parte: "matematicas",
       numero: 6,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si $1,200 = 2^4 \\times 3 \\times 5^2$, \xBFcu\xE1l de los siguientes es un m\xFAltiplo de $1,200$?",
+      enunciado: "\xBFCu\xE1l es el menor entero positivo $n$ tal que $756 \\cdot n$ es el cuadrado de un n\xFAmero entero?",
       opciones: [
         {
           id: "A",
-          texto: "$2^5 \\times 3^2 \\times 5^2$"
+          texto: "189"
         },
         {
           id: "B",
-          texto: "$2^2 \\times 3^2 \\times 5^3$"
+          texto: "21"
         },
         {
           id: "C",
-          texto: "$2^3 \\times 3^2 \\times 5^2$"
+          texto: "7"
         },
         {
           id: "D",
-          texto: "$2 \\times 3 \\times 5$"
+          texto: "3"
         }
       ],
-      clave: "A"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se factoriza 756: 756 \xF7 4 = 189 y 189 = 27 \xD7 7, as\xED que 756 = 2\xB2 \xD7 3\xB3 \xD7 7.\nPaso 2. Un n\xFAmero es cuadrado perfecto cuando todos los exponentes de su factorizaci\xF3n prima son pares. En 756 el exponente del 2 es par, pero el del 3 (3) y el del 7 (1) son impares.\nPaso 3. Para volverlos pares basta multiplicar por un 3 y por un 7: n = 3 \xD7 7 = 21. Entonces 756 \xD7 21 = 2\xB2 \xD7 3\u2074 \xD7 7\xB2 = (2 \xD7 3\xB2 \xD7 7)\xB2 = 126\xB2, un cuadrado perfecto.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Probar las opciones m\xE1s chicas, ya con 756 = 2\xB2 \xD7 3\xB3 \xD7 7: 756 \xD7 3 = 2\xB2 \xD7 3\u2074 \xD7 7 todav\xEDa tiene el 7 con exponente impar, y 756 \xD7 7 = 2\xB2 \xD7 3\xB3 \xD7 7\xB2 todav\xEDa tiene el 3 con exponente impar. Solo 756 \xD7 21 tiene todos los exponentes pares, y no hay un m\xFAltiplo menor que cumpla.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 189: multiplic\xF3 por 3\xB3 \xD7 7 = 189, que tambi\xE9n deja todos los exponentes pares (756 \xD7 189 = 378\xB2), pero no es el menor: basta agregar un 3, no 3\xB3.\n- (C) 7: corrigi\xF3 solo el 7: 756 \xD7 7 = 2\xB2 \xD7 3\xB3 \xD7 7\xB2 todav\xEDa tiene el 3 con exponente impar (3).\n- (D) 3: corrigi\xF3 solo el 3: 756 \xD7 3 = 2\xB2 \xD7 3\u2074 \xD7 7 todav\xEDa tiene el 7 con exponente impar (1)."
     },
-    "matematicas-7": {
-      id: "matematicas-7",
+    "matematicas-key2-7": {
+      id: "matematicas-key2-7",
       parte: "matematicas",
       numero: 7,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Un art\xEDculo tiene un $50\\%$ de descuento de su precio original. Adem\xE1s, tiene un $10\\%$ de descuento adicional sobre su precio especial. \xBFCu\xE1l es el porcentaje de descuento real que tiene el art\xEDculo?",
+      enunciado: "Un celular cuesta \\$240. Daniela pag\xF3 una prima y el resto en 4 cuotas de \\$45. \xBFQu\xE9 por ciento del precio fue la prima?",
       opciones: [
         {
           id: "A",
-          texto: "$45$"
+          texto: "75"
         },
         {
           id: "B",
-          texto: "$53$"
+          texto: "45"
         },
         {
           id: "C",
-          texto: "$55$"
+          texto: "25"
         },
         {
           id: "D",
-          texto: "$60$"
+          texto: "20"
         }
       ],
-      clave: "C"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Raz\xF3n, proporci\xF3n y porcentaje \xB7 **Capacidad que se mide:** aplicar los conceptos de raz\xF3n, proporci\xF3n y por cientos \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Las 4 cuotas de \\$45 suman 4 \xD7 45 = 180 d\xF3lares.\nPaso 2. La prima es lo que falta del precio: 240 \u2013 180 = 60 d\xF3lares.\nPaso 3. La prima es 60 de 240, es decir, 60/240 = 1/4 del precio, que es el 25%.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con fracciones: como 240 \xF7 4 = 60, cada cuarto del precio vale 60 d\xF3lares; la prima es de 60, un cuarto del precio, el 25%.\n\n**Otro camino.** Probar la clave: el 25% de 240 es 60; con la prima de 60 y 4 cuotas de 45 (180) se completan los 240 d\xF3lares.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 75: calcul\xF3 el porcentaje que se pag\xF3 en cuotas (180 de 240 = 75%), no el de la prima.\n- (B) 45: copi\xF3 el valor de una cuota (45) como si fuera el porcentaje de la prima.\n- (D) 20: tom\xF3 como base 300, que es la prima m\xE1s el precio (60 \xF7 300 = 20%), en lugar del precio de 240."
     },
-    "matematicas-8": {
-      id: "matematicas-8",
+    "matematicas-key2-8": {
+      id: "matematicas-key2-8",
       parte: "matematicas",
       numero: 8,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Carmen compr\xF3 $5$ metros de alambre y utiliz\xF3 $\\frac{3}{4}$ partes. \xBFCu\xE1ntos metros de alambre le sobraron?",
+      enunciado: "El producto de $-\\dfrac{5}{9}$ y un n\xFAmero $x$ es $-\\dfrac{5}{6}$. \xBFCu\xE1l es el valor de $x$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$\\frac{1}{4}$"
+          texto: "$\\dfrac{3}{2}$"
         },
         {
           id: "B",
-          texto: "$1\\frac{1}{4}$"
+          texto: "$\\dfrac{2}{3}$"
         },
         {
           id: "C",
-          texto: "$1\\frac{3}{4}$"
+          texto: "$-\\dfrac{2}{3}$"
         },
         {
           id: "D",
-          texto: "$3\\frac{3}{4}$"
+          texto: "$-\\dfrac{3}{2}$"
         }
       ],
-      clave: "B"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Si el producto de \u20135/9 y x es \u20135/6, entonces x = (\u20135/6) \xF7 (\u20135/9).\nPaso 2. Dividir entre una fracci\xF3n es multiplicar por su inversa: (\u20135/6) \xD7 (\u20139/5). El producto de dos n\xFAmeros negativos es positivo.\nPaso 3. Se multiplica y se simplifica el 5: (5 \xD7 9)/(6 \xD7 5) = 9/6 = 3/2.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Razonar con el signo y el tama\xF1o: un factor es negativo y el producto tambi\xE9n, as\xED que x es positivo. Adem\xE1s, 5/6 es mayor que 5/9, por lo que x debe ser mayor que 1. De las opciones positivas, solo 3/2 es mayor que 1.\n\n**Otro camino.** Comprobar la clave: (\u20135/9) \xD7 (3/2) = \u201315/18 = \u20135/6, como dice el enunciado.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) $\\dfrac{2}{3}$: dividi\xF3 al rev\xE9s: (\u20135/9) \xF7 (\u20135/6) en lugar de (\u20135/6) \xF7 (\u20135/9).\n- (C) $-\\dfrac{2}{3}$: dividi\xF3 al rev\xE9s y adem\xE1s dej\xF3 el signo negativo en el resultado.\n- (D) $-\\dfrac{3}{2}$: hizo bien la divisi\xF3n de los valores, pero olvid\xF3 que dividir un negativo entre un negativo da un n\xFAmero positivo."
     },
-    "matematicas-9": {
-      id: "matematicas-9",
+    "matematicas-key2-9": {
+      id: "matematicas-key2-9",
       parte: "matematicas",
       numero: 9,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "El valor de $2 - 3(5 + 2)(5 - 8)$ es",
+      enunciado: "Si $5 - 3(2 - a) = 2(a + 4)$, \xBFcu\xE1l es el valor de $a$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$-110$"
+          texto: "\u20131"
         },
         {
           id: "B",
-          texto: "$-61$"
+          texto: "5"
         },
         {
           id: "C",
-          texto: "$21$"
+          texto: "7"
         },
         {
           id: "D",
-          texto: "$65$"
+          texto: "9"
         }
       ],
-      clave: "D"
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se quitan los par\xE9ntesis. En \u20133(2 \u2013 a), cada t\xE9rmino se multiplica por \u20133: \u20133 \xD7 2 = \u20136 y \u20133 \xD7 (\u2013a) = +3a. En 2(a + 4) = 2a + 8. La ecuaci\xF3n queda 5 \u2013 6 + 3a = 2a + 8.\nPaso 2. Se calcula 5 \u2013 6 = \u20131, y queda \u20131 + 3a = 2a + 8.\nPaso 3. Se pasan las letras a la izquierda y los n\xFAmeros a la derecha: 3a \u2013 2a = 8 + 1, es decir, a = 9.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar las opciones: con a = 9, el lado izquierdo es 5 \u2013 3(2 \u2013 9) = 5 \u2013 3(\u20137) = 5 + 21 = 26 y el derecho es 2(9 + 4) = 26. Con a = 7 resultan 20 y 22; con a = 5 resultan 14 y 18; con a = \u20131 resultan \u20134 y 6; no sirven.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) \u20131: efectu\xF3 primero 5 \u2013 3 = 2 y sigui\xF3 con 2(2 \u2013 a) = 2(a + 4), que lleva a 4 \u2013 2a = 2a + 8 y a = \u20131; pero en 5 \u2013 3(2 \u2013 a) la multiplicaci\xF3n va antes que la resta.\n- (B) 5: distribuy\xF3 mal el lado derecho (2(a + 4) = 2a + 4, sin multiplicar el 4 por 2): de \u20131 + 3a = 2a + 4 sale a = 5.\n- (C) 7: al pasar el \u20131 al otro lado lo rest\xF3 en vez de sumarlo (8 \u2013 1 = 7); deb\xEDa ser 8 + 1 = 9."
     },
-    "matematicas-10": {
-      id: "matematicas-10",
+    "matematicas-key2-10": {
+      id: "matematicas-key2-10",
       parte: "matematicas",
       numero: 10,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l es la simplificaci\xF3n de la expresi\xF3n $\\sqrt{50} + \\sqrt{72} - \\sqrt{2}$?",
+      enunciado: "Si $\\dfrac{(2^{3})^{2} \\times 4^{-1}}{2^{-3}} = 2^{k}$, \xBFcu\xE1l es el valor de $k$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$2\\sqrt{30}$"
+          texto: "7"
         },
         {
           id: "B",
-          texto: "$7\\sqrt{8}$"
+          texto: "6"
         },
         {
           id: "C",
-          texto: "$10\\sqrt{2}$"
+          texto: "4"
         },
         {
           id: "D",
-          texto: "$11\\sqrt{2}$"
+          texto: "1"
         }
       ],
-      clave: "C"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** simplificar expresiones con exponentes enteros \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se escriben todos los n\xFAmeros con base 2. Por potencia de potencia, (2\xB3)\xB2 = 2\u2076. Adem\xE1s, 4 = 2\xB2, as\xED que 4\u207B\xB9 = (2\xB2)\u207B\xB9 = 2\u207B\xB2.\nPaso 2. En el numerador, al multiplicar potencias de la misma base se suman los exponentes: 2\u2076 \xD7 2\u207B\xB2 = 2\u2074.\nPaso 3. Al dividir potencias de la misma base se restan los exponentes: 2\u2074 \xF7 2\u207B\xB3 = 2\u2074 \u207B \u207D\u207B\xB3\u207E = 2\u2077.\nPaso 4. Como 2\u2077 = 2\u1D4F, k = 7.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Pasar a valores: (2\xB3)\xB2 = 64, 4\u207B\xB9 = 1/4 y 2\u207B\xB3 = 1/8. El numerador es 64 \xD7 1/4 = 16 y la fracci\xF3n vale 16 \xF7 1/8 = 128 = 2\u2077, as\xED que k = 7.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 6: en (2\xB3)\xB2 sum\xF3 los exponentes (3 + 2 = 5) en vez de multiplicarlos, y el resto 5 \u2013 2 + 3 dio 6.\n- (C) 4: se detuvo en el numerador, 2\u2074, sin dividir entre 2\u207B\xB3.\n- (D) 1: sum\xF3 el exponente del denominador (4 + (\u20133) = 1) en vez de restarlo."
     },
-    "matematicas-11": {
-      id: "matematicas-11",
+    "matematicas-key2-11": {
+      id: "matematicas-key2-11",
       parte: "matematicas",
       numero: 11,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Al simplificar la expresi\xF3n $\\frac{2^3 + 3^0}{3^3 - 3}$ se obtiene",
+      enunciado: "Wilfredo gast\xF3 $\\dfrac{1}{3}$ de su dinero en pasajes y $\\dfrac{1}{4}$ en comida. Le quedaron \\$30. \xBFCu\xE1nto dinero ten\xEDa al principio?",
       opciones: [
         {
           id: "A",
-          texto: "$\\frac{7}{24}$"
+          texto: "40"
         },
         {
           id: "B",
-          texto: "$\\frac{3}{8}$"
+          texto: "42"
         },
         {
           id: "C",
-          texto: "$\\frac{11}{24}$"
+          texto: "72"
         },
         {
           id: "D",
-          texto: "$\\frac{8}{9}$"
+          texto: "90"
         }
       ],
-      clave: "B"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Propiedades y operaciones de los n\xFAmeros reales \xB7 **Capacidad que se mide:** efectuar operaciones con n\xFAmeros reales e identificar sus propiedades \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Entre pasajes y comida gast\xF3 1/3 + 1/4 = 4/12 + 3/12 = 7/12 del dinero.\nPaso 2. Le qued\xF3 12/12 \u2013 7/12 = 5/12 del dinero, y eso son \\$30.\nPaso 3. Si 5 partes (de 12) valen 30 d\xF3lares, cada parte vale 30 \xF7 5 = 6 d\xF3lares.\nPaso 4. El dinero completo son 12 partes: 12 \xD7 6 = 72 d\xF3lares.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Probar la clave: con 72 d\xF3lares gast\xF3 72 \xF7 3 = 24 en pasajes y 72 \xF7 4 = 18 en comida; 24 + 18 = 42, y 72 \u2013 42 = 30, como dice el enunciado.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 40: rest\xF3 solo el gasto en comida: le quedar\xEDa 3/4 del dinero y 30 \xF7 3/4 = 40.\n- (B) 42: sum\xF3 las fracciones con numeradores y denominadores (1/3 + 1/4 = 2/7); le quedar\xEDa 5/7 y 30 \xF7 5/7 = 42.\n- (D) 90: tom\xF3 los 30 d\xF3lares como la tercera parte del dinero (30 \xD7 3) y no us\xF3 los dos gastos juntos."
     },
-    "matematicas-12": {
-      id: "matematicas-12",
+    "matematicas-key2-12": {
+      id: "matematicas-key2-12",
       parte: "matematicas",
       numero: 12,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En una universidad, $35\\%$ de los estudiantes de primer a\xF1o toma el curso de espa\xF1ol, $20\\%$ toma el curso de ingl\xE9s y $10\\%$ toma ambos cursos. Si se selecciona al azar a uno de los estudiantes de primer a\xF1o, \xBFcu\xE1l es la probabilidad de que NO tome el curso de espa\xF1ol ni el de ingl\xE9s?",
+      enunciado: "En un taller de la escuela se eligen 2 estudiantes al azar para representar al grupo. La probabilidad de que Daniela y Mario sean los dos elegidos es $\\frac{1}{15}$. \xBFCu\xE1ntos estudiantes hay en el taller?",
       opciones: [
         {
           id: "A",
-          texto: "$0.15$"
+          texto: "6"
         },
         {
           id: "B",
-          texto: "$0.35$"
+          texto: "7"
         },
         {
           id: "C",
-          texto: "$0.55$"
+          texto: "15"
         },
         {
           id: "D",
-          texto: "$0.65$"
+          texto: "30"
         }
       ],
-      clave: "C"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Probabilidad de un evento \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Si el taller tiene n estudiantes, cada elecci\xF3n es una pareja distinta. Daniela y Mario forman una sola de esas parejas, as\xED que la probabilidad es 1 sobre el n\xFAmero de parejas posibles.\nComo la probabilidad es 1/15, hay 15 parejas posibles.\nEl n\xFAmero de parejas es n(n \u2013 1) \xF7 2 = 15, o sea n(n \u2013 1) = 30.\nSe buscan dos n\xFAmeros seguidos cuyo producto sea 30: 6 \xD7 5 = 30. Por tanto n = 6.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Hacer una tabla de estudiantes y parejas: con 4 estudiantes hay 6 parejas; con 5, 10; con 6, 15. La probabilidad 1/15 aparece con 6 estudiantes.\n\n**Otro camino.** Probar la clave: con 6 estudiantes, cada uno forma pareja con otros 5 (6 \xD7 5 = 30), pero cada pareja se cuenta dos veces. Hay 30 \xF7 2 = 15 parejas y la probabilidad es 1/15.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 7: cont\xF3 un estudiante de m\xE1s; con 7 estudiantes hay 21 parejas y la probabilidad ser\xEDa 1/21.\n- (C) 15: tom\xF3 el n\xFAmero de parejas posibles como si fuera el n\xFAmero de estudiantes.\n- (D) 30: se detuvo en n(n \u2013 1) = 30 y no busc\xF3 los dos n\xFAmeros seguidos que dan ese producto."
     },
-    "matematicas-13": {
-      id: "matematicas-13",
+    "matematicas-key2-13": {
+      id: "matematicas-key2-13",
       parte: "matematicas",
       numero: 13,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la biblioteca de una escuela, tres estudiantes descubrieron que pod\xEDan colocar tres libros uno al lado de otro de $6$ formas diferentes. \xBFDe cu\xE1ntas formas diferentes, en total, se podr\xEDan acomodar $4$ libros, uno al lado del otro?",
+      enunciado: "Un comedor ofrece 2 platos fuertes y 3 postres. Cada almuerzo lleva un plato fuerte, un postre y un refresco. Si se pueden armar 48 almuerzos diferentes, \xBFcu\xE1ntos refrescos hay?",
       opciones: [
         {
           id: "A",
-          texto: "$8$"
+          texto: "16"
         },
         {
           id: "B",
-          texto: "$10$"
+          texto: "8"
         },
         {
           id: "C",
-          texto: "$16$"
+          texto: "6"
         },
         {
           id: "D",
-          texto: "$24$"
+          texto: "5"
         }
       ],
-      clave: "D"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** T\xE9cnicas de conteo: combinaciones y permutaciones \xB7 **Capacidad que se mide:** aplicar los conceptos de contar, agrupar, notaci\xF3n cient\xEDfica y valor posicional \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Cada almuerzo combina un plato fuerte, un postre y un refresco. Por el principio de multiplicaci\xF3n, el n\xFAmero de almuerzos es (platos) \xD7 (postres) \xD7 (refrescos).\nPaso 2. Con los platos y los postres hay 2 \xD7 3 = 6 combinaciones.\nPaso 3. Como en total hay 48 almuerzos, 6 \xD7 (refrescos) = 48 y los refrescos son 48 \xF7 6 = 8.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con una lista por refresco: cada refresco forma 6 almuerzos (uno con cada combinaci\xF3n de plato y postre). Se cuentan los refrescos de 6 en 6 hasta 48: 6, 12, 18, 24, 30, 36, 42 y 48; son 8.\n\n**Otro camino.** Comprobar la clave: con 8 refrescos hay 2 \xD7 3 \xD7 8 = 48 almuerzos.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 16: dividi\xF3 48 entre 3, que da las combinaciones de plato fuerte con refresco (16), no el n\xFAmero de refrescos.\n- (C) 6: multiplic\xF3 los platos por los postres (2 \xD7 3) y se detuvo ah\xED.\n- (D) 5: sum\xF3 2 + 3 en vez de multiplicar."
     },
-    "matematicas-14": {
-      id: "matematicas-14",
+    "matematicas-key2-14": {
+      id: "matematicas-key2-14",
       parte: "matematicas",
       numero: 14,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l es el promedio de los factores primos de $105$?",
+      enunciado: "El promedio de 4 datos es 8.5. Al agregar el dato 16, \xBFcu\xE1l es el nuevo promedio?",
       opciones: [
         {
           id: "A",
-          texto: "$3$"
+          texto: "10"
         },
         {
           id: "B",
-          texto: "$5$"
+          texto: "12.5"
         },
         {
           id: "C",
-          texto: "$7$"
+          texto: "16"
         },
         {
           id: "D",
-          texto: "$15$"
+          texto: "50"
         }
       ],
-      clave: "B"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Si el promedio de 4 datos es 8.5, los 4 datos suman 4 \xD7 8.5 = 34 (4 \xD7 8 = 32 y 4 \xD7 0.5 = 2; 32 + 2 = 34).\nPaso 2. Con el dato 16, los 5 datos suman 34 + 16 = 50.\nPaso 3. El nuevo promedio es 50 \xF7 5 = 10.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Repartir el exceso: el dato 16 est\xE1 16 \u2013 8.5 = 7.5 por encima del promedio anterior; ese exceso se reparte entre los 5 datos, 7.5 \xF7 5 = 1.5, y el promedio sube de 8.5 a 8.5 + 1.5 = 10.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 12.5: dividi\xF3 la suma de los 5 datos (50) entre 4, los datos que hab\xEDa antes, y no entre los 5 que hay ahora.\n- (C) 16: copi\xF3 el dato agregado (16) como si fuera el nuevo promedio.\n- (D) 50: se detuvo en la suma de los 5 datos (34 + 16 = 50) y no la dividi\xF3 entre 5."
     },
-    "matematicas-15": {
-      id: "matematicas-15",
+    "matematicas-key2-15": {
+      id: "matematicas-key2-15",
       parte: "matematicas",
       numero: 15,
-      grupo: "matematicas-g1",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "La gr\xE1fica anterior representa la distribuci\xF3n de un conjunto de fichas de distintos colores. Si se escoge una de ellas al azar, \xBFcu\xE1l es la probabilidad de que esta sea amarilla?",
+      enunciado: "La gr\xE1fica anterior muestra c\xF3mo llegan a la escuela los estudiantes de un grupo, excepto los que llegan en bus, que son el 60% del grupo. \xBFCu\xE1ntos estudiantes llegan en bus?",
       opciones: [
         {
           id: "A",
-          texto: "$0.3$"
+          texto: "5"
         },
         {
           id: "B",
-          texto: "$0.4$"
+          texto: "6"
         },
         {
           id: "C",
-          texto: "$0.6$"
+          texto: "10"
         },
         {
           id: "D",
-          texto: "$0.8$"
+          texto: "15"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-15.webp",
-      descripcionFigura: "Gr\xE1fica de puntos (diagrama de frecuencias con marcas `x` apiladas verticalmente) sobre un eje horizontal con cuatro categor\xEDas de colores: azul: $3$ marcas `x` verde: $4$ marcas `x` rojo: $2$ marcas `x` amarillo: $6$ marcas `x` *(Total de fichas =* $3 + 4 + 2 + 6 = 15$*).*",
-      clave: "B"
+      figura: "/simulacro/figuras/matematicas-key2-15.webp",
+      descripcionFigura: "Gr\xE1fica de barras titulada \xABEstudiantes que no llegan en bus\xBB. Eje horizontal: medio de transporte. Eje vertical: cantidad de estudiantes, de 0 a 5. A pie, 3; bicicleta, 4; carro, 3.",
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Interpretaci\xF3n de tablas, gr\xE1ficas y figuras \xB7 **Capacidad que se mide:** leer e interpretar tablas y gr\xE1ficas de datos \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Se leen las barras: a pie 3, bicicleta 4 y carro 3 estudiantes. Juntos son 3 + 4 + 3 = 10 estudiantes.\nPaso 2. Los que llegan en bus son el 60% del grupo, as\xED que los dem\xE1s son 100% \u2013 60% = 40% del grupo. Entonces 10 estudiantes son el 40%.\nPaso 3. El 20% son 10 \xF7 2 = 5 estudiantes. El 60% es el triple del 20%: 3 \xD7 5 = 15 estudiantes.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Con el total: si 10 estudiantes son el 40%, el grupo completo es 10 \xF7 40 \xD7 100 = 25 estudiantes, y los que llegan en bus son 25 \u2013 10 = 15.\n\n**Otro camino.** Probar la clave: con 15 en bus y 10 en los otros medios, el grupo tiene 25 estudiantes y 15 de 25 es el 60%.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 5: se detuvo en el valor del 20% (10 \xF7 2) sin multiplicarlo por 3.\n- (B) 6: calcul\xF3 el 60% de los 10 estudiantes de las barras en vez del 60% del grupo completo.\n- (C) 10: respondi\xF3 cu\xE1ntos estudiantes no llegan en bus (la suma de las barras), que no es lo que se pide."
     },
-    "matematicas-16": {
-      id: "matematicas-16",
+    "matematicas-key2-16": {
+      id: "matematicas-key2-16",
       parte: "matematicas",
       numero: 16,
-      grupo: "matematicas-g2",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la gr\xE1fica anterior, \xBFcu\xE1l es la moda de la cantidad de visitas realizadas al club deportivo?",
+      enunciado: "\xBFCu\xE1l es la media (promedio) de los m\xFAltiplos de 6 mayores que 10 y menores que 40 ?",
       opciones: [
         {
           id: "A",
-          texto: "$1$"
+          texto: "21"
         },
         {
           id: "B",
-          texto: "$2$"
+          texto: "24"
         },
         {
           id: "C",
-          texto: "$3$"
+          texto: "25"
         },
         {
           id: "D",
-          texto: "$4$"
+          texto: "27"
         }
       ],
-      clave: "B"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Los m\xFAltiplos de 6 mayores que 10 y menores que 40 son 12, 18, 24, 30 y 36: son 5 n\xFAmeros.\nPaso 2. Suben de 6 en 6, as\xED que est\xE1n repartidos por igual alrededor del centro. Por esa simetr\xEDa, su media es la del primero y el \xFAltimo: (12 + 36) \xF7 2 = 24.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Sumar y dividir: 12 + 18 + 24 + 30 + 36 = 120 y 120 \xF7 5 = 24.\n\n**Otro camino.** El dato de en medio es el 24: en una lista que sube de 6 en 6, el del centro es la media.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 21: dej\xF3 fuera el 36 (que es menor que 40) y promedi\xF3 solo 12, 18, 24 y 30: 84 \xF7 4 = 21.\n- (C) 25: promedi\xF3 los l\xEDmites del enunciado, 10 y 40, en vez de los m\xFAltiplos: (10 + 40) \xF7 2 = 25.\n- (D) 27: dej\xF3 fuera el 12 (que es mayor que 10) y promedi\xF3 solo 18, 24, 30 y 36: 108 \xF7 4 = 27."
     },
-    "matematicas-17": {
-      id: "matematicas-17",
+    "matematicas-key2-17": {
+      id: "matematicas-key2-17",
       parte: "matematicas",
       numero: 17,
-      grupo: "matematicas-g2",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la gr\xE1fica anterior, \xBFcu\xE1l es la mediana de la cantidad de visitas realizadas al club deportivo?",
+      enunciado: "La gr\xE1fica anterior muestra cu\xE1ntos hermanos tiene cada estudiante de un grupo. \xBFCu\xE1l es el promedio de hermanos por estudiante?",
       opciones: [
         {
           id: "A",
-          texto: "$2$"
+          texto: "2.0"
         },
         {
           id: "B",
-          texto: "$2.5$"
+          texto: "1.5"
         },
         {
           id: "C",
-          texto: "$3$"
+          texto: "1.2"
         },
         {
           id: "D",
-          texto: "$3.5$"
+          texto: "1.0"
         }
       ],
-      clave: "A"
+      figura: "/simulacro/figuras/matematicas-key2-17.webp",
+      descripcionFigura: "Diagrama de puntos sobre una recta rotulada \xABN\xFAmero de hermanos\xBB, con una cruz por estudiante: 0 hermanos, 3 cruces; 1 hermano, 2 cruces; 2 hermanos, 5 cruces.",
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Cada \xD7 de la gr\xE1fica es un estudiante: 3 tienen 0 hermanos, 2 tienen 1 hermano y 5 tienen 2 hermanos. En total hay 3 + 2 + 5 = 10 estudiantes.\nPaso 2. Entre todos tienen 0 \xD7 3 + 1 \xD7 2 + 2 \xD7 5 = 0 + 2 + 10 = 12 hermanos.\nPaso 3. El promedio es 12 \xF7 10 = 1.2 hermanos por estudiante.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Escribir los 10 datos: 0, 0, 0, 1, 1, 2, 2, 2, 2, 2. Su suma es 12 y 12 \xF7 10 = 1.2.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2.0: respondi\xF3 el valor que m\xE1s se repite (la moda), 2 hermanos, y no el promedio.\n- (B) 1.5: calcul\xF3 la mediana: los dos datos de en medio son 1 y 2, y su promedio es 1.5.\n- (D) 1.0: promedi\xF3 los tres valores de la gr\xE1fica (0, 1 y 2) sin tomar en cuenta cu\xE1ntos estudiantes hay en cada uno."
     },
-    "matematicas-18": {
-      id: "matematicas-18",
+    "matematicas-key2-18": {
+      id: "matematicas-key2-18",
       parte: "matematicas",
       numero: 18,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Una compa\xF1\xEDa de seguros quiere saber la proporci\xF3n de habitantes de cierta ciudad que tienen sus residencias aseguradas contra accidentes. Para ello, selecciona al azar $100$ habitantes de la ciudad y busca la proporci\xF3n deseada. \xBFCu\xE1l es la poblaci\xF3n del estudio?",
+      enunciado: "\xBFEn cu\xE1l de los siguientes estudios se observa solo una parte del grupo que se quiere conocer?",
       opciones: [
         {
           id: "A",
-          texto: "Los habitantes del pa\xEDs"
+          texto: "Para conocer el peso de los terneros de una finca, se pesa a todos."
         },
         {
           id: "B",
-          texto: "Los $100$ habitantes seleccionados"
+          texto: "Para conocer la opini\xF3n de los empleados de una tienda, se encuesta a cada uno de ellos."
         },
         {
           id: "C",
-          texto: "Los habitantes de la ciudad con residencia"
+          texto: "Para conocer la estatura de las jugadoras de un equipo, se mide a todas."
         },
         {
           id: "D",
-          texto: "Los habitantes de la ciudad con sus residencias aseguradas"
+          texto: "Para conocer la opini\xF3n de los votantes de una ciudad, se entrevista a 50 de ellos."
         }
       ],
-      clave: "C"
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Poblaci\xF3n y muestra \xB7 **Capacidad que se mide:** identificar la poblaci\xF3n y la muestra en un problema estad\xEDstico \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Una muestra es solo una parte del grupo que se quiere conocer. Si se observa a todos los miembros del grupo, se trabaja con la poblaci\xF3n completa.\nPaso 2. En A (todos los terneros), B (cada empleado) y C (todas las jugadoras) se observa a todo el grupo que se quiere conocer. En D se quiere conocer a los votantes de una ciudad y se entrevista solo a 50 de ellos, una parte del grupo.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Buscar en cada opci\xF3n una palabra que diga \xABtodos\xBB, \xABtodas\xBB o \xABcada\xBB: A, B y C la tienen, as\xED que observan al grupo completo; D da una cantidad (50) de un grupo mucho mayor.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) Para conocer el peso de los terneros de una finca, se pesa a todos.: se pesa a todos los terneros de la finca, que es el grupo que se quiere conocer: se observa a todo el grupo, no a una parte.\n- (B) Para conocer la opini\xF3n de los empleados de una tienda, se encuesta a cada uno de ellos.: se encuesta a cada empleado de la tienda: aunque sea un grupo peque\xF1o, se observa a todos, no solo a una parte.\n- (C) Para conocer la estatura de las jugadoras de un equipo, se mide a todas.: se mide a todas las jugadoras del equipo: se observa al grupo completo, no a una parte."
     },
-    "matematicas-19": {
-      id: "matematicas-19",
+    "matematicas-key2-19": {
+      id: "matematicas-key2-19",
       parte: "matematicas",
       numero: 19,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En un examen de matem\xE1tica la media aritm\xE9tica fue $74$ con una desviaci\xF3n est\xE1ndar de $6$. Si la puntuaci\xF3n de un estudiante est\xE1 a $2$ desviaciones est\xE1ndar sobre la media aritm\xE9tica, \xBFqu\xE9 puntuaci\xF3n obtuvo este estudiante?",
+      enunciado: "La gr\xE1fica anterior muestra el deporte favorito de 20 estudiantes. Si se escoge uno al azar, la probabilidad de que prefiera cierto deporte es $\\dfrac{1}{4}$. \xBFCu\xE1l es ese deporte?",
       opciones: [
         {
           id: "A",
-          texto: "$86$"
+          texto: "F\xFAtbol"
         },
         {
           id: "B",
-          texto: "$76$"
+          texto: "B\xE9isbol"
         },
         {
           id: "C",
-          texto: "$74$"
+          texto: "Atletismo"
         },
         {
           id: "D",
-          texto: "$62$"
+          texto: "Voleibol"
         }
       ],
-      clave: "A"
+      figura: "/simulacro/figuras/matematicas-key2-19.webp",
+      descripcionFigura: "Gr\xE1fica de barras titulada \xABDeporte favorito de los estudiantes\xBB. Eje horizontal: deporte. Eje vertical: cantidad de estudiantes, de 0 a 9. F\xFAtbol, 8; b\xE9isbol, 5; atletismo, 4; voleibol, 3.",
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Interpretaci\xF3n de tablas, gr\xE1ficas y figuras \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Una probabilidad de 1/4 significa que el deporte lo prefiere 1/4 de los 20 estudiantes: 20 \xF7 4 = 5 estudiantes.\nPaso 2. En la gr\xE1fica, la barra que llega a 5 es la del b\xE9isbol.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Calcular la probabilidad de cada barra: f\xFAtbol 8/20 = 2/5, b\xE9isbol 5/20 = 1/4, atletismo 4/20 = 1/5 y voleibol 3/20. Solo el b\xE9isbol da 1/4.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) F\xFAtbol: escogi\xF3 la barra m\xE1s alta (8 estudiantes), que da 8/20 = 2/5 y no 1/4.\n- (C) Atletismo: calcul\xF3 20 \xF7 5 = 4 en lugar de 20 \xF7 4 = 5 y escogi\xF3 la barra de 4 estudiantes, que da una probabilidad de 1/5.\n- (D) Voleibol: tom\xF3 el 4 del denominador como si fuera el lugar de la barra (la cuarta categor\xEDa) sin compararlo con la gr\xE1fica."
     },
-    "matematicas-20": {
-      id: "matematicas-20",
+    "matematicas-key2-20": {
+      id: "matematicas-key2-20",
       parte: "matematicas",
       numero: 20,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la figura anterior se muestra un diagrama de tallo y hoja de las puntuaciones de una prueba de un m\xE1ximo de $60$ puntos para cualificar para un trabajo. \xBFCu\xE1ntos tienen la oportunidad de ser seleccionados si se requiere aprobar un $70\\%$ de la prueba?",
+      enunciado: "Los minutos que tardaron 15 estudiantes en llegar a la escuela, ordenados de menor a mayor, fueron: 6, 9, 11, 13, 15, 18, 20, 22, 24, 26, 29, 31, 35, 37, 38. \xBFCu\xE1ntos estudiantes m\xE1s tardaron menos de 20 minutos que los que tardaron 30 minutos o m\xE1s?",
       opciones: [
         {
           id: "A",
-          texto: "$5$"
+          texto: "2"
         },
         {
           id: "B",
-          texto: "$8$"
+          texto: "6"
         },
         {
           id: "C",
-          texto: "$11$"
+          texto: "9"
         },
         {
           id: "D",
-          texto: "$13$"
+          texto: "10"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-20.webp",
-      descripcionFigura: "Diagrama de tallo y hoja con tallos verticales del $0$ al $6$ (el tallo representa las decenas y cada hoja representa las unidades): Tallo 0: *(vac\xEDo)* Tallo 1: $0, 0, 0, 1, 1, 2$ *(valores: 10, 10, 10, 11, 11, 12)* Tallo 2: $2, 2, 2, 3, 4, 4$ *(valores: 22, 22, 22, 23, 24, 24)* Tallo 3: $6, 6, 6, 6, 9, 9$ *(valores: 36, 36, 36, 36, 39, 39)* Tallo 4: $0, 0, 4, 4, 5, 5, 6, 7$ *(valores: 40, 40, 44, 44, 45, 45, 46, 47)* Tallo 5: $3, 3, 3, 8, 8$ *(valores: 53, 53, 53, 58, 58)* Tallo 6: *(vac\xEDo)*",
-      clave: "C"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Interpretaci\xF3n de tablas, gr\xE1ficas y figuras \xB7 **Capacidad que se mide:** leer e interpretar tablas y gr\xE1ficas de datos \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Cada n\xFAmero de la lista es un estudiante. Tardaron menos de 20 minutos 6, 9, 11, 13, 15 y 18: 2 + 4 = 6 estudiantes.\nPaso 2. Tardaron 30 minutos o m\xE1s 31, 35, 37 y 38: 4 estudiantes.\nPaso 3. Hay 6 \u2013 4 = 2 estudiantes m\xE1s en el primer grupo.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Emparejar datos de la lista ordenada: los 4 estudiantes de 30 minutos o m\xE1s se compensan con 4 de los 6 que tardaron menos de 20; sobran 2 estudiantes (6 y 9 minutos).\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 6: cont\xF3 solo a los que tardaron menos de 20 minutos (2 + 4 = 6) y no los compar\xF3 con los que tardaron 30 minutos o m\xE1s.\n- (C) 9: tom\xF3 la condici\xF3n contraria: cont\xF3 a los que tardaron 20 minutos o m\xE1s (5 + 4 = 9) en lugar de los de menos de 20.\n- (D) 10: sum\xF3 los dos grupos (6 + 4 = 10) en lugar de restarlos."
     },
-    "matematicas-21": {
-      id: "matematicas-21",
+    "matematicas-key2-21": {
+      id: "matematicas-key2-21",
       parte: "matematicas",
       numero: 21,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l de las siguientes opciones es una soluci\xF3n de la ecuaci\xF3n $4x^2 - 8 = 56$?",
+      enunciado: "Si $x = -3$ es una soluci\xF3n de $x^2 + bx + 15 = 0$, \xBFcu\xE1l es el valor de $b$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$4$"
+          texto: "2"
         },
         {
           id: "B",
-          texto: "$8$"
+          texto: "4"
         },
         {
           id: "C",
-          texto: "$16$"
+          texto: "5"
         },
         {
           id: "D",
-          texto: "$32$"
+          texto: "8"
         }
       ],
-      clave: "A"
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones cuadr\xE1ticas, racionales y con radicales \xB7 **Capacidad que se mide:** resolver ecuaciones cuadr\xE1ticas, con radicales, y con valor absoluto \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Si $x = -3$ es una soluci\xF3n, al sustituir $x$ por $-3$ la ecuaci\xF3n debe cumplirse: $(-3)^2 + b(-3) + 15 = 0$.\nPaso 2. Se calcula $(-3)^2 = 9$ y queda $9 - 3b + 15 = 0$, es decir, $24 - 3b = 0$.\nPaso 3. Entonces $3b = 24$ y $b = 24 \\div 3 = 8$.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar las opciones: con $b = 8$ la ecuaci\xF3n es $x^2 + 8x + 15 = 0$, que se factoriza como $(x + 3)(x + 5) = 0$ y tiene a $-3$ como soluci\xF3n. Con $b = 2$ se obtiene $9 - 6 + 15 = 18$, con $b = 4$ se obtiene $9 - 12 + 15 = 12$ y con $b = 5$ se obtiene $9 - 15 + 15 = 9$; ninguno da 0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: Escribi\xF3 $(-3)^2 = -9$ (le puso el signo menos al resultado de elevar al cuadrado) y resolvi\xF3 $-9 - 3b + 15 = 0$, que da $b = 2$.\n- (B) 4: Tom\xF3 $(-3)^2$ como $-3$, es decir, no elev\xF3 al cuadrado, y de $-3 - 3b + 15 = 0$ sali\xF3 $b = 4$.\n- (C) 5: Olvid\xF3 el t\xE9rmino $x^2$ y resolvi\xF3 solo $-3b + 15 = 0$, que da $b = 5$."
     },
-    "matematicas-22": {
-      id: "matematicas-22",
+    "matematicas-key2-22": {
+      id: "matematicas-key2-22",
       parte: "matematicas",
       numero: 22,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Mateo comienza una caminata en la estaci\xF3n A, cuya localizaci\xF3n se muestra en la figura anterior. Luego se mueve a la estaci\xF3n B que est\xE1 $3$ kil\xF3metros al norte. Para completar su caminata se mueve $5$ kil\xF3metros al oeste donde est\xE1 la estaci\xF3n C. \xBFCu\xE1les son las coordenadas de Mateo al finalizar la caminata?",
+      enunciado: "Si $(x^2 + 5x - 3) + P = 4x^2 + 2x + 1$, \xBFcu\xE1l es el polinomio $P$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$(2, 2)$"
+          texto: "$5x^2 + 7x - 2$"
         },
         {
           id: "B",
-          texto: "$(3, 2)$"
+          texto: "$3x^2 - 3x + 4$"
         },
         {
           id: "C",
-          texto: "$(-3, 2)$"
+          texto: "$3x^2 - 3x - 2$"
         },
         {
           id: "D",
-          texto: "$(3, -2)$"
+          texto: "$-3x^2 + 3x - 4$"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-22.webp",
-      descripcionFigura: "Plano cartesiano est\xE1ndar con ejes $x$ (horizontal) e $y$ (vertical) graduados de $-5$ a $5$ en incrementos de $1$ unidad, con cuadr\xEDcula punteada. El punto etiquetado Estaci\xF3n A est\xE1 ubicado en el cuarto cuadrante en las coordenadas $(2, -1)$.",
-      clave: "C"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Polinomios \xB7 **Capacidad que se mide:** efectuar operaciones con polinomios \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Para hallar $P$ se resta el polinomio conocido del resultado: $P = (4x^2 + 2x + 1) - (x^2 + 5x - 3)$.\nPaso 1. Al quitar el par\xE9ntesis se cambian todos los signos del segundo polinomio: $4x^2 + 2x + 1 - x^2 - 5x + 3$.\nPaso 2. Se agrupan los t\xE9rminos semejantes: en $x^2$, $4 - 1 = 3$; en $x$, $2 - 5 = -3$; en los n\xFAmeros, $1 + 3 = 4$.\nPaso 3. Entonces $P = 3x^2 - 3x + 4$.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Comprobar con la suma: $(x^2 + 5x - 3) + (3x^2 - 3x + 4) = 4x^2 + 2x + 1$, que es el resultado dado. Con la opci\xF3n C la suma dar\xEDa $4x^2 + 2x - 5$, que no coincide.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $5x^2 + 7x - 2$: Sum\xF3 los dos polinomios que aparecen en el enunciado en vez de restar el conocido del resultado.\n- (C) $3x^2 - 3x - 2$: Rest\xF3 bien los t\xE9rminos en $x^2$ y en $x$, pero no cambi\xF3 el signo de $-3$ al quitar el par\xE9ntesis y calcul\xF3 $1 - 3 = -2$.\n- (D) $-3x^2 + 3x - 4$: Rest\xF3 en el orden contrario: al polinomio conocido le quit\xF3 el resultado, en vez de quitarle el polinomio conocido al resultado."
     },
-    "matematicas-23": {
-      id: "matematicas-23",
+    "matematicas-key2-23": {
+      id: "matematicas-key2-23",
       parte: "matematicas",
       numero: 23,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: 'La frase "cinco menos que el doble de un n\xFAmero $p$" se traduce algebraicamente como',
+      enunciado: "Marta ten\xEDa $n$ d\xF3lares. Gast\xF3 4 y luego triplic\xF3 lo que le quedaba. \xBFQu\xE9 expresi\xF3n da el dinero que tiene al final?",
       opciones: [
         {
           id: "A",
-          texto: "$5 - p^2$"
+          texto: "$3n - 4$"
         },
         {
           id: "B",
-          texto: "$2p - 5$"
+          texto: "$4 - 3n$"
         },
         {
           id: "C",
-          texto: "$p^2 - 5$"
+          texto: "$n - 3(4)$"
         },
         {
           id: "D",
-          texto: "$5 - 2p$"
+          texto: "$3(n - 4)$"
         }
       ],
-      clave: "B"
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Expresiones algebraicas: simplificaci\xF3n, evaluaci\xF3n, factorizaci\xF3n \xB7 **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Marta ten\xEDa $n$ d\xF3lares y gast\xF3 4: le quedan $n - 4$ d\xF3lares.\nPaso 2. Luego triplic\xF3 lo que le quedaba, es decir, multiplic\xF3 por 3 toda la diferencia: $3(n - 4)$.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Poner un valor: si $n = 10$, gasta 4 y le quedan 6; al triplicar tiene 18. La opci\xF3n D da $3(10 - 4) = 18$. La A da $3(10) - 4 = 26$, la B da $4 - 3(10) = -26$ y la C da $10 - 3(4) = -2$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $3n - 4$: Triplic\xF3 primero el dinero ($3n$) y despu\xE9s gast\xF3 4: es $3n - 4$, con el orden de las acciones cambiado.\n- (B) $4 - 3n$: Triplic\xF3 el dinero y escribi\xF3 la resta al rev\xE9s: es $4 - 3n$.\n- (C) $n - 3(4)$: Triplic\xF3 solo el 4 que gast\xF3 y lo rest\xF3: es $n - 3(4)$, que equivale a $n - 12$."
     },
-    "matematicas-24": {
-      id: "matematicas-24",
+    "matematicas-key2-24": {
+      id: "matematicas-key2-24",
       parte: "matematicas",
       numero: 24,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "El dominio de la funci\xF3n $f(x) = 2 + \\sqrt{x - 1}$ es",
+      enunciado: "La figura anterior muestra cuatro puntos de la gr\xE1fica de una funci\xF3n par $f$. \xBFCu\xE1l es el valor de $f(-2)$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$[0, \\infty)$"
+          texto: "3"
         },
         {
           id: "B",
-          texto: "$[-1, \\infty)$"
+          texto: "2"
         },
         {
           id: "C",
-          texto: "$[1, \\infty)$"
+          texto: "\u20131"
         },
         {
           id: "D",
-          texto: "$[2, \\infty)$"
+          texto: "\u20133"
         }
       ],
-      clave: "C"
+      figura: "/simulacro/figuras/matematicas-key2-24.webp",
+      descripcionFigura: "Plano cartesiano con cuadr\xEDcula, ejes x e y de \u22125 a 5. Hay cuatro puntos: (0, 1), (1, 2), (2, 3) y (3, 4).",
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Funciones: dominio, campo de valores, evaluaci\xF3n, gr\xE1ficas \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. En la figura aparece el punto (2, 3): cuando x = 2, el valor de la funci\xF3n es f (2) = 3.\nPaso 2. Una funci\xF3n par cumple f (\u2013x) = f (x). Su gr\xE1fica es sim\xE9trica respecto del eje y, as\xED que los puntos con valores de x opuestos est\xE1n a la misma altura.\nPaso 3. Entonces f (\u20132) = f (2) = 3.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Completar la figura: se reflejan los puntos marcados respecto del eje y y se obtienen (\u20131, 2), (\u20132, 3) y (\u20133, 4). El punto con x = \u20132 est\xE1 a la altura 3.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 2: ley\xF3 la coordenada x del punto (2, 3) como si fuera el valor de la funci\xF3n.\n- (C) \u20131: prolong\xF3 hacia la izquierda la regla que siguen los puntos marcados (x + 1 = \u20132 + 1) sin usar que la funci\xF3n es par.\n- (D) \u20133: trat\xF3 la funci\xF3n como si fuera impar y cambi\xF3 el signo de f (2)."
     },
-    "matematicas-25": {
-      id: "matematicas-25",
+    "matematicas-key2-25": {
+      id: "matematicas-key2-25",
       parte: "matematicas",
       numero: 25,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si $f(x) = 3x^2 + 2x - 4$, \xBFcu\xE1nto es $f(3)$?",
+      enunciado: "\xD3scar tiene \\$14. Cada semana gana \\$12 y gasta \\$3. \xBFEn cu\xE1ntas semanas tendr\xE1 \\$50?",
       opciones: [
         {
           id: "A",
-          texto: "$16$"
+          texto: "3"
         },
         {
           id: "B",
-          texto: "$20$"
+          texto: "4"
         },
         {
           id: "C",
-          texto: "$25$"
+          texto: "9"
         },
         {
           id: "D",
-          texto: "$29$"
+          texto: "36"
         }
       ],
-      clave: "D"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** Paso 1. Cada semana \xD3scar suma \\$12 y gasta \\$3, as\xED que su dinero crece 12 \u2212 3 = 9 d\xF3lares por semana.\nPaso 2. Ahora tiene \\$14 y quiere llegar a \\$50, por lo que le faltan 50 \u2212 14 = 36 d\xF3lares.\nPaso 3. Con 9 d\xF3lares m\xE1s cada semana, tarda 36 \xF7 9 = 4 semanas. Como ecuaci\xF3n: $14 + 9s = 50$.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Probar las opciones: despu\xE9s de 4 semanas \xD3scar tiene 14 + 4 \xD7 9 = 50 d\xF3lares. Con 3 semanas tendr\xEDa 14 + 27 = 41 d\xF3lares, y con 9 semanas, 14 + 81 = 95 d\xF3lares; no coinciden con la meta.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 3: No descont\xF3 lo que gasta: us\xF3 solo los \\$12 que gana cada semana y dividi\xF3 36 \xF7 12 = 3.\n- (C) 9: Se qued\xF3 con el ahorro de cada semana (12 \u2212 3 = 9) y lo tom\xF3 como el n\xFAmero de semanas.\n- (D) 36: Se detuvo en lo que le falta, 50 \u2212 14 = 36, sin dividirlo entre el ahorro semanal."
     },
-    "matematicas-26": {
-      id: "matematicas-26",
+    "matematicas-key2-26": {
+      id: "matematicas-key2-26",
       parte: "matematicas",
       numero: 26,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "La figura anterior muestra la soluci\xF3n gr\xE1fica de",
+      enunciado: "La suma de dos n\xFAmeros es 13 y su diferencia es 5. \xBFCu\xE1l es la diferencia de sus cuadrados?",
       opciones: [
         {
           id: "A",
-          texto: "$x + 2 > 0$"
+          texto: "8"
         },
         {
           id: "B",
-          texto: "$x + 2 < 0$"
+          texto: "18"
         },
         {
           id: "C",
-          texto: "$x - 2 < 0$"
+          texto: "65"
         },
         {
           id: "D",
-          texto: "$x - 2 > 0$"
+          texto: "144"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-26.webp",
-      descripcionFigura: "Recta num\xE9rica graduada con enteros desde $-2$ hasta $5$. Sobre el n\xFAmero $2$ hay un c\xEDrculo abierto (sin rellenar) del cual parte una flecha gruesa que apunta hacia la derecha (hacia los valores mayores que $2$).",
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Sistemas de ecuaciones \xB7 **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representaci\xF3n gr\xE1fica de su conjunto soluci\xF3n \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Sean $x$ e $y$ los n\xFAmeros, con $x + y = 13$ y $x - y = 5$. Se pide $x^2 - y^2$.\nPaso 1. La diferencia de cuadrados se factoriza: $x^2 - y^2 = (x + y)(x - y)$.\nPaso 2. Se sustituyen los dos datos: $13 \\times 5 = 65$.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Hallar los n\xFAmeros. Al sumar las dos ecuaciones, $2x = 18$ y $x = 9$; entonces $y = 13 - 9 = 4$. Los cuadrados son $81$ y $16$, y $81 - 16 = 65$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 8: Rest\xF3 los dos datos ($13 - 5$) en lugar de multiplicarlos.\n- (B) 18: Sum\xF3 los dos datos ($13 + 5$); la suma y la diferencia se multiplican, no se suman.\n- (D) 144: Elev\xF3 al cuadrado los datos ($13^2 - 5^2 = 169 - 25$) como si fueran los n\xFAmeros, y no la suma y la diferencia de los n\xFAmeros."
     },
-    "matematicas-27": {
-      id: "matematicas-27",
+    "matematicas-key2-27": {
+      id: "matematicas-key2-27",
       parte: "matematicas",
       numero: 27,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Norma lee un libro de la siguiente manera: el primer d\xEDa lee las primeras $5$ p\xE1ginas y en cada uno de los siguientes d\xEDas lee $3$ p\xE1ginas solamente. \xBFCu\xE1ntos d\xEDas se requieren para que Norma lea un libro que contiene $100$ p\xE1ginas?",
+      enunciado: "Una recta con pendiente $-\\frac{3}{4}$ pasa por el punto $(4, 1)$. \xBFEn qu\xE9 punto corta la recta al eje $y$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$34$"
+          texto: "(0, 4)"
         },
         {
           id: "B",
-          texto: "$33$"
+          texto: "(0, 3)"
         },
         {
           id: "C",
-          texto: "$32$"
+          texto: "(0, \u20132)"
         },
         {
           id: "D",
-          texto: "$31$"
+          texto: "(0, \u20134)"
         }
       ],
-      clave: "B"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Rectas y sus propiedades \xB7 **Capacidad que se mide:** evaluar y simplificar expresiones algebraicas \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Una recta con pendiente $m$ tiene ecuaci\xF3n $y = mx + b$, y $b$ es la ordenada del punto donde corta al eje $y$.\nPaso 1. Se sustituyen la pendiente $m = -\\frac{3}{4}$ y el punto $(4, 1)$: $1 = -\\frac{3}{4}(4) + b$.\nPaso 2. Se calcula $-\\frac{3}{4}(4) = -3$, y queda $1 = -3 + b$.\nPaso 3. Se suma 3 en los dos lados: $b = 4$. La recta corta al eje $y$ en $(0, 4)$.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Moverse sobre la recta: la pendiente $-\\frac{3}{4}$ dice que cuando $x$ aumenta 4, $y$ baja 3. Para ir de $x = 4$ a $x = 0$ hay que retroceder 4 unidades en $x$, y entonces $y$ sube 3: $1 + 3 = 4$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) (0, 3): Calcul\xF3 $\\frac{3}{4}(4) = 3$ y tom\xF3 ese producto como la ordenada del punto, sin combinarlo con la ordenada 1 del punto dado.\n- (C) (0, \u20132): Ignor\xF3 el signo de la pendiente: con $+\\frac{3}{4}$ queda $1 = 3 + b$, que da $b = -2$.\n- (D) (0, \u20134): Lleg\xF3 a 4 pero lo escribi\xF3 con el signo contrario, $-4$, al pasar los t\xE9rminos de un lado al otro."
     },
-    "matematicas-28": {
-      id: "matematicas-28",
+    "matematicas-key2-28": {
+      id: "matematicas-key2-28",
       parte: "matematicas",
       numero: 28,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si $4x = \\frac{5}{6}y$, entonces $5y =$",
+      enunciado: "\xBFCu\xE1l es el mayor entero que pertenece a la soluci\xF3n graficada en la figura anterior?",
       opciones: [
         {
           id: "A",
-          texto: "$\\frac{1}{2}x$"
+          texto: "2"
         },
         {
           id: "B",
-          texto: "$\\frac{4}{6}x$"
+          texto: "\u20131"
         },
         {
           id: "C",
-          texto: "$20x$"
+          texto: "\u20132"
         },
         {
           id: "D",
-          texto: "$24x$"
+          texto: "\u20133"
         }
       ],
-      clave: "D"
+      figura: "/simulacro/figuras/matematicas-key2-28.webp",
+      descripcionFigura: "Recta num\xE9rica con marcas en los enteros de \u22125 a 3. Hay un c\xEDrculo abierto (sin rellenar) en \u22122 y, desde \xE9l, una flecha gruesa que va hacia la izquierda.",
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Inecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** En la figura, el c\xEDrculo est\xE1 vac\xEDo en $-2$ y el rayo va hacia la izquierda. Vac\xEDo significa que el $-2$ no se incluye, y hacia la izquierda est\xE1n los n\xFAmeros menores. La soluci\xF3n es $x < -2$.\nLos enteros que cumplen son $-3, -4, -5, \\dots$ El mayor de ellos es $-3$: el $-2$ queda fuera y el $-1$ est\xE1 a la derecha.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar las opciones sobre la figura: $2$ y $-1$ est\xE1n a la derecha del c\xEDrculo, fuera del rayo, y $-2$ est\xE1 justo en el c\xEDrculo vac\xEDo, que no se incluye. Solo $-3$ cae sobre el rayo.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: Ley\xF3 el rayo hacia la derecha o ignor\xF3 el signo y tom\xF3 el opuesto de $-2$.\n- (B) \u20131: Tom\xF3 el entero que est\xE1 a la derecha de $-2$, como si el rayo apuntara en ese sentido.\n- (C) \u20132: Tom\xF3 el extremo del rayo, sin ver que el c\xEDrculo vac\xEDo lo deja fuera de la soluci\xF3n."
     },
-    "matematicas-29": {
-      id: "matematicas-29",
+    "matematicas-key2-29": {
+      id: "matematicas-key2-29",
       parte: "matematicas",
       numero: 29,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Suponga que $x$ y $w$ var\xEDan inversamente, esto es, el producto entre $x$ y $w$ es constante. Adem\xE1s, cuando $w = 6$ entonces $x = 4$. \xBFCu\xE1l es el valor de $w$ cuando $x = 8$?",
+      enunciado: "Un minib\xFAs tiene 40 asientos y ya van 12 personas. Si suben grupos de 3 personas, \xBFcu\xE1ntos grupos como m\xE1ximo pueden subir?",
       opciones: [
         {
           id: "A",
-          texto: "$\\frac{1}{3}$"
+          texto: "9"
         },
         {
           id: "B",
-          texto: "$\\frac{3}{4}$"
+          texto: "10"
         },
         {
           id: "C",
-          texto: "$3$"
+          texto: "13"
         },
         {
           id: "D",
-          texto: "$24$"
+          texto: "28"
         }
       ],
-      clave: "C"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Inecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Con 12 personas a bordo quedan libres $40 - 12 = 28$ asientos.\nPaso 2. Si suben $g$ grupos de 3 personas, ocupan $3g$ asientos, y debe cumplirse $3g \\le 28$, es decir, $g \\le \\frac{28}{3} = 9.33\\ldots$\nPaso 3. Como los grupos suben completos, $g$ es un entero: el mayor es 9, porque 9 grupos ocupan 27 asientos.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar las opciones: con 9 grupos suben 27 personas y el total es $12 + 27 = 39$, que cabe en 40 asientos. Con 10 grupos son 30 personas y $12 + 30 = 42$, que pasa de 40.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 10: Redonde\xF3 $\\frac{28}{3} = 9.33\\ldots$ hacia arriba; pero un d\xE9cimo grupo ya no cabe, porque el total ser\xEDa 42 personas.\n- (C) 13: No rest\xF3 las 12 personas que ya van y dividi\xF3 los 40 asientos entre 3.\n- (D) 28: Se detuvo en los asientos libres, $40 - 12 = 28$, sin dividirlos entre 3."
     },
-    "matematicas-30": {
-      id: "matematicas-30",
+    "matematicas-key2-30": {
+      id: "matematicas-key2-30",
       parte: "matematicas",
       numero: 30,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En una elecci\xF3n votaron $1.5$ millones de electores por dos candidatos. El Candidato II recibi\xF3 $15,000$ votos m\xE1s que el Candidato I. \xBFCu\xE1ntos votos recibi\xF3 el Candidato I?",
+      enunciado: "Si $3x + 9 = 33$, \xBFcu\xE1l es el valor de $x + 3$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$1,515,000$"
+          texto: "5"
         },
         {
           id: "B",
-          texto: "$1,485,000$"
+          texto: "8"
         },
         {
           id: "C",
-          texto: "$757,500$"
+          texto: "11"
         },
         {
           id: "D",
-          texto: "$742,500$"
+          texto: "24"
         }
       ],
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Se resta 9 en los dos lados: $3x = 33 - 9 = 24$.\nPaso 2. Se divide entre 3: $x = 24 \\div 3 = 8$.\nPaso 3. Se sustituye en lo que se pide: $x + 3 = 8 + 3 = 11$.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Ver la relaci\xF3n entre las expresiones: $3x + 9 = 3(x + 3)$. Entonces $3(x + 3) = 33$ y, al dividir entre 3, $x + 3 = 11$ sin necesidad de hallar $x$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 5: Hall\xF3 $x = 8$ y le rest\xF3 3 en vez de sumarlo: $8 - 3 = 5$.\n- (B) 8: Hall\xF3 $x = 8$ y se detuvo ah\xED; el enunciado pide el valor de $x + 3$, no el de $x$.\n- (D) 24: Se detuvo en $3x = 24$ y tom\xF3 ese valor como si fuera la respuesta."
     },
-    "matematicas-31": {
-      id: "matematicas-31",
+    "matematicas-key2-31": {
+      id: "matematicas-key2-31",
       parte: "matematicas",
       numero: 31,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si $f(x) = 2x + 3$ y $x$ aumenta $5$ unidades, \xBFcu\xE1ntas unidades aumenta $f(x)$?",
+      enunciado: "Una funci\xF3n lineal $f$ asigna a $x = 2, 4, 6$ los valores $f(x) = 5, 11, 17$. \xBFCon qu\xE9 valor de $x$ se cumple $f(x) = 41$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$5$"
+          texto: "14"
         },
         {
           id: "B",
-          texto: "$8$"
+          texto: "18"
         },
         {
           id: "C",
-          texto: "$10$"
+          texto: "24"
         },
         {
           id: "D",
-          texto: "$13$"
+          texto: "122"
         }
       ],
-      clave: "C"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Relaciones de cambio \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. En la tabla, cuando $x$ sube 2 (de 2 a 4 y de 4 a 6), $f(x)$ sube 6 (de 5 a 11 y de 11 a 17). La pendiente es $6 \\div 2 = 3$.\nPaso 2. Como $f(2) = 5$ y la pendiente es 3, $f(x) = 3x - 1$ (porque $3 \\times 2 - 1 = 5$).\nPaso 3. Se resuelve $3x - 1 = 41$: $3x = 42$ y $x = 14$.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Prolongar la tabla: de $x = 6$, $f(x) = 17$, hay que llegar a 41, es decir, subir $41 - 17 = 24$. Como $f(x)$ sube 6 cada vez que $x$ sube 2, hacen falta $24 \\div 6 = 4$ saltos de 2, o sea $x = 6 + 8 = 14$.\n\n**Otro camino.** Probar la clave: $f(14) = 3 \\times 14 - 1 = 41$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 18: Tom\xF3 el valor inicial 5 como si fuera $f(0)$ y dividi\xF3 $41 - 5 = 36$ entre 2, el aumento de $x$ de la tabla, en vez de dividirlo entre la pendiente.\n- (C) 24: Se detuvo en $41 - 17 = 24$, lo que le falta a $f(x)$ para llegar a 41 desde el \xFAltimo valor de la tabla; eso es un aumento de $f(x)$, no el valor de $x$.\n- (D) 122: Calcul\xF3 $f(41) = 3 \\times 41 - 1 = 122$, es decir, evalu\xF3 la funci\xF3n en 41; la pregunta es con qu\xE9 $x$ se obtiene $f(x) = 41$."
     },
-    "matematicas-32": {
-      id: "matematicas-32",
+    "matematicas-key2-32": {
+      id: "matematicas-key2-32",
       parte: "matematicas",
       numero: 32,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "\xBFCu\xE1l es el valor para $b$ de manera que la ecuaci\xF3n $3 + 2\\left(\\frac{x+4}{x-1}\\right) = b$ tenga la misma soluci\xF3n que $\\frac{x+4}{x-1} = 6$?",
+      enunciado: "Si $4 \\le a \\le 16$ y $2 \\le b \\le 3$, \xBFcu\xE1l es el MAYOR valor posible de $\\frac{a + 2}{b}$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$6$"
+          texto: "2"
         },
         {
           id: "B",
-          texto: "$7$"
+          texto: "3"
         },
         {
           id: "C",
-          texto: "$15$"
+          texto: "6"
         },
         {
           id: "D",
-          texto: "$30$"
+          texto: "9"
         }
       ],
-      clave: "C"
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Inecuaciones lineales en una variable \xB7 **Capacidad que se mide:** resolver ecuaciones y desigualdades de primer grado en una variable \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Para que una fracci\xF3n sea lo m\xE1s grande posible, el numerador debe ser lo m\xE1s grande y el denominador lo m\xE1s peque\xF1o.\nPaso 1. El numerador $a + 2$ es mayor cuando $a$ es mayor: con $a = 16$ vale $18$.\nPaso 2. El denominador $b$ es menor cuando $b = 2$.\nPaso 3. El mayor valor posible es $\\frac{18}{2} = 9$.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Probar los cuatro casos de los extremos: $\\frac{4 + 2}{3} = 2$, $\\frac{4 + 2}{2} = 3$, $\\frac{16 + 2}{3} = 6$ y $\\frac{16 + 2}{2} = 9$. El mayor es 9, y cada valor coincide con una de las opciones.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 2: Tom\xF3 el menor valor de $a$ y el mayor de $b$: eso da el MENOR valor posible, no el mayor.\n- (B) 3: Us\xF3 el menor valor de $a$ ($\\frac{4 + 2}{2} = 3$): con un numerador peque\xF1o la fracci\xF3n no es la mayor.\n- (C) 6: Us\xF3 $a = 16$ pero tambi\xE9n el mayor valor de $b$: $\\frac{18}{3} = 6$. Un denominador grande hace m\xE1s peque\xF1a la fracci\xF3n."
     },
-    "matematicas-33": {
-      id: "matematicas-33",
+    "matematicas-key2-33": {
+      id: "matematicas-key2-33",
       parte: "matematicas",
       numero: 33,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si para cierto valor de $a$ la soluci\xF3n de la ecuaci\xF3n $\\sqrt{x} + a\\sqrt{x+3} = 3$ es $x = 1$, entonces para ese mismo valor de $a$, \xBFcu\xE1l es la soluci\xF3n de $a\\sqrt{x-3} = 1$?",
+      enunciado: "Las ecuaciones $2x + k = 11$ y $kx - 4 = 8$ tienen la misma soluci\xF3n, que es un entero positivo. \xBFCu\xE1l es el valor de $k$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$-2$"
+          texto: "8"
         },
         {
           id: "B",
-          texto: "$-1$"
+          texto: "4"
         },
         {
           id: "C",
-          texto: "$2$"
+          texto: "3"
         },
         {
           id: "D",
-          texto: "$4$"
+          texto: "2"
         }
       ],
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Ecuaciones cuadr\xE1ticas, racionales y con radicales \xB7 **Capacidad que se mide:** resolver ecuaciones cuadr\xE1ticas, con radicales, y con valor absoluto \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. De la primera ecuaci\xF3n, $2x = 11 - k$, as\xED que $x = \\frac{11 - k}{2}$. De la segunda, $kx = 12$. Los dos valores de $x$ deben ser iguales.\nPaso 2. Se prueban las opciones. Con $k = 3$: $x = \\frac{11 - 3}{2} = 4$ y $3 \\times 4 - 4 = 8$, as\xED que las dos ecuaciones se cumplen con $x = 4$, un entero positivo.\nPaso 3. Las otras opciones no sirven: con $k = 8$ las dos ecuaciones dan $x = 1.5$, que no es entero; con $k = 4$ la primera da $x = 3.5$ y la segunda ($4x - 4 = 8$) $x = 3$; con $k = 2$ la primera da $x = 4.5$ y la segunda ($2x - 4 = 8$) $x = 6$.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Trabajar hacia atr\xE1s con x entero: como $kx = 12$, $x$ es un divisor de 12 (1, 2, 3, 4, 6 o 12) y $k = 11 - 2x$ debe cumplir $kx = 12$. Con $x = 4$ resulta $k = 3$ y $3 \\times 4 = 12$. Cumple; con $x = 1$, $k = 9$ y $9 \\times 1 = 9$, no sirve; con $x = 2$, $k = 7$ y $14$, no sirve.\n\n**Otro camino.** Comprobar la clave: con $k = 3$, $2x + 3 = 11$ da $x = 4$ y $3x - 4 = 8$ da $x = 4$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 8: Con $k = 8$ las dos ecuaciones dan la misma soluci\xF3n, $x = 1.5$, pero el enunciado pide que sea un entero positivo; no tom\xF3 en cuenta esa condici\xF3n.\n- (B) 4: Hall\xF3 $x = 4$ (la soluci\xF3n com\xFAn) y lo respondi\xF3 como si fuera $k$; lo que se pide es el par\xE1metro.\n- (D) 2: Tom\xF3 el coeficiente 2 de la primera ecuaci\xF3n como valor de $k$; con $k = 2$ las ecuaciones tienen soluciones distintas ($x = 4.5$ y $x = 6$)."
     },
-    "matematicas-34": {
-      id: "matematicas-34",
+    "matematicas-key2-34": {
+      id: "matematicas-key2-34",
       parte: "matematicas",
       numero: 34,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Halle la medida del lado $x$ del tri\xE1ngulo que se muestra en la figura anterior.",
+      enunciado: "Un tri\xE1ngulo rect\xE1ngulo is\xF3sceles tiene 32 cent\xEDmetros cuadrados de \xE1rea. \xBFCu\xE1ntos cent\xEDmetros mide su hipotenusa?",
       opciones: [
         {
           id: "A",
-          texto: "$9\\sqrt{2}$"
+          texto: "$8\\sqrt{2}$"
         },
         {
           id: "B",
-          texto: "$9\\sqrt{3}$"
+          texto: "$8\\sqrt{3}$"
         },
         {
           id: "C",
-          texto: "$3\\sqrt{2}$"
+          texto: "$16$"
         },
         {
           id: "D",
-          texto: "$2\\sqrt{3}$"
+          texto: "$64$"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-34.webp",
-      descripcionFigura: "Tri\xE1ngulo rect\xE1ngulo invertido (con el \xE1ngulo recto de $90^\\circ$ en el v\xE9rtice inferior). El lado superior horizontal es la hipotenusa y mide $x$. El cateto izquierdo mide $9$, y el \xE1ngulo interior derecho (opuesto al cateto de longitud $9$) mide $45^\\circ$.",
-      clave: "A"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Teorema de Pit\xE1goras \xB7 **Capacidad que se mide:** aplicar el Teorema de Pit\xE1goras \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** El tri\xE1ngulo es rect\xE1ngulo e is\xF3sceles: sus dos catetos miden lo mismo, $c$, y uno hace de base y el otro de altura.\nPaso 1. El \xE1rea es $\\dfrac{c \\cdot c}{2} = 32$, as\xED que $c^2 = 32 \\times 2 = 64$.\nPaso 2. $c = \\sqrt{64} = 8$ cent\xEDmetros.\nPaso 3. En un tri\xE1ngulo 45\xB0-45\xB0-90\xB0 la hipotenusa es el cateto por $\\sqrt{2}$: $8\\sqrt{2}$ cent\xEDmetros.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Con Pit\xE1goras: la hipotenusa $h$ cumple $h^2 = c^2 + c^2 = 64 + 64 = 128$, as\xED que $h = \\sqrt{128} = \\sqrt{64 \\cdot 2} = 8\\sqrt{2}$.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) $8\\sqrt{3}$: Us\xF3 la raz\xF3n $\\sqrt{3}$ del tri\xE1ngulo 30\xB0-60\xB0-90\xB0 en lugar de la raz\xF3n $\\sqrt{2}$ del tri\xE1ngulo 45\xB0-45\xB0-90\xB0.\n- (C) $16$: Multiplic\xF3 el cateto por 2 ($8 \\times 2$) en lugar de por $\\sqrt{2}$; la hipotenusa mide $8\\sqrt{2}$, que es menos que 16.\n- (D) $64$: Se detuvo en $c^2 = 64$, el cuadrado del cateto, sin sacar la ra\xEDz ni hallar la hipotenusa."
     },
-    "matematicas-35": {
-      id: "matematicas-35",
+    "matematicas-key2-35": {
+      id: "matematicas-key2-35",
       parte: "matematicas",
       numero: 35,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la figura anterior, las tres rectas verticales son paralelas. \xBFCu\xE1l es el valor de $x$?",
+      enunciado: "Un cuadrado de \xE1rea 100 tiene un c\xEDrculo inscrito. \xBFCu\xE1l es el \xE1rea del c\xEDrculo?",
       opciones: [
         {
           id: "A",
-          texto: "$4$"
+          texto: "$100\\pi$"
         },
         {
           id: "B",
-          texto: "$5$"
+          texto: "$25\\pi$"
         },
         {
           id: "C",
-          texto: "$9$"
+          texto: "$10\\pi$"
         },
         {
           id: "D",
-          texto: "$18$"
+          texto: "$5\\pi$"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-35.webp",
-      descripcionFigura: "Tres rectas verticales paralelas son cortadas por dos rectas transversales oblicuas que ascienden de izquierda a derecha (no son paralelas entre s\xED). En la transversal superior: el \xE1ngulo agudo formado a la derecha de la primera recta vertical (arriba de la transversal) mide $5x + 10y$; el \xE1ngulo agudo formado a la izquierda de la tercera recta vertical (debajo de la transversal) mide $70^\\circ$ *(son \xE1ngulos alternos internos entre paralelas, por lo que* $5x + 10y = 70$*)*. En la transversal inferior: el \xE1ngulo obtuso formado a la derecha de la segunda recta vertical (debajo de la transversal) mide $120^\\circ$; el \xE1ngulo obtuso formado a la derecha de la tercera recta vertical (debajo de la transversal) mide $25x + 4y$ *(son \xE1ngulos correspondientes entre paralelas, por lo que* $25x + 4y = 120$*)*.",
-      clave: "D"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. El \xE1rea del cuadrado es 100, as\xED que su lado mide 10.\nPaso 2. Como el c\xEDrculo est\xE1 inscrito, toca los cuatro lados: su di\xE1metro es el lado del cuadrado, 10, y su radio es 5.\nPaso 3. El \xE1rea del c\xEDrculo es \u03C0r\xB2 = \u03C0 \xB7 5\xB2 = 25\u03C0.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Dibujar el cuadrado partido en 4 cuadraditos de lado r: cada uno tiene \xE1rea 100 \xF7 4 = 25, que es r\xB2. Entonces el \xE1rea del c\xEDrculo es \u03C0 \xB7 25 = 25\u03C0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $100\\pi$: Tom\xF3 el lado del cuadrado (10), que es el di\xE1metro, como si fuera el radio: \u03C0 \xB7 10\xB2 = 100\u03C0.\n- (C) $10\\pi$: Calcul\xF3 la circunferencia (2\u03C0 \xB7 5 = 10\u03C0) en lugar del \xE1rea.\n- (D) $5\\pi$: Olvid\xF3 elevar el radio al cuadrado: \u03C0 \xB7 5 = 5\u03C0."
     },
-    "matematicas-36": {
-      id: "matematicas-36",
+    "matematicas-key2-36": {
+      id: "matematicas-key2-36",
       parte: "matematicas",
       numero: 36,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si dos \xE1ngulos son complementarios y sus medidas son $x$ y $x - 20$, \xBFcu\xE1l es el valor de $x$, en grados?",
+      enunciado: "En la figura anterior, las dos rectas verticales son paralelas. \xBFCu\xE1ntos grados mide el \xE1ngulo marcado con $4x$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$50$"
+          texto: "20"
         },
         {
           id: "B",
-          texto: "$55$"
+          texto: "50"
         },
         {
           id: "C",
-          texto: "$100$"
+          texto: "80"
         },
         {
           id: "D",
-          texto: "$110$"
+          texto: "100"
         }
       ],
-      clave: "B"
+      figura: "/simulacro/figuras/matematicas-key2-36.webp",
+      descripcionFigura: "Dos rectas verticales paralelas cortadas por una transversal que sube hacia la derecha. En la recta de la izquierda, el \xE1ngulo 4x est\xE1 arriba de la transversal, del lado derecho. En la recta de la derecha, el \xE1ngulo 5x est\xE1 arriba de la transversal, del lado izquierdo.",
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Los \xE1ngulos 4x y 5x quedan entre las dos paralelas y del mismo lado de la transversal. Son \xE1ngulos conjugados internos y suman 180\xB0.\nPaso 2. 4x + 5x = 180, es decir, 9x = 180 y x = 20.\nPaso 3. El \xE1ngulo marcado 4x mide 4 \xB7 20 = 80.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Probar las opciones: si 4x = 80, entonces x = 20 y 5x = 100; 80 + 100 = 180, as\xED que cumple. Con 4x = 100 se tendr\xEDa x = 25 y 5x = 125, y la suma ser\xEDa 225.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 20: Se detuvo en el valor de x (180 \xF7 9 = 20) y no lo multiplic\xF3 por 4.\n- (B) 50: Supuso que los \xE1ngulos suman 90\xB0 (como si fueran complementarios): 9x = 90 da x = 10 y tom\xF3 5x = 50.\n- (D) 100: Dio la medida del otro \xE1ngulo, 5x = 100, en lugar de la del \xE1ngulo marcado 4x."
     },
-    "matematicas-37": {
-      id: "matematicas-37",
+    "matematicas-key2-37": {
+      id: "matematicas-key2-37",
       parte: "matematicas",
       numero: 37,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la figura anterior, $\\overline{AB} \\cong \\overline{CD}$. \xBFCu\xE1l es la medida del arco $AB$?",
+      enunciado: "La rueda de adelante de un triciclo tiene 18 cent\xEDmetros de radio y la de atr\xE1s, 12 cent\xEDmetros. Si la de adelante da 120 vueltas completas, \xBFcu\xE1ntas vueltas completas da la de atr\xE1s en el mismo recorrido, sin resbalar?",
       opciones: [
         {
           id: "A",
-          texto: "$54$"
+          texto: "80"
         },
         {
           id: "B",
-          texto: "$30$"
+          texto: "180"
         },
         {
           id: "C",
-          texto: "$27$"
+          texto: "270"
         },
         {
           id: "D",
-          texto: "$10$"
+          texto: "360"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-37.webp",
-      descripcionFigura: "C\xEDrculo con dos cuerdas dibujadas en su interior: la cuerda $\\overline{AB}$ en la parte superior izquierda y la cuerda $\\overline{CD}$ en la parte inferior derecha. Ambas cuerdas tienen una marca transversal que indica que son congruentes ($\\overline{AB} \\cong \\overline{CD}$). El arco menor $AB$ est\xE1 etiquetado con la expresi\xF3n $6x - 20$, y el arco menor $CD$ est\xE1 etiquetado con la expresi\xF3n $2x$.",
-      clave: "A"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. La circunferencia de la rueda de adelante mide 2\u03C0(18) = 36\u03C0 cent\xEDmetros.\nPaso 2. En 120 vueltas recorre 120 \xD7 36\u03C0 = 4,320\u03C0 cent\xEDmetros. Esa distancia es la misma para las dos ruedas.\nPaso 3. La rueda de atr\xE1s tiene circunferencia 2\u03C0(12) = 24\u03C0 cent\xEDmetros.\nPaso 4. N\xFAmero de vueltas: 4,320\u03C0 \xF7 24\u03C0 = 180.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con una raz\xF3n: las dos ruedas recorren lo mismo, as\xED que las vueltas son inversamente proporcionales al radio. La de atr\xE1s tiene 12/18 = 2/3 del radio y da 3/2 de las vueltas: 120 \xD7 3/2 = 180.\n\n**Otro camino.** Comprobar la clave: 180 vueltas de 24\u03C0 son 4,320\u03C0, igual que 120 vueltas de 36\u03C0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 80: us\xF3 la raz\xF3n al rev\xE9s (120 \xD7 12/18). Una rueda m\xE1s peque\xF1a da m\xE1s vueltas, no menos.\n- (C) 270: us\xF3 el cuadrado de la raz\xF3n de radios, como si el recorrido dependiera del \xE1rea de la rueda y no de su circunferencia.\n- (D) 360: mezcl\xF3 el di\xE1metro de una rueda (36) con el radio de la otra (12) al comparar las circunferencias."
     },
-    "matematicas-38": {
-      id: "matematicas-38",
+    "matematicas-key2-38": {
+      id: "matematicas-key2-38",
       parte: "matematicas",
       numero: 38,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Un tanque de agua, con forma de prisma rectangular, mide $25$ metros de largo por $10$ metros de ancho por $5$ metros de alto. \xBFCu\xE1l es el volumen de este tanque, en metros c\xFAbicos?",
+      enunciado: "Marta tiene un tanque con forma de cubo de 2 metros de arista. Otro tanque, tambi\xE9n c\xFAbico, tiene 27 veces el volumen del primero. \xBFCu\xE1ntos metros mide la arista del tanque mayor?",
       opciones: [
         {
           id: "A",
-          texto: "$1250$"
+          texto: "6"
         },
         {
           id: "B",
-          texto: "$1100$"
+          texto: "18"
         },
         {
           id: "C",
-          texto: "$940$"
+          texto: "54"
         },
         {
           id: "D",
-          texto: "$860$"
+          texto: "216"
         }
       ],
-      clave: "A"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Si la arista de un cubo se multiplica por k, el volumen se multiplica por k \xB7 k \xB7 k = k\xB3.\nPaso 2. El volumen del tanque mayor es 27 veces el volumen del menor, as\xED que k\xB3 = 27 y k = 3.\nPaso 3. La arista del tanque mayor mide 3 \xB7 2 = 6 metros.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar con la opci\xF3n A: una arista de 6 da un volumen de 6\xB3 = 216; el tanque menor tiene 2\xB3 = 8 y 8 \xB7 27 = 216. Cumple.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 18: Dividi\xF3 el 27 entre 3 (27 \xF7 3 = 9) en lugar de sacarle la ra\xEDz c\xFAbica, y multiplic\xF3 9 por 2.\n- (C) 54: Multiplic\xF3 la arista por 27: tom\xF3 la raz\xF3n de vol\xFAmenes como si fuera la raz\xF3n de las aristas.\n- (D) 216: Calcul\xF3 el volumen del tanque mayor (8 \xB7 27 = 216), no su arista."
     },
-    "matematicas-39": {
-      id: "matematicas-39",
+    "matematicas-key2-39": {
+      id: "matematicas-key2-39",
       parte: "matematicas",
       numero: 39,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Si se duplica el radio del c\xEDrculo anterior, el n\xFAmero de veces que aumenta el \xE1rea del c\xEDrculo es",
+      enunciado: "Las tangentes $PA$ y $PB$ a una circunferencia de centro $O$ forman un \xE1ngulo $APB$ de 50\xB0. \xBFCu\xE1ntos grados mide el \xE1ngulo $OAB$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$2$"
+          texto: "130"
         },
         {
           id: "B",
-          texto: "$4$"
+          texto: "65"
         },
         {
           id: "C",
-          texto: "$8$"
+          texto: "40"
         },
         {
           id: "D",
-          texto: "$16$"
+          texto: "25"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-39.webp",
-      descripcionFigura: "C\xEDrculo con su centro marcado por un punto negro y un segmento radial dibujado desde el centro hasta la circunferencia etiquetado con el n\xFAmero $2$.",
-      clave: "B"
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Las dos tangentes desde P miden lo mismo (PA = PB), as\xED que el tri\xE1ngulo PAB es is\xF3sceles con \xE1ngulo de 50\xB0 en P.\nPaso 2. Los \xE1ngulos de la base suman 180\xB0 \u2212 50\xB0 = 130\xB0, y cada uno mide 130\xB0 \xF7 2 = 65\xB0. Entonces el \xE1ngulo PAB mide 65\xB0.\nPaso 3. El radio OA es perpendicular a la tangente PA, de modo que el \xE1ngulo OAP mide 90\xB0. Luego el \xE1ngulo OAB mide 90\xB0 \u2212 65\xB0 = 25\xB0.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Con el cuadril\xE1tero OAPB: los \xE1ngulos en A y B miden 90\xB0, el de P mide 50\xB0, as\xED que el \xE1ngulo AOB mide 360\xB0 \u2212 90\xB0 \u2212 90\xB0 \u2212 50\xB0 = 130\xB0. El tri\xE1ngulo OAB es is\xF3sceles (OA = OB), y el \xE1ngulo OAB mide (180\xB0 \u2212 130\xB0) \xF7 2 = 25\xB0.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 130: se detuvo en la suma de los \xE1ngulos de la base del tri\xE1ngulo PAB (180 \u2212 50) sin repartirla.\n- (B) 65: dio el \xE1ngulo PAB, que es el de la tangente con la cuerda, en lugar del \xE1ngulo OAB que forma el radio con la cuerda.\n- (C) 40: rest\xF3 el \xE1ngulo de 50\xB0 a 90\xB0, como si OAB fuera el complemento del \xE1ngulo en P."
     },
-    "matematicas-40": {
-      id: "matematicas-40",
+    "matematicas-key2-40": {
+      id: "matematicas-key2-40",
       parte: "matematicas",
       numero: 40,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "La figura anterior muestra dos conos circulares. Si el volumen de un cono circular est\xE1 dado por $V = \\frac{\\pi}{3}r^2h$ donde $r$ es el radio y $h$ es la altura del cono, \xBFcu\xE1l es la raz\xF3n del volumen del cono peque\xF1o al volumen del cono mayor?",
+      enunciado: "\xD3scar tiene un tanque cil\xEDndrico de 4 metros de radio con agua hasta una altura de 9 metros. Toda el agua se pasa a otro tanque cil\xEDndrico de 12 metros de di\xE1metro. \xBFHasta qu\xE9 altura, en metros, llega el agua en el segundo tanque?",
       opciones: [
         {
           id: "A",
-          texto: "$\\frac{1}{8}$"
+          texto: "144"
         },
         {
           id: "B",
-          texto: "$\\frac{\\pi}{24}$"
+          texto: "6"
         },
         {
           id: "C",
-          texto: "$\\frac{\\pi}{8}$"
+          texto: "4"
         },
         {
           id: "D",
-          texto: "$\\frac{1}{2}$"
+          texto: "1"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-40.webp",
-      descripcionFigura: "Dos conos circulares rectos invertidos (con las bases circulares grises hacia arriba y los v\xE9rtices apuntando hacia abajo): Cono mayor (izquierda): di\xE1metro de la base $= 4\\text{ cm}$ (radio $= 2\\text{ cm}$), altura $= 6\\text{ cm}$. Cono menor (derecha): di\xE1metro de la base $= 2\\text{ cm}$ (radio $= 1\\text{ cm}$), altura $= 3\\text{ cm}$.",
-      clave: "A"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. El volumen del agua es el del primer tanque: \u03C0 \xB7 4\xB2 \xB7 9 = 144\u03C0 metros c\xFAbicos.\nPaso 2. El segundo tanque tiene di\xE1metro 12, es decir, radio 6, y el \xE1rea de su base es \u03C0 \xB7 6\xB2 = 36\u03C0.\nPaso 3. El volumen no cambia: 36\u03C0 \xB7 h = 144\u03C0, as\xED que h = 144 \xF7 36 = 4 metros.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Con razones: la base del segundo tanque es (6 \xF7 4)\xB2 = 9/4 veces la del primero, as\xED que el agua llega a 1/(9/4) = 4/9 de la altura anterior: 9 \xB7 4/9 = 4.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 144: dio el volumen del agua sin el factor \u03C0 (4\xB2 \xB7 9) y no lo dividi\xF3 entre el \xE1rea de la base del segundo tanque.\n- (B) 6: multiplic\xF3 la altura por la raz\xF3n de los radios (4 \xF7 6) como si el cambio fuera lineal, cuando el \xE1rea de la base depende del cuadrado del radio.\n- (D) 1: tom\xF3 los 12 metros de di\xE1metro como si fueran el radio del segundo tanque (144\u03C0 \xF7 144\u03C0)."
     },
-    "matematicas-41": {
-      id: "matematicas-41",
+    "matematicas-key2-41": {
+      id: "matematicas-key2-41",
       parte: "matematicas",
       numero: 41,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la figura anterior hay un c\xEDrculo inscrito en un cuadrado. \xBFCu\xE1ntas unidades cuadradas mide la parte sombreada?",
+      enunciado: "En la figura anterior se muestra un cuadrado de 8 cent\xEDmetros de lado. Los v\xE9rtices de la regi\xF3n sombreada son los puntos medios de los lados del cuadrado. \xBFCu\xE1ntos cent\xEDmetros cuadrados mide el \xE1rea de la regi\xF3n sombreada?",
       opciones: [
         {
           id: "A",
-          texto: "$3$"
+          texto: "4"
         },
         {
           id: "B",
-          texto: "$3\\pi$"
+          texto: "8"
         },
         {
           id: "C",
-          texto: "$9$"
+          texto: "16"
         },
         {
           id: "D",
-          texto: "$9\\pi$"
+          texto: "32"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-41.webp",
-      descripcionFigura: "Un c\xEDrculo inscrito dentro de un cuadrado (tangente a los cuatro lados del cuadrado). Dos di\xE1metros perpendiculares dividen tanto al c\xEDrculo como al cuadrado en cuatro cuadrantes iguales. El radio horizontal derecho del c\xEDrculo est\xE1 etiquetado con el n\xFAmero $3$ (por lo que el lado del cuadrado mide $6$). Est\xE1n sombreadas en gris dos regiones: 1. El cuadrante circular superior izquierdo completo. 2. La regi\xF3n de la esquina inferior derecha comprendida entre el arco del c\xEDrculo y los lados del cuadrado. *(Nota geom\xE9trica: por simetr\xEDa, el \xE1rea de la esquina inferior derecha equivale a la diferencia entre un cuarto del cuadrado y un cuarto del c\xEDrculo; al sumarla al cuarto de c\xEDrculo sombreado, el \xE1rea sombreada total es exactamente igual a un cuarto del \xE1rea del cuadrado:* $3 \\times 3 = 9$*)*.",
-      clave: "C"
+      figura: "/simulacro/figuras/matematicas-key2-41.webp",
+      descripcionFigura: "Cuadrado con marcas que muestran que cada lado est\xE1 partido en dos partes iguales. Los puntos medios son E (abajo), F (derecha), G (arriba) y H (izquierda); el cuadril\xE1tero EFGH, unido por esos puntos, est\xE1 sombreado.",
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Tri\xE1ngulos y cuadril\xE1teros: per\xEDmetro y \xE1rea \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. Como los v\xE9rtices de la regi\xF3n sombreada son los puntos medios de los lados, en cada esquina del cuadrado queda un tri\xE1ngulo rect\xE1ngulo con catetos de 4 cent\xEDmetros. Los cuatro tri\xE1ngulos son iguales.\nPaso 2. Si se doblan los cuatro tri\xE1ngulos hacia el centro, cubren exactamente la regi\xF3n sombreada. Entonces los tri\xE1ngulos de las esquinas y la regi\xF3n sombreada tienen la misma \xE1rea, y cada una es la mitad del cuadrado.\nPaso 3. El cuadrado mide 8 \xD7 8 = 64 cent\xEDmetros cuadrados y la regi\xF3n sombreada, 64 \xF7 2 = 32.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Camino largo: cada tri\xE1ngulo mide 4 \xD7 4 \xF7 2 = 8, los cuatro suman 32 y la regi\xF3n sombreada es 64 \u2013 32 = 32.\n\n**Otro camino.** Con la f\xF3rmula del cuadrado: el lado de la regi\xF3n sombreada es la hipotenusa de un tri\xE1ngulo con catetos 4 y 4, es decir, 4\u221A2. Su \xE1rea es (4\u221A2)\xB2 = 16 \xD7 2 = 32.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 4: tom\xF3 la mitad del lado del cuadrado (8 \xF7 2) y la respondi\xF3 como si fuera un \xE1rea.\n- (B) 8: dio el \xE1rea de uno solo de los tri\xE1ngulos de las esquinas, no la de la regi\xF3n sombreada.\n- (C) 16: tom\xF3 un cuarto del \xE1rea del cuadrado (64 \xF7 4) en lugar de la mitad."
     },
-    "matematicas-42": {
-      id: "matematicas-42",
+    "matematicas-key2-42": {
+      id: "matematicas-key2-42",
       parte: "matematicas",
       numero: 42,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "El di\xE1metro de un c\xEDrculo es el triple del de otro c\xEDrculo m\xE1s peque\xF1o. \xBFCu\xE1l es la raz\xF3n del \xE1rea del c\xEDrculo m\xE1s grande al \xE1rea del c\xEDrculo m\xE1s peque\xF1o?",
+      enunciado: "Dos \xE1ngulos son suplementarios. Uno mide 20\xB0 m\xE1s que el triple del otro, que mide $x$. \xBFCu\xE1l ecuaci\xF3n permite hallar $x$ ?",
       opciones: [
         {
           id: "A",
-          texto: "$\\frac{9}{4}$"
+          texto: "$x + 3(x + 20) = 180$"
         },
         {
           id: "B",
-          texto: "$\\frac{3}{2}$"
+          texto: "$x + (3x + 20) = 90$"
         },
         {
           id: "C",
-          texto: "$6$"
+          texto: "$x + (3x + 20) = 180$"
         },
         {
           id: "D",
-          texto: "$9$"
+          texto: "$x + 3x = 180 + 20$"
         }
       ],
-      clave: "D"
+      clave: "C",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Los \xE1ngulos suplementarios suman 180\xB0.\nPaso 2. Uno mide x. El otro mide 20\xB0 m\xE1s que el triple de x, es decir, 3x + 20.\nPaso 3. La suma es x + (3x + 20) = 180, que es la opci\xF3n C.\nPor consiguiente, la opci\xF3n correcta es la C.\n\n**Otro camino.** Resolver la ecuaci\xF3n y comprobar: 4x + 20 = 180 da x = 40 y el otro \xE1ngulo mide 3 \xB7 40 + 20 = 140; 40 + 140 = 180.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) $x + 3(x + 20) = 180$: Multiplic\xF3 por 3 la suma (x + 20) en lugar de sumar 20 al triple de x.\n- (B) $x + (3x + 20) = 90$: Igual\xF3 la suma a 90\xB0, el valor para \xE1ngulos complementarios, y no a 180\xB0.\n- (D) $x + 3x = 180 + 20$: Sum\xF3 los 20\xB0 al total (180 + 20) en lugar de sumarlos a la medida del segundo \xE1ngulo."
     },
-    "matematicas-43": {
-      id: "matematicas-43",
+    "matematicas-key2-43": {
+      id: "matematicas-key2-43",
       parte: "matematicas",
       numero: 43,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "Se instala una verja a $7$ pies a la redonda del borde de una piscina circular de $10$ pies de di\xE1metro. \xBFCu\xE1l de las siguientes opciones expresa la longitud, en pies, de la verja?",
+      enunciado: "Karla compr\xF3 un terreno con forma de trapecio, con 6 metros de altura y un lado paralelo de 12 metros. Si su \xE1rea es de 54 metros cuadrados, \xBFcu\xE1ntos metros mide el otro lado paralelo?",
       opciones: [
         {
           id: "A",
-          texto: "$12\\pi$"
+          texto: "6"
         },
         {
           id: "B",
-          texto: "$14\\pi$"
+          texto: "9"
         },
         {
           id: "C",
-          texto: "$17\\pi$"
+          texto: "12"
         },
         {
           id: "D",
-          texto: "$24\\pi$"
+          texto: "18"
         }
       ],
-      clave: "D"
+      clave: "A",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Tri\xE1ngulos y cuadril\xE1teros: per\xEDmetro y \xE1rea \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. El \xE1rea de un trapecio es (B + b)/2 \xB7 h. Con h = 6 y B = 12: (12 + b)/2 \xB7 6 = 54.\nPaso 2. Se despeja la suma de las bases: 12 + b = 2 \xB7 54 \xF7 6 = 108 \xF7 6 = 18.\nPaso 3. b = 18 \u2212 12 = 6.\nPor consiguiente, la opci\xF3n correcta es la A.\n\n**Otro camino.** Probar con 6: (12 + 6)/2 \xB7 6 = 9 \xB7 6 = 54, que es el \xE1rea dada.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (B) 9: Dividi\xF3 el \xE1rea entre la altura (54 \xF7 6 = 9) sin duplicarla, como si olvidara el 1/2 de la f\xF3rmula, y respondi\xF3 ese valor.\n- (C) 12: Repiti\xF3 el lado paralelo de 12 metros que da el enunciado.\n- (D) 18: Se detuvo en la suma de las bases (18) y no le rest\xF3 la base conocida."
     },
-    "matematicas-44": {
-      id: "matematicas-44",
+    "matematicas-key2-44": {
+      id: "matematicas-key2-44",
       parte: "matematicas",
       numero: 44,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "La altura de un cilindro es $12$ metros y su base tiene un di\xE1metro de $10$ metros. \xBFCu\xE1ntos metros c\xFAbicos mide el volumen de este cilindro?",
+      enunciado: "Ernesto llena una caja de 8 cm de largo, 6 cm de ancho y 4 cm de alto con cubos de 2 cm de arista. \xBFCu\xE1ntos cubos caben en la caja?",
       opciones: [
         {
           id: "A",
-          texto: "$60\\pi$"
+          texto: "192"
         },
         {
           id: "B",
-          texto: "$120\\pi$"
+          texto: "96"
         },
         {
           id: "C",
-          texto: "$300\\pi$"
+          texto: "48"
         },
         {
           id: "D",
-          texto: "$360\\pi$"
+          texto: "24"
         }
       ],
-      clave: "C"
+      clave: "D",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Volumen y \xE1rea de superficie de s\xF3lidos \xB7 **Capacidad que se mide:** determinar volumen y \xE1rea de superficie de figuras tridimensionales \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. El volumen de la caja es 8 \xB7 6 \xB7 4 = 192 cent\xEDmetros c\xFAbicos.\nPaso 2. El volumen de cada cubo es 2 \xB7 2 \xB7 2 = 8 cent\xEDmetros c\xFAbicos.\nPaso 3. Caben 192 \xF7 8 = 24 cubos.\nPor consiguiente, la opci\xF3n correcta es la D.\n\n**Otro camino.** Contar por aristas: a lo largo caben 8 \xF7 2 = 4 cubos, a lo ancho 6 \xF7 2 = 3 y a lo alto 4 \xF7 2 = 2. En total, 4 \xB7 3 \xB7 2 = 24.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 192: Dio el volumen de la caja (192) y no lo dividi\xF3 entre el volumen de un cubo.\n- (B) 96: Dividi\xF3 el volumen de la caja entre la arista del cubo (2), no entre su volumen (8).\n- (C) 48: Dividi\xF3 entre el \xE1rea de una cara del cubo (2 \xB7 2 = 4), no entre su volumen."
     },
-    "matematicas-45": {
-      id: "matematicas-45",
+    "matematicas-key2-45": {
+      id: "matematicas-key2-45",
       parte: "matematicas",
       numero: 45,
-      grupo: "matematicas-g3",
+      grupo: "matematicas-key2-g1",
       tipo: "opcion",
-      enunciado: "En la figura anterior, $m\\angle x =$",
+      enunciado: "Un c\xEDrculo tiene 64 veces el \xE1rea de otro. \xBFSu radio es cu\xE1ntas veces el radio del otro?",
       opciones: [
         {
           id: "A",
-          texto: "$180 - a$"
+          texto: "4"
         },
         {
           id: "B",
-          texto: "$180 - b$"
+          texto: "8"
         },
         {
           id: "C",
-          texto: "$a + b$"
+          texto: "32"
         },
         {
           id: "D",
-          texto: "$180(a - b)$"
+          texto: "64"
         }
       ],
-      figura: "/simulacro/figuras/matematicas-45.webp",
-      descripcionFigura: "Un tri\xE1ngulo cuya base horizontal se prolonga hacia la derecha formando un rayo. Los dos \xE1ngulos interiores no adyacentes a dicha prolongaci\xF3n (izquierdo y superior) est\xE1n etiquetados como $a$ y $b$. El \xE1ngulo exterior formado en el v\xE9rtice derecho entre el lado derecho del tri\xE1ngulo y la prolongaci\xF3n de la base est\xE1 etiquetado como $x$.",
-      clave: "C"
+      clave: "B",
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** C\xEDrculos y pol\xEDgonos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. El \xE1rea de un c\xEDrculo es \u03C0r\xB2, as\xED que si el radio se multiplica por k, el \xE1rea se multiplica por k\xB2.\nPaso 2. El \xE1rea del c\xEDrculo es 64 veces el \xE1rea del otro: k\xB2 = 64.\nPaso 3. k = 8, porque 8 \xB7 8 = 64.\nPor consiguiente, la opci\xF3n correcta es la B.\n\n**Otro camino.** Con n\xFAmeros: si el c\xEDrculo menor tiene radio 1, su \xE1rea es \u03C0. El mayor tiene \xE1rea 64\u03C0, es decir, \u03C0r\xB2 = 64\u03C0, y r = 8.\n\n**Por qu\xE9 fallan las otras opciones.**\n\n- (A) 4: Sac\xF3 la ra\xEDz c\xFAbica de 64 (como si fuera un volumen) en lugar de la ra\xEDz cuadrada.\n- (C) 32: Dividi\xF3 64 entre 2 en lugar de sacarle la ra\xEDz cuadrada.\n- (D) 64: Tom\xF3 la raz\xF3n de las \xE1reas como si fuera la raz\xF3n de los radios."
     },
-    "matematicas-46": {
-      id: "matematicas-46",
+    "matematicas-key2-46": {
+      id: "matematicas-key2-46",
       parte: "matematicas",
       numero: 46,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En una tienda se le aplic\xF3 un descuento de $40\\%$ al precio $P$ de un art\xEDculo. En otra tienda se le aplic\xF3 un $50\\%$ de descuento al precio $Q$ del mismo art\xEDculo. En ambas tiendas el precio final luego de aplicar el descuento fue de $\\$18$. \xBFCu\xE1l es la diferencia, en d\xF3lares, entre los precios $P$ y $Q$?",
+      enunciado: "El n\xFAmero $2^{k} \\times 3^{2} \\times 5$, donde $k$ es un entero positivo, tiene 36 divisores positivos. \xBFCu\xE1l es el valor de $k$ ?",
       opciones: [],
-      clave: "6",
+      clave: "5",
       aceptadas: [
-        "6"
-      ]
+        "5"
+      ],
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** El n\xFAmero de divisores positivos de un n\xFAmero se cuenta con su factorizaci\xF3n prima: si n = p^a \xB7 q^b \xB7 r^c, tiene (a + 1)(b + 1)(c + 1) divisores.\nAqu\xED, 2^k \xD7 3\xB2 \xD7 5 tiene (k + 1)(2 + 1)(1 + 1) = 6(k + 1) divisores.\nComo son 36: 6(k + 1) = 36, entonces k + 1 = 6 y k = 5.\nPor consiguiente, la respuesta correcta es 5.\n\n**Otro camino.** Probar valores de k: con k = 1 hay (2)(3)(2) = 12 divisores; con k = 2, 18; con k = 3, 24; con k = 4, 30; con k = 5, 36.\n\n**Errores frecuentes.** Quien despeja k + 1 = 6 y responde 6 olvida restar 1 al final. Quien usa los exponentes sin sumarles 1, k \xB7 2 \xB7 1 = 36, obtiene k = 18, y quien suma 1 solo al exponente desconocido, (k + 1) \xB7 2 \xB7 1 = 36, obtiene k = 17; ninguno cuenta bien los divisores."
     },
-    "matematicas-47": {
-      id: "matematicas-47",
+    "matematicas-key2-47": {
+      id: "matematicas-key2-47",
       parte: "matematicas",
       numero: 47,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "El n\xFAmero de cinco d\xEDgitos $14K75$ es divisible por $3$. \xBFCu\xE1l es un posible valor de $K$?",
+      enunciado: "Se reparten 84 l\xE1pices y 96 borradores en el mayor n\xFAmero posible de paquetes iguales, sin que sobre nada. \xBFCu\xE1ntos objetos lleva cada paquete?",
       opciones: [],
-      clave: "1",
+      clave: "15",
       aceptadas: [
-        "1",
-        "4",
-        "7"
-      ]
+        "15"
+      ],
+      retroalimentacion: "**\xC1rea:** Aritm\xE9tica \xB7 **Tema:** Conceptos simples de teor\xEDa de n\xFAmeros: divisibilidad, factorizaci\xF3n prima, m\xFAltiplos, m\xE1ximo com\xFAn divisor y m\xEDnimo com\xFAn m\xFAltiplo \xB7 **Capacidad que se mide:** hallar factores, m\xFAltiplos y factorizaci\xF3n prima \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Para que no sobre nada y los paquetes sean iguales, el n\xFAmero de paquetes debe dividir a 84 y a 96; el mayor n\xFAmero posible es el m\xE1ximo com\xFAn divisor. Como 84 = 2\xB2 \xB7 3 \xB7 7 y 96 = 2\u2075 \xB7 3, el MCD es 2\xB2 \xB7 3 = 12 paquetes.\nPaso 2. Cada paquete lleva 84 \xF7 12 = 7 l\xE1pices y 96 \xF7 12 = 8 borradores.\nPaso 3. Los objetos por paquete son 7 + 8 = 15.\nPor consiguiente, la respuesta correcta es 15.\n\n**Otro camino.** Probar divisores comunes: 2, 3, 4, 6 y 12 dividen a 84 y a 96, y 12 es el mayor. Con 12 paquetes salen 7 + 8 = 15 objetos.\n\n**Otro camino.** Restar para hallar el MCD: 96 \u2212 84 = 12 y 12 divide a 84 (7 veces) y a 96 (8 veces).\n\n**Errores frecuentes.** Quien responde 12 da el n\xFAmero de paquetes y no los objetos de cada uno. Quien usa un divisor com\xFAn menor, como 6, obtiene 14 + 16 = 30 objetos por paquete, que no es el mayor n\xFAmero de paquetes, y quien suma 84 + 96 = 180 olvida repartir."
     },
-    "matematicas-48": {
-      id: "matematicas-48",
+    "matematicas-key2-48": {
+      id: "matematicas-key2-48",
       parte: "matematicas",
       numero: 48,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "Al lanzar $2$ dados, \xBFcu\xE1l es la probabilidad de que sus $2$ caras sumen $5$ puntos?",
+      enunciado: "Se escoge al azar un n\xFAmero del 1 al 12. \xBFQu\xE9 probabilidad hay de que sea par o m\xFAltiplo de 3 ?",
       opciones: [],
-      clave: "1/9",
+      clave: "2/3",
       aceptadas: [
-        "1/9",
-        ".111"
-      ]
+        "2/3",
+        ".666",
+        ".667",
+        ".666"
+      ],
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Probabilidad de un evento \xB7 **Capacidad que se mide:** determinar la probabilidad de un evento simple \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Hay 12 n\xFAmeros en total. Los pares son 2, 4, 6, 8, 10 y 12: 6 n\xFAmeros. Los m\xFAltiplos de 3 son 3, 6, 9 y 12: 4 n\xFAmeros.\nPaso 2. El 6 y el 12 son pares y tambi\xE9n m\xFAltiplos de 3, as\xED que se contaron dos veces. Los que cumplen alguna de las dos condiciones son 6 + 4 \u2013 2 = 8: 2, 3, 4, 6, 8, 9, 10 y 12.\nPaso 3. La probabilidad es 8/12 = 2/3.\nPor consiguiente, la respuesta correcta es 2/3 (tambi\xE9n se aceptan .666 y .667).\n\n**Otro camino.** Por el complemento: no cumplen ninguna condici\xF3n el 1, 5, 7 y 11, que son 4 n\xFAmeros. Entonces cumplen 12 \u2013 4 = 8 y la probabilidad es 8/12 = 2/3.\n\n**Errores frecuentes.** Quien suma 6 + 4 = 10 y no resta los dos n\xFAmeros contados dos veces responde 10/12 = 5/6. Quien cuenta solo los pares responde 6/12 = 1/2, y quien cuenta solo los m\xFAltiplos de 3 responde 4/12 = 1/3."
     },
-    "matematicas-49": {
-      id: "matematicas-49",
+    "matematicas-key2-49": {
+      id: "matematicas-key2-49",
       parte: "matematicas",
       numero: 49,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "Determine la moda del conjunto de datos $\\{0, 3, 10, -3, 1, 3\\}$.",
+      enunciado: "En una encuesta sobre el n\xFAmero de hermanos, 6 personas dijeron 0, 9 dijeron 1, 7 dijeron 2 y $x$ dijeron 3. Si la moda es 3 y es la \xFAnica moda, \xBFcu\xE1l es el menor valor posible de $x$ ?",
       opciones: [],
-      clave: "3",
+      clave: "10",
       aceptadas: [
-        "3"
-      ]
+        "10"
+      ],
+      retroalimentacion: "**\xC1rea:** An\xE1lisis de datos y probabilidad \xB7 **Tema:** Medidas de tendencia central: media, mediana y moda \xB7 **Capacidad que se mide:** determinar medidas de tendencia central (media aritm\xE9tica o promedio, mediana y moda) \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. La moda es el dato que tiene la mayor frecuencia. Las frecuencias de 0, 1 y 2 son 6, 9 y 7; la mayor es 9 (el 1).\nPaso 2. Para que el 3 sea la moda y la \xFAnica moda, su frecuencia $x$ debe ser mayor que 9, no solo igual: con $x = 9$ el 1 y el 3 empatar\xEDan.\nPaso 3. El menor entero mayor que 9 es 10.\nPor consiguiente, la respuesta correcta es 10.\n\n**Otro camino.** Probar valores: con $x = 9$ hay dos modas (el 1 y el 3); con $x = 10$ el 3 aparece 10 veces, m\xE1s que cualquier otro dato, y es la \xFAnica moda.\n\n**Errores frecuentes.** Quien responde 9 permite el empate entre el 1 y el 3, y entonces no hay una sola moda. Quien responde 3 da el valor que es la moda y no su frecuencia $x$. Quien responde 7 o 6 toma la frecuencia de otro dato en lugar de superar la mayor (9)."
     },
-    "matematicas-50": {
-      id: "matematicas-50",
+    "matematicas-key2-50": {
+      id: "matematicas-key2-50",
       parte: "matematicas",
       numero: 50,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "Cuatro pedazos de pizza y dos refrescos cuestan $\\$7.90$. Dos refrescos cuestan $15$ centavos m\xE1s que un pedazo de pizza. \xBFCu\xE1nto cuesta, en d\xF3lares, un pedazo de pizza?",
+      enunciado: "Luc\xEDa vende camisas azules y rojas. Esta semana vendi\xF3 76 rojas, que son 4 m\xE1s que el triple de las azules. \xBFCu\xE1ntas camisas vendi\xF3 en total?",
       opciones: [],
-      clave: "1.55",
+      clave: "100",
       aceptadas: [
-        "1.55"
-      ]
+        "100"
+      ],
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Sistemas de ecuaciones \xB7 **Capacidad que se mide:** resolver sistemas de dos ecuaciones lineales en dos variables y reconocer la representaci\xF3n gr\xE1fica de su conjunto soluci\xF3n \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Sea $a$ el n\xFAmero de camisas azules. Las rojas son 4 m\xE1s que el triple de las azules: $3a + 4 = 76$.\nPaso 1. Se resta 4: $3a = 72$.\nPaso 2. Se divide entre 3: $a = 24$ camisas azules.\nPaso 3. El total es $24 + 76 = 100$ camisas.\nPor consiguiente, la respuesta correcta es 100.\n\n**Otro camino.** Trabajar hacia atr\xE1s desde las rojas: 76 es 4 m\xE1s que el triple de las azules, as\xED que el triple de las azules es $76 - 4 = 72$, y las azules son $72 \\div 3 = 24$. El total es $76 + 24 = 100$.\n\n**Errores frecuentes.** Contestar 24, que es el n\xFAmero de camisas azules y no el total. Contestar 72, que es el triple de las azules y se queda a mitad de camino ($76 - 4$). Sumar 76 + 72 = 148, que usa el triple de las azules en vez de las azules."
     },
-    "matematicas-51": {
-      id: "matematicas-51",
+    "matematicas-key2-51": {
+      id: "matematicas-key2-51",
       parte: "matematicas",
       numero: 51,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "La pendiente de la recta con ecuaci\xF3n $9x - 3y = 12$ es",
+      enunciado: "La recta que pasa por $(1, 2)$ y $(3, k)$ es paralela a $y = 4x - 7$. \xBFCu\xE1l es el valor de $k$ ?",
       opciones: [],
-      clave: "3",
+      clave: "10",
       aceptadas: [
-        "3"
-      ]
+        "10"
+      ],
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Rectas y sus propiedades \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Identificaci\xF3n de relaciones\n\n**Soluci\xF3n.** Paso 1. Dos rectas paralelas tienen la misma pendiente. La recta $y = 4x - 7$ tiene pendiente 4, as\xED que la recta que pasa por $(1, 2)$ y $(3, k)$ tambi\xE9n tiene pendiente 4.\nPaso 2. La pendiente entre los dos puntos es $\\frac{k - 2}{3 - 1} = \\frac{k - 2}{2}$. Entonces $\\frac{k - 2}{2} = 4$, y $k - 2 = 8$.\nPaso 3. $k = 8 + 2 = 10$.\nPor consiguiente, la respuesta correcta es 10.\n\n**Otro camino.** Con el avance: al ir de $x = 1$ a $x = 3$, $x$ avanza 2. Con pendiente 4, $y$ sube $4 \\times 2 = 8$ y pasa de 2 a $2 + 8 = 10$.\n\n**Errores frecuentes.** Contestar 8, que es lo que sube $y$ ($k - 2 = 8$) sin sumar el 2 del primer punto. Contestar 6, que sale de sumar 4 a 2 como si la pendiente fuera lo que sube $y$ de un punto al otro, sin multiplicar por lo que avanza $x$. Contestar 4, que es la pendiente, no la coordenada $k$."
     },
-    "matematicas-52": {
-      id: "matematicas-52",
+    "matematicas-key2-52": {
+      id: "matematicas-key2-52",
       parte: "matematicas",
       numero: 52,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "Si $4^n \\times 8^n = 2^{10}$, entonces $n =$",
+      enunciado: "En una relaci\xF3n exponencial creciente entre $x$ y $y$, se sabe que $y = 6$ cuando $x = 1$, y que $y = 54$ cuando $x = 3$. \xBFCu\xE1l es el valor de $y$ cuando $x = 0$ ?",
       opciones: [],
       clave: "2",
       aceptadas: [
         "2"
-      ]
+      ],
+      retroalimentacion: "**\xC1rea:** \xC1lgebra \xB7 **Tema:** Funciones lineales, cuadr\xE1ticas y exponenciales \xB7 **Capacidad que se mide:** identificar gr\xE1ficamente las propiedades de las funciones \xB7 **Habilidad:** Uso de diferentes representaciones\n\n**Soluci\xF3n.** En una relaci\xF3n exponencial, y se multiplica por la misma raz\xF3n r cada vez que x aumenta en 1.\nDe x = 1 a x = 3 hay dos aumentos de 1, as\xED que 6 \xD7 r \xD7 r = 54 y r\xB2 = 54 \xF7 6 = 9.\nComo la relaci\xF3n es creciente, r = 3. Se comprueba: y = 6 cuando x = 1, y = 18 cuando x = 2 y y = 54 cuando x = 3.\nPara pasar de x = 1 a x = 0 se divide entre r: 6 \xF7 3 = 2.\nPor consiguiente, la respuesta correcta es 2.\n\n**Otro camino.** Hacer una tabla hacia atr\xE1s: x = 3 da 54; x = 2 da 18, porque 6, 18, 54 sube con la misma raz\xF3n 3; x = 1 da 6; y x = 0 da 6 \xF7 3 = 2.\n\n**Errores frecuentes.** Quien toma 54 \xF7 6 = 9 como la raz\xF3n de cada paso obtiene 6 \xF7 9 = 2/3. Quien multiplica por la raz\xF3n en vez de dividir (6 \xD7 3) llega a 18, que es el valor para x = 2 y no para x = 0. Quien supone una relaci\xF3n lineal obtiene un valor negativo, que no corresponde a una relaci\xF3n exponencial."
     },
-    "matematicas-53": {
-      id: "matematicas-53",
+    "matematicas-key2-53": {
+      id: "matematicas-key2-53",
       parte: "matematicas",
       numero: 53,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En la figura anterior, $AC = BC$. \xBFCu\xE1l es la medida del \xE1ngulo $x$, en grados?",
+      enunciado: "En el tri\xE1ngulo $PQR$, $PR = QR$, el \xE1ngulo en $P$ mide $(2x + 10)^\\circ$ y el \xE1ngulo $PRQ$ mide $(x + 30)^\\circ$. \xBFCu\xE1ntos grados mide el \xE1ngulo $PRQ$ ?",
       opciones: [],
-      figura: "/simulacro/figuras/matematicas-53.webp",
-      descripcionFigura: "Un tri\xE1ngulo $ABC$ con base horizontal $AB$ extendida en ambos extremos (hacia la izquierda pasando por $A$ y hacia la derecha pasando por $B$). El v\xE9rtice superior es $C$. El \xE1ngulo exterior en el v\xE9rtice $A$ (a la izquierda del lado $AC$) mide $70^\\circ$ *(por lo tanto, el \xE1ngulo interior* $\\angle CAB$ *mide* $110^\\circ$*)*. El \xE1ngulo exterior en el v\xE9rtice $B$ (a la derecha del lado $BC$) est\xE1 etiquetado como $x$. *(Nota: la figura no est\xE1 dibujada a escala respecto a los \xE1ngulos obtusos, pero el enunciado establece que* $AC = BC$*)*.",
-      clave: "70",
+      clave: "56",
       aceptadas: [
-        "70"
-      ]
+        "56"
+      ],
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. Como $PR = QR$, el tri\xE1ngulo es is\xF3sceles y los \xE1ngulos de la base, en $P$ y en $Q$, son iguales: los dos miden $(2x + 10)^\\circ$.\nPaso 2. Los tres \xE1ngulos de un tri\xE1ngulo suman $180^\\circ$: $(2x + 10) + (2x + 10) + (x + 30) = 180$. Se agrupa: $5x + 50 = 180$, as\xED que $5x = 130$ y $x = 26$.\nPaso 3. El \xE1ngulo $PRQ$ mide $x + 30 = 26 + 30 = 56$ grados.\nPor consiguiente, la respuesta correcta es 56.\n\n**Otro camino.** Comprobar: con $x = 26$, los \xE1ngulos en $P$ y en $Q$ miden $2(26) + 10 = 62^\\circ$ cada uno y el \xE1ngulo en $R$ mide $56^\\circ$. Como $62 + 62 + 56 = 180$ y los \xE1ngulos en $P$ y $Q$ son iguales, cumple.\n\n**Errores frecuentes.** Quien responde 26 da el valor de $x$ y no el del \xE1ngulo $PRQ$. Quien responde 62 da el \xE1ngulo en $P$ (o en $Q$). Quien olvida que los \xE1ngulos en $P$ y $Q$ son iguales plantea $(2x + 10) + (x + 30) = 180$ y obtiene $x = 46.\\overline{6}$, que no es entero, se\xF1al de que falta el otro \xE1ngulo de la base."
     },
-    "matematicas-54": {
-      id: "matematicas-54",
+    "matematicas-key2-54": {
+      id: "matematicas-key2-54",
       parte: "matematicas",
       numero: 54,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En la figura anterior se muestran un cuadrado y un paralelogramo. Los v\xE9rtices del paralelogramo son: el centro del cuadrado, los puntos medios de dos de los lados del cuadrado y un v\xE9rtice de este. Si el \xE1rea del paralelogramo es $5$ cent\xEDmetros cuadrados, \xBFcu\xE1l es el \xE1rea del cuadrado, en cent\xEDmetros cuadrados?",
+      enunciado: "Un cuadrado y un rect\xE1ngulo tienen el mismo per\xEDmetro, 36 cm. El largo del rect\xE1ngulo es el doble de su ancho. \xBFCu\xE1ntos cent\xEDmetros cuadrados m\xE1s de \xE1rea tiene el cuadrado?",
       opciones: [],
-      figura: "/simulacro/figuras/matematicas-54.webp",
-      descripcionFigura: "Un cuadrado grande que contiene un paralelogramo sombreado $DABC$ en su interior. Los cuatro v\xE9rtices del paralelogramo son: $D$: el v\xE9rtice inferior izquierdo del cuadrado. $A$: el punto medio del lado inferior del cuadrado. $B$: el punto medio del lado derecho del cuadrado. $C$: el centro geom\xE9trico del cuadrado.",
-      clave: "20",
+      clave: "9",
       aceptadas: [
-        "20"
-      ]
+        "9"
+      ],
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Tri\xE1ngulos y cuadril\xE1teros: per\xEDmetro y \xE1rea \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Razonamiento inductivo y deductivo en problemas no rutinarios\n\n**Soluci\xF3n.** Paso 1. El cuadrado tiene per\xEDmetro 36 cm, as\xED que su lado mide 36 \xF7 4 = 9 cm y su \xE1rea es 9 \xD7 9 = 81 cm\xB2.\nPaso 2. El rect\xE1ngulo tiene el mismo per\xEDmetro, as\xED que ancho + largo = 36 \xF7 2 = 18 cm. Como el largo es el doble del ancho, el ancho es una de tres partes iguales: 18 \xF7 3 = 6 cm y el largo es 12 cm.\nPaso 3. El \xE1rea del rect\xE1ngulo es 6 \xD7 12 = 72 cm\xB2, y el cuadrado tiene 81 \u2212 72 = 9 cm\xB2 m\xE1s.\nPor consiguiente, la respuesta correcta es 9.\n\n**Otro camino.** Con tanteo: ancho 5 y largo 10 dan per\xEDmetro 30, muy poco; ancho 6 y largo 12 dan 36. Su \xE1rea, 72, se resta de 81.\n\n**Errores frecuentes.** Quien usa 36 como suma del ancho y el largo (en vez de 18) obtiene un rect\xE1ngulo de 12 por 24 que no tiene el per\xEDmetro dado; quien calcula el rect\xE1ngulo pero olvida el cuadrado responde 72, y quien responde 81 solo hall\xF3 el \xE1rea del cuadrado."
     },
-    "matematicas-55": {
-      id: "matematicas-55",
+    "matematicas-key2-55": {
+      id: "matematicas-key2-55",
       parte: "matematicas",
       numero: 55,
-      grupo: "matematicas-g4",
+      grupo: "matematicas-key2-g4",
       tipo: "abierta",
-      enunciado: "En la figura anterior, $BC = \\frac{1}{3}CD$. \xBFCu\xE1ntos cent\xEDmetros c\xFAbicos mide el volumen de la figura?",
+      enunciado: "Los \xE1ngulos interiores de un tri\xE1ngulo est\xE1n en la raz\xF3n 2 : 3 : 4. \xBFCu\xE1ntos grados mide el \xE1ngulo exterior adyacente al \xE1ngulo interior mayor?",
       opciones: [],
-      figura: "/simulacro/figuras/matematicas-55.webp",
-      descripcionFigura: "Un prisma rectangular (caja tridimensional). En la cara frontal/base se indican las aristas: $AD = 8\\text{ cm}$ (largo horizontal inferior). $CD = 6\\text{ cm}$ (profundidad/ancho oblicuo hacia atr\xE1s a la derecha). $BC$ es la arista vertical posterior derecha (altura del prisma).",
-      clave: "96",
+      clave: "100",
       aceptadas: [
-        "96"
-      ]
+        "100"
+      ],
+      retroalimentacion: "**\xC1rea:** Geometr\xEDa \xB7 **Tema:** Rectas y \xE1ngulos \xB7 **Capacidad que se mide:** determinar longitud, medida de \xE1ngulos, capacidad, per\xEDmetro, \xE1rea y volumen \xB7 **Habilidad:** Sentido espacial\n\n**Soluci\xF3n.** Paso 1. Los \xE1ngulos interiores de un tri\xE1ngulo suman 180\xB0. La raz\xF3n 2 : 3 : 4 reparte esa suma en 2 + 3 + 4 = 9 partes iguales, y cada parte mide 180\xB0 \xF7 9 = 20\xB0.\nPaso 2. Los \xE1ngulos miden 40\xB0, 60\xB0 y 80\xB0; el mayor es el de 4 partes: 4 \xB7 20 = 80\xB0.\nPaso 3. El \xE1ngulo exterior adyacente forma un \xE1ngulo llano con el interior: 180\xB0 \u2212 80\xB0 = 100\xB0.\nPor consiguiente, la respuesta correcta es 100.\n\n**Otro camino.** Con el teorema del \xE1ngulo exterior: el exterior adyacente al \xE1ngulo de 80\xB0 es igual a la suma de los otros dos interiores, 40\xB0 + 60\xB0 = 100\xB0.\n\n**Errores frecuentes.** Quien responde 80 da el \xE1ngulo interior mayor y no su exterior adyacente; quien responde 20 da lo que mide una parte de la raz\xF3n; quien responde 140 toma el exterior del \xE1ngulo menor (180 \u2212 40) y no el del mayor."
     }
   }
 };
 
 // src/data/sprintsCatalog.ts
-var ids = (parte, numeros) => numeros.map((n) => `${parte}-${n}`);
-var idsKey = (parte, numeros) => numeros.map((n) => `${parte}-key1-${n}`);
+var idsKey = (parte, numeros) => numeros.map((n) => `${parte}-key2-${n}`);
 var rango = (desde, hasta) => Array.from({ length: hasta - desde + 1 }, (_, i) => desde + i);
 var sprintsPorBloque = (parte, letra, bloques, temas) => bloques.map((b, i) => ({
   id: `sprint-${letra.toLowerCase()}${i + 1}`,
@@ -4058,50 +4096,44 @@ var sprintsPorBloque = (parte, letra, bloques, temas) => bloques.map((b, i) => (
   questionIds: idsKey(parte, b.numeros)
 }));
 var SPRINTS_CATALOG = [
-  {
-    id: "sprint-m1",
-    code: "M-01",
-    title: "N\xFAmeros y operaciones",
-    parte: "matematicas",
-    mode: "sprint_math",
-    durationMinutes: 15,
-    description: "Recta num\xE9rica, proporciones, primos y factores, porcentajes, radicales y exponentes.",
-    topics: ["Aritm\xE9tica", "Porcentajes", "Exponentes y radicales"],
-    questionIds: ids("matematicas", [...rango(1, 11), 14, 46, 47])
-  },
-  {
-    id: "sprint-m2",
-    code: "M-02",
-    title: "Datos, estad\xEDstica y probabilidad",
-    parte: "matematicas",
-    mode: "sprint_math",
-    durationMinutes: 15,
-    description: "Probabilidad, conteo, gr\xE1ficas, moda, mediana, desviaci\xF3n est\xE1ndar y tallo y hoja.",
-    topics: ["Probabilidad", "Estad\xEDstica", "Gr\xE1ficas"],
-    questionIds: ids("matematicas", [12, 13, ...rango(15, 20), 48, 49])
-  },
-  {
-    id: "sprint-m3",
-    code: "M-03",
-    title: "\xC1lgebra y funciones",
-    parte: "matematicas",
-    mode: "sprint_math",
-    durationMinutes: 15,
-    description: "Ecuaciones, lenguaje algebraico, dominio y evaluaci\xF3n de funciones, pendiente y variaci\xF3n.",
-    topics: ["Ecuaciones", "Funciones", "Modelos"],
-    questionIds: ids("matematicas", [...rango(21, 33), 50, 51, 52])
-  },
-  {
-    id: "sprint-m4",
-    code: "M-04",
-    title: "Geometr\xEDa y medici\xF3n",
-    parte: "matematicas",
-    mode: "sprint_math",
-    durationMinutes: 15,
-    description: "Tri\xE1ngulos, \xE1ngulos, c\xEDrculos, \xE1reas y vol\xFAmenes de cuerpos geom\xE9tricos.",
-    topics: ["\xC1ngulos", "\xC1reas", "Vol\xFAmenes"],
-    questionIds: ids("matematicas", [...rango(34, 45), 53, 54, 55])
-  },
+  ...[
+    {
+      title: "Aritm\xE9tica",
+      description: "Operaciones con n\xFAmeros reales, raz\xF3n, proporci\xF3n y porcentaje, divisibilidad y factores primos, y radicales.",
+      topics: ["N\xFAmeros reales", "Raz\xF3n y porcentaje", "Teor\xEDa de n\xFAmeros"],
+      numeros: [...rango(1, 11), 46, 47]
+    },
+    {
+      title: "An\xE1lisis de datos y probabilidad",
+      description: "Probabilidad y conteo, media, mediana y moda, dispersi\xF3n, poblaci\xF3n y muestra, y gr\xE1ficas.",
+      topics: ["Probabilidad", "Tendencia central", "Gr\xE1ficas"],
+      numeros: [...rango(12, 20), 48, 49]
+    },
+    {
+      title: "\xC1lgebra",
+      description: "Expresiones, ecuaciones e inecuaciones, sistemas, funciones, patrones, variaci\xF3n, rectas y coordenadas.",
+      topics: ["Ecuaciones", "Funciones", "Sistemas"],
+      numeros: [...rango(21, 33), 50, 51, 52]
+    },
+    {
+      title: "Geometr\xEDa",
+      description: "Pit\xE1goras, rectas y \xE1ngulos, c\xEDrculos y pol\xEDgonos, \xE1reas y vol\xFAmenes de s\xF3lidos.",
+      topics: ["\xC1ngulos", "C\xEDrculos y pol\xEDgonos", "Vol\xFAmenes"],
+      numeros: [...rango(34, 45), 53, 54, 55]
+    }
+  ].map(
+    (b, i) => ({
+      id: `sprint-m${i + 1}`,
+      code: `M-0${i + 1}`,
+      title: b.title,
+      parte: "matematicas",
+      mode: "sprint_math",
+      durationMinutes: 15,
+      description: b.description,
+      topics: b.topics,
+      questionIds: idsKey("matematicas", b.numeros)
+    })
+  ),
   ...sprintsPorBloque("redaccion", "R", [
     {
       title: "Segmento I \xB7 La barraca",
@@ -4114,8 +4146,8 @@ var SPRINTS_CATALOG = [
       numeros: rango(10, 14)
     },
     {
-      title: "Segmento III \xB7 El casabe",
-      description: "C\xF3mo los ta\xEDnos convert\xEDan la yuca venenosa en pan, seg\xFAn Cayetano Coll y Toste (1907).",
+      title: "Segmento III \xB7 Historia de la cuchara y el tenedor",
+      description: "C\xF3mo se funde el metal de los cubiertos en un taller de plater\xEDa, en La Edad de Oro de Jos\xE9 Mart\xED (1889).",
       numeros: rango(15, 20)
     },
     {
@@ -5622,11 +5654,11 @@ async function purgeExpiredStudents(ahora = /* @__PURE__ */ new Date()) {
   if (vencidos.length === 0) return 0;
   const CHUNK_SIZE = 100;
   for (let i = 0; i < vencidos.length; i += CHUNK_SIZE) {
-    const ids2 = vencidos.slice(i, i + CHUNK_SIZE).map((v) => v.id);
-    const placeholders = ids2.map(() => "?").join(",");
+    const ids = vencidos.slice(i, i + CHUNK_SIZE).map((v) => v.id);
+    const placeholders = ids.map(() => "?").join(",");
     await dbBatch([
-      { sql: `DELETE FROM test_attempts WHERE user_id IN (${placeholders})`, args: ids2 },
-      { sql: `DELETE FROM users WHERE id IN (${placeholders}) AND role = 'student'`, args: ids2 }
+      { sql: `DELETE FROM test_attempts WHERE user_id IN (${placeholders})`, args: ids },
+      { sql: `DELETE FROM users WHERE id IN (${placeholders}) AND role = 'student'`, args: ids }
     ]);
   }
   return vencidos.length;

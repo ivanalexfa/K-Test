@@ -49,6 +49,7 @@ def main(d):
         if n not in cubiertos: bad(n, 'ítem fuera de todo rango de lectura')
 
     # --- ítems ---
+    abs_clave = abs_dis = 0
     for it in items:
         n = it['n']; o = it['opts']
         if it.get('cat') not in CATS: bad(n, f"cat inválida {it.get('cat')!r}"); continue
@@ -72,15 +73,23 @@ def main(d):
             pregunta = st.endswith('?')
             if 'NO tiene' not in st:
                 if pregunta:
-                    if any(x.endswith('.') for x in o): bad(n, 'opción con punto tras pregunta')
+                    # frases sin verbo van sin punto (P37); oraciones completas, con punto (P38): las cuatro igual
+                    if len({x.endswith('.') for x in o}) > 1: bad(n, 'puntuación final mixta entre opciones')
                     if any(x[0].islower() for x in o): bad(n, 'opción en minúscula tras pregunta')
                 else:
                     if not all(x.endswith('.') for x in o): bad(n, 'opción sin punto con enunciado abierto')
                     if any(x[0].isupper() for x in o): bad(n, 'opción en mayúscula con enunciado abierto')
             if len({x[0].isupper() for x in o}) > 1: bad(n, 'mayúsculas inconsistentes')
-            for x in o:
+            # v7 (11.2.3): la clave puede llevar el limitador que el texto respalda (oficial P16 «solo»);
+            # lo que se prohíbe es que los absolutos estén solo en los distractores (atajo A4).
+            for k, x in enumerate(o):
                 m = ABS.search(x)
-                if m: bad(n, f'absoluto “{m.group(0)}” en opción “{x}”')
+                if not m: continue
+                if 'ABCD'[k] == it['key']:
+                    lim = ((it.get('proceso') or {}).get('clave') or {}).get('limitador') or 'ninguno'
+                    if lim == 'ninguno': bad(n, f'absoluto “{m.group(0)}” en la clave sin limitador declarado en la ficha')
+                    else: abs_clave += 1
+                else: abs_dis += 1
             fw = [x.split()[0].lower() for x in o if x.split()[0].lower() not in SW]
             if len(set(fw)) < len(fw) and cat not in ('Lit',) and max(Ls) > 2: bad(n, 'opciones que empiezan con la misma palabra')
             # paralelismo: en ítems de propósito todas las opciones deben ser infinitivos (o ninguna)
@@ -137,6 +146,12 @@ def main(d):
     if len(multi) >= 9 and uniq / len(multi) > 1/3 + 1e-9: bad('-', f'la clave es la única más larga en {uniq}/{len(multi)} ítems (>1/3)')
     elif len(multi) < 9 and uniq / max(1, len(multi)) > 1/3: aviso(f'clave única más larga en {uniq}/{len(multi)} (con <9 ítems solo informativo)')
     print('categorías', dict(Counter(i['cat'] for i in items)))
+    print(f'absolutos: en claves {abs_clave}, en distractores {abs_dis}')
+    if abs_dis and not abs_clave:
+        (bad if len(items) >= 45 else lambda n, m: aviso(m))('-', 'los absolutos aparecen solo en los distractores (atajo A4, SKILL 11.2.3)')
+    ks = [x['key'] for x in items]
+    vec = [items[k]['n'] for k in range(1, len(ks)) if ks[k] == ks[k - 1]]
+    if vec: aviso(f'claves iguales en ítems vecinos: {vec} (se evitan; el oficial tiene rachas, pero el proyecto las evita)')
     print('FALLAS', fails)
     return 1 if fails else 0
 

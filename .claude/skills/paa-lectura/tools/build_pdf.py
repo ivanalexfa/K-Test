@@ -9,9 +9,8 @@ def main(d):
     P = Proyecto(d)
     if P.items is None: die('falta items.json')
     L = P.lines(); off = P.offsets(L)
-    D = FONT_DIR
-    R = D+'LiberationSerif-Regular.ttf'; I = D+'LiberationSerif-Italic.ttf'; SB = D+'LiberationSans-Bold.ttf'
-    SI = D+'LiberationSans-Italic.ttf'; SR = D+'LiberationSans-Regular.ttf'; RB = D+'LiberationSerif-Bold.ttf'
+    R = font_path('LiberationSerif-Regular.ttf'); I = font_path('LiberationSerif-Italic.ttf'); SB = font_path('LiberationSans-Bold.ttf')
+    SI = font_path('LiberationSans-Italic.ttf'); SR = font_path('LiberationSans-Regular.ttf'); RB = font_path('LiberationSerif-Bold.ttf')
     FR, FI, FSB, FSI, FSR = (fitz.Font(fontfile=f) for f in (R, I, SB, SI, SR))
     Wd, H = 612, 792; TOP = 60; BOT = 740; COLX = [45, 346.5]; CW = COL_W
     doc = fitz.open()
@@ -111,6 +110,7 @@ def main(d):
             fuente(r)
             if k < len(g)-1: fl.y += 10
         items_block(g)
+    fl.y += 16; fl.need(40); foot(DESCARGO_TEXTOS, 7.5); fl.y += 2; foot(DESCARGO_MARCA, 7.5)
     out = P.path(P.nombre+'_estudiante.pdf')
     doc.save(out); print(len(doc), 'páginas ->', os.path.basename(out))
 

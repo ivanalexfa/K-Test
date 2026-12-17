@@ -233,8 +233,8 @@ const PREGUNTAS: Pregunta[] = [
     respuesta: (visible) => (
       <>
       <div className="grid max-w-[880px] border-[0.8px] border-key-linea bg-key-blanco md:grid-cols-3 [&>*+*]:max-md:border-t-[0.8px] [&>*+*]:md:border-l-[0.8px] [&>*+*]:border-key-linea">
-        <Puntos etiqueta="Para aprobar" meta={1100} activo={visible} />
-        <Puntos etiqueta="Para tener beca" meta={1300} activo={visible} />
+        <Puntos etiqueta="Para ser admitido" meta={1000} activo={visible} />
+        <Puntos etiqueta="Para aplicar a beca" meta={1100} activo={visible} />
         <Puntos etiqueta="Puntaje máximo" meta={1600} activo={visible} />
       </div>
       <p className={`${parrafo} mt-3`}>

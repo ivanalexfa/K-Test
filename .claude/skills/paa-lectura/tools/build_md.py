@@ -117,7 +117,7 @@ Cada ítem vale 1 punto y no hay penalización por respuesta incorrecta. Al fina
     if hay_graf: extra.append('la gráfica (con datos del mismo artículo)')
     uno = len(grupos) == 1
     partes = ['la frase introductoria' if uno else 'las frases introductorias'] + [e.replace('las notas al pie', 'la nota al pie') if uno else e for e in extra]
-    md += "\nNo se cambió ninguna palabra " + ('del texto' if uno else 'de los textos') + ". Solo se recortó por párrafos y se añadieron " + (', '.join(partes[:-1]) + ' y ' + partes[-1] if len(partes) > 1 else partes[0]) + ".\n\n---\n\n## 2. Cuadernillo del estudiante\n\n"
+    md += "\nNo se cambió ninguna palabra " + ('del texto' if uno else 'de los textos') + ". Solo se recortó por párrafos y se añadieron " + (', '.join(partes[:-1]) + ' y ' + partes[-1] if len(partes) > 1 else partes[0]) + ".\n\n---\n\n## 2. Cuadernillo del estudiante\n\n" + f"<small>{DESCARGO_TEXTOS} {DESCARGO_MARCA}</small>\n\n"
     bloques = {}
     for gi, g in enumerate(grupos, 1):
         a, b = P.rango(g)
@@ -164,7 +164,7 @@ Cada ítem vale 1 punto y no hay penalización por respuesta incorrecta. Al fina
             words += m.group(2).replace('¶', '').replace('¹', '').split()
         assert words == P.texto_palabras(r), f"el texto de {r['id']} en el md no coincide palabra por palabra con {r['archivo']}"
     out = P.path(P.nombre + '.md')
-    open(out, 'w', encoding='utf-8').write(md)
+    with open(out, 'w', encoding='utf-8', newline='\n') as fh: fh.write(md)
     print(f'md: {len(md.split())} palabras -> {os.path.basename(out)}; textos == fuentes (assert OK, {len(blocks)} lecturas)')
 
 if __name__ == '__main__':

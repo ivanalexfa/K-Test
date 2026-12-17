@@ -10,12 +10,13 @@ interface FormulaModalProps {
 }
 
 /**
- * Información de referencia de Matemáticas: la misma hoja que trae la Prueba de práctica
- * (fórmulas ilustradas, símbolos y notas). ADR examen/0003.
+ * Información de referencia de Matemáticas: la hoja que trae la prueba de Key, copiada de la oficial
+ * (fórmulas ilustradas, el triángulo con su altura, símbolos y notas). ADR examen/0003 y 0007.
  */
 export const FormulaModal: React.FC<FormulaModalProps> = ({ isOpen, onClose }) => {
   const titleId = useId();
-  const { referencia, figuraReferencia } = parteDe('matematicas');
+  const { referencia, figuraReferencia, descripcionFiguraReferencia, figuraTriangulo, descripcionFiguraTriangulo } =
+    parteDe('matematicas');
 
   return (
     <Hoja abierta={isOpen} onCerrar={onClose} etiquetadaPor={titleId} ancho="md:max-w-3xl">
@@ -40,8 +41,18 @@ export const FormulaModal: React.FC<FormulaModalProps> = ({ isOpen, onClose }) =
           {figuraReferencia && (
             <img
               src={figuraReferencia}
-              alt="Fórmulas ilustradas: círculo, rectángulo, triángulo, prisma rectangular, cilindro circular recto, teorema de Pitágoras y triángulos rectángulos especiales."
+              alt={
+                descripcionFiguraReferencia ??
+                'Fórmulas ilustradas: círculo, rectángulo, triángulo, prisma rectangular, cilindro circular recto, teorema de Pitágoras y triángulos rectángulos especiales.'
+              }
               className="w-full max-w-2xl mx-auto mb-6 oscuro:bg-key-fijo-blanco oscuro:p-3"
+            />
+          )}
+          {figuraTriangulo && (
+            <img
+              src={figuraTriangulo}
+              alt={descripcionFiguraTriangulo ?? 'Triángulo ABC con la altura CD.'}
+              className="w-full max-w-[14rem] mx-auto mb-6 oscuro:bg-key-fijo-blanco oscuro:p-3"
             />
           )}
           {referencia && <TextoPaa texto={referencia} />}
