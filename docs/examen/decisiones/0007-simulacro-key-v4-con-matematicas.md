@@ -42,7 +42,7 @@ El ADR 0006 puso en el simulacro la Lectura y la Redacción de Key, pero Matemá
 
 - Para cambiar una parte, se regenera el `.md` con su skill, se reemplaza en `docs/examen/simulacro-key/` y se corre `npm run importar-simulacro-key`. Si cambian las figuras de Matemáticas, hay que convertirlas otra vez a .webp y revisar su texto alternativo.
 - `scripts/importar-simulacro.mjs` (el del folleto) ya no hace falta, pero se queda en el repo. Si se vuelve a correr, después hay que correr `importar-simulacro-key`.
-- Las figuras y los documentos de la Prueba de práctica (`matematicas-<N>.webp`, `matematicas-g2.webp`, `referencia-formulas.webp`, `lectura-g3.webp` y el ADR 0003) se quedan en el repo por decisión de Soham, pendiente del #48. Se borró solo `lectura-key1-g3.svg`, que generaba el importador y ya nadie usa.
+- Se quitaron del repo el importador de la Prueba de práctica (`scripts/importar-simulacro.mjs`), sus figuras (`matematicas-<N>.webp`, `matematicas-g2.webp`, `referencia-formulas.webp`, `lectura-g3.webp`) y `lectura-key1-g3.svg`. El ADR 0003 se queda como registro de la decisión.
 - El título del intento de simulacro pasa de «Simulacro PAA (Prueba de práctica)» a «Simulacro PAA».
 - Matemáticas ya tiene retroalimentación: el solucionario la muestra en las tres partes.
 
