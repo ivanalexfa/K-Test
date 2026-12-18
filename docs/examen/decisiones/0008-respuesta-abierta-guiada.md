@@ -16,7 +16,7 @@ En los ejercicios 46 al 55 de Matemáticas (respuesta abierta numérica), la int
    - Se agregan botones táctiles conectados (`.`, `/` y `Borrar`) con foco devuelto al campo para facilitar fracciones en dispositivos móviles.
    - La validación sigue el principio de validar tras interactuar: los estados intermedios (`2/`, `.`) muestran ayuda neutra mientras el foco sigue en el campo y solo marcan `aria-invalid="true"` al salir (`blur`) o ante errores estructurales (`/5`, `2/0`, doble `/` o doble `.`), mientras los valores válidos muestran su equivalencia numérica en tiempo real.
 2. **Guía visual animada en lugar del texto de papel:**
-   - `<details>` muestra «Cómo escribir tu respuesta (ejemplos visuales)» con 4 pasos interactivos (`1. Entero`, `2. Decimal`, `3. Fracción`, `4. Reglas`).
+   - `<details>` muestra «Cómo escribir tu respuesta» con 4 pasos interactivos (`1. Entero`, `2. Decimal`, `3. Fracción`, `4. Reglas`).
    - Los pasos 1 al 3 reproducen una secuencia animada carácter a carácter (`15`, `.667`, `2/3`) con insignia de formato y chips visuales de ejemplos aceptados/no aceptados, botón explícito de `Pausar` / `Reproducir` (WCAG 2.2.2) y respeto automático de `prefers-reduced-motion: reduce`.
    - El paso 4 resume qué se acepta y qué no en una tabla comparativa sin referencias a papel o círculos ópticos.
 
