@@ -100,5 +100,6 @@ Un ADR (*Architecture Decision Record*) es un archivo corto por decisión: conte
 | [0005](examen/decisiones/0005-menos-clics-al-responder.md) | Menos clics al responder: avance automático y teclado | Aceptada |
 | [0006](examen/decisiones/0006-lectura-y-redaccion-de-key.md) | Lectura y Redacción con las pruebas de Key, retroalimentación por pregunta y sprints por lectura | Aceptada; versiones, ids y Segmento III cambiados por 0007 |
 | [0007](examen/decisiones/0007-simulacro-key-v4-con-matematicas.md) | Simulacro con las pruebas v4 de Key en las tres partes y sprints por área de Matemáticas | Aceptada |
+| [0008](examen/decisiones/0008-respuesta-abierta-guiada.md) | Entrada digital simplificada y guía visual animada para respuesta abierta | Aceptada |
 
 Guía: [cómo cargar o corregir el simulacro](examen/cargar-simulacro.md).
