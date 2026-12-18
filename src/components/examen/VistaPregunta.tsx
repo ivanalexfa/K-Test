@@ -1,10 +1,10 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { LayoutGroup } from 'motion/react';
 import { FondoActivo } from '../../movimiento/FondoActivo';
 import type { GrupoPaa, PreguntaPaa } from '../../types/exam';
 import { grupoDe } from '../../estado/banco';
-import { respuestaAbiertaValida } from '../../estado/banco';
 import { BarraPregunta, Opciones } from './piezas';
+import { RespuestaAbierta } from './RespuestaAbierta';
 import { TextoPaa } from './TextoPaa';
 import { useEstadoPregunta } from './useEstadoPregunta';
 
@@ -79,75 +79,6 @@ const TextoGrupo: React.FC<{ grupo: GrupoPaa; parte: PreguntaPaa['parte'] }> = (
   );
 };
 
-/** Respuesta abierta (ejercicios 46 al 55): un campo y las reglas para escribir el número. */
-const RespuestaAbierta: React.FC<{
-  pregunta: PreguntaPaa;
-  respuesta?: string;
-  instrucciones?: string;
-  onResponder: (r: string) => void;
-}> = ({ pregunta, respuesta = '', instrucciones, onResponder }) => {
-  const id = useId();
-  const invalida = respuesta !== '' && !respuestaAbiertaValida(respuesta);
-  const casillas = Array.from({ length: 4 }, (_, i) => respuesta[i] ?? '');
-  return (
-    <div className="border-[0.8px] border-key-linea p-5">
-      <label htmlFor={id} className="block font-semibold text-key-tinta">
-        Tu respuesta a la pregunta {pregunta.numero}
-      </label>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <input
-          id={id}
-          value={respuesta}
-          onChange={(e) =>
-            onResponder(e.target.value.replace(/,/g, '.').replace(/[^0-9./]/g, '').slice(0, 4))
-          }
-          inputMode="decimal"
-          autoComplete="off"
-          aria-invalid={invalida}
-          placeholder="7/12"
-          aria-describedby={invalida ? `${id}-error` : undefined}
-          className={`w-40 h-14 px-4 border-[0.8px] font-mono-num text-2xl text-key-tinta text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
-            invalida ? 'border-estado-error' : 'border-key-linea'
-          }`}
-        />
-        <div
-          aria-hidden="true"
-          className="grid grid-cols-4 border-[0.8px] border-key-linea h-14 w-36 shrink-0"
-        >
-          {casillas.map((ch, idx) => (
-            <div
-              key={idx}
-              className={`flex items-center justify-center font-mono-num text-lg transition-colors duration-200 ${
-                idx > 0 ? 'border-l-[0.8px] border-key-linea' : ''
-              } ${ch ? 'bg-key-azul text-key-fijo-blanco font-semibold' : 'bg-key-blanco text-key-texto-suave'}`}
-            >
-              {ch || '·'}
-            </div>
-          ))}
-        </div>
-      </div>
-      {/* El espacio del aviso está siempre reservado: al escribir, lo de abajo no se mueve. */}
-      <p
-        id={`${id}-error`}
-        aria-live="polite"
-        className="mt-2 min-h-[4.25rem] text-sm leading-[22px] text-estado-error sm:min-h-[2.75rem]"
-      >
-        {invalida
-          ? 'Usa hasta 4 caracteres: números, punto decimal o una fracción como 7/12.'
-          : ''}
-      </p>
-      {instrucciones && (
-        <details className="mt-4 text-sm text-key-texto">
-          <summary className="cursor-pointer font-semibold text-key-tinta">Reglas para escribir la respuesta</summary>
-          <div className="mt-3">
-            <TextoPaa texto={instrucciones} />
-          </div>
-        </details>
-      )}
-    </div>
-  );
-};
-
 /**
  * Una pregunta del simulacro (ADR examen/0003 y 0007). Con lectura o segmento, el texto y la
  * pregunta van lado a lado en un marco (en celular, «Texto · Pregunta» en dos celdas). En
@@ -184,9 +115,9 @@ export const VistaPregunta: React.FC<Props> = ({ pregunta, posicion, total, resp
         />
       ) : (
         <RespuestaAbierta
+          key={pregunta.id}
           pregunta={pregunta}
           respuesta={respuesta}
-          instrucciones={grupo?.instrucciones}
           onResponder={onResponder}
         />
       )}
