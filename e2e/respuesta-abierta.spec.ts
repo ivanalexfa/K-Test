@@ -35,8 +35,8 @@ test.describe('Respuesta abierta simplificada y guía visual', () => {
     ).toBeVisible();
 
     await page.getByRole('button', { name: '4. Reglas' }).click();
-    await expect(page.getByText('Se acepta')).toBeVisible();
-    await expect(page.getByText('No se acepta')).toBeVisible();
+    await expect(page.getByText('Se acepta', { exact: true })).toBeVisible();
+    await expect(page.getByText('No se acepta', { exact: true })).toBeVisible();
 
     await page.setViewportSize({ width: 320, height: 800 });
     const desborde = await page.evaluate(
