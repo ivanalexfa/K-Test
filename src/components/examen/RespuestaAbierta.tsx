@@ -233,15 +233,15 @@ const GuiaRespuestaAbierta: React.FC = () => {
       className="mt-4 text-sm text-key-texto"
     >
       <summary className="cursor-pointer inline-flex items-center min-h-11 py-1 font-semibold text-key-tinta rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul">
-        Cómo escribir tu respuesta (ejemplos visuales)
+        Cómo escribir tu respuesta
       </summary>
 
-      <div className="mt-3 border-[0.8px] border-key-linea bg-key-gris-claro p-4 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-3 border-[0.8px] border-key-linea bg-key-gris-claro p-3 sm:p-4 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
           <div
             role="group"
             aria-label="Ejemplos de formato"
-            className="grid grid-cols-2 sm:grid-cols-4 flex-1 border-[0.8px] border-key-linea bg-key-blanco"
+            className="grid grid-cols-2 sm:grid-cols-4 sm:flex-1 border-[0.8px] border-key-linea bg-key-blanco"
           >
             {[
               ...PASOS_ANIMADOS.map((item) => item.etiqueta),
@@ -271,7 +271,7 @@ const GuiaRespuestaAbierta: React.FC = () => {
               type="button"
               aria-pressed={!autoCiclo}
               onClick={alternarReproduccion}
-              className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3.5 border-[0.8px] border-key-linea bg-key-blanco text-xs font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
+              className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto shrink-0 min-h-11 px-3.5 border-[0.8px] border-key-linea bg-key-blanco text-xs font-semibold text-key-tinta hover:bg-key-gris-claro cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-azul"
             >
               {autoCiclo ? (
                 <>
@@ -289,9 +289,9 @@ const GuiaRespuestaAbierta: React.FC = () => {
         </div>
 
         {ejemploActual ? (
-          <div className="border-[0.8px] border-key-linea bg-key-blanco p-4 space-y-3">
+          <div className="border-[0.8px] border-key-linea bg-key-blanco p-3 sm:p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <div
                   aria-hidden="true"
                   className="inline-flex items-center justify-center min-w-[6.5rem] h-11 px-3 border-[0.8px] border-key-linea bg-key-gris-claro font-mono-num text-lg font-semibold text-key-tinta"
@@ -303,7 +303,7 @@ const GuiaRespuestaAbierta: React.FC = () => {
                 </div>
                 <span className="text-key-texto-suave" aria-hidden="true">→</span>
                 <span className="inline-flex items-center gap-1.5 border-[0.8px] border-estado-exito bg-estado-exito-fondo px-2.5 py-1 text-xs font-semibold text-estado-exito">
-                  <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                  <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                   {ejemploActual.insignia}
                 </span>
               </div>
@@ -331,7 +331,7 @@ const GuiaRespuestaAbierta: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 border-[0.8px] border-key-linea bg-key-blanco">
-            <div className="p-4 space-y-2">
+            <div className="p-3 sm:p-4 space-y-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-estado-exito">
                 Se acepta
               </p>
@@ -342,7 +342,7 @@ const GuiaRespuestaAbierta: React.FC = () => {
                 <li>Una sola respuesta válida equivalente</li>
               </ul>
             </div>
-            <div className="p-4 space-y-2 border-t-[0.8px] sm:border-t-0 sm:border-l-[0.8px] border-key-linea">
+            <div className="p-3 sm:p-4 space-y-2 border-t-[0.8px] sm:border-t-0 sm:border-l-[0.8px] border-key-linea">
               <p className="text-xs font-semibold uppercase tracking-wide text-estado-error">
                 No se acepta
               </p>
@@ -412,7 +412,10 @@ export const RespuestaAbierta: React.FC<RespuestaAbiertaProps> = ({
     analisis.estado !== 'vacio' ? `${ayudaId} ${feedbackId}` : ayudaId;
 
   return (
-    <div className="border-[0.8px] border-key-linea p-5">
+    <section
+      aria-label={`Área de respuesta a la pregunta ${pregunta.numero}`}
+      className="border-[0.8px] border-key-linea p-4 sm:p-5"
+    >
       <label htmlFor={id} className="block font-semibold text-key-tinta">
         Tu respuesta a la pregunta {pregunta.numero}
       </label>
@@ -421,7 +424,7 @@ export const RespuestaAbierta: React.FC<RespuestaAbiertaProps> = ({
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <div className="relative w-44 max-w-full">
+        <div className="relative w-full sm:w-64 max-w-full">
           <input
             ref={inputRef}
             id={id}
@@ -442,7 +445,7 @@ export const RespuestaAbierta: React.FC<RespuestaAbiertaProps> = ({
             aria-invalid={mostrarError}
             placeholder="Ej. 5, 2.5 o 2/3"
             aria-describedby={describedBy}
-            className={`w-full h-14 pl-4 pr-11 border-[0.8px] bg-key-blanco font-mono-num text-xl text-key-tinta text-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
+            className={`w-full h-14 pl-3.5 pr-12 border-[0.8px] bg-key-blanco font-mono-num text-xl text-key-tinta text-center placeholder:font-sans placeholder:text-sm placeholder:text-key-texto-suave focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
               mostrarError
                 ? 'border-estado-error'
                 : analisis.estado === 'valido'
@@ -452,7 +455,7 @@ export const RespuestaAbierta: React.FC<RespuestaAbiertaProps> = ({
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 font-mono-num text-xs text-key-texto-suave"
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono-num text-xs text-key-texto-suave"
           >
             {respuesta.length}/4
           </span>
@@ -519,6 +522,6 @@ export const RespuestaAbierta: React.FC<RespuestaAbiertaProps> = ({
       </div>
 
       <GuiaRespuestaAbierta />
-    </div>
+    </section>
   );
 };

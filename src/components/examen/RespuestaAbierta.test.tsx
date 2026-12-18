@@ -80,9 +80,9 @@ describe('RespuestaAbierta', () => {
     const user = userEvent.setup();
     const { container } = render(<Controlado />);
 
-    expect(container.textContent).not.toMatch(/oscurecer|círculos/i);
+    expect(container.textContent).not.toMatch(/oscurecer|círculos|ejemplos visuales/i);
 
-    await user.click(screen.getByText('Cómo escribir tu respuesta (ejemplos visuales)'));
+    await user.click(screen.getByText('Cómo escribir tu respuesta'));
     await user.click(screen.getByRole('button', { name: '2. Decimal' }));
     expect(
       screen.getByText('En decimales periódicos como 2/3, usa tres cifras después del punto.'),
