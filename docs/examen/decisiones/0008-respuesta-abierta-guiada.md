@@ -14,11 +14,13 @@ En los ejercicios 46 al 55 de Matemáticas (respuesta abierta numérica), la int
 1. **Entrada digital única (`src/components/examen/RespuestaAbierta.tsx`):**
    - Se eliminan las casillas ópticas duplicadas junto al campo de texto; queda un único campo (`inputMode="decimal"`, máximo 4 caracteres) con contador inline (`0/4`) y normalización de `,` a `.`.
    - Se agregan botones táctiles conectados (`.`, `/` y `Borrar`) con foco devuelto al campo para facilitar fracciones en dispositivos móviles.
-   - La validación sigue el principio de validar tras interactuar: los estados intermedios (`2/`, `.`) muestran ayuda neutra mientras el foco sigue en el campo y solo marcan `aria-invalid="true"` al salir (`blur`) o ante errores estructurales (`/5`, `2/0`, doble `/` o doble `.`), mientras los valores válidos muestran su equivalencia numérica en tiempo real.
+   - La validación sigue el principio de validar tras interactuar: los estados intermedios (`2/`, `.`) muestran ayuda neutra mientras el foco sigue en el campo y solo marcan `aria-invalid="true"` al salir (`blur`) o ante errores estructurales (`/5`, `2/0`, doble `/` o doble `.`), mientras los valores válidos muestran su tipo (entero, decimal o fracción). Las fracciones no muestran su valor decimal, porque la Parte 3 es sin calculadora.
 2. **Guía visual animada en lugar del texto de papel:**
    - `<details>` muestra «Cómo escribir tu respuesta» con 4 pasos interactivos (`1. Entero`, `2. Decimal`, `3. Fracción`, `4. Reglas`).
-   - Los pasos 1 al 3 reproducen una secuencia animada carácter a carácter (`15`, `.667`, `2/3`) con insignia de formato y chips visuales de ejemplos aceptados/no aceptados, botón explícito de `Pausar` / `Reproducir` (WCAG 2.2.2) y respeto automático de `prefers-reduced-motion: reduce`.
+   - Los pasos 1 al 3 reproducen una secuencia animada carácter a carácter (`34`, `.778`, `7/9`) con insignia de formato y chips visuales de ejemplos aceptados/no aceptados, botón explícito de `Pausar` / `Reproducir` (WCAG 2.2.2) y respeto automático de `prefers-reduced-motion: reduce`.
    - El paso 4 resume qué se acepta y qué no en una tabla comparativa sin referencias a papel o círculos ópticos.
+
+3. **Ejemplos que no son respuestas:** ningún ejemplo del campo, los avisos o la guía puede coincidir con la clave de un ejercicio del 46 al 55. Lo revisa `RespuestaAbierta.test.tsx`; si cambia la prueba y coincide alguno, se cambia el ejemplo.
 
 ## Alternativas consideradas
 

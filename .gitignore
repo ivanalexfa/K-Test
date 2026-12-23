@@ -27,3 +27,11 @@ test-results/
 
 # Configuración local de Claude Code (las skills sí van al repo)
 .claude/settings.local.json
+
+# Material confidencial: el examen oficial y las pruebas de Key con su clave (ADR examen/0009).
+# Se pueden tener en local para usar las skills y el importador, pero no se suben.
+.claude/skills/paa-lectura/referencia/
+.claude/skills/paa-lectura/tools/ejemplos/
+.claude/skills/paa-redaccion/referencia/
+.claude/skills/paa-matematicas/referencia/corpus_*.json
+docs/examen/simulacro-key/*.md
