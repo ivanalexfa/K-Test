@@ -248,7 +248,7 @@ En esta parte los ejercicios tienen un formato diferente. No se tienen opciones 
 - Si se oscurece más de un círculo en la misma columna se invalida la respuesta.
 - Solo se recibirá crédito por las respuestas registradas correctamente en los círculos de la hoja de respuestas.
 - Debe registrarse una sola respuesta aunque haya otras (más de una) respuestas correctas.
-- Registre las respuestas con precisión decimal, si opta por usar esa notación. Por ejemplo, si la respuesta es 2/3, serían aceptables las expresiones .666 y .667, pero .66 no sería aceptable ni tampoco .67.
+- Registre las respuestas con precisión decimal, si opta por usar esa notación. Por ejemplo, si la respuesta es 7/9, serían aceptables las expresiones .777 y .778, pero .77 no sería aceptable ni tampoco .78.
 
 **NOTA:** Recuerde que puede utilizar cualquier espacio del folleto para hacer cómputos o anotaciones."""
 
