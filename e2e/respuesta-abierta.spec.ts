@@ -34,7 +34,7 @@ test.describe('Respuesta abierta simplificada y guía visual', () => {
     await campo.pressSequentially('3');
 
     await expect(campo).toHaveValue('2/3');
-    await expect(page.getByText(/Fracción válida · 2\/3/)).toBeVisible();
+    await expect(page.getByText('Fracción válida · 2/3', { exact: true })).toBeVisible();
     await expect(page.locator('body')).not.toContainText(/oscurecer círculos|ejemplos visuales/i);
 
     const resumen = page.getByText('Cómo escribir tu respuesta');
@@ -42,7 +42,7 @@ test.describe('Respuesta abierta simplificada y guía visual', () => {
 
     await page.getByRole('button', { name: '2. Decimal' }).click();
     await expect(
-      page.getByText('En decimales periódicos como 2/3, usa tres cifras después del punto.'),
+      page.getByText('En decimales periódicos como 7/9, usa tres cifras después del punto.'),
     ).toBeVisible();
 
     await page.getByRole('button', { name: '3. Fracción' }).click();

@@ -19,7 +19,7 @@ function analizarEntradaAbierta(raw: string): AnalisisEntrada {
   if (raw.startsWith('/')) {
     return {
       estado: 'invalido',
-      mensaje: 'Escribe un número antes de «/», por ejemplo 2/3.',
+      mensaje: 'Escribe un número antes de «/», por ejemplo 7/9.',
     };
   }
 
@@ -35,21 +35,21 @@ function analizarEntradaAbierta(raw: string): AnalisisEntrada {
   if (partes.some((p) => (p.match(/\./g) || []).length > 1)) {
     return {
       estado: 'invalido',
-      mensaje: 'Usa un solo punto decimal por número, como 2.5 o .667.',
+      mensaje: 'Usa un solo punto decimal por número, como 2.5 o .778.',
     };
   }
 
   if (raw.endsWith('/')) {
     return {
       estado: 'incompleto',
-      mensaje: 'Completa el denominador después de «/», por ejemplo 2/3.',
+      mensaje: 'Completa el denominador después de «/», por ejemplo 7/9.',
     };
   }
 
   if (raw === '.') {
     return {
       estado: 'incompleto',
-      mensaje: 'Agrega los dígitos después del punto, por ejemplo .5 o .667.',
+      mensaje: 'Agrega los dígitos después del punto, por ejemplo .5 o .778.',
     };
   }
 
@@ -78,16 +78,10 @@ function analizarEntradaAbierta(raw: string): AnalisisEntrada {
   }
 
   if (barras === 1) {
-    const [numStr, denStr] = partes;
-    const valor = Number(numStr) / Number(denStr);
-    const redondeado = Math.round(valor * 1000) / 1000;
-    const textoDecimal =
-      Math.abs(valor - redondeado) < 1e-9
-        ? `= ${Number(valor.toFixed(3))}`
-        : `≈ ${valor.toFixed(3).replace(/^0(?=\.)/, '')}`;
+    // Sin su valor decimal: la Parte 3 es sin calculadora y no debe hacer la división.
     return {
       estado: 'valido',
-      mensaje: `Fracción válida · ${raw} (${textoDecimal})`,
+      mensaje: `Fracción válida · ${raw}`,
     };
   }
 
@@ -98,7 +92,7 @@ function analizarEntradaAbierta(raw: string): AnalisisEntrada {
       estado: 'valido',
       mensaje: `Decimal válido · ${raw}`,
       nota: sugiereTresCifras
-        ? 'Si viene de una fracción periódica (como 2/3), anota 3 decimales (.666 o .667).'
+        ? 'Si viene de una fracción periódica (como 7/9), anota 3 decimales (.777 o .778).'
         : undefined,
     };
   }
@@ -118,34 +112,35 @@ interface PasoAnimado {
   pistas: Array<{ texto: string; valido: boolean }>;
 }
 
+/** Ningún ejemplo puede ser respuesta de un ejercicio del 46 al 55 (lo revisa RespuestaAbierta.test.tsx). */
 const PASOS_ANIMADOS: PasoAnimado[] = [
   {
     id: 'entero',
     etiqueta: '1. Entero',
-    cuadros: ['1', '15'],
-    insignia: 'Entero · 15',
+    cuadros: ['3', '34'],
+    insignia: 'Entero · 34',
     descripcion: 'Escribe el número directo, sin espacios ni signos.',
     pistas: [
-      { texto: '✓ 5, 15, 100', valido: true },
+      { texto: '✓ 8, 34, 120', valido: true },
       { texto: '✕ -3 o 2x', valido: false },
     ],
   },
   {
     id: 'decimal',
     etiqueta: '2. Decimal',
-    cuadros: ['.', '.6', '.66', '.667'],
+    cuadros: ['.', '.7', '.77', '.778'],
     insignia: 'Decimal · 3 cifras',
-    descripcion: 'En decimales periódicos como 2/3, usa tres cifras después del punto.',
+    descripcion: 'En decimales periódicos como 7/9, usa tres cifras después del punto.',
     pistas: [
-      { texto: '✓ .666 o .667', valido: true },
-      { texto: '✕ .66 o .67', valido: false },
+      { texto: '✓ .777 o .778', valido: true },
+      { texto: '✕ .77 o .78', valido: false },
     ],
   },
   {
     id: 'fraccion',
     etiqueta: '3. Fracción',
-    cuadros: ['2', '2/', '2/3'],
-    insignia: 'Fracción · 2/3',
+    cuadros: ['7', '7/', '7/9'],
+    insignia: 'Fracción · 7/9',
     descripcion: 'Convierte números mixtos (como 2½) a fracción impropia o decimal.',
     pistas: [
       { texto: '✓ 5/2 o 2.5', valido: true },
@@ -336,7 +331,7 @@ const GuiaRespuestaAbierta: React.FC = () => {
                 Se acepta
               </p>
               <ul className="space-y-1.5 text-sm text-key-texto">
-                <li>Hasta 4 caracteres (<code className="font-mono-num">5</code>, <code className="font-mono-num">2.5</code>, <code className="font-mono-num">7/12</code>, <code className="font-mono-num">.667</code>)</li>
+                <li>Hasta 4 caracteres (<code className="font-mono-num">8</code>, <code className="font-mono-num">2.5</code>, <code className="font-mono-num">7/12</code>, <code className="font-mono-num">.778</code>)</li>
                 <li>Cero o valores positivos</li>
                 <li>Fracción impropia o decimal (<code className="font-mono-num">5/2</code> o <code className="font-mono-num">2.5</code>)</li>
                 <li>Una sola respuesta válida equivalente</li>
@@ -443,7 +438,7 @@ export const RespuestaAbierta: React.FC<RespuestaAbiertaProps> = ({
             enterKeyHint="next"
             maxLength={4}
             aria-invalid={mostrarError}
-            placeholder="Ej. 5, 2.5 o 2/3"
+            placeholder="Ej. 8, 2.5 o 7/9"
             aria-describedby={describedBy}
             className={`w-full h-14 pl-3.5 pr-12 border-[0.8px] bg-key-blanco font-mono-num text-xl text-key-tinta text-center placeholder:font-sans placeholder:text-sm placeholder:text-key-texto-suave focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-key-azul ${
               mostrarError
