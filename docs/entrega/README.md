@@ -24,13 +24,13 @@ Escritorio a 1440×900 y celular a 390×844. Se regeneran con `node scripts/capt
 | Landing | (no existía) | ![](capturas/despues-1-landing-escritorio.jpg) |
 | Acceso | ![](capturas/antes-2-acceso-escritorio.jpg) | ![](capturas/despues-2-acceso-escritorio.jpg) |
 | Inicio del estudiante | ![](capturas/antes-3-estudiante-escritorio.jpg) | ![](capturas/despues-3-estudiante-escritorio.jpg) |
-| Examen | ![](capturas/antes-4-examen-escritorio.jpg) | ![](capturas/despues-4-examen-escritorio.jpg) |
-| Solucionario | ![](capturas/antes-5-solucionario-escritorio.jpg) | ![](capturas/despues-5-solucionario-escritorio.jpg) |
+| Examen | ![](capturas/antes-4-examen-escritorio.jpg) | (retirada: mostraba la Prueba de práctica, ADR examen/0009) |
+| Solucionario | ![](capturas/antes-5-solucionario-escritorio.jpg) | (retirada: mostraba la Prueba de práctica, ADR examen/0009) |
 | Portal del docente | ![](capturas/antes-6-docente-escritorio.jpg) | ![](capturas/despues-6-docente-escritorio.jpg) |
 | Ficha de un estudiante | (era un bloque encima de la tabla) | ![](capturas/despues-7-ficha-estudiante-escritorio.jpg) |
 | Publicar material | (formulario dentro de la lista) | ![](capturas/despues-8-publicar-material-escritorio.jpg) |
 
-En celular, las mismas pantallas están en `capturas/*-celular.jpg`.
+En celular, las mismas pantallas están en `capturas/*-celular.jpg`, salvo las dos retiradas.
 
 ## Cómo se revisó
 

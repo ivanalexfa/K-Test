@@ -1,15 +1,15 @@
 # Cómo cargar o corregir el simulacro
 
-Desde el ADR examen/0007, las tres partes del simulacro son pruebas de Key, que crean las skills `paa-lectura`, `paa-redaccion` y `paa-matematicas`. Las versiones vigentes (v5, 17/12/2026) están en `docs/examen/simulacro-key/`:
+Desde el ADR examen/0007, las tres partes del simulacro son pruebas de Key, que crean las skills `paa-lectura`, `paa-redaccion` y `paa-matematicas`. Las versiones vigentes (v5, 17/12/2026) **no están en el repo**, porque llevan la clave y son de uso interno (ADR examen/0009). El original está en la carpeta «Proyecto PAA (Claude)» de Key, en `simulacros/` de cada materia. Para importar, se copian en `docs/examen/simulacro-key/` con estos nombres (`.gitignore` evita que se suban):
 
 - `lectura-prueba-completa-1.md`
 - `redaccion-prueba-2.md`
-- `matematicas-prueba-1.md`, con el texto alternativo de sus figuras en `matematicas-prueba-1-figuras.json`
+- `matematicas-prueba-1.md`, con el texto alternativo de sus figuras en `matematicas-prueba-1-figuras.json` (este sí está en el repo)
 
 ## Cambiar una prueba
 
 1. Se genera o corrige la prueba con su skill. El resultado es un `.md` con los textos o ejercicios, la clave y la retroalimentación.
-2. Se reemplaza el archivo en `docs/examen/simulacro-key/`. Si se usan otros nombres, se pasan las rutas al importador, en el orden Lectura, Redacción y Matemáticas.
+2. Se copia el archivo en `docs/examen/simulacro-key/`, sin subirlo. Si se usan otros nombres, se pasan las rutas al importador, en el orden Lectura, Redacción y Matemáticas.
 3. Si cambiaron las figuras de Matemáticas, se convierten a .webp (con `sharp`, que ya está en `node_modules`) y se guardan en `public/simulacro/figuras/` (ver «Figuras»). Se revisa también su descripción en el `.json` de figuras.
 4. Se importa y se prueba:
 

@@ -6,7 +6,8 @@ Revisión del 12 de diciembre de 2026 (#39). Es una revisión técnica, no un di
 
 | Qué | Situación | Qué hace falta |
 | :--- | :--- | :--- |
-| Preguntas y figuras del simulacro (`src/data/simulacroPaa.json`, `public/simulacro/figuras/`) | Transcripción de la prueba de práctica del College Board | **No publicar.** Sustituir por un simulacro propio (#48) o conseguir permiso escrito |
+| Preguntas, claves y figuras del simulacro (`src/data/simulacroPaa.json`, `api/`, `public/simulacro/figuras/`) | Pruebas propias de Key (ADR examen/0007). | Servir las preguntas sin clave y calificar en el servidor (ADR examen/0009) |
+| Transcripciones del examen oficial del College Board | Quitadas del repo (ADR examen/0009) | Decidir la visibilidad del repo y el historial |
 | Fotos de la landing e imagen para compartir (`public/brand/fotos/`, `public/og/`) | Tomadas del Instagram de Key, autorizadas solo para el prototipo (`docs/marca/fotos-originales/FUENTES.md`) | Fotos oficiales, visto bueno de Key y permiso de imagen de quienes salen (con tutor si son menores) |
 | Logos e íconos de carreras de Key (`public/brand/key/`) | Tomados del sitio de Key | Visto bueno de Key |
 | Marcas «College Board» y «PAA» | Se nombran solo para decir para qué examen se practica, con aviso de no afiliación | Que Key confirme si tiene algún acuerdo |
